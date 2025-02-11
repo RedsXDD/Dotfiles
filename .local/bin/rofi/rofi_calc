@@ -3,29 +3,30 @@
 killall rofi >/dev/null 2>&1
 
 # Import current theme:
-THEME="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/launchers/type-7/style-1.rasi"
+THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-7/style-1.rasi"
 
-if [ "$(grep 'USE_ICON' "$THEME" | cut -d'=' -f2)" = 'YES' ]; then
+if [ "$(grep 'USE_ICON' "${THEME}" | cut -d'=' -f2)" = 'YES' ]; then
         calc_icon=''
         button_setup='button { width: 50px; padding: 8px 10px 8px 8px; }'
-elif [ "$(grep 'USE_TEXT' "$THEME" | cut -d'=' -f2)" = 'YES' ]; then
+elif [ "$(grep 'USE_TEXT' "${THEME}" | cut -d'=' -f2)" = 'YES' ]; then
         calc_icon='Calc'
 else
         calc_icon=' Calc'
 fi
 
-[ "$(awk '/fullscreen:/ {print $2}' "$THEME")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+[ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 
 rofi -i -modi calc -show calc \
-        -theme "$THEME" \
-        -theme-str "configuration { display-calc: \"$calc_icon\"; }
-			button selected         { text-color: @background; }
-			element normal.urgent   { text-color: @background; }
-			element normal.active   { text-color: @background; }
-			element selected.normal { text-color: @background; }
-			element selected.urgent { text-color: @background; }
-			element selected.active { text-color: @background; }
-			$border_setup
-			$button_setup"
+        -theme "${THEME}" \
+        -theme-str "
+                ${border_setup}
+                ${button_setup}
+                configuration           { display-calc: \"${calc_icon}\"; }
+                button selected         { text-color: @background; }
+                element normal.urgent   { text-color: @background; }
+                element normal.active   { text-color: @background; }
+                element selected.normal { text-color: @background; }
+                element selected.urgent { text-color: @background; }
+                element selected.active { text-color: @background; }"
 
 # vim:fileencoding=utf-8:foldmethod=marker

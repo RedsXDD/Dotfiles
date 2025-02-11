@@ -18,10 +18,10 @@ fi
 killall rofi >/dev/null 2>&1
 
 BOOKMARK_FILE="${XDG_DATA_HOME:-${HOME}/.local/share}/rofi/bookmarks.txt"
-ACTIONS_THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/applets/type-5/style-2.rasi"
-BOOKMARKS_THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-7/style-1.rasi"
+ACTIONS_THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/applets/type-4/style-2.rasi"
+BOOKMARKS_THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-6/style-1.rasi"
 
-ACTION_OPEN=' Open'
+ACTION_OPEN='󰂺 Open'
 ACTION_TYPE='󰙏 Type'
 ACTION_COPY=' Copy'
 ACTION_COPY_TYPE='󰆒 Copy & Type'
@@ -29,8 +29,8 @@ ACTION_ADD='󱇬 Add Bookmark'
 ACTION_EDIT_BOOKMARK_FILE=' Edit File'
 
 if [ "$(grep 'USE_ICON' "${ACTIONS_THEME}" | cut -d'=' -f2)" = 'YES' ]; then
-        ACTION_TYPE="${ACTION_TYPE%% *}"
         ACTION_OPEN="${ACTION_OPEN%% *}"
+        ACTION_TYPE="${ACTION_TYPE%% *}"
         ACTION_COPY="${ACTION_COPY%% *}"
         ACTION_COPY_TYPE="${ACTION_COPY_TYPE%% *}"
         ACTION_ADD="${ACTION_ADD%% *}"
@@ -79,8 +79,8 @@ run_rofi() {
                                 -theme-str "
                                         ${border_setup}
                                         configuration { show-icons: false; }
-                                        entry { placeholder: \"Type New Bookmark ...\"; }
-                                        window { height: 4%; }" </dev/null
+                                        entry         { placeholder: \"Type New Bookmark ...\"; }
+                                        window        { height: 4%; }" </dev/null
                         ;;
 
                 'bookmarks')

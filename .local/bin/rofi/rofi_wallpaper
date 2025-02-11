@@ -32,14 +32,14 @@ run_rofi() {
                         -mesg "󰸉 Current Wallpaper: ${CURRENT_WALLPAPER}" \
                         -theme "${THEME}" \
                         -theme-str "
+                                ${border_setup}
                                 inputbar     { enabled: false; } // Hide (but don't disable) search prompt.
                                 element-text { enabled: false; } // Hide (but don't disable) text from each entry.
                                 window       { width: 75%; }
                                 element      { orientation: vertical; }
                                 element-text { horizontal-align: 0.5; }
                                 element-icon { size: 6em; }
-                                listview     { lines: 3; columns: 5; }
-                                ${border_setup}"
+                                listview     { lines: 3; columns: 5; }"
 }
 
 # Search for the wallpaper path within $ROFI_CONTENTS based on it's index.

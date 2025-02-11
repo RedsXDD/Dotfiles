@@ -8,12 +8,12 @@ fi
 killall rofi >/dev/null 2>&1
 
 # Import current theme:
-THEME="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/applets/type-4/style-2.rasi"
+THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/applets/type-4/style-2.rasi"
 
 # Setup output configurations.
-OUTPUT_DIRECTORY="$HOME/Pictures/screenshots"
-[ ! -d "$OUTPUT_DIRECTORY" ] && mkdir -p "$OUTPUT_DIRECTORY"
-OUTPUT_FILE="$OUTPUT_DIRECTORY/$(date '+%Y-%m-%d_%H-%M-%S').png"
+OUTPUT_DIRECTORY="${HOME}/Pictures/screenshots"
+[ ! -d "${OUTPUT_DIRECTORY}" ] && mkdir -p "${OUTPUT_DIRECTORY}"
+OUTPUT_FILE="${OUTPUT_DIRECTORY}/$(date '+%Y-%m-%d_%H-%M-%S').png"
 
 OPTION_SELECT='󰆞 Area'
 OPTION_WINDOW=' Window'
@@ -32,7 +32,7 @@ if [ "$(grep 'USE_ICON' "${THEME}" | cut -d'=' -f2)" = 'YES' ]; then
 fi
 
 run_rofi() {
-        [ "$(awk '/fullscreen:/ {print $2}' "$THEME")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+        [ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 
         # Set appearence.
         list_col="$(grep 'list_col' "${THEME}" | cut -d'=' -f2)"
@@ -43,22 +43,23 @@ run_rofi() {
                 rofi -i -dmenu \
                         -p 'Take Screenshot' \
                         -mesg "DIR: ${OUTPUT_DIRECTORY}" \
-                        -theme "$THEME" \
-                        -theme-str "${border_setup}
-                                        ${button_padding}
-					listview { columns: ${list_col}; lines: ${list_row}; }
-					prompt { text-color: @background; }
-					button selected         { text-color: @background; }
-					element normal.urgent   { text-color: @background; }
-					element normal.active   { text-color: @background; }
-					element selected.normal { text-color: @background; }
-					element selected.urgent { text-color: @background; }
-					element selected.active { text-color: @background; }
-					textbox-prompt-colon {
-						str: \"󰏜\";
-						padding: 10px 19px 10px 13px;
-						text-color: @background;
-					}"
+                        -theme "${THEME}" \
+                        -theme-str "
+                                ${border_setup}
+                                ${button_padding}
+                                listview                { columns: ${list_col}; lines: ${list_row}; }
+                                prompt                  { text-color: @background; }
+                                button selected         { text-color: @background; }
+                                element normal.urgent   { text-color: @background; }
+                                element normal.active   { text-color: @background; }
+                                element selected.normal { text-color: @background; }
+                                element selected.urgent { text-color: @background; }
+                                element selected.active { text-color: @background; }
+                                textbox-prompt-colon {
+                                	str: \"󰏜\";
+                                	padding: 10px 19px 10px 13px;
+                                	text-color: @background;
+                                }"
 }
 
 takepic() {
