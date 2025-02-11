@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Text editor
+Exec=sh -c "$(which "$TERMINAL") -e $(which nvim) %u"

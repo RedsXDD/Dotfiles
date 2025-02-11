@@ -1,0 +1,356 @@
+/* Import pywal theme */
+@import "swaync_wallust.css";
+
+@define-color text @foreground;
+@define-color black-text black;
+
+@define-color gradient_low_first @color2;
+@define-color gradient_low_second @color3;
+
+@define-color gradient_normal_first @color4;
+@define-color gradient_normal_second @color6;
+
+@define-color gradient_critical_first @color1;
+@define-color gradient_critical_second @color3;
+
+* {
+  all: unset;
+  font-size: 20px;
+  font-family: "JetBrainsMonoNerdFont";
+  transition: 200ms;
+}
+
+trough highlight {
+  background: @background;
+}
+
+scale trough {
+  margin: 0rem 1rem;
+  background-color: mix(@background, @foreground, 0.05);
+  min-height: 8px;
+  min-width: 70px;
+}
+
+slider {
+  background-color: @color4;
+}
+
+/* background behind the main swaync menu */
+.blank-window {
+  background: transparent;
+
+  /* You can use this if you want to create a dim effect when opening swaync menu for example */
+  /* background: rgba(0, 0, 0, 0.5); */
+}
+/* Floating Notifications {{{ */
+.floating-notifications.background .notification-row .notification-background {
+  border-radius: 12.6px;
+  margin: 18px;
+  background-color: @background;
+  color: @text;
+  padding: 0;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification {
+  border-radius: 12.6px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification .notification-content {
+  margin: 7px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification .notification-content .body,
+.floating-notifications.background .notification-row .notification-background .notification .notification-content .time,
+.control-center .notification-row .notification-background .notification .notification-content .time,
+.control-center .notification-row .notification-background .notification .notification-content .body {
+  color: @text;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > *,
+.control-center .notification-row .notification-background .notification > *:last-child > * {
+  min-height: 3.4em;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action,
+.control-center .notification-row .notification-background .notification > *:last-child > * .notification-action {
+  border-radius: 7px;
+  color: @text;
+  background-color: mix(@background, @background, 0.1);
+  margin: 7px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:hover,
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:active {
+  background-color: @color6;
+  color: @black-text;
+}
+
+.notification.low progress {
+  background: linear-gradient(90deg, @gradient_low_first, @gradient_low_second);
+}
+
+.notification.normal progress {
+  background: linear-gradient(90deg, @gradient_normal_first, @gradient_normal_second);
+}
+
+.notification.critical progress {
+  background: linear-gradient(90deg, @gradient_critical_first, @gradient_critical_second);
+}
+/* }}} */
+/* Control Center Notifications {{{ */
+.control-center {
+  border-radius: 12.6px;
+  margin: 18px;
+  background-color: mix(@background, @background, 0.1);
+  color: @text;
+  padding: 14px;
+}
+
+/* "No Notifications" icon/image displayed on the menu */
+.control-center-list-placeholder {
+  color: @color8;
+  /* opacity: 0.5; */
+}
+
+.control-center .notification-row .notification-background {
+  border-radius: 7px;
+  background-color: mix(@background, @foreground, 0.05);
+  color: @text;
+  margin-top: 14px;
+}
+
+.control-center .notification-row .notification-background .notification {
+  padding: 7px;
+  border-radius: 7px;
+}
+
+.control-center .notification-row .notification-background .notification > *:last-child > * .notification-action:hover {
+  background-color: mix(@background, @foreground, 0.05);
+  color: @text;
+}
+
+.control-center .notification-row .notification-background .notification > *:last-child > * .notification-action:active,
+.control-center .notification-row .notification-background:active {
+  background-color: @color6;
+  color: @black-text;
+}
+
+.control-center .notification-row .notification-background:hover {
+  background-color: @color8;
+  color: @text;
+}
+/* }}} */
+/* Notification Titles {{{ */
+.floating-notifications.background .notification-row .notification-background .notification .notification-content .summary,
+.control-center .notification-row .notification-background .notification .notification-content .summary {
+  font-size: 20px;
+  font-weight: bold;
+  padding: 5px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  color: @black-text;
+  text-shadow: none;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification .notification-content .summary {
+  margin-right: -4px;
+}
+
+.control-center .notification-row .notification-background .notification .notification-content .summary {
+  margin-right: 120px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification.low .notification-content .summary,
+.control-center .notification-row .notification-background .notification.low .notification-content .summary {
+  background-image: linear-gradient(90deg, @gradient_low_first, @gradient_low_second);
+}
+
+.floating-notifications.background .notification-row .notification-background .notification.normal .notification-content .summary,
+.control-center .notification-row .notification-background .notification.normal .notification-content .summary {
+  background-image: linear-gradient(90deg, @gradient_normal_first, @gradient_normal_second);
+}
+
+.floating-notifications.background .notification-row .notification-background .notification.critical .notification-content .summary,
+.control-center .notification-row .notification-background .notification.critical .notification-content .summary {
+  background-image: linear-gradient(90deg, @gradient_critical_first, @gradient_critical_second);
+}
+/* }}} */
+/* Close button {{{ */
+.close-button {
+  border-radius: 6.3px;
+}
+
+.floating-notifications.background .notification-row .notification-background .close-button,
+.control-center .notification-row .notification-background .close-button {
+  background: mix(@background, @foreground, 0.1);
+  color: @text;
+  margin: 7px;
+  padding: 2px;
+  border-radius: 6.3px;
+}
+
+.floating-notifications.background .notification-row .notification-background .close-button:hover,
+.control-center .notification-row .notification-background .close-button:hover,
+.floating-notifications.background .notification-row .notification-background .close-button:active,
+.control-center .notification-row .notification-background .close-button:active {
+  background: linear-gradient(90deg, @gradient_critical_first, @gradient_critical_second);
+  color: @black-text;
+}
+/* }}} */
+/* Clear Button {{{ */
+/* Control Center Title */
+.control-center .widget-title > label {
+  margin: 8px;
+  font-size: 2rem;
+  font-weight: 500;
+  color: @text;
+}
+
+.control-center .widget-title button {
+  border-radius: 7px;
+  background-color: mix(@background, @foreground, 0.05);
+  color: @text;
+  padding: 8px;
+}
+
+.control-center .widget-title button:hover {
+  background: linear-gradient(90deg, @gradient_normal_first, @gradient_normal_second);
+  color: @black-text;
+}
+
+.control-center .widget-title button:active {
+  background: linear-gradient(90deg, @gradient_critical_first, @gradient_critical_second);
+  color: @black-text;
+}
+/* }}} */
+/* DND button {{{ */
+.control-center-dnd {
+  margin-top: 5px;
+  border-radius: 8px;
+  background: mix(@background, @foreground, 0.05);
+  border: 1px solid mix(@background, @foreground, 0.05);
+}
+
+.control-center-dnd:checked {
+  background: mix(@background, @foreground, 0.05);
+}
+
+.control-center-dnd slider {
+  background: mix(@background, @foreground, 0.05);
+  border-radius: 8px;
+  margin: 3px;
+}
+
+.widget-dnd {
+  margin: 12px;
+  font-size: 1.1rem;
+}
+
+.widget-dnd > switch {
+  font-size: initial;
+  border-radius: 10px;
+  background: mix(@background, @foreground, 0.05);
+  border: 1px solid mix(@background, @foreground, 0.05);
+}
+
+.widget-dnd > switch:checked {
+  background: linear-gradient(90deg, @gradient_normal_first, @gradient_normal_second);
+  color: @black-text;
+}
+
+.widget-dnd > switch slider {
+  background: mix(@background, @foreground, 0.2);
+  border-radius: 10px;
+}
+/* }}} */
+/* Widgets {{{ */
+.widget-mpris .widget-mpris-player {
+  background: mix(@background, @foreground, 0.05);
+  padding: 7px;
+}
+
+.widget-mpris .widget-mpris-title {
+  font-size: 1.2rem;
+}
+
+.widget-mpris .widget-mpris-subtitle {
+  font-size: 0.8rem;
+}
+
+.widget-menubar > box > .menu-button-bar > button > label {
+  font-size: 3rem;
+  padding: 0.5rem 2rem;
+}
+
+.widget-menubar > box > .menu-button-bar > :last-child {
+  color: @color1;
+}
+
+.power-buttons button:hover,
+.powermode-buttons button:hover,
+.screenshot-buttons button:hover {
+  background: mix(@background, @foreground, 0.05);
+}
+
+.control-center .widget-label > label {
+  color: @text;
+  font-size: 2rem;
+}
+
+.widget-buttons-grid {
+  padding-top: 1rem;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button label {
+  background: mix(@background, @foreground, 0.05);
+  border-radius: 8px;
+  padding: 1.2rem;
+  /* padding-right: 1.4rem; */
+  margin: 5px;
+  font-size: 2.5rem;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover label {
+  background: linear-gradient(90deg, @gradient_normal_first, @gradient_normal_second);
+  color: @black-text;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:active label {
+  background: linear-gradient(90deg, @gradient_low_first, @gradient_low_second);
+  color: @black-text;
+}
+
+.widget-volume {
+  padding-top: 1rem;
+}
+
+.widget-volume label {
+  font-size: 1.5rem;
+  color: @text;
+}
+
+.widget-volume trough highlight {
+  background: linear-gradient(90deg, @gradient_normal_first, @gradient_normal_second);
+}
+
+.widget-backlight trough highlight {
+  background: @color3;
+}
+
+.widget-backlight label {
+  font-size: 1.5rem;
+  color: @color3;
+}
+
+.widget-backlight .KB {
+  padding-bottom: 1rem;
+}
+
+.image {
+  padding-right: 0.5rem;
+}
+/* }}} */
+
+/*
+ * vim:ft=less:fileencoding=utf-8:foldmethod=marker:foldenable
+ */

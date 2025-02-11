@@ -1,0 +1,55 @@
+#!/usr/bin/env sh
+
+killall rofi >/dev/null 2>&1
+
+# Import current theme:
+TAGS_THEME="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/launchers/type-2/style-1.rasi"
+SORT_THEME="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/launchers/type-2/style-1.rasi"
+
+# Setup output directory:
+WALLPAPERS_DIRECTORY="$HOME/Pictures/wallpapers/wallhaven"
+[ ! -d "$WALLPAPERS_DIRECTORY" ] && mkdir -p "$WALLPAPERS_DIRECTORY"
+
+rofi_tags() {
+        [ "$(awk '/fullscreen:/ {print $2}' "$TAGS_THEME")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+
+        printf '%s\n' '4k' 'Cyberpunk 2077' 'Japan' 'abstract' 'anime' 'code' 'dark fantasy' 'digital art' 'fantasy girl' 'futuristic' 'minimalism' 'nature' 'pixel art' 'programming' 'sunset' |
+                rofi -i -dmenu \
+                        -p ' ' \
+                        -theme "$TAGS_THEME" \
+                        -theme-str "configuration { show-icons: false; }
+					$border_setup
+					entry { placeholder: \"Select Tag ...\"; }"
+
+        unset border_setup
+}
+
+rofi_sort() {
+        [ "$(awk '/fullscreen:/ {print $2}' "$SORT_THEME")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+
+        printf '%s\n' 'Date_added' 'Relevance' 'Random' 'Views' 'Favorites' 'Toplist' |
+                rofi -i -dmenu \
+                        -p ' ' \
+                        -theme "$SORT_THEME" \
+                        -theme-str "configuration { show-icons: false; }
+					$border_setup
+					entry { placeholder: \"Select Tag ...\"; }"
+
+        unset border_setup
+}
+
+query="$(rofi_tags | sed 's/ /+/g')"
+[ -n "$query" ] && sorting="$(rofi_sort | tr '[:upper:]' '[:lower:]')"
+
+if [ -n "$sorting" ]; then
+        notify-send --expire-time=5000 --app-name='Wallhaven' --icon='custom_download' 'Downloading Wallpapers' "Started the download of wallhaven's wallpapers with the tag '${query}' and '${sorting}' sorting method."
+
+        i='1'
+        maxpage='5'
+        while [ ! "$i" -gt "$maxpage" ]; do
+                curl -s https://wallhaven.cc/api/v1/search\?atleast=1920x1080\&sorting="$sorting"\&q="$query"\&page="$i" | jq '.' | grep -Eoh 'https://w\.wallhaven.cc/full/.*(jpg|png)\b' | xargs -ro -I {} wget -nc -P "$WALLPAPERS_DIRECTORY" "{}"
+                i="$((i + 1))"
+        done
+
+        notify-send --expire-time=5000 --app-name='Wallhaven' --icon='custom_wallpaper' 'Downloading Concluded' "Finished the download of wallhaven's wallpapers, they can be found on the directory ${WALLPAPERS_DIRECTORY}"
+fi

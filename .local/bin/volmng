@@ -1,0 +1,112 @@
+#!/usr/bin/env sh
+
+if ! which wpctl >/dev/null 2>&1; then
+        echo 'ERROR: wpctl not installed!'
+        exit 1
+fi
+
+#: Help page {{{
+help_page() {
+        # shfmt: ignore
+        yellow="$(
+                tput bold
+                tput setaf 3
+        )"
+        blue="$(
+                tput bold
+                tput setaf 4
+        )"
+        reset="$(
+                tput sgr0
+                tput bold
+        )"
+
+        cat <<EOF
+${yellow}DESCRIPTION:${reset}
+        volmng is a tool with the aim of providing control over the system volume with the help of the 'wpctl' tool as well as providing pretty notifications displaying the current state of the system volume.
+
+${yellow}OPTIONS:${reset}
+${blue}    seek)${reset}
+        Displays a notification showing the current system volume.
+
+${blue}    up)${reset}
+        This option increases the system volume by 1%.
+
+${blue}    down)${reset}
+        This option decreases the system volume by 1%.
+
+${blue}    mute)${reset}
+        This option toggles the system volume state betwheen 'muted' and 'unmuted'.
+
+${blue}    set <number>)${reset}
+        Sets the system volume to <number>, relative if appended by + or -.
+
+${blue}    help | -h | --help)${reset}
+        Display this help message and exit with error code 0 (which means the script ran successfully).
+$(tput sgr0)
+EOF
+
+        exit 0
+}
+#: }}}
+
+ACTION="${1}"
+volume_notify() {
+        notify_action="${1}"
+        VOLUME="$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | tr -dc '0-9' | sed 's/^0\{1,2\}//')"
+
+        NOTIFICATION_CONTENTS="Currently at ${VOLUME}%"
+        if [ "${notify_action}" = 'mute' ] || [ "${VOLUME}" -eq 0 ]; then
+                ICON='muted'
+                NOTIFICATION_CONTENTS='Muted'
+        elif [ "${VOLUME}" -lt 33 ]; then
+                ICON='low'
+        elif [ "${VOLUME}" -lt 66 ]; then
+                ICON='medium'
+        else
+                ICON='high'
+        fi
+
+        notify-send --expire-time=2000 --replace-id=1 --app-name='Volume' --icon="custom_volume_${ICON}" --hint=int:value:"${VOLUME}" 'Volume' "${NOTIFICATION_CONTENTS}"
+}
+
+case "${ACTION}" in
+        'seek') volume_notify ;;
+        'set')
+                user_input="$(echo "${2}" | awk '{
+                if ($0 ~ /^[0-9]+$/) {
+                        print $0 "%"
+                } else if ($0 ~ /^[0-9]+\+$/) {
+                        print substr($0, 1, length($0)-1) "%+"
+                } else if ($0 ~ /^[0-9]+\-$/) {
+                        print substr($0, 1, length($0)-1) "%-"
+                } else {
+                        print $0
+                }
+        }')"
+                wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ "${user_input}" && volume_notify
+                ;;
+
+        'mute')
+                wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+                case "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)" in
+                        *MUTED*) volume_notify mute ;;
+                        *) volume_notify ;;
+                esac
+                ;;
+
+        'up')
+                # Unmute audio if neeeded.
+                wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+                wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 1%+ && volume_notify
+                ;;
+
+        'down')
+                # Unmute audio if neeeded.
+                wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+                wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 1%- && volume_notify
+                ;;
+
+        '' | 'help' | '-h' | '--help') help_page ;;
+        *) echo "ERROR: option '${1}' could not be found, please refer to '--help' for a list of all possible options." ;;
+esac

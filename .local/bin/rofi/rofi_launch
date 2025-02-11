@@ -1,0 +1,71 @@
+#!/usr/bin/env sh
+
+show="${1:-drun}"
+killall rofi >/dev/null 2>&1
+
+# Import current theme:
+THEME="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/launchers/type-7/style-2.rasi"
+
+# Random theme cuz why not?
+# THEME="$(find "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/launchers" -maxdepth 2 -type f -regextype posix-extended -regex '.*\.rasi' | shuf -n1)"
+
+COMBI_ICON=' Combi'
+DRUN_ICON=' Apps'
+EMOJI_ICON='󰱫 Emoji'
+CALC_ICON=' Calc'
+FILEBROWSER_ICON=' Files'
+KEYS_ICON=' Keys'
+RECURSIVEBROWSER_ICON=' Recurse'
+RUN_ICON=' Run'
+SSH_ICON=' SSH'
+WINDOW_ICON=' Windows'
+
+if [ "$(grep 'USE_ICON' "$THEME" | cut -d'=' -f2)" = 'YES' ]; then
+        COMBI_ICON="${COMBI_ICON%% *} "
+        DRUN_ICON="${DRUN_ICON%% *} "
+        EMOJI_ICON="${EMOJI_ICON%% *} "
+        CALC_ICON="${CALC_ICON%% *} "
+        FILEBROWSER_ICON="${FILEBROWSER_ICON%% *} "
+        KEYS_ICON="${KEYS_ICON%% *} "
+        RECURSIVEBROWSER_ICON="${RECURSIVEBROWSER_ICON%% *} "
+        RUN_ICON="${RUN_ICON%% *} "
+        SSH_ICON="${SSH_ICON%% *} "
+        WINDOW_ICON="${WINDOW_ICON%% *} "
+        button_setup='button { width: 50px; padding: 8px 8px 8px 9px; }'
+elif [ "$(grep 'USE_TEXT' "$THEME" | cut -d'=' -f2)" = 'YES' ]; then
+        COMBI_ICON="${COMBI_ICON##* }"
+        DRUN_ICON="${DRUN_ICON##* }"
+        EMOJI_ICON="${EMOJI_ICON##* }"
+        CALC_ICON="${CALC_ICON##* }"
+        FILEBROWSER_ICON="${FILEBROWSER_ICON##* }"
+        KEYS_ICON="${KEYS_ICON##* }"
+        RECURSIVEBROWSER_ICON="${RECURSIVEBROWSER_ICON##* }"
+        RUN_ICON="${RUN_ICON##* }"
+        SSH_ICON="${SSH_ICON##* }"
+        WINDOW_ICON="${WINDOW_ICON##* }"
+fi
+
+[ "$(awk '/fullscreen:/ {print $2}' "$THEME")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+
+rofi -i -show "$show" \
+        -theme "$THEME" \
+        -theme-str "$border_setup
+			$button_setup
+			button selected         { text-color: @background; }
+			element normal.urgent   { text-color: @background; }
+			element normal.active   { text-color: @background; }
+			element selected.normal { text-color: @background; }
+			element selected.urgent { text-color: @background; }
+			element selected.active { text-color: @background; }
+			configuration {
+				display-run:              \"$RUN_ICON\";
+				display-ssh:              \"$SSH_ICON\";
+				display-drun:             \"$DRUN_ICON\";
+				display-keys:             \"$KEYS_ICON\";
+				display-combi:            \"$COMBI_ICON\";
+				display-emoji:            \"$EMOJI_ICON\";
+				display-calc:             \"$CALC_ICON\";
+				display-window:           \"$WINDOW_ICON\";
+				display-filebrowser:      \"$FILEBROWSER_ICON\";
+				display-recursivebrowser: \"$RECURSIVEBROWSER_ICON\";
+			}"

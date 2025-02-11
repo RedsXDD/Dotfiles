@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=File Manager
+Exec=sh -c "$(which "$TERMINAL") -e $(which yazi) %u"

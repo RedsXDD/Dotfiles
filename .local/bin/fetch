@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+
+if ! which crabfetch >/dev/null 2>&1; then
+        exit 1
+fi
+
+CRABFETCH_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/CrabFetch"
+THEME_DIR="${CRABFETCH_DIR}/themes/pfetch"
+[ ! -d "${THEME_DIR}" ] && echo "ERROR: theme dir ${THEME_DIR} could not be found."
+
+if [ -z "$DISPLAY" ]; then
+        cp "${THEME_DIR}/ascii_tty" "${CRABFETCH_DIR}/ascii"
+        crabfetch --config "${CRABFETCH_DIR}/tty.toml"
+else
+        cp "${THEME_DIR}/ascii" "${CRABFETCH_DIR}/ascii"
+        crabfetch
+fi
+
+
+# vim:fileencoding=utf-8:foldmethod=marker

@@ -1,0 +1,43 @@
+#!/usr/bin/env sh
+
+# MODKEY + S toggles scratchpad
+# - if activewindow.workspace = nil then do nothing.
+# - if activewindow.workspace = -99 then go back ...
+# - if activewindow.workspace ~= -99 then toggle on ...
+
+# MODKEY + SHIFT + S notifies
+
+ACTION="${1}"
+case "${ACTION}" in
+        'scratchpad-workspace')
+                hyprctl dispatch togglespecialworkspace
+                WORKSPACE_STATE="$(hyprctl rollinglog | grep -- '-99' | cut -d' ' -f7 | tail -n1)"
+                case "${WORKSPACE_STATE}" in
+                        'open') hypr_notify 'Toggled scratchpad workspace ON.' ;;
+                        'closed') hypr_notify 'Toggled scratchpad workspace OFF.' ;;
+                esac
+                ;;
+        'move-window')
+                ACTIVE_WORKSPACE="$(hyprctl activeworkspace | grep --max-count=1 'ID' | cut -d' ' -f3)"
+                WORKSPACE_OF_ACTIVE_WINDOW="$(hyprctl activewindow | grep 'workspace' | cut -d' ' -f2)"
+                [ -z "${WORKSPACE_OF_ACTIVE_WINDOW}" ] && exit 1
+
+                if [ ! "${WORKSPACE_OF_ACTIVE_WINDOW}" -eq -99 ]; then
+                        hyprctl dispatch movetoworkspace special && hypr_notify 'Toggle window scratchpad state ON.'
+                else
+                        hyprctl dispatch movetoworkspace "${ACTIVE_WORKSPACE}" && hypr_notify 'Toggle window scratchpad state OFF.'
+                fi
+                ;;
+
+        'move-window-silent')
+                ACTIVE_WORKSPACE="$(hyprctl activeworkspace | grep --max-count=1 'ID' | cut -d' ' -f3)"
+                WORKSPACE_OF_ACTIVE_WINDOW="$(hyprctl activewindow | grep 'workspace' | cut -d' ' -f2)"
+                [ -z "${WORKSPACE_OF_ACTIVE_WINDOW}" ] && exit 1
+
+                if [ ! "${WORKSPACE_OF_ACTIVE_WINDOW}" -eq -99 ]; then
+                        hyprctl dispatch movetoworkspacesilent special && hypr_notify 'Toggle window scratchpad state ON.'
+                else
+                        hyprctl dispatch movetoworkspacesilent "${ACTIVE_WORKSPACE}" && hypr_notify 'Toggle window scratchpad state OFF.'
+                fi
+                ;;
+esac >/dev/null # Supress any non-error output from hyprctl.

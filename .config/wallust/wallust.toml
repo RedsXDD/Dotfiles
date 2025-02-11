@@ -1,0 +1,43 @@
+backend = "wal"
+color_space = "lab"
+threshold = 1
+palette = "dark16"
+check_contrast = true
+saturation = 10
+
+[templates]
+alacritty        = { template = "templates/colors_alacritty.toml", target = "~/.config/alacritty/alacritty_wallust.toml" }
+wezterm          = { template = "templates/colors_wezterm.toml", target = "~/.config/wezterm/colors/Wallust.toml" }
+zellij           = { template = "templates/colors_zellij.kdl", target = "~/.config/zellij/themes/wallust.kdl" }
+glow             = { template = "templates/colors_glow.json", target = "~/.config/glow/glow_wallust.json" }
+hypr             = { template = "templates/colors_hypr.conf", target = "~/.config/hypr/hypr_wallust.conf" }
+oomox            = { template = "templates/colors_oomox", target = "~/.config/oomox/colors/wallust" }
+rofi             = { template = "templates/colors_rofi.rasi", target = "~/.config/rofi/colors.rasi" }
+swaync           = { template = "templates/colors_swaync.css", target = "~/.config/swaync/swaync_wallust.css" }
+tty              = { template = "templates/colors_tty.sh", target = "~/.cache/wallust/colors_tty.sh" }
+waybar           = { template = "templates/colors_waybar.css", target = "~/.config/waybar/shared/colors.css" }
+waybar_clock     = { template = "templates/colors_waybar_clock.jsonc", target = "~/.config/waybar/shared/clock_wallust.jsonc" }
+kvantum_kvconfig = { template = "templates/colors_kvantum.kvconfig", target = "~/.config/Kvantum/Wallust/Wallust.kvconfig" }
+kvantum_svg      = { template = "templates/colors_kvantum.svg", target = "~/.config/Kvantum/Wallust/Wallust.svg" }
+cava             = { template = "templates/colors_cava", target = "~/.config/cava/config" }
+gnuplotrc        = { template = "templates/colors_gnuplotrc", target = "~/.config/gnuplot/gnuplotrc" }
+zathurarc        = { template = "templates/colors_zathurarc", target = "~/.config/zathura/zathurarc_wallust" }
+kdeglobals       = { template = "templates/colors_kdeglobals", target = "~/.config/kdeglobals" }
+colors_sh        = { template = "templates/colors.sh", target = "~/.cache/wallust/colors.sh" }
+fish             = { template = "templates/colors_fish.fish", target = "~/.cache/wallust/colors_fish.fish" }
+neopywal         = { template = "templates/colors_neopywal.vim", target = "~/.cache/wallust/colors_neopywal.vim" }
+bento            = { template = "templates/colors_bento.css", target = "~/.local/sources/Reds/Bento/assets/style/colors.css" }
+waterfall        = { template = "templates/colors_waterfall.css", target = "~/.librewolf/default/chrome/userChrome.css" }
+
+# Icons.
+music_note     = { template = "templates/icons/colors_music_note.svg", target = "~/.local/share/icons/custom_music_note.svg" }
+volume_high    = { template = "templates/icons/colors_volume_high.svg", target = "~/.local/share/icons/custom_volume_high.svg" }
+volume_medium  = { template = "templates/icons/colors_volume_medium.svg", target = "~/.local/share/icons/custom_volume_medium.svg" }
+volume_low     = { template = "templates/icons/colors_volume_low.svg", target = "~/.local/share/icons/custom_volume_low.svg" }
+volume_muted   = { template = "templates/icons/colors_volume_muted.svg", target = "~/.local/share/icons/custom_volume_muted.svg" }
+timer          = { template = "templates/icons/colors_timer.svg", target = "~/.local/share/icons/custom_timer.svg" }
+palette        = { template = "templates/icons/colors_palette.svg", target = "~/.local/share/icons/custom_palette.svg" }
+download       = { template = "templates/icons/colors_download.svg", target = "~/.local/share/icons/custom_download.svg" }
+wallpaper      = { template = "templates/icons/colors_wallpaper.svg", target = "~/.local/share/icons/custom_wallpaper.svg" }
+web            = { template = "templates/icons/colors_web.svg", target = "~/.local/share/icons/custom_web.svg" }
+weather_cloudy = { template = "templates/icons/colors_weather_cloudy.svg", target = "~/.local/share/icons/custom_weather_cloudy.svg" }

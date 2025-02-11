@@ -1,0 +1,87 @@
+#!/usr/bin/env sh
+
+if ! which grimblast >/dev/null 2>&1; then
+        echo 'ERROR: grimblast not installed!'
+        exit 1
+fi
+
+killall rofi >/dev/null 2>&1
+
+# Import current theme:
+THEME="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/applets/type-4/style-2.rasi"
+
+# Setup output configurations.
+OUTPUT_DIRECTORY="$HOME/Pictures/screenshots"
+[ ! -d "$OUTPUT_DIRECTORY" ] && mkdir -p "$OUTPUT_DIRECTORY"
+OUTPUT_FILE="$OUTPUT_DIRECTORY/$(date '+%Y-%m-%d_%H-%M-%S').png"
+
+OPTION_SELECT='󰆞 Area'
+OPTION_WINDOW=' Window'
+OPTION_FULLSCREEN='󰆟 Fullscreen'
+OPTION_OUTPUTS='󰹑 Monitors'
+OPTION_3SECONDS='󰥔 Wait 3s'
+OPTION_5SECONDS='󱎫 Wait 5s'
+
+if [ "$(grep 'USE_ICON' "${THEME}" | cut -d'=' -f2)" = 'YES' ]; then
+        OPTION_SELECT="${OPTION_SELECT%% *}"
+        OPTION_WINDOW="${OPTION_WINDOW%% *}"
+        OPTION_FULLSCREEN="${OPTION_FULLSCREEN%% *}"
+        OPTION_OUTPUTS="${OPTION_OUTPUTS%% *}"
+        OPTION_3SECONDS="${OPTION_3SECONDS%% *}"
+        OPTION_5SECONDS="${OPTION_5SECONDS%% *}"
+fi
+
+run_rofi() {
+        [ "$(awk '/fullscreen:/ {print $2}' "$THEME")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+
+        # Set appearence.
+        list_col="$(grep 'list_col' "${THEME}" | cut -d'=' -f2)"
+        list_row="$(grep 'list_row' "${THEME}" | cut -d'=' -f2)"
+        [ "$(grep 'USE_ICON' "${THEME}" | cut -d'=' -f2)" = 'YES' ] && button_padding='element { padding: 30px 17px 30px 10px; }'
+
+        printf '%s\n' "${OPTION_SELECT}" "${OPTION_WINDOW}" "${OPTION_FULLSCREEN}" "${OPTION_OUTPUTS}" "${OPTION_3SECONDS}" "${OPTION_5SECONDS}" |
+                rofi -i -dmenu \
+                        -p 'Take Screenshot' \
+                        -mesg "DIR: ${OUTPUT_DIRECTORY}" \
+                        -theme "$THEME" \
+                        -theme-str "${border_setup}
+                                        ${button_padding}
+					listview { columns: ${list_col}; lines: ${list_row}; }
+					prompt { text-color: @background; }
+					button selected         { text-color: @background; }
+					element normal.urgent   { text-color: @background; }
+					element normal.active   { text-color: @background; }
+					element selected.normal { text-color: @background; }
+					element selected.urgent { text-color: @background; }
+					element selected.active { text-color: @background; }
+					textbox-prompt-colon {
+						str: \"󰏜\";
+						padding: 10px 19px 10px 13px;
+						text-color: @background;
+					}"
+}
+
+takepic() {
+        ACTION="${1}"
+        sleep 1 # This wait time is to make sure rofi doesn't get captured on the screenshot.
+        grimblast --freeze save "${ACTION}" "${OUTPUT_FILE}"
+        [ -f "${OUTPUT_FILE}" ] && notify-send --expire-time=5000 --app-name='Screenshotter' --icon="${OUTPUT_FILE}" 'Screenshot saved' "${OUTPUT_FILE}"
+}
+timer() {
+        i="${1}"
+        while [ "${i}" -gt 0 ]; do
+                notify-send --expire-time=2000 --app-name='Screenshotter' --replace-id=3 --icon='custom_timer' 'Screenshot' "Taking fullscreen screenshot in ${i} ..."
+                sleep 1
+                i="$((i - 1))"
+        done
+        sleep 1
+}
+case "$(run_rofi)" in
+        "${OPTION_SELECT}") takepic area ;;
+        "${OPTION_WINDOW}") takepic active ;;
+        "${OPTION_FULLSCREEN}") takepic output ;;
+        "${OPTION_OUTPUTS}") takepic screen ;;
+        "${OPTION_3SECONDS}") timer 3 && takepic output ;;
+        "${OPTION_5SECONDS}") timer 5 && takepic output ;;
+        *) exit 1 ;;
+esac

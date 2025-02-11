@@ -1,0 +1,5 @@
+modules = []
+use_os_color = false
+
+[ascii]
+colors = ["blue"]

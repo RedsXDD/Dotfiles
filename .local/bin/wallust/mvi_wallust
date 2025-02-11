@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+
+# shellcheck disable=2154
+# shellcheck source=/dev/null
+colors_file="${XDG_CACHE_HOME:-$HOME/.cache}/wallust/colors.sh"
+if [ -f "${colors_file}" ]; then
+        . "${colors_file}" &&
+                set -- \
+                        --background-color="${background}" \
+                        --osd-back-color="${color8}" \
+                        --osd-border-color="${background}" \
+                        --osd-color="${foreground}" \
+                        --osd-shadow-color="${background}" \
+                        "$@"
+fi
+
+mvi "$@"
+
+# vim:fileencoding=utf-8:foldmethod=marker

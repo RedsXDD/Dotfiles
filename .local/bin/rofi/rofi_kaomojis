@@ -1,0 +1,31 @@
+#!/usr/bin/env sh
+
+killall rofi >/dev/null 2>&1
+
+# Import current theme:
+THEME="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/themes/launchers/type-7/style-1.rasi"
+
+# Cheatsheet file (by groovykiwi at https://github.com/groovykiwi/rofi-nerdfont):
+KAOMOJI_LIST_FILE="${XDG_DATA_HOME:-$HOME/.local/share}/rofi/kaomojis.txt"
+
+run_rofi() {
+        [ "$(awk '/fullscreen:/ {print $2}' "$THEME")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+
+        rofi -i -dmenu \
+                -p ' ' \
+                -theme "$THEME" \
+                -theme-str "configuration { show-icons: false; }
+				entry { placeholder: \"Select kaomoji ...\"; }
+				button selected         { text-color: @background; }
+				element normal.urgent   { text-color: @background; }
+				element normal.active   { text-color: @background; }
+				element selected.normal { text-color: @background; }
+				element selected.urgent { text-color: @background; }
+				element selected.active { text-color: @background; }
+				$border_setup" <"$KAOMOJI_LIST_FILE"
+}
+
+kaomoji="$(run_rofi | awk -F '﻿' '{print $1}')"
+[ -n "$kaomoji" ] &&
+        wl-copy "$kaomoji" &&
+        notify-send -t 2000 'Copied kaomoji' "$kaomoji copied to the clipboard"

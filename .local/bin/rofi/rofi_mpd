@@ -1,0 +1,164 @@
+#!/usr/bin/env sh
+
+if ! which rmpc >/dev/null 2>&1; then
+        echo 'ERROR: rmpc not installed!'
+        exit 1
+fi
+
+if ! which jq >/dev/null 2>&1; then
+        echo 'ERROR: jq not installed!'
+        exit 1
+fi
+
+if ! which rmpcmng >/dev/null 2>&1; then
+        echo "ERROR: rmpcmng script could not be found."
+        exit 1
+fi
+
+killall rofi >/dev/null 2>&1
+
+# Import current theme:
+THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/applets/type-4/style-2.rasi"
+
+rofi_elapsed_time() {
+        output_format="${1}"
+        result="$(rmpc status | jq --raw-output '[(.elapsed | .secs, .nanos), (.duration | .secs, .nanos)] | join(" ")' | awk '{
+                rmpc_elapsed_seconds = $1
+                rmpc_elapsed_nanos = $2
+                rmpc_total_seconds = $3
+                rmpc_total_nanos = $4
+
+                total_elapsed_seconds = int(rmpc_elapsed_seconds + rmpc_elapsed_nanos / 1000000000 + 0.5)
+                total_seconds = int(rmpc_total_seconds + rmpc_total_nanos / 1000000000 + 0.5)
+
+                # Prevent errors with "total_time" variable being 0 because no tracks could be found on rmpc queue.
+                if (total_seconds != 0)
+                        progress_percentage = (total_elapsed_seconds/total_seconds) * 100
+                else
+                        progress_percentage = 0
+
+                # Print rmpc time values in the format "MM:SS P%".
+                # Where MM:SS in the tracks elapsed time/total time
+                # And P% is how much of the track has already been played in "P" percent (% sign not included).
+                # output e.g.: "01:23/03:24 41"
+                printf "%02d:%02d/%02d:%02d %0.f\n", # Print output on format "MM:SS/MM:SS P%"
+                        int(total_elapsed_seconds / 60), # Calculate "MM" format for the track elapsed seconds.
+                        total_elapsed_seconds % 60, # Calcule the "SS" format for the track elapsed seconds.
+                        int(total_seconds / 60), # Calcule the "MM" format for the track total seconds.
+                        (total_seconds % 60), # Calcule the "SS" format for the track total seconds.
+                        progress_percentage
+        }')"
+
+        case "${output_format}" in
+                'percentage') echo "${result##* }" ;;
+                'elapsed') echo "${result%% *}" ;;
+        esac
+}
+
+# Theme Elements:
+STATE="$(rmpc status 2>/dev/null | jq --raw-output '.state')"
+setup_prompts() {
+        state="${1}"
+
+        # Prompts if MPD server isn't connected.
+        [ -z "${state}" ] && PROMPT='Offline' && MESSAGE='MPD is Offline' && return
+
+        # Prompts if MPD status is "STOPPED".
+        [ "${state}" = "Stop" ] &&
+                PROMPT='Stopped' &&
+                MESSAGE='Player currently stopped.' &&
+                return
+
+        # Prompts if MPD is "Playing" or "Paused".
+        PROMPT="$(rmpc song | jq --raw-output '.metadata.artist')"
+
+        ELAPSED_PERCENT="$(rofi_elapsed_time percentage)"
+        ELAPSED_TIME="$(rofi_elapsed_time elapsed)"
+        MESSAGE="Current track is at ${ELAPSED_TIME} and it's ${ELAPSED_PERCENT}% completed."
+}
+setup_prompts "${STATE}"
+
+# Options
+case "${STATE}" in
+        'Play') OPTION_PAUSE='󰏤 Pause' ;;
+        'Pause' | *) OPTION_PAUSE='󰐊 Play' ;;
+esac
+OPTION_STOP='󰓛 Stop'
+OPTION_PREVIOUS='󰒮 Previous'
+OPTION_NEXT='󰒭 Next'
+OPTION_REPEAT=' Repeat'
+OPTION_RANDOM='󰒝 Random'
+
+if [ "$(grep 'USE_ICON' "${THEME}" | cut -d'=' -f2)" = 'YES' ]; then
+        OPTION_PAUSE="${OPTION_PAUSE%% *}"
+        OPTION_STOP="${OPTION_STOP%% *}"
+        OPTION_PREVIOUS="${OPTION_PREVIOUS%% *}"
+        OPTION_NEXT="${OPTION_NEXT%% *}"
+        OPTION_REPEAT="${OPTION_REPEAT%% *}"
+        OPTION_RANDOM="${OPTION_RANDOM%% *}"
+fi
+
+# Repeat:
+REPEAT_STATE="$(rmpc status | jq --raw-output '.single')"
+case "${REPEAT_STATE}" in
+        'On' | 'Oneshot') [ -n "${active}" ] && active="${active},4" || active='-a 4' ;;
+        'Off') [ -n "${urgent}" ] && urgent="${urgent},4" || urgent='-u 4' ;;
+        *) OPTION_REPEAT='󱈸 Parsing Error' ;;
+esac
+
+# Random:
+RANDOM_STATE="$(rmpc status | jq --raw-output '.random')"
+case "${RANDOM_STATE}" in
+        'true') [ -n "${active}" ] && active="${active},5" || active='-a 5' ;;
+        'false') [ -n "${urgent}" ] && urgent="${urgent},5" || urgent='-u 5' ;;
+        *) OPTION_RANDOM='󱈸 Parsing Error' ;;
+esac
+
+# Pass variables to rofi dmenu
+run_rofi() {
+        [ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+
+        # Set default appearence:
+        list_col="$(grep 'list_col' "${THEME}" | cut -d'=' -f2)"
+        list_row="$(grep 'list_row' "${THEME}" | cut -d'=' -f2)"
+
+        # shellcheck disable=SC2086
+        printf '%s\n' "${OPTION_PAUSE}" "${OPTION_STOP}" "${OPTION_PREVIOUS}" "${OPTION_NEXT}" "${OPTION_REPEAT}" "${OPTION_RANDOM}" |
+                rofi -i -dmenu \
+                        -p "${PROMPT}" \
+                        -mesg "${MESSAGE}" \
+                        ${active} ${urgent} \
+                        -markup-rows \
+                        -theme "${THEME}" \
+                        -theme-str "${border_setup}
+					listview { columns: ${list_col}; lines: ${list_row}; }
+					prompt                  { text-color: @background; }
+					button selected         { text-color: @background; }
+					element normal.urgent   { text-color: @background; }
+					element normal.active   { text-color: @background; }
+					element selected.normal { text-color: @background; }
+					element selected.urgent { text-color: @background; }
+					element selected.active { text-color: @background; }
+					textbox-prompt-colon {
+						str: \"󰝚\";
+						padding: 10px 18px 10px 13px;
+						text-color: @background;
+					}"
+}
+
+# Actions
+case "$(run_rofi)" in
+        "${OPTION_PAUSE}") rmpcmng togglepause ;;
+        "${OPTION_STOP}") rmpcmng stop ;;
+        "${OPTION_PREVIOUS}") rmpcmng prev ;;
+        "${OPTION_NEXT}") rmpcmng next ;;
+        "${OPTION_REPEAT}")
+                STATE="$(rmpc status | jq --raw-output '.single')"
+                case "${STATE}" in
+                        'On' | 'Oneshot') rmpcmng single off ;;
+                        'Off') rmpcmng single on ;;
+                esac
+                ;;
+        "${OPTION_RANDOM}") rmpcmng random ;;
+        *) exit 1 ;;
+esac

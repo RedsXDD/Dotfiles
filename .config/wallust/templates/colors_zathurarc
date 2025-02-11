@@ -1,0 +1,36 @@
+# Colorscheme:
+set default-bg "{{background}}"
+set default-fg "{{foreground}}"
+set recolor-lightcolor "{{background}}"
+set recolor-darkcolor "{{foreground}}"
+
+set completion-bg "{{background}}"
+set completion-fg "{{foreground}}"
+set completion-group-bg "{{background}}"
+set completion-group-fg "{{color2}}"
+set completion-highlight-bg "{{color4}}"
+set completion-highlight-fg "{{background}}"
+
+set inputbar-bg "{{color4}}"
+set inputbar-fg "{{foreground}}"
+set statusbar-bg "{{color4}}"
+set statusbar-fg "{{background}}"
+
+set render-loading-bg "{{background}}"
+set render-loading-fg "{{foreground}}"
+
+set notification-bg "{{color4}}"
+set notification-fg "{{background}}"
+set notification-error-bg "{{color3}}"
+set notification-error-fg "{{background}}"
+set notification-warning-bg "{{color1}}"
+set notification-warning-fg "{{background}}"
+
+set index-bg "{{background}}"
+set index-fg "{{foreground}}"
+set index-active-bg "{{background}}"
+set index-active-fg "{{foreground}}"
+
+set highlight-color "rgba({{color4 | rgb}},0.5)"
+set highlight-fg "rgba({{color2 | rgb}},0.5)"
+set highlight-active-color "rgba({{color3 | rgb}},0.5)"

@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+
+[ -n "$DISPLAY" ] && FZF_PROMPT='󰍉 Search Archwiki: ' || FZF_PROMPT='* Search Archwiki: '
+wikidir='/usr/share/doc/arch-wiki/html/en'
+[ -z "$DISPLAY" ] && opener='lynx' || opener="${BROWSER:-xdg-open}"
+
+fuzzy_finder() {
+        SHELL="$(which sh)" # This forces a posix shell to be used on preview panes.
+        [ -n "$TMUX" ] && tmux_flags='--tmux center,75%,50%'
+        if which fzf >/dev/null 2>&1; then
+                fzf ${tmux_flags} "$@"
+        elif which sk >/dev/null 2>&1; then
+                sk ${tmux_flags} "$@"
+        fi
+}
+
+fzf_cmd() {
+        find "$wikidir" -type f -iname '*.html' |
+                awk -F '/' -v n=8 'BEGIN{OFS="/"} {gsub(/\.html/, ""); for (i=n; i<=NF; i++) printf "%s%s", $i, (i<NF ? OFS : ORS)}' | # This huge awk command is just a fancier way of doing `cut -d'/' -f8- | sed 's/.html//g'`
+                sort | fuzzy_finder --prompt "$FZF_PROMPT"
+}
+
+doc="$(fzf_cmd)"
+[ -n "$doc" ] && "$opener" "${wikidir}/${doc}.html"
+
+# vim:fileencoding=utf-8:foldmethod=marker
