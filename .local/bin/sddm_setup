@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+
+SDDM_USR_DIR='/usr/share/sddm/themes/'
+SDDM_THEME_DIR="${HOME}/.local/sources/Reds/dotfiles/sddm"
+
+sudo cp -vf "${SDDM_THEME_DIR}/theme.conf" "${SDDM_USR_DIR}/pywal/theme.conf"
+sudo cp -vf "${SDDM_THEME_DIR}/assets/wall.png" "${SDDM_USR_DIR}/pywal/assets/wall.png"
+
+# vim:fileencoding=utf-8:foldmethod=marker

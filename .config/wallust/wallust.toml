@@ -28,6 +28,7 @@ fish             = { template = "templates/colors_fish.fish", target = "~/.cache
 neopywal         = { template = "templates/colors_neopywal.vim", target = "~/.cache/wallust/colors_neopywal.vim" }
 bento            = { template = "templates/colors_bento.css", target = "~/.local/sources/Reds/Bento/assets/style/colors.css" }
 waterfall        = { template = "templates/colors_waterfall.css", target = "~/.librewolf/default/chrome/userChrome.css" }
+sddm             = { template = "templates/colors_sddm.conf", target = "~/.local/sources/Reds/dotfiles/sddm/theme.conf" }
 
 # Icons.
 music_note     = { template = "templates/icons/colors_music_note.svg", target = "~/.local/share/icons/custom_music_note.svg" }

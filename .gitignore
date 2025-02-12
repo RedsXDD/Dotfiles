@@ -37,3 +37,4 @@
 .config/fish/config.fish
 .config/rmpc/config_tty.ron
 .cache/waybar/weather/location
+.local/share/sddm/wayland-session.log
