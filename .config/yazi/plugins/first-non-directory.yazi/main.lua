@@ -1,5 +1,4 @@
 --- @sync entry
-
 return {
 	entry = function()
 		local cur = cx.active.current
