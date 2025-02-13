@@ -249,14 +249,6 @@
 		}
 	},
 	// }}}
-	// Wallchange module {{{
-	"custom/wallchange": {
-		"tooltip": false,
-		"format": "",
-		"on-click": "waybg ~/Pictures/wallpapers/all",
-		"on-click-right": "waybg -a ~/Videos/wallpapers"
-	},
-	// }}}
 	// CPU module {{{
 	"cpu": {
 		"format": " {usage}%"

@@ -146,7 +146,7 @@ keymap = [
 	{ on = [ "t", "l" ], run = "plugin lazygit",      desc = "Open lazygit" },
 
   # # Misc.
-	{ on = [ "z", "w" ], run = 'shell --confirm "waybg \"$1\""',    desc = "Change wallpaper (requires 'waybg' script)" },
+	{ on = [ "z", "w" ], run = 'shell --confirm "waybg set -w \"$1\""',    desc = "Change wallpaper (requires 'waybg' script)" },
 	{ on = [ "z", "W" ], run = 'shell --confirm "lustbg \"$1\""',   desc = "Change wallpaper and wallust theme (requires 'lustbg' script)" },
   #: }}}
   #: Searching {{{

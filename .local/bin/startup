@@ -22,7 +22,7 @@ fi
 # Wallpaper:
 if which waybg >/dev/null 2>&1; then
         sleep 2
-        waybg -R
+        waybg restore
 fi
 
 # vim:fileencoding=utf-8:foldmethod=marker

@@ -1,282 +1,317 @@
 #!/usr/bin/env sh
 
-# TODO: Add more comments.
+# TODO
+# $1 mode comands: clear; clear-cache; query
+# Warn when selected wallpaper was already set before (may require wallpaper querying).
+# FIX cache not handling multiple outputs.
+# FIX swww running before daemon after setting video
+# FIX disable enable_audio when setting images.
+# FIX error checking on invalid arguments, e.g.: -o -h
+# TODO check_dependencies() with cache included on it
 
-# Start swww daemon if it's not running already.
-[ -z "$(pgrep swww-daemon)" ] && swww-daemon >/dev/null 2>&1 &
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
+MPVPAPER_SOCKET='/tmp/mpvpaper_socket'
 
-# Setup cache:
-cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/waybg"
-cache_imgs="${cache_dir}/imgs"
-reload_file="${cache_dir}/wallpaper"
-[ ! -d "$cache_imgs" ] && mkdir -p "$cache_imgs"
+CACHE_DIR="${XDG_CACHE_HOME:-${HOME}/.cache}/${SCRIPT_NAME}"
+CACHE_THUMBS="${CACHE_DIR}/thumbs"
+CACHE_WALLTXT="${CACHE_DIR}/wall.txt"
+CACHE_WALLPNG="${CACHE_DIR}/wall.png"
+[ ! -d "${CACHE_THUMBS}" ] && mkdir -pv "${CACHE_THUMBS}"
 
-#: Help page {{{
-# Function to display waybg's help page:
-help_page() {
-        yellow="$(
-                tput bold
-                tput setaf 3
-        )"
-        blue="$(
-                tput bold
-                tput setaf 4
-        )"
-        reset="$(
-                tput sgr0
-                tput bold
-        )"
+SEARCH_REGEX='.*\.(jpeg|jpg|png|gif|pnm|tga|tiff|webp|bmp|farbfelp|mp4|mov|wmv|flv|avi|webm|mkv)$'
+YT_REGEX='^https\?://\(www\.\)\?youtu\.\?be\(\.com\)\?/.*'
 
-        cat <<EOF
-${yellow}DESCRIPTION:${reset}
-        Waybg is a tool to set your wallpaper on wayland compositors,
-        it allows the user to set images/videos/youtube videos as your wallpaper using swww and mpvpaper.
+# Read waybg's env vars configurations.
+ENABLE_AUDIO="${WAYBG_ENABLE_AUDIO:-false}"
+COMMAND="${WAYBG_COMMAND}"
+MAX_DEPTH="${WAYBG_MAX_DEPTH:-1}"
+EXPORT_PATHS="${WAYBG_EXPORT_PATHS}"
+SEARCH_MIMETYPES="${WAYBG_SEARCH_MIMETYPES:-false}"
+OUTPUT_LIST="${WAYBG_OUTPUT_LIST}"
+RESIZE_MODE="${WAYBG_RESIZE_MODE:-crop}"
+COMMAND_SHELL="${WAYBG_COMMAND_SHELL}"
+FILL_COLOR="${WAYBG_FILL_COLOR:-#000000}"
 
-${yellow}OPTIONS:${reset}
-${blue}    -R | --reload)${reset}
-        This option reloads the previously set wallpaper based on waybg's cache file.
-        NOTE: The default location for the cache file is ~/.cache/waybg/wallpaper.
-
-${blue}    -a | --audio)${reset}
-        This option enables audio for video wallpapers.
-        NOTE: this option is ignored when the reload option is already in use, instead if
-        the previously set wallpaper had audio enabled it will also have it enabled by default when reloaded.
-
-${blue}    -r | --recurse <number>)${reset}
-        Recursively search for valid image/video files inside a directory descending the amount of levels specified (a positive integer),
-        NOTE: the value of 0 can be used for infinite recursiveness, but that can severely slow down waybg
-	when it has to search for images on a large directory structure.
-
-${blue}    -f | --use-fd)${reset}
-        By default when using \`--recurse\` waybg will use GNU's find command to do the recursive searching,
-        when this option is enabled waybg will use Sharkdp's fd command instead.
-        NOTE: fd is a rust replacement to find and generally performs better than it,
-        The github repo for the project can be found here: https://github.com/sharkdp/fd
-
-${blue}    -m | --use-mimes)${reset}
-        By default when a directory path is given waybg will do a regex search for files with a file extension that matches the supported
-        ones by swww/mpvpaper. When this option is enabled it changes the default searching behaviour so that file mime-types will to be used instead.
-        This can be useful if you're not sure if a certain directory contains images/videos or not, in case their file extensions are missing.
-        NOTE: Using file mime-types is a good way to make sure only supported files will be filtered out, but it makes waybg's seaching much slower.
-
-${blue}    -Q | --quiet)${reset}
-        Supress error/success messages, this option can be useful for scripting.
-
-${blue}    -h | --help)${reset}
-        Display this help message and exit with error code 0 (which means the script ran successfully).
-$(tput sgr0)
-EOF
-
-        exit 0
-}
-#: }}}
-#: Error/success functions: {{{
-# Function to display error messages:
-echoerr() {
-        [ -n "$QUIET" ] && exit 1
-        message="$1"
-        echo "$(tput setaf 1 bold)ERROR: $(
-                tput sgr0
-                tput bold
-        )${message}"
-}
-
-# Function to display success messages:
-echo_success() {
-        [ -n "$QUIET" ] && exit 1
-        message="$1"
-        echo "$(tput setaf 2 bold)SUCESS: $(
-                tput sgr0
-                tput bold
-        )${message}"
-        exit 0
-}
-#: }}}
-#: Mkreload function {{{
-# Function to create reload file:
-mkreload() {
-        echo "$1" >"$reload_file"
-        [ -n "$ENABLE_AUDIO" ] && echo 'true' >>"$reload_file"
-}
-#: }}}
-#: Directory searching functions {{{
-# Function to find a random file within a directory.
-find_random_file() {
-        directory="$1"
-        maxdepth="$2"
-        search_regex='.*\.(jpeg|jpg|png|gif|pnm|tga|tiff|webp|bmp|farbfelp|mp4|mov|wmv|flv|avi|webm|mkv)$'
-
-        case "$USE_MIMES" in
-                # Search for files using regex patterns.
-                '')
-                        if [ -z "$USE_FD" ]; then
-                                find "$directory" -maxdepth "$maxdepth" -type f -regextype posix-extended -regex "$search_regex"
-                        else
-                                fd "$search_regex" "$directory" --type f --max-depth "$maxdepth"
-                        fi | shuf -n1
-                        ;;
-
-                # Search for files using mime-types.
-                *)
-                        if [ -z "$USE_FD" ]; then
-                                find "$directory" -maxdepth "$maxdepth" -type f -exec file -LF '§§' --mime-type "{}" \;
-                        else
-                                fd . "$directory" --type f --max-depth "$maxdepth" --exec file -LF '§§' --mime-type "{}" \;
-                        fi | awk 'BEGIN { FS = "§§" } /§§\s+(image|video)\/.*/ { print $1 }' | shuf -n1
-                        ;;
+handle_set_and_restore() {
+        mode="${1}" && shift
+        case "${mode}" in
+                'restore') RESTORE=true ;;
+                'set') SET=true ;;
         esac
-}
 
-# Function that searchs for a valid wallpaper file within a directory and exports the variable "$wallpaper" with it.
-directory_search() {
-        search_directory="$1"
+        while [ "${1}" ]; do
+                invalid_flags_text="Unexpected option '${1}' found. For more information, try '--help'"
 
-        # Determine the depth and find a random file accordingly:
-        if [ -z "$RECURSIVENESS" ]; then
-                wallpaper="$(find_random_file "$search_directory" 1)"
-        elif [ "$RECURSIVENESS" -gt 0 ]; then
-                wallpaper="$(find_random_file "$search_directory" "$RECURSIVENESS")"
-        elif [ "$RECURSIVENESS" -eq 0 ]; then
-                wallpaper="$(find_random_file "$search_directory")"
-        else
-                echoerr "the value '$RECURSIVENESS' used for --recurse is invalid, it must either be a positive integer or 0." && exit 1
-        fi
-
-        # Error if no valid file was found inside the specified directory:
-        [ -z "$wallpaper" ] && echoerr "no valid file was found inside the specified directory, try increasing the recursiveness value for directory searches with the --recurse option." && exit 1
-}
-#: }}}
-#: Wallpaper setting functions {{{
-# Function to kill mpvpaper related processes:
-kill_mpvpaper() {
-        killall -q display mpvpaper ffmpeg 2>/dev/null
-        while pgrep -x display >/dev/null || pgrep -x mpvpaper >/dev/null || pgrep -x ffmpeg >/dev/null; do
-                sleep 0.1
-        done
-}
-
-set_image_wallpaper() {
-        image="$1"
-
-        # Switch wallpaper to specified image.
-        kill_mpvpaper
-        swww img "$image" --resize crop
-
-        # Make reload image, link original wallpaper to a cache image and exit with success code:
-        ln -sf "$image" "$cache_dir/wall.png"
-        mkreload "$image"
-        echo_success "successfully changed wallpaper to image $wallpaper"
-}
-
-set_video_wallpaper() {
-        video="$1"
-        video_thumbnail="$2"
-        black_png="/tmp/waybg_black.png"
-
-        if [ ! -f "$black_png" ]; then
-                tmp_svg="$(mktemp waybg_fallback_XXXXXXXXXX.svg)"
-                trap 'rm -rf "$tmp_svg"' 0 1 15
-
-                printf '%s\n' \
-                        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1" height="1" version="1">' \
-                        '<rect id="rectangle" style="fill:#000000" width="1" height="1"/>' \
-                        '</svg>' >"$tmp_svg"
-
-                convert "$tmp_svg" "$black_png"
-        fi
-
-        if ! swww query | grep -q "$black_png"; then
-                swww img "$black_png" && sleep "${SWWW_TRANSITION_DURATION:-1}"
-        fi
-
-        kill_mpvpaper
-        killall -q swww-daemon 2>/dev/null
-        while pgrep -x swww-daemon >/dev/null; do
-                sleep 0.1
-        done
-
-        # Set specified video as the new wallpaper, enabling audio if specified.
-        [ -z "$ENABLE_AUDIO" ] && mpvpaper_opts='--no-audio'
-        mpvpaper -fo "--loop ${mpvpaper_opts}" '*' "$video"
-
-        # Make reload video, link original wallpaper to a cache video and exit with success code:
-        ln -sf "$video_thumbnail" "$cache_dir/wall.png"
-        mkreload "$video"
-        echo_success "successfully changed wallpaper to the video $wallpaper"
-}
-
-set_wallpaper() {
-        wallpaper="$1"
-
-        case "$(file --mime-type -Lb "$wallpaper" | tr '[:upper:]' '[:lower:]')" in
-                'image/'*)
-                        # If a image file is used, kill current wallpaper processes, and set as wallpaper.
-                        set_image_wallpaper "$wallpaper"
-                        ;;
-
-                'video/'*)
-                        # If a video file is used, extract thumbnail with ffmpeg, kill current wallpaper processes, and set video wallpaper:
-                        video_thumbnail="${cache_imgs}/thumb-$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f "$wallpaper")" | sha256sum | cut -d' ' -f1).png"
-                        [ ! -f "$video_thumbnail" ] && ffmpeg -y -i "$wallpaper" -frames:v 1 "$video_thumbnail"
-                        set_video_wallpaper "$wallpaper" "$video_thumbnail"
-                        ;;
-
-                *)
-                        case "$wallpaper" in
-                                # Set video wallpaper if it's a youtube url:
-                                http://youtu.be/* | https://youtu.be/* | http://*www.youtube.com/* | https://*www.youtube.com/*)
-                                        # If a YouTube URL is used, download thumbnail with yt-dlp, kill current wallpaper processes, and set video wallpaper:
-                                        video_thumbnail="${cache_imgs}/thumb-$(echo "$wallpaper" | sha256sum | cut -d' ' -f1).png"
-                                        [ ! -f "$video_thumbnail" ] && yt-dlp --write-thumbnail --convert-thumbnails png --skip-download "$wallpaper" --output "${video_thumbnail%%.png}"
-                                        set_video_wallpaper "$wallpaper" "$video_thumbnail"
-                                        ;;
-
-                                *) echoerr "no valid option or wallpaper path specified." && exit 1 ;;
-                        esac
-                        ;;
-        esac
-}
-#: }}}
-#: Main {{{
-main() {
-        # All options are read by this while loop:
-        while [ "$1" ]; do
-                case "$1" in
-                        '-R' | '--reload') RELOAD='true' ;;
-                        '-a' | '--audio') ENABLE_AUDIO='true' ;;
-                        '-r' | '--recurse') RECURSIVENESS="$2" ;;
-                        '-f' | '--use-fd') USE_FD='true' ;;
-                        '-m' | '--use-mimes') USE_MIMES='true' ;;
-                        '-Q' | '--quiet') QUIET='true' ;;
-                        '-h' | '--help' | '-'*)
-                                echoerr "Could not load option '$1'"
-                                echo ''
-                                help_page
+                # Options for restore mode only.
+                case "${1}" in
+                        '-c' | '--command') shift && COMMAND="${1}" ;;
+                        '-e' | '--export') shift && EXPORT_PATHS="${1}" ;;
+                        '-f' | '--fill-color')
+                                shift && FILL_COLOR="${1}"
+                                echo "${FILL_COLOR}" | grep -q '^#\([A-F]\|[a-f]\|[0-9]\)\{6\}' || print_exitcode ERROR "Invalid fill color '${FILL_COLOR}', it must be an hexadecimal value containing a '#' character"
                                 ;;
+                        '-o' | '--outputs') shift && OUTPUT_LIST="${1}" ;;
+                        '-r' | '--resize')
+                                shift && RESIZE_MODE="${1}"
+                                if [ "${RESIZE_MODE}" != 'no' ] && [ "${RESIZE_MODE}" != 'fit' ] && [ "${RESIZE_MODE}" != 'crop' ]; then
+                                        print_exitcode ERROR "Invalid resize mode '${RESIZE_MODE}', can only be one of 'no', 'fit' or 'crop'"
+                                fi
+                                ;;
+                        '-s' | '--with-sh') shift && COMMAND_SHELL="${1}" ;;
+                        # '-v' | '--verbose') VERBOSE=true ;;
+                        '-h' | '--help') help_page restore ;;
+
+                        # This case should only be triggerred if you're on restore mode. Since set mode has an additional set of flags
+                        # this error will be ignored for now and will only be triggered if the flags given don't match the ones available on the set mode aswell.
+                        '-'*) [ "${RESTORE}" = true ] && print_exitcode ERROR "${invalid_flags_text}" ;;
                 esac
 
-                # Make sure the wallpaper path is the last argument to be read.
-                wallpaper="$1"
+                # Additional subset of options for set mode.
+                [ "${SET}" = true ] && case "${1}" in
+                        '-a' | '--audio') ENABLE_AUDIO=true ;;
+                        '-d' | '--depth') shift && MAX_DEPTH="${1}" ;;
+                        '-m' | '--search-mimes') SEARCH_MIMETYPES=true ;;
+                        '-w' | '--wallpaper') shift && WALLPAPER="${1}" ;; # "shift" makes sure wallpapers that are like '--filename.png' are properly read.
+                        '-h' | '--help') help_page set ;;
+                        '-'*) print_exitcode ERROR "${invalid_flags_text}" ;;
+                esac
                 shift
         done
 
-        # Reload previous wallpaper if specified
-        if [ -n "$RELOAD" ]; then
-                [ ! -f "$reload_file" ] && echoerr "Reload file not found."
-                wallpaper="$(readlink -f -- "$(head -n1 "$reload_file")")"
-                set_wallpaper "$wallpaper"
+        if [ "${RESTORE}" = true ]; then
+                [ ! -f "${CACHE_WALLTXT}" ] && print_exitcode ERROR "Reload file not found"
+                ENABLE_AUDIO="${ENABLE_AUDIO:-$(tail -n1 -- "${CACHE_WALLTXT}")}"
+                WALLPAPER="$(head -n1 -- "${CACHE_WALLTXT}")"
+                [ -z "${WALLPAPER}" ] && print_exitcode ERROR "Couldn't query wallpaper to be reloaded."
         fi
 
-        # Error if no file/directory/option/URL was specified:
-        [ -z "$wallpaper" ] && echoerr "no valid option or wallpaper path specified."
-
-        wallpaper="$(readlink -f "$wallpaper")"
-        wallpaper="$(dirname -- "$wallpaper")/$(basename -- "$wallpaper")"
-        [ ! -f "$wallpaper" ] && [ ! -d "$wallpaper" ] && echoerr "no valid wallpaper path was given."
-        [ -d "$wallpaper" ] && directory_search "$wallpaper"
-        set_wallpaper "$wallpaper"
+        process_wallpaper "${WALLPAPER}"
 }
-main "$@"
-#: }}}
 
-# vim:fileencoding=utf-8:foldmethod=marker:foldenable
+handle_kill() {
+        while [ "${1}" ]; do
+                case "${1}" in
+                        '-s' | '--swww') KILL_SWWW=true ;;
+                        '-m' | '--mpvpaper') KILL_MPVPAPER=true ;;
+                        '-a' | '--all') KILL_SWWW=true KILL_MPVPAPER=true ;;
+                        '-h' | '--help') help_page kill ;;
+                        '-'*) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try '--help'" ;;
+                esac
+                shift
+        done
+        [ "${KILL_SWWW}" != true ] && [ "${KILL_MPVPAPER}" != true ] && print_exitcode ERROR "An action must be given to be given to 'kill'. For more information, try '--help'"
+
+        if [ "${KILL_SWWW}" = true ]; then
+                (swww kill >/dev/null 2>&1 && print_exitcode sucess 'Killed swww-daemon') || print_exitcode error "Couldn't kill swww-daemon"
+                while pgrep -x swww-daemon; do
+                        sleep 0.1
+                done >/dev/null 2>&1
+
+        fi
+
+        if [ "${KILL_MPVPAPER}" = true ]; then
+                (killall -9 display mpvpaper >/dev/null 2>&1 && print_exitcode sucess 'Killed mpvpaper') || print_exitcode ERROR "Couldn't kill mpvpaper"
+                while pgrep -x display || pgrep -x mpvpaper; do
+                        sleep 0.1
+                done >/dev/null 2>&1
+
+        fi
+}
+
+print_exitcode() {
+        exit_code="${1}"
+        message="${2}"
+
+        case "${exit_code}" in
+                'sucess')
+                        echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+                        ;;
+                'error')
+                        echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+                        ;;
+                'SUCESS')
+                        echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+                        exit 0
+                        ;;
+                'ERROR')
+                        echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+                        exit 1
+                        ;;
+        esac
+
+}
+
+handle_postrun() {
+        wallpng_contents="${1}"
+        walltxt_contents="${2}"
+
+        if [ "${RESTORE}" != true ]; then
+                ln -sf "${wallpng_contents}" "${CACHE_WALLPNG}" || print_exitcode ERROR "Couldn't create symlink cache wallpaper file"
+                echo "${walltxt_contents}" >"${CACHE_WALLTXT}"
+                [ "${ENABLE_AUDIO}" = true ] && echo 'true' >>"${CACHE_WALLTXT}"
+        fi
+
+        # shellcheck disable=2016
+        [ -n "${EXPORT_PATHS}" ] && echo "${EXPORT_PATHS}" | tr ':' '\n' | sort -u | xargs -rI {} sh -c '
+                input_wall="'"${CACHE_WALLPNG}"'"
+
+                path="{}"
+                if echo "${path}" | grep -q "/$"; then
+                        [ ! -d "${path}" ] && mkdir -pv -- "${path}"
+                        printf "%s\n" "$(tput setaf 6 bold)EXPORTED: $(tput sgr0)$(cp -vfL -- "${input_wall}" "${path%/}/wall.png")"
+                        return
+                fi
+
+                printf "%s\n" "$(tput setaf 6 bold)EXPORTED: $(tput sgr0)$(cp -vfL -- "${input_wall}" "${path}")"
+        '
+
+        # Setup shell used for --command flag but only if both --command and --with-sh flags were provided.
+        if [ -n "${COMMAND_SHELL}" ] && [ -n "${COMMAND}" ]; then
+                shell="${COMMAND_SHELL}"
+                shell_path=$(which "${shell}" 2>/dev/null)
+                [ -z "${shell_path}" ] && print_exitcode ERROR "The shell '${shell}' defined with the '--with-sh' option isn't installed"
+                sed '/^#/d; s/#.*//g; /^$/d' /etc/shells | grep -q "${shell_path}" || print_exitcode ERROR "The shell defined with the option '--with-sh' is not a valid shell"
+                COMMAND_SHELL="${shell_path}"
+        fi
+
+        if [ -n "${COMMAND}" ]; then
+                COMMAND="$(printf '%s\n' "${COMMAND}" | sed "s|{wallpaper}|${wallpng_contents}|g")"
+                "${COMMAND_SHELL:-$(which sh)}" -c -- "${COMMAND}"
+        fi
+
+        return 0
+}
+
+search_directory() {
+        directory="${1}"
+        which fd >/dev/null 2>&1 && use_fd=true
+
+        [ "${SEARCH_MIMETYPES}" = true ] && if [ "${use_fd}" = true ]; then
+                fd . "${directory}" --color never --type f --max-depth "${MAX_DEPTH}" --exec file -LF '§§' --mime-type "{}" \;
+        else
+                find "${directory}" -maxdepth "${MAX_DEPTH}" -type f -exec file -LF '§§' --mime-type "{}" \;
+        fi | awk 'BEGIN { FS = "§§" } /§§\s+video\/.*/ || /§§\s+image\/(png|jpeg|gif|tiff|webp|.*bmp|x-portable-pixmap)/ { print $1 }' && return
+
+        if [ "${use_fd}" = true ]; then
+                fd "${SEARCH_REGEX}" "${directory}" --color never --type f --max-depth "${MAX_DEPTH}"
+                return
+        fi
+
+        find "${directory}" -maxdepth "${MAX_DEPTH}" -type f -regextype posix-extended -regex "${SEARCH_REGEX}"
+}
+
+process_wallpaper() {
+        wallpaper="${1}"
+
+        [ -z "${wallpaper}" ] && print_exitcode ERROR "Wallpaper path MUST be given as an argument!"
+        if echo "${wallpaper}" | grep -q "${YT_REGEX}"; then
+                video_thumbnail="${CACHE_THUMBS}/thumb-$(echo "${wallpaper}" | sha256sum | cut -d' ' -f1).png"
+                [ ! -f "${video_thumbnail}" ] && (yt-dlp --write-thumbnail --convert-thumbnails png --skip-download --output "${video_thumbnail%%.png}" -- "${wallpaper}" || print_exitcode ERROR "Unable to extract thumbnail from video ${wallpaper}")
+                set_video_wallpaper "${video_thumbnail}" "${wallpaper}"
+        fi
+
+        wallpaper="$(readlink -f -- "${wallpaper}")"
+        [ ! -f "${wallpaper}" ] && [ ! -d "${wallpaper}" ] && print_exitcode ERROR "The specified wallpaper path '${wallpaper}' doesn't exist"
+
+        # Select a random image/video file if wallpaper path given is a directory.
+        if [ -d "${wallpaper}" ]; then
+                wallpaper="$(search_directory "${wallpaper}" | shuf -n1)"
+                [ -z "${wallpaper}" ] && print_exitcode ERROR "No valid image/video file was found inside the specified directory, try increasing the recursiveness depth for directory searches with the --max-depth option"
+        fi
+
+        # Set wallpaper with swww only if it's a supported image format.
+        wallpaper_mime_type="$(file --mime-type -Lb "${wallpaper}" | tr '[:upper:]' '[:lower:]')"
+        echo "${wallpaper_mime_type}" | grep -q '^image/\(png\|jpeg\|gif\|tiff\|webp\|.*bmp\|x-portable-pixmap\)' && set_image_wallpaper "${wallpaper}"
+
+        if echo "${wallpaper_mime_type}" | grep -q '^video/*'; then
+                video_thumbnail="${CACHE_THUMBS}/thumb-$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f -- "${wallpaper}")" | sha256sum | cut -d' ' -f1).png"
+                [ ! -f "${video_thumbnail}" ] && (ffmpeg -y -i "${wallpaper}" -frames:v 1 "${video_thumbnail}" || print_exitcode ERROR "Unable to extract thumbnail from video ${wallpaper}")
+                set_video_wallpaper "${video_thumbnail}" "${wallpaper}"
+        fi
+
+        print_exitcode ERROR "Could not handle wallpaper input ${wallpaper}"
+}
+
+set_image_wallpaper() {
+        wallpaper="${1}"
+
+        killall -9 display mpvpaper >/dev/null 2>&1
+        while pgrep -x display || pgrep -x mpvpaper; do
+                sleep 0.1
+        done >/dev/null 2>&1
+
+        # Start swww daemon if it's not running already.
+        while ! pgrep -x swww-daemon; do
+                swww-daemon >/dev/null 2>&1 &
+                sleep 1
+        done >/dev/null 2>&1
+
+        [ -n "${OUTPUT_LIST}" ] && outputs="--outputs ${OUTPUT_LIST}"
+        # shellcheck disable=2086
+        swww img --fill-color "${FILL_COLOR}" --resize "${RESIZE_MODE}" ${outputs} -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
+        handle_postrun "${wallpaper}" "${wallpaper}"
+
+        sucess_msg="Successfully changed wallpaper to the image ${wallpaper}"
+        [ "${RESTORE}" = true ] && sucess_msg="Restored the wallpaper $(cat "${CACHE_WALLTXT}")"
+        print_exitcode SUCESS "${sucess_msg}"
+}
+
+set_video_wallpaper() {
+        video_thumbnail="${1}"
+        wallpaper="${2}"
+
+        if ! pgrep -x mpvpaper >/dev/null 2>&1; then
+                tmp_svg="$(mktemp "/tmp/${SCRIPT_NAME}_fill_XXXXXXXXXX.svg")"
+                trap 'rm -rf "${tmp_svg}"' 0 1 15
+
+                tmp_png="$(mktemp "/tmp/${SCRIPT_NAME}_fill_XXXXXXXXXX.png")"
+                trap 'rm -rf "${tmp_png}"' 0 1 15
+
+                printf '%s\n' \
+                        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1" height="1" version="1">' \
+                        '<rect id="rectangle" style="fill:'"${FILL_COLOR}"'" width="1" height="1"/>' \
+                        '</svg>' >"${tmp_svg}"
+
+                magick "${tmp_svg}" "${tmp_png}"
+                swww query | grep -q "${tmp_png}" || swww img "${tmp_png}" && sleep "${SWWW_TRANSITION_DURATION:-1}"
+        fi >/dev/null 2>&1
+
+        swww kill # kills swww-daemon.
+        while pgrep -x swww-daemon; do
+                sleep 0.1
+        done >/dev/null 2>&1
+
+        if pgrep -x mpvpaper >/dev/null 2>&1; then
+                echo "loadfile ${wallpaper}" | socat - "${MPVPAPER_SOCKET}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
+        else
+                [ -n "${OUTPUT_LIST}" ] && outputs="$(echo "${OUTPUT_LIST}" | tr ',' ' ')"
+                [ "${ENABLE_AUDIO}" != true ] && mpvpaper_audio_opts='--no-audio'
+                mpvpaper --fork --mpv-options "input-ipc-server=${MPVPAPER_SOCKET} --loop ${mpvpaper_audio_opts}" "${outputs:-*}" -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
+        fi
+
+        handle_postrun "${video_thumbnail}" "${wallpaper}"
+
+        sucess_msg="Successfully changed wallpaper to the video ${wallpaper}"
+        [ "${RESTORE}" = true ] && sucess_msg="Restored the wallpaper $(head -n1 -- "${CACHE_WALLTXT}")"
+        print_exitcode SUCESS "${sucess_msg}"
+}
+
+help_page() {
+        case "${1}" in
+                'modes') echo mkhelp modes ;;
+                'set') echo mkhelp set ;;
+                'restore') echo mkhelp restore ;;
+                'kill') echo mkhelp kill ;;
+        esac
+        exit 0
+}
+
+case "${1}" in
+        'set') shift && handle_set_and_restore set "$@" ;;
+        'restore') shift && handle_set_and_restore restore "$@" ;;
+        'kill') shift && handle_kill "$@" ;;
+        'help') help_page modes ;;
+        *) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try 'help'" ;;
+esac
+
+# vim:fileencoding=utf-8:foldmethod=marker

@@ -73,6 +73,9 @@ set -Ux SWWW_TRANSITION_ANGLE 45
 set -Ux SWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
 # set -Ux SWWW_TRANSITION_WAVE '20,20'
 
+# Waybg.
+set -Ux WAYBG_EXPORT_PATHS "$HOME/.config/rofi/images/:$HOME/.local/sources/Reds/Bento/assets/:$HOME/.local/sources/Reds/dotfiles/sddm/assets/"
+
 # Skim.
 [ -n "$DISPLAY" ] && set -l matched "matched:5,matched_bg:0" || set -l matched "matched:0,matched_bg:5"
 set -Ux SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'

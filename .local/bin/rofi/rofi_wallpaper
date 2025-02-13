@@ -44,8 +44,4 @@ run_rofi() {
 
 # Search for the wallpaper path within $ROFI_CONTENTS based on it's index.
 CHOOSEN_WALLPAPER="$(run_rofi)"
-
-[ -n "${CHOOSEN_WALLPAPER}" ] && waybg "${CHOOSEN_WALLPAPER}"
-if which waybg_postrun 2>/dev/null; then
-        [ -n "${CHOOSEN_WALLPAPER}" ] && waybg_postrun
-fi
+[ -n "${CHOOSEN_WALLPAPER}" ] && waybg set -w "${CHOOSEN_WALLPAPER}"
