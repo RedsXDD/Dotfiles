@@ -75,3 +75,6 @@ https://www.privacyguides.org/
 https://www.reddit.com/r/unixporn/
 https://www.storj.io/
 https://www.virustotal.com/gui/home/upload
+https://www.sitepoint.com/mime-types-complete-list/
+https://x.com/OshinoUomi
+https://github.com/RedsXDD/neopywal.nvim
