@@ -1,10 +1,28 @@
 #!/usr/bin/env sh
+# shellcheck disable=2086
 
 if ! which reflector >/dev/null 2>&1; then
         echo 'ERROR: reflector not installed!'
         exit 1
 fi
 
-sudo reflector -f 30 -l 30 --number 10 --verbose --save /etc/pacman.d/mirrorlist
-
-# vim:fileencoding=utf-8:foldmethod=marker
+PACMAN_MIRROR_LIST='/etc/pacman.d/mirrorlist'
+DEFAULT_REFACTOR_FLAGS='--verbose --latest 50 --number 20'
+case "${1}" in
+        '-a') sudo reflector ${DEFAULT_REFACTOR_FLAGS} --sort age --save "${PACMAN_MIRROR_LIST}" ;;
+        '-d') sudo reflector ${DEFAULT_REFACTOR_FLAGS} --sort delay --save "${PACMAN_MIRROR_LIST}" ;;
+        '-f') sudo reflector ${DEFAULT_REFACTOR_FLAGS} --fastest 30 --save "${PACMAN_MIRROR_LIST}" ;;
+        '-s') sudo reflector ${DEFAULT_REFACTOR_FLAGS} --sort score --save "${PACMAN_MIRROR_LIST}" ;;
+        '-h' | '--help')
+                printf '%s\n' \
+                        'Update pacman mirrors using refactor.' \
+                        'Available flags:' \
+                        '    -a) Sorts mirrors by age.' \
+                        '    -d) Sorts mirrors by delay.' \
+                        '    -f) Sorts mirrors by fastest.' \
+                        '    -s) Sorts mirrors by score.' \
+                        '    -h | --help) Displays this message and exit.'
+                exit 0
+                ;;
+        *) echo "Invalid flag '${1}'. For more information, try '--help'." && exit 1 ;;
+esac && sudo pacman -Syy

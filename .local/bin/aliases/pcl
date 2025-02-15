@@ -1,12 +1,14 @@
 #!/usr/bin/env sh
 
 if ! which paru >/dev/null 2>&1; then
-        pkg_list() { pacman -Qdtq; }
+        pac_cmd() { pacman "$@"; }
 else
-        pkg_list() { paru -Qdtq; }
+        pac_cmd() { paru "$@"; }
 fi
 
-# shellcheck disable=2046
-sudo pacman -Rusnv $(pkg_list)
-
-# vim:fileencoding=utf-8:foldmethod=marker
+case "${1}" in
+        '-l') pac_cmd -Qqd | pac_cmd -Rsu --print - ;;
+        '-r') pac_cmd -Qqdt | sudo pacman -Rusnv - ;;
+        '-h' | '--help') echo 'Check pacman unneded dependencies, -p prints them and -l removes them.' && exit 0 ;;
+        *) echo "Invalid flag '${1}'. For more information, try '--help'." && exit 1 ;;
+esac
