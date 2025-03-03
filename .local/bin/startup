@@ -4,7 +4,6 @@ pgrep -x hypridle >/dev/null 2>&1 || hypridle &
 pgrep -x waybar >/dev/null 2>&1 || waybar &
 pgrep -x swaync >/dev/null 2>&1 || swaync &
 pgrep -x mpd >/dev/null 2>&1 || mpd &
-pgrep -x keepassxc >/dev/null 2>&1 || keepassxc &
 pgrep -x gammastep >/dev/null 2>&1 || gammastep &
 pgrep -x transmission-daemon >/dev/null 2>&1 || transmission-daemon &
 pgrep -x swww-daemon >/dev/null 2>&1 || swww-daemon &
