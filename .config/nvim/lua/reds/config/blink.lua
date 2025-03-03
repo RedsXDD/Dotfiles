@@ -4,8 +4,8 @@ if not has_blink then return end
 blink.setup({
     keymap = {
         preset = "none",
-        ["<C-n>"] = { "show", "snippet_forward", "select_next" },
-        ["<C-p>"] = { "show", "snippet_backward", "select_prev" },
+        ["<C-n>"] = { "show", "select_next", "snippet_forward" },
+        ["<C-p>"] = { "show", "select_prev", "snippet_backward" },
 
         ["<C-j>"] = { "show", "select_next", "fallback" },
         ["<C-k>"] = { "show", "select_prev", "fallback" },
