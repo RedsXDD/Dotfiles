@@ -101,7 +101,7 @@ configuration {
 	// display-window:           "  Windows";
 
 	/*---------- Misc setting ----------*/
-	terminal: "kitty";
+	terminal: "wezterm";
 	font: "JetBrainsMonoNerdFont Bold 13";
 	sort: false;
 	threads: 0;
