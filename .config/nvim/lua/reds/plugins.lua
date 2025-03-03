@@ -364,6 +364,14 @@ local misc = {
         -- opts_extend = { "sources.default" },
     },
     --: }}}
+    --: rustaceanvim {{{
+    {
+        "mrcjkb/rustaceanvim",
+        dependencies = "neovim/nvim-lspconfig",
+        version = "^5",
+        ft = "rust",
+    },
+    --: }}}
 }
 
 return { lsp_treesitter, mini, misc }

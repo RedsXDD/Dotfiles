@@ -34,7 +34,6 @@ mason_tool_installer.setup({
         "bashls",
         "clangd",
         "yamlls",
-        "rust-analyzer",
         "shfmt",
         "prettier",
         "eslint_d",
