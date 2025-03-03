@@ -85,9 +85,8 @@ keymap = [
   { on = [ "d", "r" ], run = "plugin restore",       desc = "Restore last deleted files/folders" },
 
   # Creating files.
-	# { on = [ "m", "f" ], run = "create",                                           desc = "Create a file (ends name with '/' for directories)" },
-	{ on = [ "m", "f" ], run = 'shell --interactive --noconfirm --block "mf "',    desc = "Create file(s) and/or directories (requires 'mf' script) (end name with '/' for directories)" },
-	{ on = [ "m", "s" ], run = 'shell --interactive --noconfirm --block "ms -y "', desc = "Create a new script (requires 'ms' script)" },
+	# { on = [ "m", "f" ], run = "create", desc = "Create a file (ends name with '/' for directories)" },
+	{ on = [ "m", "f" ], run = 'shell --interactive --noconfirm --block "mf "', desc = "Create file(s) and/or directories using 'mf' (end name with '/' for directories or '.sh' for scripts)." },
 
   # Archiving files (with ouch.yazi plugin).
 	{ on = [ "a", "7" ], run = 'plugin ouch 7z', desc = "Compress file(s) into a 7z archive" },
