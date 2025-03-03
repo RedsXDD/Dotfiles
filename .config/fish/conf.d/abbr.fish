@@ -35,7 +35,7 @@ abbr yazi yazicd
 abbr y yazicd
 abbr yi 'cdi && yazicd'
 
-for command in locale-gen make mount passwd mandb umount updatedb useradd userdel usermod smartctl
+for command in locale-gen mount passwd mandb umount updatedb useradd userdel usermod smartctl
     abbr "$command" "sudo $command"
 end
 
