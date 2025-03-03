@@ -80,7 +80,7 @@ o.confirm = true -- Confirm to save changes before exiting modified buffer.
 o.grepformat = "%f:%l:%c:%m" -- Format to recognize for the ":grep" command output.
 o.grepprg = "rg --vimgrep" -- Program to use for the |:grep| command.
 o.hidden = true -- Does not close file when opening a new one.
-o.iskeyword:append({ "-", "_" }) -- Add the "-" and "_" symbols as part of keywords.
+o.iskeyword:append({ "_" }) -- Add "_" characters as part of keywords.
 o.jumpoptions = "view" -- Preserve view while jumping.
 o.linebreak = true -- Warp lines at the end of words.
 o.mouse = "a" -- Enable mouse support.
