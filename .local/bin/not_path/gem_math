@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+
+echo "${1:-0}" | awk '{
+        semi = 999999
+        ideal_gem = int(299999700/($1 + 100) + 0.5)
+        total_semis = int(ideal_gem/semi)
+
+        if (total_semis > 2) {
+                print ideal_gem " = " total_semis " semis"
+        } else if (total_semis > 1) {
+                extra_gems = ideal_gem % semi
+                print ideal_gem " = " total_semis " semis + " extra_gems
+        } else {
+                extra_gems = ideal_gem % semi - 100
+                print ideal_gem " = " total_semis " semi + " extra_gems " + 100 "
+        }
+}'

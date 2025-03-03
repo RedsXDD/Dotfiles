@@ -39,7 +39,13 @@ set -Ux TERMINAL wezterm
 set -Ux VIDEO mpv
 #: }}}
 #: PATH {{{
-find "$HOME/.local/bin" -follow -type d -not -path "$HOME/.local/bin/not_path/*" -not -path "$HOME/.local/bin/not_path" | xargs -I {} fish -c 'fish_add_path "$argv"' {}
+find "$HOME/.local/bin" \
+    -follow \
+    -type d \
+    -not -path "$HOME/.local/bin/not_path/*" \
+    -not -path "$HOME/.local/bin/not_path" \
+    -not -path "$HOME/.local/bin/src/*" \
+    -not -path "$HOME/.local/bin/src" | xargs -I {} fish -c 'fish_add_path "$argv"' {}
 fish_add_path "$HOME/Applications" "$CARGO_HOME/bin" "$GOPATH/bin"
 #: }}}
 #: Program configs {{{
