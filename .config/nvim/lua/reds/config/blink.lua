@@ -30,7 +30,7 @@ blink.setup({
     signature = {
         enabled = true,
     },
-    snippets = { preset = "mini_snippets" },
+    snippets = { preset = "luasnip" },
     completion = {
         trigger = { prefetch_on_insert = true },
         accept = {

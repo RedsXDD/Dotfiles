@@ -188,9 +188,6 @@ local mini = {
         config = load_config("mini.pairs"),
     },
     --: }}}
-    --: mini.snippets {{{
-    { "echasnovski/mini.snippets", lazy = true, opts = {} },
-    --: }}}
     --: mini.splitjoin {{{
     {
         "echasnovski/mini.splitjoin",
@@ -360,7 +357,7 @@ local misc = {
     --: blink.cmp {{{
     {
         "saghen/blink.cmp",
-        dependencies = { "echasnovski/mini.snippets", "rafamadriz/friendly-snippets" },
+        dependencies = { "L3MON4D3/LuaSnip", "rafamadriz/friendly-snippets" },
         event = "InsertEnter",
         build = "cargo build --release",
         config = load_config("blink"),
