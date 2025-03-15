@@ -20,6 +20,6 @@ find "${WIKIDIR}" -type f -iname '*.html' |
                                         hyprctl dispatch workspace 3
                                 fi
 
-                                notify-send --expire-time=2000 --app-name='Rofi Wiki' --icon='custom_web' 'Opening page' 'Opening arch wiki page for {}'
+                                notify-send --expire-time=2000 --app-name='Rofi Archwiki' --icon='custom_web' 'Opening page' 'Opening arch wiki page for {}'
                                 \"${BROWSER:-xdg-open}\" \"${WIKIDIR}/{}.html\"
                         "

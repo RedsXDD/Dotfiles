@@ -27,4 +27,4 @@ run_rofi() {
 }
 
 icon="$(run_rofi | cut -d' ' -f2)"
-[ -n "${icon}" ] && wl-copy "${icon}" && notify-send -t 2000 'Copied icon' "${icon} copied to the clipboard"
+[ -n "${icon}" ] && wl-copy "${icon}" && notify-send --expire-time=2000 --app-name='Rofi Nerdfonts' 'Copied icon' "${icon} copied to the clipboard"

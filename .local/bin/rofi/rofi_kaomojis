@@ -29,4 +29,4 @@ run_rofi() {
 kaomoji="$(run_rofi | awk -F '﻿' '{print $1}')"
 [ -n "${kaomoji}" ] &&
         wl-copy "${kaomoji}" &&
-        notify-send -t 2000 'Copied kaomoji' "${kaomoji} copied to the clipboard"
+        notify-send --expire-time=2000 --app-name='Rofi Kaomojis' 'Copied kaomoji' "${kaomoji} copied to the clipboard"
