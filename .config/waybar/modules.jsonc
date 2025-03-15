@@ -197,6 +197,7 @@
 	// }}}
 	// Keyboard state module {{{
 	"keyboard-state": {
+		"interval": 1,
 		"numlock": true,
 		"capslock": true,
 		"scrolllock": true,
@@ -206,8 +207,8 @@
 			"scrolllock": "{icon} 󱕒"
 		},
 		"format-icons": {
-			"locked": "",
-			"unlocked": ""
+			"locked": "󰌾",
+			"unlocked": "󰌿"
 		}
 	},
 	// }}}
