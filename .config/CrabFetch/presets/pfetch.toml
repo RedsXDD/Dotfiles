@@ -19,15 +19,18 @@ separator = " "
 decimal_places = 2
 use_os_color = false
 use_ibis = true
+suppress_errors = false
 color_character = ""
 color_margin = 1
 color_use_background = false
 
 [ascii]
 display = true
-colors = ["blue"]
 margin = 2
+bold = true
 side = "left"
+mode = "solid"
+solid_color = "blue"
 
 [hostname]
 title = "\u001b[0;1m│ \u001b[31m  \u001b[0;1mUser   \u001b[0;1m│"

@@ -5,15 +5,15 @@ if ! which crabfetch >/dev/null 2>&1; then
 fi
 
 CRABFETCH_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/CrabFetch"
-THEME_DIR="${CRABFETCH_DIR}/themes/pfetch"
+THEME_DIR="${CRABFETCH_DIR}/asciis"
 [ ! -d "${THEME_DIR}" ] && echo "ERROR: theme dir ${THEME_DIR} could not be found."
 
 if [ -z "$DISPLAY" ]; then
-        cp "${THEME_DIR}/ascii_tty" "${CRABFETCH_DIR}/ascii"
-        crabfetch --config "${CRABFETCH_DIR}/tty.toml"
+        cp "${THEME_DIR}/tty" "${CRABFETCH_DIR}/ascii"
+        crabfetch -c=preset:tty
 else
-        cp "${THEME_DIR}/ascii" "${CRABFETCH_DIR}/ascii"
-        crabfetch
+        cp "${THEME_DIR}/pfetch" "${CRABFETCH_DIR}/ascii"
+        crabfetch -c=preset:pfetch
 fi
 
 
