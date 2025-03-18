@@ -36,5 +36,6 @@ conform.setup({
         graphql = { "prettier" },
         liquid = { "prettier" },
         python = { "isort", "black" },
+        xml = { "xmlformatter" },
     },
 })
