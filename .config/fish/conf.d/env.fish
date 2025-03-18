@@ -50,7 +50,7 @@ fish_add_path "$HOME/Applications" "$CARGO_HOME/bin" "$GOPATH/bin"
 #: }}}
 #: Program configs {{{
 set -Ux RUSTC_WRAPPER sccache
-set -Ux BAT_THEME ansi
+set -Ux BAT_THEME wallust
 set -Ux ZELLIJ_AUTO_ATTACH true
 set -Ux ZELLIJ_AUTO_EXIT true
 set -Ux _ZO_EXCLUDE_DIRS "$XDG_CACHE_HOME:$XDG_CACHE_HOME/*" # Zoxide.
