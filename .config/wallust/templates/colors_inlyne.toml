@@ -1,0 +1,25 @@
+theme = "Dark"
+
+[dark-theme]
+background-color = 0x{{background | strip}} # Background canvas color
+text-color = 0x{{foreground | strip}} # Regular text color
+code-color = 0x{{color5 | strip}} # Inline code text color
+quote-block-color = 0x{{background | lighten(0.2) | strip}} # Quote block background color
+link-color = 0x{{color4 | strip}} # Hyperlink text color
+select-color = 0x{{color4 | strip}} # Text selection color
+checkbox-color = 0x{{color2 | strip}} # Checkbox ticked background color
+code-highlighter.path = "/home/Reds/.cache/wallust/colors.tmTheme"
+
+[light-theme]
+background-color = 0x{{background | strip}} # Regular text color
+text-color = 0x{{foreground | strip}} # Background canvas color
+code-color = 0x{{color5 | strip}} # Inline code text color
+quote-block-color = 0x{{background | darken(0.3) | strip}} # Quote block background color
+link-color = 0x{{color4 | strip}} # Hyperlink text color
+select-color = 0x{{color4 | strip}} # Text selection color
+checkbox-color = 0x{{color2 | strip}} # Checkbox ticked background color
+code-highlighter.path = "/home/Reds/.cache/wallust/colors.tmTheme"
+
+[font-options]
+regular-font = "JetBrainsMonoNerdFont"
+monospace-font = "JetBrainsMonoNerdFontMono"
