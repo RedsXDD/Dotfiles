@@ -20,6 +20,7 @@ ffmpegthumbnailer
 figlet
 fish-git
 gammastep
+gdb
 gimp
 git
 git-delta
@@ -41,7 +42,6 @@ jmtpfs
 keepassxc
 lazygit
 libnotify
-libreoffice-fresh
 librewolf
 linux-zen
 man-db
@@ -56,6 +56,7 @@ notification-daemon
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
+npm
 ntp
 nwg-look
 oomox-qt5-styleplugin-git
@@ -63,6 +64,7 @@ oomox-qt6-styleplugin-git
 opendoas
 otf-firamono-nerd
 ouch
+pacman-contrib
 paru
 pcmanfm-gtk3
 pipewire
@@ -71,19 +73,19 @@ polkit-gnome
 python-pyclip
 qt5ct
 qt6ct
-rar
 reflector
 ripgrep
 rmpc
 rofi-calc-git
 rofi-emoji-git
 rofi-wayland
+rust-analyzer
 rustup
 sccache
 sddm
-sddm-theme-aerial-git
 shellcheck
 skim
+socat
 starship
 stow
 stylua
@@ -91,11 +93,11 @@ swaync
 swww
 tealdeer
 terminus-font
+terminus-font-ttf
 themix-full-git
 trash-cli
 tree
 tree-sitter
-ttf-firacode-nerd
 ttf-jetbrains-mono-nerd
 ttf-ms-fonts
 ttf-symbola
@@ -103,9 +105,9 @@ ttf-ubuntu-mono-nerd
 ttf-ubuntu-nerd
 ufw
 unarchiver
+valgrind
 wallust-git
 waybar
-waydroid
 webcord
 wezterm-git
 wget
@@ -113,7 +115,6 @@ wireplumber
 wtype
 xdg-desktop-portal
 xdg-desktop-portal-hyprland-git
-xdg-ninja
 xdg-user-dirs
 yazi
 yt-dlp
