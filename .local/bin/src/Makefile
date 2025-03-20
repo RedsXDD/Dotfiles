@@ -1,6 +1,8 @@
 CC=gcc
-CBASEFLAGS=-std=c99 -O3 -Wl,-z,relro,-z,now -fstack-protector -Werror -Wall -Wextra -Wpedantic -Wconversion -Wstrict-prototypes -Wshadow -Wundef -Wcast-qual -Wpointer-arith -Wcast-align -Wformat=2 -Wuninitialized -Wstrict-aliasing
-CFLAGS=$(CBASEFLAGS) -ggdb -fsanitize=address -DDEBUG
+CWARNOPTIMIZEDFLAGS=-O3 -Wuninitialized -Wshadow -Wunreachable-code -Wduplicated-cond
+CWARNFLAGS=-Werror -Wall -Wextra -Wpedantic -Wconversion -Wstrict-prototypes -Wundef -Wcast-qual -Wpointer-arith -Wcast-align -Wformat=2 -Wstrict-aliasing $(CWARNOPTIMIZEDFLAGS)
+CBASEFLAGS=$(CWARNFLAGS) -std=c99 -Wl,-z,relro,-z,now -fstack-protector
+CFLAGS=$(CBASEFLAGS) -ggdb -DDEBUG
 
 BINS=$(wildcard ./*.c)
 BIN=$(patsubst ./%.c, %, $(BINS))
