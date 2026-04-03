@@ -10,6 +10,21 @@ if ! which jq >/dev/null 2>&1; then
         exit 1
 fi
 
+# Calculate REPLACE_ID for notify-send '--replace-id' option.
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
+REPLACE_ID="$(echo "${SCRIPT_NAME}" | awk 'BEGIN{
+        for(n=0; n < 256; n++)
+        ord[sprintf("%c",n)]=n
+} {
+        str = $1
+        seed = 0
+        for (i = 1; i <= length(str); i++) {
+                seed += ord[substr(str, i, 1)]
+        }
+        srand(seed)
+        print int(rand() * 32768) % 40
+}')"
+
 #: Help page {{{
 help_page() {
         # shfmt: ignore
@@ -141,7 +156,7 @@ rmpc_elapsed_time() {
 
 rmpc_notify() {
         notification_type="${1}"
-        DEFAULT_NOTIFY_FLAGS='--expire-time=2000 --replace-id=2 --app-name=RMPC'
+        DEFAULT_NOTIFY_FLAGS="--expire-time=2000 --replace-id=${REPLACE_ID} --app-name=RMPC"
 
         case "${notification_type}" in
                 'toggle')
