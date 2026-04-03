@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+
+[ -r ./conf ] && . ./conf
+
+exec gammastep ${OPTS:-} 2>&1

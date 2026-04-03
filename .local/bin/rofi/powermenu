@@ -81,19 +81,13 @@ confirm_exit() {
 
 # Actions
 case "$(run_rofi)" in
-        "${OPTION_SHUTDOWN}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && systemctl --check-inhibitors=no poweroff ;;
-        "${OPTION_REBOOT}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && systemctl --check-inhibitors=no reboot ;;
-        "${OPTION_HIBERNATE}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && systemctl --check-inhibitors=no suspend-then-hibernate ;;
+        "${OPTION_SHUTDOWN}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl poweroff ;;
+        "${OPTION_REBOOT}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl reboot ;;
+        "${OPTION_SUSPEND}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl suspend ;;
+        "${OPTION_HIBERNATE}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl suspend-then-hibernate ;;
         "${OPTION_LOCK}")
                 rmpc pause
-                loginctl lock-session
-                ;;
-        "${OPTION_SUSPEND}")
-                if [ "$(confirm_exit)" = "${OPTION_YES}" ]; then
-                        rmpc pause
-                        loginctl lock-session
-                        systemctl --check-inhibitors=no suspend
-                fi
+                hyprlock
                 ;;
         "${OPTION_LOGOUT}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && hyprctl dispatch exit ;;
         *) exit 1 ;;

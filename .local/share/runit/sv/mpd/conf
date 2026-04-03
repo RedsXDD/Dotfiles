@@ -1,0 +1,10 @@
+# -*- mode: sh; -*-
+
+# Additional command line arguments for mpd(1).
+OPTS=''
+
+# Setting this to 1 enables logging, any other value - disables.
+LOGGING_ENABLE=0
+LOG_LEVEL=1
+# The directory will be created for you, if logging is enabled.
+LOG_DIR="${XGD_CACHE_DIR:-${HOME}/.cache}/runit/log/mpd"

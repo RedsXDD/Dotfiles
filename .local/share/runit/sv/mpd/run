@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+
+# Wait for the PipeWire & Pipewire-Pulse & wireplumber to start.
+sv check "${XDG_DATA_HOME:-${HOME}/.local/share}/runit/sv/pipewire" >/dev/null || exit 1
+sv check "${XDG_DATA_HOME:-${HOME}/.local/share}/runit/sv/pipewire-pulse" >/dev/null || exit 1
+sv check "${XDG_DATA_HOME:-${HOME}/.local/share}/runit/sv/wireplumber" >/dev/null || exit 1
+
+[ -r ./conf ] && . ./conf
+
+exec mpd --no-daemon --stderr ${OPTS:-} 2>&1
