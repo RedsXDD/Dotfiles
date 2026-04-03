@@ -1,0 +1,4 @@
+set debuginfod enabled on
+set dusassenbly-flavour intel
+# Enable reverse gdb execution commands (e.g.: rn or reverse-next).
+target record-full
