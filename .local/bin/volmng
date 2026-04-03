@@ -23,10 +23,10 @@ help_page() {
 
         cat <<EOF
 ${yellow}DESCRIPTION:${reset}
-        volmng is a tool with the aim of providing control over the system volume with the help of the 'wpctl' tool as well as providing pretty notifications displaying the current state of the system volume.
+        "${SCRIPT_NAME}" is a tool with the aim of providing control over the system volume with the help of the 'wpctl' tool as well as providing pretty notifications displaying the current state of the system volume.
 
 ${yellow}OPTIONS:${reset}
-${blue}    seek)${reset}
+${blue}    peek)${reset}
         Displays a notification showing the current system volume.
 
 ${blue}    up)${reset}
@@ -42,7 +42,7 @@ ${blue}    set <number>)${reset}
         Sets the system volume to <number>, relative if appended by + or -.
 
 ${blue}    help | -h | --help)${reset}
-        Display this help message and exit with error code 0 (which means the script ran successfully).
+        Display this help message and exit with exit code 0.
 $(tput sgr0)
 EOF
 
@@ -71,7 +71,7 @@ volume_notify() {
 }
 
 case "${ACTION}" in
-        'seek') volume_notify ;;
+        'peek') volume_notify ;;
         'set')
                 user_input="$(echo "${2}" | awk '{
                 if ($0 ~ /^[0-9]+$/) {
