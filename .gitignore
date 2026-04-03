@@ -61,3 +61,7 @@
 .local/share/runit/sv/wireplumber/supervise
 .local/share/runit/sv/batterymng/log/supervise
 .local/share/runit/sv/batterymng/supervise
+.config/mpd/database
+.config/mpd/sticker.sql
+.config/cava/shaders
+.config/cava/themes
