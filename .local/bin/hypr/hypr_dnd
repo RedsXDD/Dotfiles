@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+
+if ! which swaync-client >/dev/null 2>&1; then
+        echo 'ERROR: swaync not installed!'
+        exit 1
+fi
+
+if ! which hypr_notify >/dev/null 2>&1; then
+        echo 'ERROR: hypr_notify script could not be found!'
+        exit 1
+fi
+
+DND_STATE="$(swaync-client --get-dnd)"
+if [ "${DND_STATE}" = true ]; then
+        swaync-client --dnd-off
+        hypr_notify 'Disabled DND (Do Not Disturb).'
+        exit 0
+fi
+
+hypr_notify 'Enabled DND (Do Not Disturb).'
+sleep 1
+swaync-client --dnd-on
