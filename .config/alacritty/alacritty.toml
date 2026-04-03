@@ -37,7 +37,8 @@ multiplier = 5
 [window]
 decorations = "none"
 dynamic_padding = true
-opacity = 0.90
+# opacity = 0.9
+opacity = 1
 startup_mode = "Maximized"
 
 [window.dimensions]
