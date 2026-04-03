@@ -35,10 +35,8 @@ Item {
     anchors {
       fill: parent
       margins: 50
-    }
-    Clock {
-      id: time
-      visible: config.ClockEnabled == "true" ? true : false
+      verticalCenter: parent.verticalCenter
+      horizontalCenter: parent.horizontalCenter
     }
     LoginPanel {
       id: loginPanel

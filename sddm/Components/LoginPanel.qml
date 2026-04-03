@@ -3,18 +3,21 @@ import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
 
 Item {
+  id: login
+  property date dateTimeValue: new Date()
   property var user: userField.text
   property var password: passwordField.text
   property var session: sessionPanel.session
   property var inputHeight: Screen.height * 0.032
   property var inputWidth: Screen.width * 0.16
+  property var msgFontSize: config.FontSize * 0.8
   Rectangle {
     id: loginBackground
     anchors {
       verticalCenter: parent.verticalCenter
       horizontalCenter: parent.horizontalCenter
     }
-    height: inputHeight * 5.3
+    height: inputHeight * 6
     width: inputWidth * 1.2
     radius: 5
     visible: config.LoginBackground == "true" ? true : false
@@ -49,12 +52,46 @@ Item {
     z: 5
   }
   Column {
-    spacing: 8
+    spacing: 10
     z: 5
     width: inputWidth
     anchors {
       verticalCenter: parent.verticalCenter
       horizontalCenter: parent.horizontalCenter
+    }
+    // Clock
+    Column {
+      spacing: 8
+      z: 5
+      anchors.horizontalCenter: parent.horizontalCenter
+      Text {
+        id: welcomeMsg
+        anchors.horizontalCenter: parent.horizontalCenter
+        color: config.foreground
+        text : "Welcome Back!"
+        font {
+          family: config.Font
+          pointSize: msgFontSize
+          bold: true
+        }
+      }
+      Timer {
+        interval: 100
+        running: true
+        repeat: true;
+        onTriggered: login.dateTimeValue = new Date()
+      }
+      Text {
+        id: time
+        anchors.horizontalCenter: parent.horizontalCenter
+        color: config.foreground
+        text : Qt.formatDateTime(login.dateTimeValue, "hh:mm AP - MMMM dd, yyyy")
+        font {
+          family: config.Font
+          pointSize: msgFontSize
+          bold: true
+        }
+      }
     }
     UserField {
       id: userField
