@@ -15,7 +15,7 @@
 
 * {
   all: unset;
-  font-size: 20px;
+  font-size: 1.2rem;
   font-family: "JetBrainsMonoNerdFont";
   transition: 200ms;
 }
@@ -40,12 +40,12 @@ slider {
   background: transparent;
 
   /* You can use this if you want to create a dim effect when opening swaync menu for example */
-  /* background: rgba(0, 0, 0, 0.5); */
+  background: rgba(0, 0, 0, 0.3);
 }
 /* Floating Notifications {{{ */
 .floating-notifications.background .notification-row .notification-background {
   border-radius: 12.6px;
-  margin: 18px;
+  margin: 10px;
   background-color: @background;
   color: @text;
   padding: 0;
