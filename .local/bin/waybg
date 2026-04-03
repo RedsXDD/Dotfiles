@@ -248,7 +248,7 @@ set_image_wallpaper() {
 
         [ -n "${OUTPUT_LIST}" ] && outputs="--outputs ${OUTPUT_LIST}"
         # shellcheck disable=2086
-        swww img --fill-color "${FILL_COLOR}" --resize "${RESIZE_MODE}" ${outputs} -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
+        swww img --fill-color "${FILL_COLOR###}" --resize "${RESIZE_MODE}" ${outputs} -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
         handle_postrun "${wallpaper}" "${wallpaper}"
 
         sucess_msg="Successfully changed wallpaper to the image ${wallpaper}"
