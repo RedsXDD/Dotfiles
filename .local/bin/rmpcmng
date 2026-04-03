@@ -28,10 +28,13 @@ help_page() {
 
         cat <<EOF
 ${yellow}DESCRIPTION:${reset}
-        Rmpc-mng is a tool with the aim of providing control over the MPD server using 'rmpc'.
+        "${SCRIPT_NAME}" is a tool with the aim of providing control over the MPD server using 'rmpc'.
         It features various commonly used rmpc actions as well as pretty notifications for each.
 
 ${yellow}OPTIONS:${reset}
+${blue}    peek)${reset}
+        This option shows which track is currently being played by sending a notification.
+
 ${blue}    pause)${reset}
         This option pauses the currently playing track.
         NOTE: This will pause the track even if it has been paused/stopped previously.
@@ -93,7 +96,7 @@ ${blue}    consume <on | off>)${reset}
         Toggles consume mode on and off (Arguments can be specified but aren't required).
 
 ${blue}    help | -h | --help)${reset}
-        Display this help message and exit with error code 0 (which means the script ran successfully).
+        Display this help message and exit with exit code 0.
 $(tput sgr0)
 EOF
 
@@ -199,6 +202,7 @@ rmpc_notify() {
 }
 
 case "${1}" in
+        'peek') rmpc_notify album 'Now Playing' ;;
         'pause') rmpc pause && rmpc_notify album 'Paused Track' ;;
         'stop') rmpc stop && rmpc_notify album 'Stopped Track' ;;
         'unpause') rmpc unpause && rmpc_notify album 'Now Playing' ;;
