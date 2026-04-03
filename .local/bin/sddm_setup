@@ -1,9 +1,25 @@
-#!/usr/bin/env sh
+#!/bin/sh
 
-SDDM_USR_DIR='/usr/share/sddm/themes/'
-SDDM_THEME_DIR="${HOME}/.local/sources/Reds/dotfiles/sddm"
+sddm_text() {
+        cat <<-SDDM_EOF
+[General]
+HaltCommand=/usr/bin/loginctl poweroff
+RebootCommand=/usr/bin/loginctl reboot
 
-sudo cp -vf "${SDDM_THEME_DIR}/theme.conf" "${SDDM_USR_DIR}/pywal/theme.conf"
-sudo cp -vf "${SDDM_THEME_DIR}/assets/wall.png" "${SDDM_USR_DIR}/pywal/assets/wall.png"
+[Theme]
+Current=Pywal
+Font=JetBrainsMonoNerdFont
+SDDM_EOF
+}
 
-# vim:fileencoding=utf-8:foldmethod=marker
+SDDM_CONF_DIR='/etc/sddm.conf.d'
+[ ! -d "${SDDM_CONF_DIR}" ] && sudo mkdir -pv "${SDDM_CONF_DIR}"
+
+SDDM_CONF_FILE="${SDDM_CONF_DIR}/kde_settings.conf"
+sddm_text | sudo tee "${SDDM_CONF_FILE}" 2>&1
+
+SDDM_PYWAL_THEME="${HOME}/.local/sources/Reds/dotfiles/sddm"
+SDDM_THEMES_DIR='/usr/share/sddm/themes'
+SDDM_PYWAL_THEME_DIR="${SDDM_THEMES_DIR}/Pywal"
+[ -d "${SDDM_PYWAL_THEME_DIR}" ] && sudo -- rm -rf "${SDDM_PYWAL_THEME_DIR}"
+sudo -- cp -rvf "${SDDM_PYWAL_THEME}" "${SDDM_PYWAL_THEME_DIR}"
