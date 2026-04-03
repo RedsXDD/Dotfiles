@@ -276,7 +276,7 @@ set_video_wallpaper() {
                 swww query | grep -q "${tmp_png}" || swww img "${tmp_png}" && sleep "${SWWW_TRANSITION_DURATION:-1}"
         fi >/dev/null 2>&1
 
-        swww kill # kills swww-daemon.
+        swww kill >/dev/null 2>&1 # kills swww-daemon.
         while pgrep -x swww-daemon; do
                 sleep 0.1
         done >/dev/null 2>&1
