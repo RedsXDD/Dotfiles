@@ -96,6 +96,13 @@ slider {
 .notification.critical progress {
   background: linear-gradient(90deg, @gradient_critical_first, @gradient_critical_second);
 }
+
+.notification progress,
+.notification trough,
+.notification progressbar {
+  border-radius: 12.6px;
+  padding: 5px 0;
+}
 /* }}} */
 /* Control Center Notifications {{{ */
 .control-center {
