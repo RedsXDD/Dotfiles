@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 
+killall rofi >/dev/null 2>&1
+
 WIKIDIR='/usr/share/doc/arch-wiki/html/en'
 THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-6/style-1.rasi"
 
