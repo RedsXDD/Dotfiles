@@ -34,7 +34,6 @@
 .local/share/applications/waydroid.org.lineageos.recorder.desktop
 .config/fish/fish_variables
 .config/fish/fish_variables
-.config/fish/config.fish
 .config/rmpc/config_tty.ron
 .cache/waybar/weather/location
 .local/share/sddm/wayland-session.log
