@@ -8,6 +8,7 @@ set -Ux XDG_DATA_HOME "$HOME/.local/share"
 set -Ux XDG_STATE_HOME "$HOME/.local/state"
 
 # set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
+set -Ux HISTFILE "$XDG_STATE_HOME/fish/history"
 set -Ux RUSTUP_HOME "$XDG_DATA_HOME/rustup"
 set -Ux CARGO_HOME "$XDG_DATA_HOME/cargo"
 set -Ux GNUPGHOME "$XDG_DATA_HOME/gnupg"
