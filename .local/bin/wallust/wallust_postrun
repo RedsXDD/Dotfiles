@@ -73,11 +73,11 @@ gen_oomox_theme() {
                 "$wallust_oomox_theme_file"
 
         # Generate gtk4 oomox theme:
-        gtk4_output_dir="${HOME}/.themes/${oomox_theme_name}/gtk-4.0"
-        gtk4_template_file="${oomox_plugins_dir}/base16/templates/gtk4/templates/gtk.mustache"
+        gtk4_output_dir="${HOME}/.local/share/themes/${oomox_theme_name}/gtk-4.0"
+        gtk4_template_file="${oomox_plugins_dir}/base16/templates/gtk4-oodwaita/templates/gtk4-libadwaita1.7.2.mustache"
 
-        [ ! -d "$gtk4_output_dir" ] && mkdir -vp "$gtk4_output_dir"
-        [ -f "$gtk4_template_file" ] && themix-base16-cli "$gtk4_template_file" "$wallust_oomox_theme_file" | sed '/^ERROR:/d; /^Import/d' >"${gtk4_output_dir}/gtk.css"
+        [ ! -d "${gtk4_output_dir}" ] && mkdir -vp "${gtk4_output_dir}"
+        [ -f "${gtk4_template_file}" ] && themix-base16-cli "${gtk4_template_file}" "${wallust_oomox_theme_file}" | sed '/^ERROR:/d; /^Import/d' >"${gtk4_output_dir}/gtk.css"
 
         # Generate QT5/QT6 oomox styleplugin themes:
         qt_output_dir="${XDG_CONFIG_HOME:-$HOME/.config}/oomox-qtstyleplugin/themes"
