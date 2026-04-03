@@ -224,8 +224,11 @@ process_wallpaper() {
         echo "${wallpaper_mime_type}" | grep -q '^image/\(png\|jpeg\|gif\|tiff\|webp\|.*bmp\|x-portable-pixmap\)' && set_image_wallpaper "${wallpaper}"
 
         if echo "${wallpaper_mime_type}" | grep -q '^video/*'; then
+                tmp_output_filename="$(mktemp)"
+                trap 'rm -rf "${tmp_output_filename}"' 0 1 15
                 video_thumbnail="${CACHE_THUMBS}/thumb-$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f -- "${wallpaper}")" | sha256sum | cut -d' ' -f1).png"
-                [ ! -f "${video_thumbnail}" ] && (ffmpeg -y -i "${wallpaper}" -frames:v 1 "${video_thumbnail}" || print_exitcode ERROR "Unable to extract thumbnail from video ${wallpaper}")
+                [ ! -f "${video_thumbnail}" ] && (ffmpeg -y -i "${wallpaper}" -frames:v 1 "${tmp_output_filename}-%03d.png" || print_exitcode ERROR "Unable to extract thumbnail from video ${wallpaper}")
+                mv -vf "${tmp_output_filename}-001.png" "${video_thumbnail}" 2>/dev/null
                 set_video_wallpaper "${video_thumbnail}" "${wallpaper}"
         fi
 
