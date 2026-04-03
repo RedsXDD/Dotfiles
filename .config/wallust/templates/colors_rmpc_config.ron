@@ -1,0 +1,709 @@
+#![enable(implicit_some, unwrap_newtypes, unwrap_variant_newtypes)]
+(
+  theme: Some("~/.config/rmpc/theme.ron"),
+  cache_dir: Some("~/.cache/rmpc"),
+  on_song_change: ["~/.config/rmpc/script.sh"],
+  lyrics_dir: Some("~/Music"),
+  password: None,
+  volume_step: 1,
+  max_fps: 180,
+  scrolloff: 8,
+  wrap_navigation: true,
+  enable_mouse: false,
+  status_update_interval_ms: 1000,
+  select_current_song_on_change: false,
+  browser_column_widths: [20, 38, 42],
+  album_art: (
+    method: Auto,
+    max_size_px: (width: 900, height: 900),
+    disabled_protocols: ["http://", "https://"],
+    vertical_align: Center,
+    horizontal_align: Center,
+  ),
+    keybinds: (
+        global: {
+            "q":       Quit,
+            "?":       ShowHelp,
+            ":":       CommandMode,
+            "<C-u>":   Update,
+            "<C-U>":   Rescan,
+
+            "=":       VolumeUp,
+            "+":       VolumeUp,
+            "-":       VolumeDown,
+
+            "]":       NextTab,
+            "[":       PreviousTab,
+            "<Tab>":   NextTab,
+            "<S-Tab>": PreviousTab,
+            "1":       SwitchToTab("Queue"),
+            "2":       SwitchToTab("Directories"),
+            "3":       SwitchToTab("Artists"),
+            "4":       SwitchToTab("Albums"),
+            "5":       SwitchToTab("Album Artists"),
+            "6":       SwitchToTab("Playlists"),
+            "7":       SwitchToTab("Search"),
+            "8":       SwitchToTab("Lyrics"),
+            "9":       SwitchToTab("Visualizer"),
+
+            ">":       NextTrack,
+            "<":       PreviousTrack,
+            "L":       SeekForward,
+            "H":       SeekBack,
+
+            "I":       ShowCurrentSongInfo,
+            "oo":      ShowOutputs,
+            "or":      ShowDecoders,
+            "od":      ShowDownloads,
+            "m":       Partition(),
+
+            "s":       Stop,
+            "R":       AddRandom,
+            "p":       TogglePause,
+            "y":       ToggleRepeat,
+            "z":       ToggleRandom,
+            "x":       ToggleSingle,
+            // "X":       ToggleConsume, // Never actually used.
+        },
+        navigation: {
+            "gg":      Top,
+            "G":       Bottom,
+
+            "J":       MoveDown,
+            "K":       MoveUp,
+
+            "h":       Left,
+            "j":       Down,
+            "k":       Up,
+            "l":       Right,
+            "<C-K>":   PaneUp,
+            "<C-J>":   PaneDown,
+            "<C-H>":   PaneLeft,
+            "<C-L>":   PaneRight,
+            "<C-u>":   UpHalf,
+            "<C-d>":   DownHalf,
+            "<C-b>":   PageUp,
+            "<C-f>":   PageDown,
+
+            "/":       EnterSearch,
+            "n":       NextResult,
+            "N":       PreviousResult,
+
+            "<Space>": Select,
+            "V":       InvertSelection,
+            "a":       Add,
+            "A":       AddAll,
+            "<C-r>":   Rename,
+            "D":       Delete,
+            "r":       Rate(),
+
+            "i":       FocusInput,
+            "I":       ShowInfo,
+            "<CR>":    Confirm,
+            "<C-c>":   Close,
+            "<Esc>":   Close,
+            "<C-z>":   ContextMenu(),
+            "<C-w>s":  Save(kind: Modal(all: false, duplicates_strategy: Ask)),
+            "<C-w>a":  Save(kind: Modal(all: true, duplicates_strategy: Ask)),
+        },
+        queue: {
+            "d":    Delete,
+            "D":    DeleteAll,
+            "<CR>": Play,
+            "~":    JumpToCurrent,
+            "X":    Shuffle,
+        },
+    ),
+  search: (
+    case_sensitive: false,
+    mode: Contains,
+    tags: [
+      (value: "any", label: "Any Tag"),
+      (value: "artist", label: "Artist"),
+      (value: "album", label: "Album"),
+      (value: "title", label: "Title"),
+      (
+        value: "filename",
+        label: "Filename",
+      ),
+      (value: "genre", label: "Genre"),
+      (
+        value: "albumartist",
+        label: "Featured",
+      ),
+    ],
+  ),
+  artists: (
+    album_display_mode: SplitByDate,
+    album_sort_by: Date,
+  ),
+  cava: (
+    framerate: 60,
+    autosens: true,
+    sensitivity: 180,
+    input: (
+      method: Fifo,
+      source: "/tmp/mpd.fifo",
+      sample_rate: 44100,
+      channels: 2,
+      sample_bits: 16,
+    ),
+    smoothing: (
+      noise_reduction: 77,
+      monstercat: true,
+      waves: false,
+    ),
+    eq: [],
+  ),
+  tabs: [
+    (
+      name: "Queue",
+      pane: Split(
+        direction: Horizontal,
+        panes: [
+          (
+            size: "38%",
+            pane: Split(
+              direction: Vertical,
+              panes: [
+                (
+                  size: "20",
+                  pane: Pane(AlbumArt),
+                  vertical_align: top,
+                ),
+                (
+                  size: "1",
+                  vertical_align: top,
+                  pane: Pane(
+                    Property(
+                      align: Center,
+                      content: [
+                        (
+                          kind: Property(
+                            Song(Album),
+                          ),
+                          style: (
+                            fg: "{{color6}}",
+                            modifiers: "Bold",
+                          ),
+                          default: (
+                            kind: Text(
+                              "Unknown Album",
+                            ),
+                            style: (
+                              fg: "{{color3 | blend(color1)}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                (
+                  size: "1",
+                  vertical_align: top,
+                  pane: Pane(
+                    Property(
+                      align: Center,
+                      scroll_speed: 1,
+                      content: [
+                        (
+                          kind: Property(
+                            Song(Artist),
+                          ),
+                          style: (
+                            fg: "{{color5}}",
+                            modifiers: "Bold",
+                          ),
+                          default: (
+                            kind: Text(
+                              "Unknown",
+                            ),
+                            style: (
+                              fg: "{{color1}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                        (
+                          kind: Text(" | "),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                        (
+                          kind: Property(
+                            Song(Title),
+                          ),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                          default: (
+                            kind: Text(
+                              "No Song",
+                            ),
+                            style: (
+                              fg: "{{color3}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                (
+                  size: "1",
+                  vertical_align: top,
+                  pane: Pane(
+                    Property(
+                      align: Center,
+                      content: [
+                        (
+                          kind: Text("("),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                        (
+                          kind: Property(
+                            Status(
+                              Elapsed,
+                            ),
+                          ),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                        (
+                          kind: Text(" / "),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                        (
+                          kind: Property(
+                            Song(
+                              Duration,
+                            ),
+                          ),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                          default: (
+                            kind: Text("0:00"),
+                            style: (
+                              fg: "{{foreground}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                        (
+                          kind: Text(")"),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                (
+                  size: "100%",
+                  pane: Pane(Cava),
+                  vertical_align: bottom,
+                ),
+                (
+                  size: "1",
+                  pane: Pane(Lyrics),
+                  vertical_align: top,
+                ),
+              ],
+            ),
+          ),
+          (
+            size: "100%",
+            pane: Split(
+              direction: Vertical,
+              panes: [
+                (
+                  size: "100%",
+                  pane: Pane(Queue),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+    (name: "Directories", pane: Pane(Directories)),
+    (name: "Artists", pane: Pane(Artists)),
+    (name: "Albums", pane: Pane(Albums)),
+    (name: "Album Artists", pane: Pane(AlbumArtists)),
+    (name: "Playlists", pane: Pane(Playlists)),
+    (name: "Search", pane: Pane(Search)),
+    (
+      name: "Lyrics",
+      pane: Split(
+        direction: Horizontal,
+        panes: [
+          (
+            size: "38%",
+            pane: Split(
+              direction: Vertical,
+              panes: [
+                (
+                  size: "20",
+                  pane: Pane(AlbumArt),
+                  vertical_align: Top,
+                ),
+                (
+                  size: "1",
+                  vertical_align: bottom,
+                  pane: Pane(
+                    Property(
+                      align: Center,
+                      scroll_speed: 1,
+                      content: [
+                        (
+                          kind: Property(
+                            Song(Album),
+                          ),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                          default: (
+                            kind: Text(
+                              "Unknown Album",
+                            ),
+                            style: (
+                              fg: "{{color3 | blend(color1)}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                (
+                  size: "1",
+                  vertical_align: bottom,
+                  pane: Pane(
+                    Property(
+                      align: Center,
+                      scroll_speed: 1,
+                      content: [
+                        (
+                          kind: Property(
+                            Song(Artist),
+                          ),
+                          style: (
+                            fg: "{{color5}}",
+                            modifiers: "Bold",
+                          ),
+                          default: (
+                            kind: Text(
+                              "Unknown",
+                            ),
+                            style: (
+                              fg: "{{color1}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                        (
+                          kind: Text(" - "),
+                          style: (
+                            fg: "{{foreground}}",
+                          ),
+                        ),
+                        (
+                          kind: Property(
+                            Song(Title),
+                          ),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                          default: (
+                            kind: Text(
+                              "No Song",
+                            ),
+                            style: (
+                              fg: "{{color3}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                (
+                  size: "1",
+                  vertical_align: top,
+                  pane: Pane(
+                    Property(
+                      align: Center,
+                      content: [
+                        (
+                          kind: Text("("),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                        (
+                          kind: Property(
+                            Status(
+                              Elapsed,
+                            ),
+                          ),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                        (
+                          kind: Text(" / "),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                        (
+                          kind: Property(
+                            Song(
+                              Duration,
+                            ),
+                          ),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                          default: (
+                            kind: Text("0:00"),
+                            style: (
+                              fg: "{{foreground}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                        (
+                          kind: Text(")"),
+                          style: (
+                            fg: "{{foreground}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                (
+                  size: "100%",
+                  pane: Pane(Cava),
+                  vertical_align: bottom,
+                ),
+              ],
+            ),
+          ),
+          (
+            size: "62%",
+            pane: Split(
+              direction: Vertical,
+              panes: [
+                (
+                  size: "2",
+                  pane: Pane(
+                    Property(
+                      content: [
+                        (
+                          kind: Text(
+                            "Lyrics:",
+                          ),
+                          style: (
+                            fg: "{{color2}}",
+                            modifiers: "Bold",
+                          ),
+                        ),
+                      ],
+                      align: Center,
+                      scroll_speed: 1,
+                    ),
+                  ),
+                  vertical_align: top,
+                ),
+                (
+                  size: "50%",
+                  pane: Pane(Lyrics),
+                  vertical_align: Top,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+    (
+      name: "Visualizer",
+      pane: Split(
+        direction: Vertical,
+        panes: [
+          (
+            size: "1",
+            vertical_align: bottom,
+            pane: Pane(
+              Property(
+                align: Center,
+                scroll_speed: 1,
+                content: [
+                  (
+                    kind: Property(
+                      Song(Album),
+                    ),
+                    style: (
+                      fg: "{{foreground}}",
+                      modifiers: "Bold",
+                    ),
+                    default: (
+                      kind: Text(
+                        "Unknown Album",
+                      ),
+                      style: (
+                        fg: "{{color3 | blend(color1)}}",
+                        modifiers: "Bold",
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          (
+            size: "1",
+            vertical_align: bottom,
+            pane: Pane(
+              Property(
+                align: Center,
+                scroll_speed: 1,
+                content: [
+                  (
+                    kind: Property(
+                      Song(Artist),
+                    ),
+                    style: (
+                      fg: "{{color5}}",
+                      modifiers: "Bold",
+                    ),
+                    default: (
+                      kind: Text("Unknown"),
+                      style: (
+                        fg: "{{color1}}",
+                        modifiers: "Bold",
+                      ),
+                    ),
+                  ),
+                  (
+                    kind: Text(" - "),
+                    style: (
+                      fg: "{{foreground}}",
+                    ),
+                  ),
+                  (
+                    kind: Property(
+                      Song(Title),
+                    ),
+                    style: (
+                      fg: "{{foreground}}",
+                      modifiers: "Bold",
+                    ),
+                    default: (
+                      kind: Text("No Song"),
+                      style: (
+                        fg: "{{color3}}",
+                        modifiers: "Bold",
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          (
+            size: "1",
+            vertical_align: top,
+            pane: Pane(
+              Property(
+                align: Center,
+                content: [
+                  (
+                    kind: Text("("),
+                    style: (
+                      fg: "{{foreground}}",
+                      modifiers: "Bold",
+                    ),
+                  ),
+                  (
+                    kind: Property(
+                      Status(Elapsed),
+                    ),
+                    style: (
+                      fg: "{{foreground}}",
+                      modifiers: "Bold",
+                    ),
+                  ),
+                  (
+                    kind: Text(" / "),
+                    style: (
+                      fg: "{{foreground}}",
+                      modifiers: "Bold",
+                    ),
+                  ),
+                  (
+                    kind: Property(
+                      Song(Duration),
+                    ),
+                    style: (
+                      fg: "{{foreground}}",
+                      modifiers: "Bold",
+                    ),
+                    default: (
+                      kind: Text("0:00"),
+                      style: (
+                        fg: "{{foreground}}",
+                        modifiers: "Bold",
+                      ),
+                    ),
+                  ),
+                  (
+                    kind: Text(")"),
+                    style: (
+                      fg: "{{foreground}}",
+                      modifiers: "Bold",
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          (
+            size: "100%",
+            pane: Pane(Cava),
+            vertical_align: bottom,
+          ),
+        ],
+      ),
+    ),
+  ],
+)

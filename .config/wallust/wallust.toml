@@ -32,6 +32,8 @@ inlyne           = { template = "templates/colors_inlyne.toml", target = "~/.con
 tmTheme          = { template = "templates/colors.tmTheme", target = "~/.cache/wallust/colors.tmTheme" }
 bat              = { template = "templates/colors.tmTheme", target = "~/.config/bat/themes/wallust.tmTheme" }
 sddm             = { template = "templates/colors_sddm.conf", target = "~/.local/sources/Reds/dotfiles/sddm/theme.conf" }
+rmpc_theme       = { template = "colors_rmpc_theme.ron", target = "~/.config/rmpc/theme.ron" }
+rmpc_config      = { template = "colors_rmpc_config.ron", target = "~/.config/rmpc/config.ron" }
 
 # Icons.
 music_note     = { template = "templates/icons/colors_music_note.svg", target = "~/.local/share/icons/custom_music_note.svg" }

@@ -1,0 +1,316 @@
+#![enable(implicit_some, unwrap_newtypes, unwrap_variant_newtypes)]
+(
+  default_album_art_path: None,
+  show_song_table_header: false,
+  draw_borders: false,
+  format_tag_separator: " | ",
+  browser_column_widths: [20, 38, 42],
+  background_color: None,
+  text_color: "{{foreground}}",
+  header_background_color: None,
+  modal_background_color: None,
+  modal_backdrop: true,
+  preview_label_style: (fg: "{{color3 | blend(color1)}}"),
+  preview_metadata_group_style: (fg: "{{color3}}", modifiers: "Bold"),
+  tab_bar: (
+    active_style: (
+      bg: "{{color4}}",
+      fg: "{{background}}",
+      modifiers: "Bold",
+    ),
+    inactive_style: (fg: "{{foreground}}"),
+  ),
+  highlighted_item_style: (
+    bg: "{{background | lighten(0.2)}}",
+    fg: "{{color2}}",
+    modifiers: "Bold",
+  ),
+  current_item_style: (
+    bg: "{{background | lighten(0.2)}}",
+    fg: "{{color4}}",
+    modifiers: "Bold",
+  ),
+  borders_style: (fg: "{{foreground}}"),
+  highlight_border_style: (fg: "{{foreground}}"),
+  symbols: (
+    song: "🎸",
+    dir: "📁",
+    playlist: "🎹",
+    marker: "> ",
+    ellipsis: "...",
+    song_style: None,
+    dir_style: None,
+    playlist_style: None,
+  ),
+  level_styles: (
+    info: (fg: "{{foreground}}"),
+    warn: (fg: "{{color3 | blend(color1)}}"),
+    error: (fg: "{{color1}}"),
+    debug: (fg: "{{color8}}"),
+    trace: (fg: "{{color6}}"),
+  ),
+  progress_bar: (
+    symbols: ["━", "⭘", " "],
+    track_style: None,
+    elapsed_style: (fg: "{{color4}}"),
+    thumb_style: (fg: "{{color4}}"),
+  ),
+  scrollbar: (
+    symbols: ["│", "█", "│", "│"],
+    track_style: (fg: "{{foreground}}"),
+    ends_style: (fg: "{{foreground}}"),
+    thumb_style: (fg: "{{foreground}}"),
+  ),
+  song_table_format: [
+    (
+      prop: (
+        kind: Property(Artist),
+        style: (
+          fg: "{{color5}}",
+          modifiers: "Bold",
+        ),
+        default: (
+          kind: Text("Unknown"),
+          style: (
+            fg: "{{color1}}",
+            modifiers: "Bold",
+          ),
+        ),
+      ),
+      width: "25%",
+      alignment: Right,
+    ),
+    (
+      prop: (
+        kind: Text("│"),
+        style: (fg: "{{foreground}}"),
+      ),
+      width: "1",
+      alignment: Center,
+    ),
+    (
+      prop: (
+        kind: Property(Title),
+        style: (
+          fg: "{{foreground}}",
+          modifiers: "Bold",
+        ),
+        default: (
+          kind: Text("Unknown"),
+          style: (
+            fg: "{{color3}}",
+            modifiers: "Bold",
+          ),
+        ),
+      ),
+      width: "75%",
+      alignment: Left,
+    ),
+  ],
+  components: {},
+  layout: Split(
+    direction: Vertical,
+    panes: [
+      (pane: Pane(Tabs), size: "1"),
+      (pane: Pane(Property(content:[(kind: Text(""))])), size: "1"), // Just for padding at the top.
+      (pane: Pane(TabContent), size: "100%"),
+      (
+        size: "1",
+        style: (align: Left),
+        pane: Split(
+          direction: Horizontal,
+          panes: [
+            (
+              size: "8",
+              pane: Pane(
+                Property(
+                  align: Left,
+                  style: (fg: "{{foreground}}"),
+                  content: [
+                    (
+                      kind: Property(
+                        Status(
+                          RepeatV2(
+                            on_label: " ",
+                            off_label: " ",
+                            on_style: (
+                              fg: "{{color5}}",
+                              modifiers: "Bold",
+                            ),
+                            off_style: (
+                              fg: "{{background | blend(foreground) | lighten(0.3)}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    (
+                      kind: Property(
+                        Status(
+                          RandomV2(
+                            on_label: "󰒝 ",
+                            off_label: "󰒝 ",
+                            on_style: (
+                              fg: "{{color5}}",
+                              modifiers: "Bold",
+                            ),
+                            off_style: (
+                              fg: "{{background | blend(foreground) | lighten(0.3)}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    (
+                      kind: Property(
+                        Status(
+                          SingleV2(
+                            on_label: "󰁪 ",
+                            off_label: "󱧧 ",
+                            oneshot_label: "󰁮 ",
+                            off_oneshot_label: "󰭜 ",
+                            on_style: (
+                              fg: "{{color5}}",
+                              modifiers: "Bold",
+                            ),
+                            oneshot_style: (
+                              fg: "{{color3}}",
+                              modifiers: "Bold",
+                            ),
+                            off_style: (
+                              fg: "{{background | blend(foreground) | lighten(0.3)}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    (
+                      kind: Text("󰕾 "),
+                      style: (
+                        fg: "{{foreground}}",
+                        modififiers: "Bold",
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            (
+              size: "100%",
+              pane: Pane(
+                Volume(
+                  kind: Slider(
+                    symbols: (
+                      filled: "━",
+                      thumb: "⭘",
+                      track: " ",
+                    ),
+                    filled_style: (
+                      fg: "{{foreground}}",
+                    ),
+                    thumb_style: (
+                      fg: "{{foreground}}",
+                    ),
+                    track_style: (),
+                  ),
+                ),
+              ),
+            ),
+            (
+              size: "5",
+              pane: Pane(
+                Property(
+                  align: Right,
+                  content: [
+                    (
+                      kind: Text(" "),
+                      style: None,
+                    ),
+                    (
+                      kind: Property(
+                        Status(Volume),
+                      ),
+                      style: (
+                        fg: "{{foreground}}",
+                        modififiers: "Bold",
+                      ),
+                    ),
+                    (
+                      kind: Text("%"),
+                      style: (
+                        fg: "{{foreground}}",
+                        modififiers: "Bold",
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      (
+        pane: Pane(ProgressBar),
+        size: "1",
+      ),
+    ],
+  ),
+  browser_song_format: [
+    (
+      kind: Group(
+        [
+          (kind: Property(Track)),
+          (kind: Text(" ")),
+        ],
+      ),
+    ),
+    (
+      kind: Group(
+        [
+          (kind: Property(Artist)),
+          (kind: Text(" | ")),
+          (kind: Property(Title)),
+        ],
+      ),
+      default: (kind: Property(Filename)),
+    ),
+  ],
+  cava: (
+    bar_symbols: [
+      '▁',
+      '▂',
+      '▃',
+      '▄',
+      '▅',
+      '▆',
+      '▇',
+      '█',
+    ],
+    inverted_bar_symbols: [
+      '▔',
+      '🮂',
+      '🮃',
+      '▀',
+      '🮄',
+      '🮅',
+      '🮆',
+      '█',
+    ],
+    bar_width: 1,
+    bar_spacing: 1,
+    orientation: Bottom,
+    bar_color: Gradient(
+      {
+        0: "{{color2}}",
+        25: "{{color6}}",
+        50: "{{color4}}",
+        75: "{{color5}}",
+        100: "{{color1}}",
+      },
+    ),
+  ),
+  lyrics: (timestamp: false),
+)
