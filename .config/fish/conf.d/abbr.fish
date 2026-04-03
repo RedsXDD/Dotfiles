@@ -3,7 +3,6 @@ not status is-interactive && return
 
 abbr bc 'bc -lq'
 abbr cal 'cal --color=auto -sy'
-abbr cat bat
 abbr chmod 'chmod --preserve-root -c'
 abbr chown 'sudo chown --preserve-root -c'
 abbr diff 'diff --color=auto -Ebsu'
@@ -20,20 +19,20 @@ abbr tree 'tree --dirsfirst --gitignore -aFL 2 '
 abbr df 'df -Th'
 abbr du 'du -sh'
 abbr ps 'ps -aux'
-abbr ls 'eza -a'
-abbr p 'paru --color=auto'
+abbr p 'paru --color=always'
 abbr lynx 'lynx -vikeys'
 abbr glow 'glow -ap'
 abbr info 'info --vi-keys --init-file ~/.config/infokey'
 abbr q exit
-abbr mpv 'mpv_wallust --fs'
-abbr mvi 'mvi_wallust --fs'
 abbr sudo 'doas --'
 abbr doas 'doas --'
 abbr su 'su -lw DISPLAY'
 abbr yazi yazicd
 abbr y yazicd
 abbr yi 'cdi && yazicd'
+abbr pacman 'doas -- pacman --color=always'
+alias mpv 'mpv_wallust --fs'
+alias mvi 'mvi_wallust --fs'
 
 for command in locale-gen mount passwd mandb umount updatedb useradd userdel usermod smartctl
     abbr "$command" "sudo $command"
@@ -42,10 +41,25 @@ end
 if [ -n "$DISPLAY" ]
     abbr lsblk 'lsblk -f'
     abbr eza 'eza --group-directories-first --color=always --icons'
+    abbr cat bat
+    alias ls 'eza --group-directories-first --color=always --icons -a'
 else
     abbr duf 'duf -style ascii'
     abbr lsblk 'lsblk -if'
     abbr bat 'bat --decorations=never'
+    abbr cat 'bat --decorations=never'
     abbr eza 'eza --group-directories-first --color=always'
+    alias ls 'eza --group-directories-first --color=always -a'
     alias rmpc='rmpc_tty'
 end
+
+function bang_bang
+    echo $history[1]
+end
+
+function bang_dollar
+    echo $history[1] | read -t -a tokens
+    echo $tokens[-1]
+end
+abbr -a !! --position anywhere --function bang_bang
+abbr -a !'$' --position anywhere --function bang_dollar
