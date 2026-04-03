@@ -1,17 +1,12 @@
 git:
-  paging:
-    colorArg: always
-    pager: "delta --dark --paging=never"
-
+  pagers:
+    - colorArg: always
+      pager: "delta --dark --paging=never"
   parseEmoji: true
-
   truncateCopiedCommitHashesTo: 40
-
 os:
   openLink: "${BROWSER} {{link}}"
-
 notARepository: skip
-
 gui:
   scrollHeight: 1
   scrollOffMargin: 2
@@ -22,7 +17,6 @@ gui:
   showFileIcons: false
   showBranchCommitHash: true
   showDivergenceFromBaseBranch: arrowAndNumber
-
   # Theming:
   theme:
     activeBorderColor:
@@ -33,29 +27,22 @@ gui:
     searchingActiveBorderColor:
       - yellow
       - bold
-
     optionsTextColor:
       - blue
-
     selectedLineBgColor:
       - black
-
     cherryPickedCommitFgColor:
       - blue
     cherryPickedCommitBgColor:
       - default
-
     markedBaseCommitFgColor:
       - blue
     markedBaseCommitBgColor:
       - default
-
     unstagedChangesColor:
       - red
-
     defaultFgColor:
       - default
-
 keybinding:
   universal:
     prevItem: k # <up>
@@ -90,20 +77,16 @@ keybinding:
     openRecentRepos: <disabled> # <c-r>
     toggleWhitespaceInDiffView: <c-t> # <c-w>
     openDiffTool: <c-w> # <c-t>
-
   status:
     checkForUpdate: z # u
-
   files:
     findBaseCommitForFixup: <c-b> # <c-f>
     refreshFiles: <disabled> # r
     toggleTreeView: <disabled> # '`'
     openStatusFilter: <c-f> # <c-b>
-
   branches:
     copyPullRequestURL: <c-o> # <c-y>
     setUpstream: <c-u> # u
-
   commits:
     viewResetOptions: U # g
     moveDownCommit: <c-d> # <c-j>
@@ -111,9 +94,7 @@ keybinding:
     checkoutCommit: c # <space>
     resetCherryPick: <disabled> # <c-R>
     copyCommitAttributeToClipboard: y # <c-y>
-
   stash:
     popStash: o
-
   submodules:
     update: z # u
