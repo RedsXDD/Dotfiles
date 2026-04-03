@@ -47,3 +47,7 @@ download       = { template = "templates/icons/colors_download.svg", target = "~
 wallpaper      = { template = "templates/icons/colors_wallpaper.svg", target = "~/.local/share/icons/custom_wallpaper.svg" }
 web            = { template = "templates/icons/colors_web.svg", target = "~/.local/share/icons/custom_web.svg" }
 weather_cloudy = { template = "templates/icons/colors_weather_cloudy.svg", target = "~/.local/share/icons/custom_weather_cloudy.svg" }
+brightness_high   = { template = "icons/colors_brightness_high.svg", target = "~/.local/share/icons/custom_brightness_high.svg" }
+brightness_medium = { template = "icons/colors_brightness_medium.svg", target = "~/.local/share/icons/custom_brightness_medium.svg" }
+brightness_low    = { template = "icons/colors_brightness_low.svg", target = "~/.local/share/icons/custom_brightness_low.svg" }
+brightness_zero   = { template = "icons/colors_brightness_zero.svg", target = "~/.local/share/icons/custom_brightness_zero.svg" }
