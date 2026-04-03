@@ -51,3 +51,16 @@ brightness_high   = { template = "icons/colors_brightness_high.svg", target = "~
 brightness_medium = { template = "icons/colors_brightness_medium.svg", target = "~/.local/share/icons/custom_brightness_medium.svg" }
 brightness_low    = { template = "icons/colors_brightness_low.svg", target = "~/.local/share/icons/custom_brightness_low.svg" }
 brightness_zero   = { template = "icons/colors_brightness_zero.svg", target = "~/.local/share/icons/custom_brightness_zero.svg" }
+
+# Battery Icons
+battery_level_1   = { template = "icons/colors_battery_level_1.svg", target = "~/.local/share/icons/custom_battery_level_1.svg" }
+battery_level_2   = { template = "icons/colors_battery_level_2.svg", target = "~/.local/share/icons/custom_battery_level_2.svg" }
+battery_level_3   = { template = "icons/colors_battery_level_3.svg", target = "~/.local/share/icons/custom_battery_level_3.svg" }
+battery_level_4   = { template = "icons/colors_battery_level_4.svg", target = "~/.local/share/icons/custom_battery_level_4.svg" }
+battery_level_5   = { template = "icons/colors_battery_level_5.svg", target = "~/.local/share/icons/custom_battery_level_5.svg" }
+battery_level_6   = { template = "icons/colors_battery_level_6.svg", target = "~/.local/share/icons/custom_battery_level_6.svg" }
+battery_level_7   = { template = "icons/colors_battery_level_7.svg", target = "~/.local/share/icons/custom_battery_level_7.svg" }
+battery_warning     = { template = "icons/colors_battery_warning.svg", target = "~/.local/share/icons/custom_battery_warning.svg" }
+battery_critical  = { template = "icons/colors_battery_critical.svg", target = "~/.local/share/icons/custom_battery_critical.svg" }
+battery_charging  = { template = "icons/colors_battery_charging.svg", target = "~/.local/share/icons/custom_battery_charging.svg" }
+battery_charged  = { template = "icons/colors_battery_charged.svg", target = "~/.local/share/icons/custom_battery_charged.svg" }

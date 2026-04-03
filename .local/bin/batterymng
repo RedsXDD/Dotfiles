@@ -1,0 +1,233 @@
+#!/usr/bin/env sh
+
+if ! which acpi >/dev/null 2>&1; then
+        echo 'ERROR: acpi not installed!'
+        exit 1
+fi
+
+# For udev rules:
+export DISPLAY=:1 # ':0' for Xorg, ':1' for Wayland.
+# export XAUTHORITY=~/.Xauthority # Not used in Wayland.
+# export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/bus" # Wayland doesn't need this.
+
+# Battery percentage at which to notify.
+WARNING_LEVEL=20
+CRITICAL_LEVEL=5
+MAX_CHARGE_LEVEL=80
+
+# Define base variables.
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
+STATE_FILE_CHARGING="/tmp/${SCRIPT_NAME}_charging"
+STATE_FILE_CHARGED="/tmp/${SCRIPT_NAME}_charged"
+BATTERY_LEVEL="$(acpi -b | sed '/Battery 0/ s/.*[^0-9]\([0-9]\+\)%.*/\1/')"
+BATTERY_IS_CHARGING="$(acpi -b | grep "Battery 0" | grep -c "Discharging")"
+
+# Calculate REPLACE_ID for notify-send '--replace-id' option.
+REPLACE_ID="$(echo "${SCRIPT_NAME}" | awk 'BEGIN{
+        for(n=0; n < 256; n++)
+        ord[sprintf("%c",n)]=n
+} {
+        str = $1
+        seed = 0
+        for (i = 1; i <= length(str); i++) {
+                seed += ord[substr(str, i, 1)]
+        }
+        srand(seed)
+        print int(rand() * 32768) % 40
+}')"
+
+#: Help page {{{
+help_page() {
+        # shfmt: ignore
+        red="$(
+                tput bold
+                tput setaf 1
+        )"
+        green="$(
+                tput bold
+                tput setaf 2
+        )"
+        yellow="$(
+                tput bold
+                tput setaf 3
+        )"
+        blue="$(
+                tput bold
+                tput setaf 4
+        )"
+        gray="$(
+                tput bold
+                tput setaf 8
+        )"
+        reset="$(
+                tput sgr0
+                tput bold
+        )"
+
+        cat <<EOF
+${yellow}DESCRIPTION:${reset}
+        "${SCRIPT_NAME}" is a tool for checking your current battery level and status with the help of the 'acpi' tool, it also provides pretty notifications displaying the current state of battery.
+
+${yellow}OPTIONS:${reset}
+${blue}    peek)${reset}
+        "Peeks", aka notifies the user about the current state of the battery, regardless of which on it is.
+
+        It can be useful, for example, if you want to send a notification whenever the laptop is plugged in/unplugged from the power supply.
+        To achieve that you can add the following lines to the file /etc/udev/rules.d/batterynotify.rules (replace USERNAME with your user).
+
+        ${gray}# /etc/udev/rules.d/batterynotify.rules${reset}
+        ${green}ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", ENV{DISPLAY}=":0", ENV{XAUTHORITY}="/home/USERNAME/.Xauthority" RUN+="/usr/bin/su USERNAME -c '$(echo "${0}" | sed "s/${USER}/USERNAME/g") peek'"${reset}
+        ${green}ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", ENV{DISPLAY}=":0", ENV{XAUTHORITY}="/home/USERNAME/.Xauthority" RUN+="/usr/bin/su USERNAME -c '$(echo "${0}" | sed "s/${USER}/USERNAME/g") warn'"${reset}
+
+        After creating the file make sure to run:
+        ${green}\$${reset} ${red}sudo${reset} udevadm control --reload
+
+${blue}    warn)${reset}
+        This option also displays the notifications just like the "peek" option,
+        however it will only display them when certain conditions are met:
+
+        1) If the battery is charging, it will only give ONE notification when:
+          - battery started charging;
+          - battery is fully charged;
+        2) If the battery is discharging, then it will ALWAYS notify when:
+          - The battery is equal to or below the warning level, which is when it's equal to or below ${WARNING_LEVEL}%.
+          - The battery is equal to or below the critical level, which is when it's equal to or below ${CRITICAL_LEVEL}%.
+
+        This is the recommended option if you want to run the script inside a loop (like with the ${blue}daemon${reset} option), and you only want to show the notifications when they are actually relevant.
+
+${blue}    daemon <time(min) x>)${reset}
+          It is used to start a looping shell that runs the script every <x> minutes with the ${yellow}WARN${reset} option activated.
+          Example usage:
+            ${gray}# This will automatically run the script every 5 minutes.${reset}
+            ${gray}# Notice the '&' is used to fork the script's process to the background.${reset}
+            ${green}\$${reset} ${SCRIPT_NAME} daemon 5 ${yellow}&${reset}
+
+          It is important to note that running the script's daemon directly on your shell may be ineffective, as closing the terminal will immediately terminate the script's daemon process.
+          Instead, you may want to run that command on your startup setup, e.g. using a systemd service, a line on your .xinitrc, a startup script that you run with the command exec-once on your hyprland config, etc.
+
+${blue}    help | -h | --help)${reset}
+        Display this help message and exit with exit code 0.
+$(tput sgr0)
+EOF
+
+        exit 0
+}
+#: }}}
+
+battery_icon() {
+        # If the battery is charging, the only icons that matter are if it is full or not.
+        [ "${BATTERY_IS_CHARGING}" -eq 0 ] &&
+                if [ "${BATTERY_LEVEL}" -gt "${MAX_CHARGE_LEVEL}" ]; then
+                        echo 'charged'
+                        return
+                else
+                        echo 'charging'
+                        return
+                fi
+
+        # Define battery level thresholds.
+        thresholds="88 75 63 50 38 25"
+
+        # Check levels 7 through 2.
+        level=7
+        for threshold in ${thresholds}; do
+                [ "${BATTERY_LEVEL}" -ge "${threshold}" ] && echo "level_${level}" && return
+                level=$((level - 1))
+        done
+
+        # Handle level 1 battery aswell as warning and critical levels.
+        [ "${BATTERY_LEVEL}" -gt "${WARNING_LEVEL}" ] && echo 'level_1' && return
+        [ "${BATTERY_LEVEL}" -gt "${CRITICAL_LEVEL}" ] && echo 'warning' && return
+        echo 'critical'
+}
+
+ACTION="${1}"
+case "${ACTION}" in
+        'peek') MODE='peek' ;;
+        'warn') MODE='warn' ;;
+        'daemon')
+                shift
+                sleep_time_in_min="${1:-5}"
+                while true; do sleep "$((sleep_time_in_min * 60))" && sh "${0}" warn; done
+                ;;
+        '-h' | '--help' | 'help') help_page ;;
+        *) echo "ERROR: option '${1}' could not be found, please refer to '--help' for a list of all possible options." ;;
+esac
+
+battery_icon="$(battery_icon)"
+DEFAULT_NOTIFY_FLAGS="--expire-time=2000 --replace-id=${REPLACE_ID} --app-name=Battery --hint=int:value:${BATTERY_LEVEL} --icon=custom_battery_${battery_icon}"
+
+# Reset state files if not charging.
+if [ "${BATTERY_IS_CHARGING}" -eq 1 ]; then
+        [ -f "${STATE_FILE_CHARGING}" ] && rm -f "${STATE_FILE_CHARGING}"
+        [ -f "${STATE_FILE_CHARGED}" ] && rm -f "${STATE_FILE_CHARGED}"
+fi
+
+case "${battery_icon}" in
+        'charging')
+                urgency='low'
+                notification_title='Charging'
+                notification_contents="$(printf '%s\n' 'Battery is now charging ...' "Battery currently at ${BATTERY_LEVEL}%.")"
+
+                # Early notify if mode is 'peek'.
+                if [ "${MODE}" = 'peek' ]; then
+                        # shellcheck disable=2086
+                        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+                        exit 0
+                fi
+
+                # If battery has started charging, only notify it once.
+                if [ "${MODE}" = 'warn' ] && [ ! -f "${STATE_FILE_CHARGING}" ]; then
+                        # shellcheck disable=2086
+                        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+                        touch "${STATE_FILE_CHARGING}"
+                fi
+                ;;
+
+        'charged')
+                urgency='low'
+                notification_title='Charged'
+                notification_contents="$(printf '%s\n' 'Battery is now fully charged.' 'You can unplug the charger if you want!')"
+
+                # Early notify if mode is 'peek'.
+                if [ "${MODE}" = 'peek' ]; then
+                        # shellcheck disable=2086
+                        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+                        exit 0
+                fi
+
+                # If battery got fully charged, only notify it once.
+                if [ "${MODE}" = 'warn' ] && [ ! -f "${STATE_FILE_CHARGED}" ]; then
+                        # shellcheck disable=2086
+                        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+                        touch "${STATE_FILE_CHARGED}"
+                fi
+                ;;
+
+        'warning' | 'critical')
+                if [ "${battery_icon}" = 'warning' ]; then
+                        notification_title='Low Battery'
+                        notification_contents="$(printf '%s\n' 'Remember to plug the charger ...' "Battery currently at ${BATTERY_LEVEL}%!")"
+                else
+                        notification_title='Critical Battery'
+                        notification_contents="$(printf '%s\n' 'The computer will shutdown soon!' "Battery currently at ${BATTERY_LEVEL}%!!!")"
+                fi
+
+                # Battery in warning/critical levels should always be notified.
+                urgency='critical'
+                # shellcheck disable=2086
+                notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+                ;;
+
+        *)
+                urgency='normal'
+                notification_title='Battery'
+                notification_contents="Battery currently at ${BATTERY_LEVEL}%."
+
+                # Don't notify on warn mode.
+                [ "${MODE}" = 'warn' ] && exit 0
+
+                # shellcheck disable=2086
+                notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+                ;;
+esac
