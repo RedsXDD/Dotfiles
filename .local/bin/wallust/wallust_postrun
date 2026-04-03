@@ -96,24 +96,67 @@ gen_oomox_icon_theme() {
         # Main variables:
         icon_theme_name="$1"
         output_name="oomox_wallust_${icon_theme_name}"
-        output_dir="${XDG_DATA_HOME:-$HOME/.local/share}/icons/${output_name}"
+        output_dir="${XDG_DATA_HOME:-${HOME}/.local/share}/icons/${output_name}"
 
-        send_notification "Generating Oomox icon theme '$(echo "$icon_theme_name" | sed 's/_/ /g')' ..."
+        send_notification "Generating Oomox icon theme '$(echo "${icon_theme_name}" | sed 's/_/ /g')' ..."
 
-        case "$icon_theme_name" in
-                'archdroid') oomox-archdroid-icons-cli -d "$output_dir" -o "$output_name" "$wallust_oomox_theme_file" || return 1 ;;
-                'gnome_colors') oomox-gnome-colors-icons-cli -d "$output_dir" -o "$output_name" "$wallust_oomox_theme_file" || return 1 ;;
-                *)
-                        oomox_plugin_path="${oomox_plugins_dir}/icons_${icon_theme_name}"
-                        [ -f "${oomox_plugin_path}/change_color.sh" ] &&
-                                "${oomox_plugin_path}/change_color.sh" \
-                                        -d "$output_dir" \
-                                        -o "$output_name" \
-                                        "$wallust_oomox_theme_file" || return 1
+        case "${icon_theme_name}" in
+                'archdroid')
+                        # oomox-archdroid-icons-cli -d "${output_dir}" -o "${output_name}" "${wallust_oomox_theme_file}" || return 1
+                        send_notification "✅ Oomox icon theme '$(echo "${icon_theme_name}" | sed 's/_/ /g')' generateted successfully!"
+                        return 0
+                        ;;
+                'gnome_colors')
+                        # oomox-gnome-colors-icons-cli -d "${output_dir}" -o "${output_name}" "${wallust_oomox_theme_file}" || return 1
+                        send_notification "✅ Oomox icon theme '$(echo "${icon_theme_name}" | sed 's/_/ /g')' generateted successfully!"
+                        return 0
+                        ;;
+                'papirus')
+                        # This all is used to fix a bug on oomox's papirus plugin were it won't properly export the theme.
+                        patch_tmpfile="$(mktemp /tmp/tmp_XXXXXXXXXX.patch)"
+                        oomox_tmpfile="$(mktemp /tmp/tmp_XXXXXXXXXX.sh)"
+                        papirus_changecolor_file="${oomox_plugins_dir}/icons_papirus/change_color.sh"
+                        trap 'rm -rf "${patch_tmpfile}" "${oomox_tmpfile}"' 0 1 15
+
+                        printf '%s\n' \
+                                "--- ${papirus_changecolor_file}	2026-04-02 05:17:26.959092758 -0300" \
+                                "+++ ${patch_tmpfile}	2026-04-02 05:14:19.070969016 -0300" \
+                                '@@ -144,6 +144,7 @@' \
+                                '' \
+                                ' if [ -n "${ICONS_SYMBOLIC_ACTION:-}" ]; then' \
+                                ' 	echo ":: Replacing symbolic actions colors..."' \
+                                '+	[ ! -d "$tmp_dir/Papirus/symbolic" ] && mkdir -p "$tmp_dir/Papirus/symbolic" >/dev/null 2>&1' \
+                                ' 	find "$tmp_dir"/Papirus/{16x16,22x22,24x24}/actions \' \
+                                ' 		"$tmp_dir"/Papirus/16x16/{devices,places} \' \
+                                ' 		"$tmp_dir"/Papirus/symbolic \' >"${patch_tmpfile}"
+
+                        cp -rf "${papirus_changecolor_file}" "${oomox_tmpfile}"
+                        if ! patch -R -p0 -s -f --dry-run "${oomox_tmpfile}" "${patch_tmpfile}" >/dev/null 2>&1; then
+                                printf '%s\n' '' \
+                                        'NOTICE: due to a bug present on the original themix papirus' \
+                                        'plugin code base, a patch will have to be applied to the' \
+                                        'original papirus color generation script.' \
+                                        "Since the file is present at ${papirus_changecolor_file}," \
+                                        'any changes made to it will require root privileges ...' \
+                                        "Here's the patch being applied:" \
+                                        '' \
+                                        "$(cat "${patch_tmpfile}")" \
+                                        '' \
+                                        'Asking for root permissions ...'
+
+                                pkexec patch -p0 "${papirus_changecolor_file}" "${patch_tmpfile}" || return 1
+                        fi
                         ;;
         esac
 
-        send_notification "✅ Oomox icon theme '$(echo "$icon_theme_name" | sed 's/_/ /g')' generateted successfully!"
+        oomox_plugin_path="${oomox_plugins_dir}/icons_${icon_theme_name}"
+        [ -f "${oomox_plugin_path}/change_color.sh" ] &&
+                "${oomox_plugin_path}/change_color.sh" \
+                        -d "${output_dir}" \
+                        -o "${output_name}" \
+                        "${wallust_oomox_theme_file}" || return 1
+
+        send_notification "✅ Oomox icon theme '$(echo "${icon_theme_name}" | sed 's/_/ /g')' generateted successfully!"
 }
 #: }}}
 #: Main function {{{
@@ -130,11 +173,11 @@ main() {
 
         # Oomux theme:
         gen_oomox_theme
-        # gen_oomox_icon_theme 'archdroid'
-        # gen_oomox_icon_theme 'gnome_colors'
+        # gen_oomox_icon_theme 'archdroid' # Mostly broken icon pack.
+        # gen_oomox_icon_theme 'gnome_colors' # Mostly broken icon pack.
         gen_oomox_icon_theme 'papirus'
-        # gen_oomox_icon_theme 'numix'
-        # gen_oomox_icon_theme 'suruplus_aspromauros'
+        gen_oomox_icon_theme 'numix'
+        gen_oomox_icon_theme 'suruplus_aspromauros'
 }
 main
 #: }}}
