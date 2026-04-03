@@ -1,9 +1,6 @@
 #!/usr/bin/env sh
 
-killall swaync
-while pgrep -x swaync >/dev/null; do sleep 1; done
-swaync &
-
+swaync -R -rs >/dev/null
 notify-send -u low 'Testing notification' "Low Urgency"
 notify-send -u normal 'Testing notification' "Normal Urgency"
 notify-send -u critical 'Testing notification' "Critical Urgency"
