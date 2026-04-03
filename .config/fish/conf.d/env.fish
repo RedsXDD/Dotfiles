@@ -55,7 +55,6 @@ set -Ux BAT_THEME wallust
 set -Ux ZELLIJ_AUTO_ATTACH true
 set -Ux ZELLIJ_AUTO_EXIT true
 set -Ux _ZO_EXCLUDE_DIRS "$XDG_CACHE_HOME:$XDG_CACHE_HOME/*" # Zoxide.
-[ -f "$XDG_CONFIG_HOME/starship/starship.toml" ] && set -Ux STARSHIP_CONFIG "$XDG_CONFIG_HOME/starship/starship.toml"
 
 # Ls colors (perhaps not needed).
 dircolors | sed '/export/d; s/^/set -Ux /; s/;$//; s/LS_COLORS=/LS_COLORS /' | source
@@ -86,7 +85,7 @@ set -Ux WAYBG_EXPORT_PATHS "$HOME/.config/rofi/images/:$HOME/.local/sources/Reds
 # Skim.
 [ -n "$DISPLAY" ] && set -l matched "matched:5,matched_bg:0" || set -l matched "matched:0,matched_bg:5"
 set -Ux SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'
-set -Ux SKIM_DEFAULT_OPTIONS \
+set -l TMP_SKIM_DEFAULT_OPTIONS \
     --color=fg:-1,bg:-1,$matched,current:-1,current_bg:0,current_match:0,current_match_bg:5,spinner:3,info:6,prompt:4,cursor:4,selected:1,header:3,border:-1 \
     --no-clear-start \
     --info=inline \
@@ -97,8 +96,7 @@ set -Ux SKIM_DEFAULT_OPTIONS \
     --exit-0 \
     --select-1 \
     --no-mouse \
-    "--prompt='󰍉 '" \
-    '--cmd-prompt="$ "'
+    --cmd-prompt='\$\ '
 #: }}}
 #: Less {{{
 set -Ux LESS '--exit-follow-on-close --mouse --wheel-lines=5 --wordwrap --ignore-case --quit-if-one-screen --LONG-PROMPT --RAW-CONTROL-CHARS'
@@ -121,9 +119,15 @@ set -Ux LESS_TERMCAP_ZO "$(tput ssupm)" # Enter superscript mode.
 set -Ux LESS_TERMCAP_ZW "$(tput rsupm)" # End superscript mode.
 #: }}}
 #: TTY stuff (must be last!) {{{
-if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" != /dev/tty2 ]
-    set -x SKIM_DEFAULT_OPTIONS "$SKIM_DEFAULT_OPTIONS --prompt='> '"
+set --erase STARSHIP_CONFIG SKIM_DEFAULT_OPTIONS
+set -Ux SKIM_DEFAULT_OPTIONS "$TMP_SKIM_DEFAULT_OPTIONS --prompt='󰍉 '"
+[ -f "$XDG_CONFIG_HOME/starship/starship.toml" ] && set -Ux STARSHIP_CONFIG "$XDG_CONFIG_HOME/starship/starship.toml"
+
+if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" != /dev/pts/1 ]
+    [ -f "$XDG_CACHE_HOME/wallust/colors_tty.sh" ] && . "$XDG_CACHE_HOME/wallust/colors_tty.sh" # Load pywal/wallust tty theme.
+
+    set --erase STARSHIP_CONFIG SKIM_DEFAULT_OPTIONS
+    set -Ux SKIM_DEFAULT_OPTIONS "$TMP_SKIM_DEFAULT_OPTIONS --prompt='> '"
     [ -f "$XDG_CONFIG_HOME/starship/starship_tty.toml" ] && set -Ux STARSHIP_CONFIG "$XDG_CONFIG_HOME/starship/starship_tty.toml"
-    [ -f "$XDG_CACHE_HOME/wallust/colors_tty.sh" ] && . "$XDG_CACHE_HOME/wallust/colors_tty.sh"
 end
 #: }}}
