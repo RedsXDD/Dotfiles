@@ -17,12 +17,8 @@ send_notification() { notify-send --expire-time=3000 --app-name='Wallust' --icon
 
 #: Restart processes function {{{
 restart_processes() {
-        killall waybar cava swaync
-        while pgrep -x waybar >/dev/null; do sleep 1; done
-        while pgrep -x cava >/dev/null; do sleep 1; done
-        while pgrep -x swaync >/dev/null; do sleep 1; done
-        waybar >/dev/null &
-        swaync >/dev/null &
+        killall -SIGUSR2 waybar >/dev/null 2>&1
+        swaync-client -R -rs >/dev/null 2>&1
 }
 #: }}}
 #: Mpv theme {{{
