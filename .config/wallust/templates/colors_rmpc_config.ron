@@ -2,7 +2,7 @@
 (
   theme: Some("~/.config/rmpc/theme.ron"),
   cache_dir: Some("~/.cache/rmpc"),
-  on_song_change: ["~/.config/rmpc/script.sh"],
+  on_song_change: ["~/.local/bin/rmpc.sh"],
   lyrics_dir: Some("~/Music"),
   password: None,
   volume_step: 1,
