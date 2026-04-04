@@ -9,6 +9,7 @@ open_nvim() {
 options() {
         cat <<-EOF
 		default
+		minimax
 		LazyVim
 		AstroVim
 		NvChad
