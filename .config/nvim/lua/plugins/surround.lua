@@ -1,0 +1,36 @@
+return {
+    "nvim-mini/mini.surround",
+    keys = function(_, keys)
+        local opts = LazyVim.opts("mini.surround")
+        local mappings = {
+            { "'s", desc = "surround", mode = { "n", "x" } },
+            { opts.mappings.add, desc = "Add Surrounding", mode = { "n", "x" } },
+            { opts.mappings.delete, desc = "Delete Surrounding" },
+            { opts.mappings.find, desc = "Find Right Surrounding" },
+            { opts.mappings.find_left, desc = "Find Left Surrounding" },
+            { opts.mappings.highlight, desc = "Highlight Surrounding" },
+            { opts.mappings.replace, desc = "Replace Surrounding" },
+            { opts.mappings.update_n_lines, desc = "Update `MiniSurround.config.n_lines`" },
+        }
+        mappings = vim.tbl_filter(function(m) return m[1] and #m[1] > 0 end, mappings)
+
+        -- Apply keymaps to which-key.
+        local has_which_key, which_key = pcall(require, "which-key")
+        if not has_which_key then return end
+        which_key.add(mappings)
+
+        return vim.list_extend(mappings, keys)
+    end,
+    opts = {
+        respect_selection_type = true,
+        mappings = {
+            add = "'sa", -- Add surrounding in Normal and Visual modes
+            delete = "'sd", -- Delete surrounding
+            find = "'sf", -- Find surrounding (to the right)
+            find_left = "'sF", -- Find surrounding (to the left)
+            highlight = "'sh", -- Highlight surrounding
+            replace = "'sr", -- Replace surrounding
+            update_n_lines = "'sn", -- Update `n_lines`
+        },
+    },
+}

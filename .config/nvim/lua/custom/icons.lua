@@ -57,11 +57,13 @@ set_icons("fillchars", {
 --: }}}
 --: misc {{{
 set_icons("misc", {
+    gh = " ",
     dots = "󰇘",
     indent = "│",
     indent_left = "└",
     border = "rounded",
 }, {
+    gh = "[GH] ",
     dots = "...",
     indent = "|",
     indent_left = "`-",
@@ -131,6 +133,7 @@ set_icons("snacks", {
     indent_vertical = "│",
     keymaps = " ",
     lazy = "󰒲 ",
+    lazy_extras = " ",
     live_grep = "󰈬 ",
     mason = " ",
     new_file = " ",
@@ -160,7 +163,8 @@ set_icons("snacks", {
     indent_horizontal = "-",
     indent_vertical = "|",
     keymaps = "K ",
-    lazy = "L ",
+    lazy = "z ",
+    lazy_extras = "e ",
     live_grep = "G ",
     mason = "M ",
     new_file = "N ",
@@ -194,12 +198,14 @@ set_icons("mini_files", {
 --: }}}
 --: dap {{{
 set_icons("dap", {
+    Debug = " ",
     Stopped = { "󰁕 ", "DiagnosticWarn", "DapStoppedLine" },
     Breakpoint = " ",
     BreakpointCondition = " ",
     BreakpointRejected = { " ", "DiagnosticError" },
     LogPoint = ".>",
 }, {
+    Debug = "% ",
     Stopped = { "-", "DiagnosticWarn", "DapStoppedLine" },
     Breakpoint = "*",
     BreakpointCondition = "?",
@@ -312,6 +318,7 @@ set_icons("kinds", {
     Snippet = "  ",
     String = "  ",
     Struct = " 󰆼 ",
+    Supermaven = "  ",
     TabNine = " 󰏚 ",
     Text = "  ",
     TypeParameter = "  ",
@@ -328,7 +335,7 @@ set_icons("kinds", {
     Collapsed = " <<< ",
     Constant = " Phi ",
     Constructor = " [?] ",
-    Copilot = " GiH ",
+    Copilot = " GHC ",
     Enum = " A-Z ",
     EnumMember = " A-Z ",
     Event = " >>> ",
@@ -352,6 +359,7 @@ set_icons("kinds", {
     Snippet = " < > ",
     String = " Abc ",
     Struct = " [=] ",
+    Supermaven = " <S> ",
     TabNine = " Tb9 ",
     Text = " TxT ",
     TypeParameter = " <T> ",

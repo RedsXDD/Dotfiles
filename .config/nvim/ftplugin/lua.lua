@@ -1,6 +1,8 @@
 vim.opt_local.tabstop = 4
 
-local splitjoin = require("mini.splitjoin")
+local has_splitjoin, splitjoin = pcall(require, "mini.splitjoin")
+if not has_splitjoin then return end
+
 local gen_hook = splitjoin.gen_hook
 local curly = {
     brackets = { "%b{}" },

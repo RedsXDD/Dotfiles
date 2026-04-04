@@ -1,0 +1,39 @@
+local function augroup(name) return vim.api.nvim_create_augroup("augroup_" .. name, { clear = true }) end
+
+-- Don't insert comments on newlines.
+vim.api.nvim_create_autocmd("FileType", {
+    desc = "Disable inserting comments when creating a newline below one.",
+    group = augroup("disable_newline_comments"),
+    pattern = "*",
+    callback = function() vim.o.formatoptions = vim.o.formatoptions:gsub("cro", "") end,
+})
+
+-- Disable line numbers inside neovim's terminal.
+vim.api.nvim_create_autocmd("TermOpen", {
+    desc = "Disable line numbers inside neovim's terminal.",
+    group = augroup("disable_linenumbers_on_term"),
+    callback = function()
+        vim.o.number = false
+        vim.o.relativenumber = false
+    end,
+})
+
+-- Set tmux filetype for *.tmux files.
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+    desc = "Set tmux filetype for *.tmux files.",
+    group = augroup("set_tmux_filetype"),
+    pattern = "*.tmux",
+    command = "set filetype=tmux",
+})
+
+--  Automatically deletes all trailing whitespace and newlines at end of file on save.
+vim.api.nvim_create_autocmd("BufWritePre", {
+    desc = "Automatically deletes all trailing whitespace and newlines at end of file on save.",
+    group = augroup("delete_trailspace"),
+    command = [[
+		let currPos = getpos(".")
+		%s/\s\+$//e
+		%s/\n\+\%$//e
+		call cursor(currPos[1], currPos[2])
+	]],
+})

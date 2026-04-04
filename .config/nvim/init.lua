@@ -1,5 +1,3 @@
--- vim:fileencoding=utf-8:foldmethod=marker
-
 -- ----------------------------------------------- --
 
 -- ██╗███╗   ██╗██╗████████╗██╗     ██╗   ██╗ █████╗
@@ -12,4 +10,5 @@
 -- ----------------------------------------------- --
 
 if vim.loader then vim.loader.enable() end
-require("reds")
+package.loaded["lazyvim.config.options"] = true
+require("config.lazy")
