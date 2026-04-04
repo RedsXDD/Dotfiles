@@ -64,3 +64,5 @@
 	gpgsign = true
 [gpg]
 	format = ssh
+[sequence]
+	editor = interactive-rebase-tool
