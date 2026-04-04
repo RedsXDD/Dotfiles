@@ -31,9 +31,9 @@ waterfall        = { template = "colors_waterfall.css", target = "~/.librewolf/d
 inlyne           = { template = "colors_inlyne.toml", target = "~/.config/inlyne/inlyne.toml" }
 tmTheme          = { template = "colors.tmTheme", target = "~/.cache/wallust/colors.tmTheme" }
 bat              = { template = "colors.tmTheme", target = "~/.config/bat/themes/wallust.tmTheme" }
-sddm             = { template = "colors_sddm.conf", target = "~/.local/sources/Reds/dotfiles/sddm/theme.conf" }
 rmpc_theme       = { template = "colors_rmpc_theme.ron", target = "~/.config/rmpc/theme.ron" }
 rmpc_config      = { template = "colors_rmpc_config.ron", target = "~/.config/rmpc/config.ron" }
+sddm = { template = "colors_sddm.conf", target = "~/.config/sddm/theme.conf" }
 
 # Icons.
 music_note        = { template = "icons/colors_music_note.svg", target = "~/.local/share/icons/custom_music_note.svg" }

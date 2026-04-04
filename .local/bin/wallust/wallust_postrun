@@ -11,6 +11,12 @@ wallust_oomox_theme_file="${XDG_CONFIG_HOME:-${HOME}/.config}/oomox/colors/wallu
 oomox_plugins_dir='/opt/oomox/plugins'
 oomox_theme_name='oomox_wallust'
 
+sddm_pywal_theme="${XDG_CONFIG_HOME:-${HOME}/.config}/sddm"
+sddm_conf_dir='/etc/sddm.conf.d'
+sddm_themes_dir='/usr/share/sddm/themes'
+sddm_conf_file="${sddm_conf_dir}/kde_settings.conf"
+sddm_output_dir="${sddm_themes_dir}/Pywal"
+
 send_notification() { notify-send --expire-time=3000 --app-name='Wallust' --icon='custom_palette' 'Wallust_postrun' "${1}"; }
 
 [ -f "${wallust_cache_dir}/colors.sh" ] && . "${wallust_cache_dir}/colors.sh"
@@ -21,7 +27,31 @@ restart_processes() {
         swaync-client -R -rs >/dev/null 2>&1
 }
 #: }}}
-#: Mpv theme {{{
+#: SDDM theming {{{
+gen_sddm_theme() {
+        sddm_text() {
+                cat <<-SDDM_EOF
+[General]
+HaltCommand=/usr/bin/loginctl poweroff
+RebootCommand=/usr/bin/loginctl reboot
+
+[Theme]
+Current=Pywal
+Font=JetBrainsMonoNerdFont
+SDDM_EOF
+        }
+
+        echo "NOTE: Theming SDDM requires root privileges so that files can be copied into /usr/share/sddm/themes/."
+        [ ! -d "${sddm_conf_dir}" ] && sudo mkdir -pv "${sddm_conf_dir}"
+
+        [ -f "${sddm_conf_file}" ] && sudo cp -rvf "${sddm_conf_file}" "${sddm_conf_file}.bak"
+        sddm_text | sudo tee "${sddm_conf_file}" 2>&1
+
+        [ -d "${sddm_output_dir}" ] && sudo -- rm -rvf "${sddm_output_dir}"
+        sudo cp -Lrvf "${sddm_pywal_theme}" "${sddm_output_dir}"
+}
+#: }}}
+#: Mpv theming {{{
 gen_mpv_theme() {
         [ ! -f "${wallust_cache_dir}/colors.sh" ] && return 1
 
@@ -169,6 +199,9 @@ main() {
         trap 'rm -rf "${tmp}"' 0 1 15
         cd "${tmp}" || exit 1
 
+        # Generate SDDM theme.
+        gen_sddm_theme
+
         # Auto reload tmux theming:
         [ -n "${TMUX}" ] && [ -f "${XDG_CONFIG_HOME:-${HOME}/.config}/tmux/tmux.conf" ] && tmux source-file "${XDG_CONFIG_HOME:-${HOME}/.config}/tmux/tmux.conf"
 
@@ -190,6 +223,7 @@ main() {
         gen_oomox_icon_theme 'numix'
         gen_oomox_icon_theme 'suruplus_aspromauros'
 }
+
 main
 #: }}}
 

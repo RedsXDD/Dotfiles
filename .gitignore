@@ -65,3 +65,6 @@
 .config/mpd/sticker.sql
 .config/cava/shaders
 .config/cava/themes
+.config/sddm/theme.conf
+.config/sddm/assets/wall.png
+/.config/sddm/assets/wall.png
