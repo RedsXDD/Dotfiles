@@ -83,20 +83,7 @@ set -Ux SWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
 set -Ux WAYBG_EXPORT_PATHS "$HOME/.config/rofi/images/:$HOME/.local/sources/Reds/Bento/assets/:$HOME/.config/sddm/assets/"
 
 # Skim.
-[ -n "$DISPLAY" ] && set -l matched "matched:5,matched_bg:0" || set -l matched "matched:0,matched_bg:5"
 set -Ux SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'
-set -l TMP_SKIM_DEFAULT_OPTIONS \
-    --color=fg:-1,bg:-1,$matched,current:-1,current_bg:0,current_match:0,current_match_bg:5,spinner:3,info:6,prompt:4,cursor:4,selected:1,header:3,border:-1 \
-    --no-clear-start \
-    --info=inline \
-    --preview-window=right:30% \
-    --layout=reverse \
-    --height=50% \
-    --ansi \
-    --exit-0 \
-    --select-1 \
-    --no-mouse \
-    --cmd-prompt='\$\ '
 #: }}}
 #: Less {{{
 set -Ux LESS '--exit-follow-on-close --mouse --wheel-lines=5 --wordwrap --ignore-case --quit-if-one-screen --LONG-PROMPT --RAW-CONTROL-CHARS'
@@ -117,17 +104,4 @@ set -Ux LESS_TERMCAP_ZN "$(tput ssubm)" # Enter subscript mode.
 set -Ux LESS_TERMCAP_ZV "$(tput rsubm)" # End subscript mode.
 set -Ux LESS_TERMCAP_ZO "$(tput ssupm)" # Enter superscript mode.
 set -Ux LESS_TERMCAP_ZW "$(tput rsupm)" # End superscript mode.
-#: }}}
-#: TTY stuff (must be last!) {{{
-set --erase STARSHIP_CONFIG SKIM_DEFAULT_OPTIONS
-set -Ux SKIM_DEFAULT_OPTIONS "$TMP_SKIM_DEFAULT_OPTIONS --prompt='󰍉 '"
-[ -f "$XDG_CONFIG_HOME/starship/starship.toml" ] && set -Ux STARSHIP_CONFIG "$XDG_CONFIG_HOME/starship/starship.toml"
-
-if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" != /dev/pts/1 ]
-    [ -f "$XDG_CACHE_HOME/wallust/colors_tty.sh" ] && . "$XDG_CACHE_HOME/wallust/colors_tty.sh" # Load pywal/wallust tty theme.
-
-    set --erase STARSHIP_CONFIG SKIM_DEFAULT_OPTIONS
-    set -Ux SKIM_DEFAULT_OPTIONS "$TMP_SKIM_DEFAULT_OPTIONS --prompt='> '"
-    [ -f "$XDG_CONFIG_HOME/starship/starship_tty.toml" ] && set -Ux STARSHIP_CONFIG "$XDG_CONFIG_HOME/starship/starship_tty.toml"
-end
 #: }}}
