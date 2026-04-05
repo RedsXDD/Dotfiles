@@ -29,6 +29,9 @@ if ! which stow >/dev/null 2>&1; then
         exit 1
 fi
 
+# echo 'preload' | sudo tee -a /etc/rc.local >/dev/null
+# echo 'powertop --auto-tune' | sudo tee -a /etc/rc.local >/dev/null
+
 # Prevent stow from symlinking whole dirs.
 mkdir -pv \
         "${XDG_CONFIG_HOME:-${HOME}/.config}/mpd" \
