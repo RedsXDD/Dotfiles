@@ -16,6 +16,6 @@ fuzzy_finder() {
 
 find "$WIKIDIR" -type f -iname '*.html' |
         awk 'BEGIN { n=8; FS = "/"; OFS="/" } { gsub(/\.html/, ""); for (i=n; i<=NF; i++) printf "%s%s", $i, (i<NF ? OFS : ORS) }' | # This huge awk command is just a fancier way of doing `cut -d'/' -f8- | sed 's/.html//g'`
-        fuzzy_finder --prompt "$FZF_PROMPT" | xargs -ro -I {} "$opener" "${WIKIDIR}/{}.html"
+        fuzzy_finder --prompt "$FZF_PROMPT" --preview "lynx -display_charset=utf-8 -dump ${WIKIDIR}/{}.html" | xargs -ro -I {} "$opener" "${WIKIDIR}/{}.html"
 
 # vim:fileencoding=utf-8:foldmethod=marker
