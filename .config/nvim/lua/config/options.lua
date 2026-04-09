@@ -66,7 +66,7 @@ o.expandtab = true -- Expand tabs to individual space characters.
 o.guifont = "JetBrainsMono Nerd Font,Noto_Color_Emoji:h14" -- The font used in graphical Neovim applications.
 o.termguicolors = true -- True color support.
 o.statusline = "%<" -- Empty statusline (Useful for cleaning starter pages from plugins).
-o.winbar = "%=%m %f" -- Similar to statusline but displayed right below tabline.
+-- o.winbar = "%=%m %f" -- Similar to statusline but displayed right below tabline.
 o.laststatus = 3 -- Display one global statusline for all windows.
 o.showtabline = 2 -- When to display tabpages (0: never, 1: only if there are at least two tab pages, 2: always).
 o.statuscolumn = [[%!v:lua.LazyVim.statuscolumn()]]
