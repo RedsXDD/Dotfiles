@@ -1,0 +1,27 @@
+[metadata]
+name = "mounts"
+description = "List mounted filesystems"
+requirements = ["df", "duf", "awk"]
+
+[source]
+command = "df -h --output=target,fstype,size,used,avail,pcent 2>/dev/null | tail -n +2"
+display = "{split: :0}"
+
+[preview]
+command = """
+  sh -c '
+    if [ -z "$DISPLAY" ]; then
+      duf -style ascii "{split: :0}" && echo && eza --group-directories-first --color=never -la "{split: :0}"
+    else
+      duf "{split: :0}" && echo && eza --group-directories-first --git-ignore --color=always --icons=always -la "{split: :0}"
+    fi 2>/dev/null | head -20
+  '
+"""
+
+[keybindings]
+enter = "actions:cd"
+
+[actions.cd]
+description = "Open a shell in the selected mount point"
+command = "cd '{split: :0}' && $SHELL"
+mode = "execute"

@@ -1,0 +1,133 @@
+tick_rate = 50
+default_channel = "channels"
+shell = "bash"
+history_size = 200
+global_history = false
+
+[ui]
+ui_scale = 100
+orientation = "portrait"
+theme = "wallust"
+
+[ui.input_bar]
+position = "top"
+prompt = " 󰍉"
+border_type = "plain"
+
+[ui.status_bar]
+separator_open = ""
+separator_close = ""
+hidden = false
+
+[ui.results_panel]
+border_type = "plain"
+
+[ui.preview_panel]
+size = 80
+scrollbar = false
+border_type = "plain"
+hidden = false
+
+[ui.help_panel]
+show_categories = true
+hidden = true
+
+[ui.remote_control]
+show_channel_descriptions = true
+sort_alphabetically = true
+
+[keybindings]
+f12 = ""
+down = ""
+up = ""
+ctrl-up = ""
+ctrl-down = ""
+pagedown = ""
+pageup = ""
+end = ""
+home = ""
+left = ""
+right = ""
+
+esc = "quit"
+ctrl-c = "quit"
+
+ctrl-j = "select_next_entry"
+ctrl-k = "select_prev_entry"
+
+ctrl-p = "select_prev_history"
+ctrl-n = "select_next_history"
+
+tab = "toggle_selection_down"
+ctrl-i = "toggle_selection_down"
+backtab = "toggle_selection_up"
+enter = "confirm_selection"
+ctrl-m = "confirm_selection"
+
+ctrl-d = "scroll_preview_half_page_down"
+ctrl-u = "scroll_preview_half_page_up"
+ctrl-f = "cycle_previews"
+
+ctrl-y = "copy_entry_to_clipboard"
+ctrl-r = "reload_source"
+ctrl-s = "cycle_sources"
+
+ctrl-t = "toggle_remote_control"
+ctrl-x = "toggle_action_picker"
+ctrl-o = "toggle_preview"
+ctrl-h = "toggle_help"
+ctrl-q = "toggle_layout"
+ctrl-b = "toggle_status_bar"
+
+backspace = "delete_prev_char"
+delete = "delete_next_char"
+ctrl-w = "delete_prev_word"
+ctrl-l = "delete_line"
+ctrl-g = "go_to_input_start"
+ctrl-e = "go_to_input_end"
+
+[shell_integration]
+fallback_channel = "channels"
+
+[shell_integration.channel_triggers]
+"alias" = ["alias", "unalias"]
+"env" = ["export", "unset"]
+"dirs" = ["cd", "ls", "rmdir", "z"]
+"files" = [
+  "cat",
+  "less",
+  "head",
+  "tail",
+  "vim",
+  "nano",
+  "bat",
+  "cp",
+  "mv",
+  "rm",
+  "touch",
+  "chmod",
+  "chown",
+  "ln",
+  "tar",
+  "zip",
+  "unzip",
+  "gzip",
+  "gunzip",
+  "xz",
+]
+"git-diff" = ["git add", "git restore"]
+"git-branch" = [
+  "git checkout",
+  "git branch",
+  "git merge",
+  "git rebase",
+  "git pull",
+  "git push",
+]
+"git-log" = ["git log", "git show"]
+"docker-images" = ["docker run"]
+"git-repos" = ["nvim", "code", "hx", "git clone"]
+
+[shell_integration.keybindings]
+"smart_autocomplete" = "ctrl-p"
+"command_history" = "ctrl-t"

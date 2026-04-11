@@ -1,0 +1,31 @@
+[metadata]
+name = "archwiki"
+description = "List and open the arch wiki docs with lynx/$BROWSER/xdg-open"
+requirements = ["arch-wiki-docs", "lynx", "xdg-utils"]
+
+[source]
+command = "find /usr/share/doc/arch-wiki/html/en -type f -iname '*.html'"
+display = "{split:/:7..|split:.html:0}"
+
+[preview]
+command = "lynx -display_charset=utf-8 -dump '{}' 2>/dev/null"
+
+[keybindings]
+enter = "actions:open"
+
+[actions.open]
+description = "Open the selected doc on the browser"
+mode = "execute"
+command = """
+  sh -c '
+    WIKIDIR="/usr/share/doc/arch-wiki/html/en"
+
+    if [ -z "${DISPLAY}" ]; then
+      lynx "{}"
+    else
+      OPENER="${BROWSER:-xdg-open}"
+      printf "\n%s\n" "Opening arch wiki page for '{split:/:7..|split:.html:0}' ..."
+      "${OPENER}" "{}"
+    fi
+  '
+"""

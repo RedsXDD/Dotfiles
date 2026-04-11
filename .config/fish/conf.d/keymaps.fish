@@ -7,7 +7,6 @@ for key in left down up right home end pageup pagedown ctrl-m ctrl-j ctrl-right 
     bind -M visual "$key" ''
     bind -M insert "$key" ''
 end
-bind -M insert ctrl-p forward-char # Commandline history completion.
 
 # Open text editor buffer with Ctrl-v.
 bind -M default ctrl-v edit_command_buffer

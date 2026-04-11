@@ -24,7 +24,6 @@ if [ -n "$1" ] && options | grep -iq "$1"; then
         open_nvim "$@"
 fi
 
-selected_nvim="$(options | fzf)"
 if [ -z "$selected_nvim" ] || [ "$selected_nvim" = "default" ]; then
         selected_nvim=""
 fi

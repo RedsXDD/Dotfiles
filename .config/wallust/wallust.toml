@@ -32,6 +32,7 @@ inlyne = { template = "colors_inlyne.toml", target = "~/.config/inlyne/inlyne.to
 tmTheme = { template = "colors.tmTheme", target = "~/.cache/wallust/colors.tmTheme" }
 bat = { template = "colors.tmTheme", target = "~/.config/bat/themes/wallust.tmTheme" }
 sddm = { template = "colors_sddm.conf", target = "~/.config/sddm/theme.conf" }
+tv = { template = "colors_tv.toml", target = "~/.config/television/themes/wallust.toml" }
 rmpc_theme = { template = "colors_rmpc_theme.ron", target = "~/.config/rmpc/theme.ron" }
 rmpc_config = { template = "colors_rmpc_config.ron", target = "~/.config/rmpc/config.ron" }
 

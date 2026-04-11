@@ -1,0 +1,32 @@
+# General
+background = '{{background}}'
+border_fg = '{{color8}}'
+text_fg = '{{foreground}}'
+dimmed_text_fg = '{{color8}}'
+
+# Input
+input_text_fg = '{{color6}}'
+result_count_fg = '{{color6}}'
+
+# Results
+result_name_fg = '{{foreground}}'
+result_line_number_fg = '{{color3}}'
+result_value_fg = '{{color8}}'
+selection_fg = '{{color4}}'
+selection_bg = '{{color4 | blend(background) | darken(0.2)}}'
+match_fg = '{{color5}}'
+
+# Preview
+preview_title_fg = '{{color3}}'
+
+# Modes
+channel_mode_fg = '#000000'
+channel_mode_bg = '{{color4}}'
+
+remote_control_mode_fg = '#000000'
+remote_control_mode_bg = '{{color3 | blend(color1)}}'
+
+action_picker_mode_fg = '#000000'
+action_picker_mode_bg = '{{color5}}'
+
+send_to_channel_mode_fg = '{{color5}}'

@@ -1,0 +1,29 @@
+[metadata]
+name = "zellij"
+requirements = ["zellij", "zoxide", "zel"]
+description = """
+Search and connect to zellij sessions and zoxide directories like the sesh tmux session manager.
+This cable uses the special script `zel` under the hood to process and list the zellij and zoxide data.
+The script also requires the zellij-switch plugin to be installed for zellij session connection.
+"""
+
+[source]
+command = "zel list"
+no_sort = true
+frecency = false
+output = "{strip_ansi}"
+
+[preview]
+command = "zel preview '{}'"
+
+[ui]
+layout = "portrait"
+preview_panel = { size = 75, border_type = "plain", scrollbar = false }
+
+[keybindings]
+enter = "actions:connect"
+
+[actions.connect]
+description = "Change to the selected zellij session/directory."
+command = "zel connect {}"
+mode = "execute"

@@ -1,44 +1,20 @@
 #!/usr/bin/env sh
 # shellcheck disable=SC2016
 
+ACTION="${1}"
 SESSION_PATH_SEP='|'
 ZELLIJ_SWITCH_PATH="${XDG_CONFIG_HOME:-${HOME}/.config}/zellij/plugins/zellij-switch.wasm"
+
+# This script depends on the `zellij-switch` plugin to switch sessions while inside of a running zelllij session.
+[ ! -f "${ZELLIJ_SWITCH_PATH}" ] && curl -L https://github.com/mostafaqanbaryan/zellij-switch/releases/latest/download/zellij-switch.wasm -o "${ZELLIJ_SWITCH_PATH}"
+
 if [ -n "${DISPLAY}" ]; then
         DIRECTORY_ICON=' '
         SESSION_ICON='󰮊 '
-        PICKER_PROMPT='󰍉 Select Zellij Session: '
 else
         DIRECTORY_ICON='D '
         SESSION_ICON='S '
-        PICKER_PROMPT='* Select Zellij Session: '
 fi
-
-fuzzy_finder() {
-        SHELL="$(which sh)" # This forces a posix shell to be used on preview panes.
-        if which fzf >/dev/null 2>&1; then
-                fzf "$@"
-        elif which sk >/dev/null 2>&1; then
-                sk "$@"
-        fi
-}
-
-handle_sessions() {
-        session_name="${1}"
-
-        current_session="$(zellij ls --no-formatting 2>/dev/null | awk -F '[' '/\(current\)/ { gsub(/\s+/, ""); print $1 }' 2>/dev/null)"
-        [ "${session_name}" = "${current_session}" ] &&
-                echo 'ERROR: You cannot switch to the currently active session !!!' &&
-                exit 1
-
-        if [ -z "${ZELLIJ}" ]; then
-                zellij attach --create "${session_name}"
-        else
-                zellij attach --create-background "${session_name}" 2>/dev/null
-                zellij pipe --plugin "file:${ZELLIJ_SWITCH_PATH}" -- "--session ${session_name}"
-        fi
-
-        exit 0
-}
 
 handle_dirs() {
         session_path="$(readlink -f -- "${1}")"
@@ -65,104 +41,110 @@ handle_dirs() {
         handle_sessions "${session_name}"
 }
 
-fzf_contents() {
-        # This awk command formats the output list from zellij ls so that:
-        # 1) It does NOT print the line listing the currently active zellij session `!/\(current\)/`
-        # 2) The session icon appears green just like the zellij session names `\033[0;32m`.
-        # 3) The text formatting is entirely reset at the end of the session icon `\033[0m`.
-        # 4) Zellij's session names appear right after the session icon.
-        zellij ls 2>/dev/null | awk '!/\(current\)/ { print "'"\033[0;32m${SESSION_ICON}\033[0m"'" $0 }'
+handle_sessions() {
+        session_name="${1}"
 
-        # This awk command formats the output list from zoxide query so that:
-        # 1) Replaces all the `$HOME` instances with `~`.
-        # 2) Directory icon appears blue `\033[0;34m`.
-        # 3) The text from the list is bold `\033[0;1m`.
-        # 4) The text formatting is entirely reset at the end of every list item `\033[0m`.
-        zoxide query -l | awk '{
-                gsub("'"${HOME}"'", "~");
-                print "'"\033[0;34m${DIRECTORY_ICON}\033[0;1m"'" $0 "\033[0m"
-        }'
-}
+        current_session="$(zellij ls --no-formatting 2>/dev/null | awk -F '[' '/\(current\)/ { gsub(/\s+/, ""); print $1 }' 2>/dev/null)"
+        [ "${session_name}" = "${current_session}" ] &&
+                echo 'ERROR: You cannot switch to the currently active session !!!' &&
+                exit 1
 
-fzf_session_preview() {
-        if [ -n "${DISPLAY}" ]; then
-                cat <<-EOF_DISPLAY
-			███████╗███████╗██╗     ██╗     ██╗     ██╗
-			╚══███╔╝██╔════╝██║     ██║     ██║     ██║
-			  ███╔╝ █████╗  ██║     ██║     ██║     ██║
-			 ███╔╝  ██╔══╝  ██║     ██║     ██║██   ██║
-			███████╗███████╗███████╗███████╗██║╚█████╔╝
-			╚══════╝╚══════╝╚══════╝╚══════╝╚═╝ ╚════╝
-		EOF_DISPLAY
+        if [ -z "${ZELLIJ}" ]; then
+                zellij attach --create "${session_name}"
         else
-                cat <<-EOF_TTY
-			 _____    _ _ _  _
-			|__  /___| | (_)(_)
-			  / // _ \ | | || |
-			 / /|  __/ | | || |
-			/____\___|_|_|_|/ |
-			              |__/
-		EOF_TTY
+                zellij attach --create-background "${session_name}" 2>/dev/null
+                zellij pipe --plugin "file:${ZELLIJ_SWITCH_PATH}" -- "--session ${session_name}"
         fi
+
+        exit 0
 }
 
-get_selected_session() {
-        SHELL="$(which sh)"
-        selected_session="$(fzf_contents | fuzzy_finder \
-                --ansi \
-                --info=inline \
-                --height=100% \
-                --print-query \
-                --prompt "${PICKER_PROMPT}" \
-                --preview-window=up:7 \
-                --preview "
-                        grep_check=\"\$(echo {} | grep '^${SESSION_ICON}')\"
-                        if [ -n \"\${grep_check}\" ]; then
-                                printf '%s\n' \"$(fzf_session_preview)\"
-                                return 0
-                        fi
+case "${ACTION}" in
+        'list')
+                shift
+                [ "${1}" = '--no-colors' ] && STRIP_COLORS=true
 
-                        # This huge awk command is just a fancier way of doing cut -d' ' -f2- | sed 's|~|${HOME}|g'
-                        directory_path=\$(echo {} | awk -F ' ' -v n=2 '{ gsub(/~/, \"${HOME}\"); for (i=n; i<=NF; i++) printf \"%s%s\", \$i, (i<NF ? OFS : ORS) }')
-                        directory_path=\$(readlink -f -- \"\${directory_path}\")
+                # The `zellij ls` awk command formats the output so that:
+                # 1) It does NOT print the line listing the currently active zellij session `!/\(current\)/`
+                # 2) The session icon appears green just like the zellij session names `\033[0;32m`.
+                # 3) The text formatting is entirely reset at the end of the session icon `\033[0m`.
+                # 4) Zellij's session names appear right after the session icon.
 
-                        if ! which eza >/dev/null 2>&1; then
-                                ls --group-directories-first --color=always -CA \"\${directory_path}\" || return 1
-                                return 0
-                        fi
+                # The `zoxide query` awk command formats the output so that
+                # 1) All the `$HOME` instances are replaced with `~`.
+                # 2) Directory icon appears blue `\033[0;34m`.
+                # 3) The text from the list is bold `\033[0;1m`.
+                # 4) The text formatting is entirely reset at the end of every list item `\033[0m`.
+                if [ "${STRIP_COLORS}" ]; then
+                        zellij ls --no-formatting 2>/dev/null | awk '!/\(current\)/ { print "'"${SESSION_ICON}"'" $0 }'
+                        zoxide query -l | awk '{ gsub("'"${HOME}"'", "~"); print "'"${DIRECTORY_ICON}"'" $0 }'
+                else
+                        zellij ls 2>/dev/null | awk '!/\(current\)/ { print "'"\033[0;32m${SESSION_ICON}\033[0m"'" $0 }'
+                        zoxide query -l | awk '{ gsub("'"${HOME}"'", "~"); print "'"\033[0;34m${DIRECTORY_ICON}\033[0;1m"'" $0 "\033[0m" }'
+                fi
+                ;;
 
-                        if [ -z \"\${DISPLAY}\" ]; then
-                                eza --group-directories-first --color=always --git-ignore -a \"\${directory_path}\" || return 1
-                        else
-                                eza --group-directories-first --color=always --git-ignore --icons -a \"\${directory_path}\" || return 1
-                        fi
+        'connect')
+                shift
+                user_input="${*:-$(cat </dev/stdin)}"
+                [ -z "${user_input}" ] && exit 1
 
-                        return 0
-        ")"
+                # Strip icons and ansi color codes from `${session_name}` and expand the `~` home directory path.
+                session_name="$(echo "${user_input}" | sed '$!d; s/\x1b\[[0-9;]*[a-zA-Z]//g; s/'"${DIRECTORY_ICON}"'//; s/'"${SESSION_ICON}"'//; s|~|'"${HOME}"'|; s/\s\+\[.*//g')"
 
-        [ -z "${selected_session}" ] && exit 1
-        echo "${selected_session}" | sed '$!d; s|~|'"${HOME}"'|; s/\s\+\[.*//g'
-}
+                [ -d "${session_name}" ] && handle_dirs "${session_name}"
+                handle_sessions "${session_name}"
+                ;;
 
-main() {
-        # This script depends on the `zellij-switch` plugin to switch sessions while inside of a running zelllij session.
-        [ ! -f "${ZELLIJ_SWITCH_PATH}" ] && curl -L https://github.com/mostafaqanbaryan/zellij-switch/releases/latest/download/zellij-switch.wasm -o "${ZELLIJ_SWITCH_PATH}"
+        'preview')
+                shift
+                user_input="${*:-$(cat </dev/stdin)}"
+                [ -z "${user_input}" ] && exit 1
 
-        user_input="$*"
-        session_name="${user_input:-$(get_selected_session)}"
-        [ -z "${session_name}" ] && exit 1
+                # Strip icons and ansi color codes from `${session_name}` and expand the `~` home directory path.
+                session_name="$(echo "${user_input}" | sed '$!d; s/\x1b\[[0-9;]*[a-zA-Z]//g; s/'"${DIRECTORY_ICON}"'//; s/'"${SESSION_ICON}"'//; s|~|'"${HOME}"'|; s/\s\+\[.*//g')"
 
-        session_icon="$(echo "${session_name}" | sed "s/^${SESSION_ICON}.*/${SESSION_ICON}/g; s/^${DIRECTORY_ICON}.*/${DIRECTORY_ICON}/g")"
-        case "${session_icon}" in
-                "${DIRECTORY_ICON}") handle_dirs "${session_name#"${DIRECTORY_ICON}"}" ;;
-                "${SESSION_ICON}") handle_sessions "${session_name#"${SESSION_ICON}"}" ;;
-                # If this case is run, it means the user put some string on the fzf prompt in order to create a new session.
-                *)
-                        session_name="${session_icon}"
-                        handle_sessions "${session_name}"
-                        ;;
-        esac
-}
-main "$@"
+                # Directory previewing.
+                [ -d "${session_name}" ] && if ! which eza >/dev/null 2>&1; then
+                        ls --group-directories-first --color=always -CA "${session_name}"
+                        exit 0
+                else
+                        [ -z "${DISPLAY}" ] && (
+                                COLUMNS="$(tput cols)" eza --group-directories-first --color=always --git-ignore --icons=never -Ga "${session_name}"
+                                exit 0
+                        )
+
+                        COLUMNS="$(tput cols)" eza --group-directories-first --color=always --git-ignore --icons=always -Ga "${session_name}"
+                        exit 0
+                fi
+
+                # Session previewing.
+                if [ -z "${DISPLAY}" ]; then
+                        printf '%s\n' \
+                                ' _____    _ _ _  _' \
+                                '|__  /___| | (_)(_)' \
+                                '  / // _ \ | | || |' \
+                                ' / /|  __/ | | || |' \
+                                '/____\___|_|_|_|/ |' \
+                                '              |__/' \
+                                ''
+                else
+                        printf '%s\n' \
+                                '███████╗███████╗██╗     ██╗     ██╗     ██╗' \
+                                '╚══███╔╝██╔════╝██║     ██║     ██║     ██║' \
+                                '  ███╔╝ █████╗  ██║     ██║     ██║     ██║' \
+                                ' ███╔╝  ██╔══╝  ██║     ██║     ██║██   ██║' \
+                                '███████╗███████╗███████╗███████╗██║╚█████╔╝' \
+                                '╚══════╝╚══════╝╚══════╝╚══════╝╚═╝ ╚════╝' \
+                                ''
+                fi
+
+                SESSION_PREVIEW_FILE='/tmp/zellij-session-preview-file'
+                ZELLIJ_SESSION_NAME="${session_name}" zellij action list-tabs 2>/dev/null | sed 's/  /|/g' >"${SESSION_PREVIEW_FILE}"
+                echo '||' >>"${SESSION_PREVIEW_FILE}"
+                ZELLIJ_SESSION_NAME="${session_name}" zellij action list-panes 2>/dev/null | sed 's/  /|/g' >>"${SESSION_PREVIEW_FILE}"
+                column -s'|' -o'     ' -t "${SESSION_PREVIEW_FILE}"
+                ;;
+esac
 
 # vim:fileencoding=utf-8:foldmethod=marker

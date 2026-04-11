@@ -31,6 +31,7 @@ abbr yazi yazicd
 abbr y yazicd
 abbr yi 'cdi && yazicd'
 abbr pacman 'doas -- pacman --color=always'
+abbr tv 'tv --ansi'
 alias mpv 'mpv_wallust --fs'
 alias mvi 'mvi_wallust --fs'
 
