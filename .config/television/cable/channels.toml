@@ -10,13 +10,13 @@ command = ["tv list-channels"]
 command = """sh -c 'bat -pn --color always "${XDG_CONFIG_HOME:-$HOME/.config}/television/cable/{}.toml"'"""
 
 [ui]
-layout = "portrait"
-preview_panel = { size = 80, border_type = "plain", scrollbar = false }
+layout = "landscape"
+preview_panel = { size = 50, border_type = "plain", scrollbar = false }
 
 [keybindings]
 enter = "actions:channel-enter"
 
 [actions.channel-enter]
 description = "Enter a television channel"
-command = "tv {}"
+command = "tv --ansi {}"
 mode = "execute"

@@ -43,7 +43,6 @@ if [ -n "$DISPLAY" ]
     abbr lsblk 'lsblk -f'
     abbr eza 'eza --group-directories-first --color=always --icons'
     abbr cat bat
-    abbr tv 'tv --ansi'
     alias ls 'eza --group-directories-first --color=always --icons -a'
 else
     abbr duf 'duf -theme ansi -style ascii'
@@ -51,7 +50,7 @@ else
     abbr bat 'bat --decorations=never'
     abbr cat 'bat --decorations=never'
     abbr eza 'eza --group-directories-first --color=always --icons=never'
-    abbr tv 'tv --input-prompt ">" --ansi'
+    abbr tv 'tv --input-prompt ">"'
     alias ls 'eza --group-directories-first --color=always --icons=never -a'
     alias rmpc='rmpc_tty'
 end

@@ -4,8 +4,9 @@ description = "List and manage installed pacman packages"
 requirements = ["pacman"]
 
 [source]
-command = "pacman --color=always -Q"
+ansi = true
 output = "{split: :0}"
+command = "pacman --color=always -Q"
 
 [preview]
 command = "pacman -Qi '{strip_ansi|split: :0}' 2>/dev/null"

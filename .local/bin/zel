@@ -81,7 +81,7 @@ case "${ACTION}" in
                 else
                         zellij ls 2>/dev/null | awk '!/\(current\)/ { print "'"\033[0;32m${SESSION_ICON}\033[0m"'" $0 }'
                         zoxide query -l | awk '{ gsub("'"${HOME}"'", "~"); print "'"\033[0;34m${DIRECTORY_ICON}\033[0;1m"'" $0 "\033[0m" }'
-                fi
+                fi | sed 's/\s$//g'
                 ;;
 
         'connect')
@@ -138,12 +138,6 @@ case "${ACTION}" in
                                 '╚══════╝╚══════╝╚══════╝╚══════╝╚═╝ ╚════╝' \
                                 ''
                 fi
-
-                SESSION_PREVIEW_FILE='/tmp/zellij-session-preview-file'
-                ZELLIJ_SESSION_NAME="${session_name}" zellij action list-tabs 2>/dev/null | sed 's/  /|/g' >"${SESSION_PREVIEW_FILE}"
-                echo '||' >>"${SESSION_PREVIEW_FILE}"
-                ZELLIJ_SESSION_NAME="${session_name}" zellij action list-panes 2>/dev/null | sed 's/  /|/g' >>"${SESSION_PREVIEW_FILE}"
-                column -s'|' -o'     ' -t "${SESSION_PREVIEW_FILE}"
                 ;;
 esac
 

@@ -6,7 +6,7 @@ global_history = false
 
 [ui]
 ui_scale = 100
-orientation = "portrait"
+orientation = "landscape"
 theme = "wallust"
 
 [ui.input_bar]
@@ -23,7 +23,7 @@ hidden = false
 border_type = "plain"
 
 [ui.preview_panel]
-size = 80
+size = 50
 scrollbar = false
 border_type = "plain"
 hidden = false

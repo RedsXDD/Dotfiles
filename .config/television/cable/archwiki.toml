@@ -1,7 +1,7 @@
 [metadata]
 name = "archwiki"
 description = "List and open the arch wiki docs with lynx/$BROWSER/xdg-open"
-requirements = ["arch-wiki-docs", "lynx", "xdg-utils"]
+requirements = ["lynx", "xdg-open"]
 
 [source]
 command = "find /usr/share/doc/arch-wiki/html/en -type f -iname '*.html'"

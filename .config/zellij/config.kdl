@@ -111,7 +111,7 @@ keybinds clear-defaults=true {
 
         // Zel session fuzzy picker script:
         bind "o" {
-            Run "tv" args="--ansi" args="--hide-status-bar" args="--no-remote" args="zellij" {
+            Run "tv" args="--no-remote" args="zellij" {
                 name "Smartly switch zellij sessions"
                 close_on_exit true
                 floating true

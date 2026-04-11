@@ -9,6 +9,7 @@ The script also requires the zellij-switch plugin to be installed for zellij ses
 
 [source]
 command = "zel list"
+ansi = true
 no_sort = true
 frecency = false
 output = "{strip_ansi}"
@@ -18,7 +19,8 @@ command = "zel preview '{}'"
 
 [ui]
 layout = "portrait"
-preview_panel = { size = 75, border_type = "plain", scrollbar = false }
+status_bar = { hidden = true }
+input_bar = { position = "bottom", prompt = " 󰍉", border_type = "plain" }
 
 [keybindings]
 enter = "actions:connect"
