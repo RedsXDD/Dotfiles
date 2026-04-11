@@ -30,7 +30,7 @@ abbr su 'su -lw DISPLAY'
 abbr yazi yazicd
 abbr y yazicd
 abbr yi 'cdi && yazicd'
-abbr pacman 'doas -- pacman --color=always'
+abbr pacman 'pacman --color=always'
 abbr tv 'tv --ansi'
 alias mpv 'mpv_wallust --fs'
 alias mvi 'mvi_wallust --fs'
@@ -40,17 +40,18 @@ for command in locale-gen mount passwd mandb umount updatedb useradd userdel use
 end
 
 if [ -n "$DISPLAY" ]
+    abbr duf 'duf -theme ansi'
     abbr lsblk 'lsblk -f'
     abbr eza 'eza --group-directories-first --color=always --icons'
     abbr cat bat
     alias ls 'eza --group-directories-first --color=always --icons -a'
 else
-    abbr duf 'duf -style ascii'
+    abbr duf 'duf -theme ansi -style ascii'
     abbr lsblk 'lsblk -if'
     abbr bat 'bat --decorations=never'
     abbr cat 'bat --decorations=never'
-    abbr eza 'eza --group-directories-first --color=always'
-    alias ls 'eza --group-directories-first --color=always -a'
+    abbr eza 'eza --group-directories-first --color=always --icons=never'
+    alias ls 'eza --group-directories-first --color=always --icons=never -a'
     alias rmpc='rmpc_tty'
 end
 
