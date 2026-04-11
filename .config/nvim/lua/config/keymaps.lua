@@ -17,9 +17,6 @@ local map = utils.map
 local delmap = utils.delmap
 local center_map = utils.center_map
 
-map({ "n", "v" }, "x", '"_x', "Disable yaking text deleted with x.")
-map({ "n", "v" }, "X", '"_X', "Disable yaking text deleted with X.")
-
 map("", "<Leader>-", "<CMD>vsplit | enew<CR>", "Create vertical split.")
 map("", "<Leader>_", "<CMD>split | enew<CR>", "Create horizontal split.")
 
