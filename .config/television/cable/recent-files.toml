@@ -10,7 +10,7 @@ command = [
 ]
 
 [preview]
-command = "bat -n --color=always '{}'"
+command = """bat -n --color=always "$HOME"/'{}'"""
 env = { BAT_THEME = "ansi" }
 
 [keybindings]
@@ -18,6 +18,6 @@ enter = "actions:edit"
 
 [actions.edit]
 description = "Open the selected file in editor"
-command = "${EDITOR:-vim} '{}'"
+command = """${EDITOR:-vim} "$HOME"/'{}'"""
 shell = "bash"
 mode = "execute"
