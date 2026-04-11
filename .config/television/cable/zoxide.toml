@@ -10,17 +10,13 @@ frecency = false
 
 [preview]
 command = """
-  [ -n "$DISPLAY" ] && eza --group-directories-first --git-ignore --color=always --icons=never -la '{}' && exit 0
-  eza --group-directories-first --color=always -la '{}'
+  [ -z "${DISPLAY}" ] && eza --group-directories-first --git-ignore --color=always --icons=never -la '{}' && exit 0
+  eza --group-directories-first --color=always --icons=always -la '{}'
 """
 
 [ui]
 layout = "portrait"
 preview_panel = { size = 80, border_type = "plain", scrollbar = false }
-
-[keybindings]
-enter = "actions:cd"
-ctrl-d = "actions:remove"
 
 [actions.cd]
 description = "Change to the selected directory"

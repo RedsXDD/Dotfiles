@@ -8,8 +8,8 @@ command = ["fd -t d", "fd -t d --hidden"]
 
 [preview]
 command = """
-  [ -n "$DISPLAY" ] && eza --group-directories-first --git-ignore --color=always --icons=never -la '{}' && exit 0
-  eza --group-directories-first --color=always -la '{}'
+  [ -z "${DISPLAY}" ] && eza --group-directories-first --git-ignore --color=always --icons=never -la '{}' && exit 0
+  eza --group-directories-first --color=always --icons=always -la '{}'
 """
 
 [keybindings]

@@ -10,8 +10,8 @@ display = "{split: :0}"
 [preview]
 command = """
   sh -c '
-    if [ -z "$DISPLAY" ]; then
-      duf -style ascii "{split: :0}" && echo && eza --group-directories-first --color=never -la "{split: :0}"
+    if [ -z "${DISPLAY}" ]; then
+      duf -style ascii "{split: :0}" && echo && eza --group-directories-first --color=always --icons=never -la "{split: :0}"
     else
       duf "{split: :0}" && echo && eza --group-directories-first --git-ignore --color=always --icons=always -la "{split: :0}"
     fi 2>/dev/null | head -20
