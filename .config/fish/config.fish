@@ -21,5 +21,5 @@ tv init fish | source
 zoxide init --cmd cd fish | source
 starship init fish | source
 atuin init fish --disable-up-arrow | source
-pgrep -x atuin >/dev/null 2>&1 || atuin daemon restart # Make sure the atuin daemon is properly running.
+pgrep -x atuin >/dev/null 2>&1 || atuin daemon restart >/dev/null 2>&1 # Make sure the atuin daemon is properly running.
 source "$HOME/.config/fish/functions/zi.fish"
