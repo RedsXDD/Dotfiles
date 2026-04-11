@@ -31,7 +31,6 @@ abbr yazi yazicd
 abbr y yazicd
 abbr yi 'cdi && yazicd'
 abbr pacman 'pacman --color=always'
-abbr tv 'tv --ansi'
 alias mpv 'mpv_wallust --fs'
 alias mvi 'mvi_wallust --fs'
 
@@ -44,6 +43,7 @@ if [ -n "$DISPLAY" ]
     abbr lsblk 'lsblk -f'
     abbr eza 'eza --group-directories-first --color=always --icons'
     abbr cat bat
+    abbr tv 'tv --ansi'
     alias ls 'eza --group-directories-first --color=always --icons -a'
 else
     abbr duf 'duf -theme ansi -style ascii'
@@ -51,6 +51,7 @@ else
     abbr bat 'bat --decorations=never'
     abbr cat 'bat --decorations=never'
     abbr eza 'eza --group-directories-first --color=always --icons=never'
+    abbr tv 'tv --input-prompt ">" --ansi'
     alias ls 'eza --group-directories-first --color=always --icons=never -a'
     alias rmpc='rmpc_tty'
 end
