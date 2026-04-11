@@ -4,10 +4,7 @@ description = "Browse PDF files"
 requirements = ["fd", "pdftotext"]
 
 [source]
-command = [
-  "fd -t f -e pdf .",
-  "fd -t f -e pdf -H .",
-]
+command = ["fd -L -t f -e pdf .", "fd -LH -t f -e pdf ."]
 
 [preview]
 command = "pdftotext -l 2 -layout '{}' - 2>/dev/null | head -100 || file '{}'"
