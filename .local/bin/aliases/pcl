@@ -9,6 +9,6 @@ fi
 case "${1}" in
         '-l') pac_cmd -Qqd | pac_cmd -Rsu --print - ;;
         '-r') pac_cmd -Qqdt | sudo pacman -Rusnv - ;;
-        '-h' | '--help') echo 'Check pacman unneded dependencies, -p prints them and -l removes them.' && exit 0 ;;
+        '-h' | '--help') echo 'Check pacman unneded dependencies, -l prints them and -r removes them.' && exit 0 ;;
         *) echo "Invalid flag '${1}'. For more information, try '--help'." && exit 1 ;;
 esac
