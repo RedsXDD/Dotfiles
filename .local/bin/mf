@@ -6,22 +6,23 @@
 # and creates directories along with files for file names containing slashes.
 
 # Convert the list of files into a format that xargs can process.
-files="$@"
+files="$*"
 filelist="$(echo "$files" | awk '{gsub(/\\ /, "§§"); gsub(/\s+/, "\n"); gsub(/§§/, "\\ ")}1')"
 
 # Use xargs to process each file or directory in the list:
-printf '%s\n' "$filelist" | xargs -ro -I {} sh -c '
+# shellcheck disable=2016
+printf '%s\n' "${filelist}" | xargs -ro -I {} sh -c '
 	if echo "{}" | grep -q "/$"; then
 		# Create directory if filename ends with a trailing slash:
-		mkdir -p "{}"
+		mkdir -vp "{}"
 	else
 		if echo "{}" | grep -q "/"; then
 			# Create directory and file if filename contains a slash:
-			mkdir -p "$(dirname "{}")"
-			touch "{}"
+			mkdir -vp "$(dirname "{}")"
+			touch "{}" && echo "Sucessfully created file \"$(basename {})\" at \"$(dirname "{}")\""
 		else
 			# Create file if filename doesnt contain slashes:
-			touch "{}"
+			touch "{}" && echo "Sucessfully created file \"$(basename {})\" at \"$(dirname "{}")\""
 		fi
 	fi
 '
