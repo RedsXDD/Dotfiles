@@ -55,6 +55,12 @@ else
     alias rmpc='rmpc_tty'
 end
 
+set -l choosen_editor "$EDITOR"
+[ -z "$EDITOR" ] && for editor in nvim vim vi nano
+    [ -x "$(command -v "$editor")" ] && set choosen_editor "$editor" && continue
+end
+abbr v "$choosen_editor"
+
 function bang_bang
     echo $history[1]
 end

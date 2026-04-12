@@ -129,5 +129,4 @@ fallback_channel = "channels"
 "git-repos" = ["nvim", "code", "hx", "git clone"]
 
 [shell_integration.keybindings]
-"smart_autocomplete" = "ctrl-p"
-"command_history" = "ctrl-t"
+"smart_autocomplete" = "ctrl-o"

@@ -37,3 +37,9 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 		call cursor(currPos[1], currPos[2])
 	]],
 })
+
+-- Ensures that when exiting NeoVim, Zellij returns to normal mode.
+vim.api.nvim_create_autocmd("VimLeave", {
+    pattern = "*",
+    command = "silent !zellij action switch-mode normal",
+})

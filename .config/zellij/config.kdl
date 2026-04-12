@@ -13,24 +13,56 @@
 
 //: Tmux keybindings: {{{
 keybinds clear-defaults=true {
+    // Shared across all modes:
+    shared {
+        bind "Alt z" {
+            MessagePlugin "autolock" { payload "enable"; };
+            SwitchToMode "Normal";
+        }
+
+        bind "Ctrl a" { SwitchToMode "Tmux"; }
+        bind "Alt [" { GoToPreviousTab; }
+        bind "Alt ]" { GoToNextTab; }
+    }
+
+    // Shared except:
+    shared_except "tmux" "locked" {
+        bind "Alt g" {
+            MessagePlugin "autolock" { payload "disable"; };
+            SwitchToMode "Locked";
+        }
+
+        bind "Alt m" { TogglePaneInGroup; }
+        bind "Alt Shift m" { ToggleGroupMarking; }
+        bind "Alt {" { PreviousSwapLayout; }
+        bind "Alt }" { NextSwapLayout; }
+        bind "Ctrl h" { MoveFocusOrTab "Left"; }
+        bind "Ctrl j" { MoveFocus "Down"; }
+        bind "Ctrl k" { MoveFocus "Up"; }
+        bind "Ctrl l" { MoveFocusOrTab "Right"; }
+    }
+
     // Normal mode:
-    normal { bind "Alt y" { Copy; }; } // key if 'copy_on_select=false'
+    normal {
+        // key if 'copy_on_select=false'
+        bind "Alt y" { Copy; };
+        bind "Enter" { WriteChars "\u{000D}"; MessagePlugin "autolock" {}; };
+    }
 
     // Locked mode:
     locked {
-        bind "Alt g" { SwitchToMode "Normal"; }
         bind "Alt y" { Copy; }
-    }
-
-    // Tab mode:
-    tab {
-        bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }
+        bind "Alt g" {
+            MessagePlugin "autolock" { payload "disable"; };
+            SwitchToMode "Normal";
+        }
     }
 
     // Pane mode:
-    pane {
-        bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }
-    }
+    pane { bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }; }
+
+    // Tab mode:
+    tab { bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }; }
 
     // Resize mode:
     resize {
@@ -242,24 +274,6 @@ keybinds clear-defaults=true {
         bind "i" { SwitchToMode "RenameTab"; TabNameInput 0; }
         bind "I" { SwitchToMode "RenamePane"; PaneNameInput 0; }
     }
-
-    // Shared except:
-    shared_except "locked" {
-        bind "Alt m" { TogglePaneInGroup; }
-        bind "Alt Shift m" { ToggleGroupMarking; }
-        bind "Alt ." { FocusNextPane; }
-        bind "Alt ," { FocusPreviousPane; }
-        bind "Alt g" { SwitchToMode "Locked"; }
-        bind "Alt h" { MoveFocus "Left"; }
-        bind "Alt j" { MoveFocus "Down"; }
-        bind "Alt k" { MoveFocus "Up"; }
-        bind "Alt l" { MoveFocus "Right"; }
-        bind "Alt [" { GoToPreviousTab; }
-        bind "Alt ]" { GoToNextTab; }
-        bind "Alt {" { PreviousSwapLayout; }
-        bind "Alt }" { NextSwapLayout; }
-    }
-    shared_except "tmux" "locked" { bind "Ctrl a" { SwitchToMode "Tmux"; }; }
 }
 //: }}}
 //: Plugin startup {{{
@@ -278,6 +292,13 @@ plugins {
         cwd "/"
     }
     about location="zellij:about"
+    autolock location="file:$HOME/.config/zellij/plugins/zellij-autolock.wasm" {
+        is_enabled true
+        triggers "nvim|vim|git|fzf|sk|tv|zoxide|atuin"
+        watch_triggers "nvim|vim|git|fzf|sk|tv|zoxide|atuin"
+        reaction_seconds "0.3"
+        print_to_log true
+    }
     zjstatus-hints location="file:$HOME/.config/zellij/plugins/zjstatus-hints.wasm" {
         max_length 0
         overflow_str "..."
@@ -290,6 +311,7 @@ plugins {
 load_plugins {
     "zellij:link"
     zjstatus-hints
+    autolock
 }
 //: }}}
 

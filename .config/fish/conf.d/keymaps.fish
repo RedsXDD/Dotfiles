@@ -2,7 +2,7 @@
 not status is-interactive && return
 
 # Disable unnecessary keymaps.
-for key in left down up right home end pageup pagedown ctrl-m ctrl-j ctrl-right ctrl-left alt-h alt-p alt-v alt-e alt-l
+for key in left down up right home end pageup pagedown ctrl-m ctrl-j ctrl-k ctrl-right ctrl-left alt-h alt-p alt-v alt-e alt-l
     bind -M default "$key" ''
     bind -M visual "$key" ''
     bind -M insert "$key" ''
@@ -13,8 +13,14 @@ bind -M default ctrl-v edit_command_buffer
 bind -M visual ctrl-v edit_command_buffer
 bind -M insert ctrl-v edit_command_buffer
 
-# Search history with Ctrl-k/Ctrl-j
-for mode in default insert visual
-    bind -M "$mode" ctrl-k up-or-search
-    bind -M "$mode" ctrl-j down-or-search
+# Accept autosuggestion if present, otherwise navigate history forward.
+function autosuggest_or_forward_history --description "Accept autosuggestion first, then down-or-search on repeated presses"
+    if commandline --showing-suggestion
+        commandline -f accept-autosuggestion
+    else
+        commandline -f history-search-forward
+    end
 end
+
+bind -M insert ctrl-p up-or-search
+bind -M insert ctrl-n autosuggest_or_forward_history
