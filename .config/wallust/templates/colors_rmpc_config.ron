@@ -3,7 +3,7 @@
   theme: Some("~/.config/rmpc/theme.ron"),
   cache_dir: Some("~/.cache/rmpc"),
   on_song_change: ["~/.local/bin/rmpc.sh"],
-  lyrics_dir: Some("~/Music"),
+  lyrics_dir: Some("~/.config/mpd/lyrics"),
   password: None,
   volume_step: 1,
   max_fps: 180,
@@ -519,7 +519,7 @@
             ),
           ),
           (
-            size: "62%",
+            size: "100%",
             pane: Split(
               direction: Vertical,
               panes: [
@@ -545,7 +545,7 @@
                   vertical_align: top,
                 ),
                 (
-                  size: "50%",
+                  size: "100%",
                   pane: Pane(Lyrics),
                   vertical_align: Top,
                 ),
