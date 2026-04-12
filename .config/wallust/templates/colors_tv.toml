@@ -5,7 +5,7 @@ text_fg = '{{foreground}}'
 dimmed_text_fg = '{{color8}}'
 
 # Input
-input_text_fg = '{{color6}}'
+input_text_fg = '{{color4}}'
 result_count_fg = '{{color6}}'
 
 # Results
@@ -24,7 +24,7 @@ channel_mode_fg = '#000000'
 channel_mode_bg = '{{color4}}'
 
 remote_control_mode_fg = '#000000'
-remote_control_mode_bg = '{{color3 | blend(color1)}}'
+remote_control_mode_bg = '{{color6}}'
 
 action_picker_mode_fg = '#000000'
 action_picker_mode_bg = '{{color5}}'
