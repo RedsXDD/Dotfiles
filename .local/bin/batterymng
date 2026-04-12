@@ -22,20 +22,6 @@ STATE_FILE_CHARGED="/tmp/${SCRIPT_NAME}_charged"
 BATTERY_LEVEL="$(acpi -b | sed '/Battery 0/ s/.*[^0-9]\([0-9]\+\)%.*/\1/')"
 BATTERY_IS_CHARGING="$(acpi -b | grep "Battery 0" | grep -c "Discharging")"
 
-# Calculate REPLACE_ID for notify-send '--replace-id' option.
-REPLACE_ID="$(echo "${SCRIPT_NAME}" | awk 'BEGIN{
-        for(n=0; n < 256; n++)
-        ord[sprintf("%c",n)]=n
-} {
-        str = $1
-        seed = 0
-        for (i = 1; i <= length(str); i++) {
-                seed += ord[substr(str, i, 1)]
-        }
-        srand(seed)
-        print int(rand() * 32768) % 40
-}')"
-
 #: Help page {{{
 help_page() {
         # shfmt: ignore
@@ -155,7 +141,7 @@ case "${ACTION}" in
 esac
 
 battery_icon="$(battery_icon)"
-DEFAULT_NOTIFY_FLAGS="--expire-time=2000 --replace-id=${REPLACE_ID} --app-name=Battery --hint=int:value:${BATTERY_LEVEL} --icon=custom_battery_${battery_icon}"
+DEFAULT_NOTIFY_FLAGS="--expire-time=2000 --replace-id=3 --app-name=Battery --hint=int:value:${BATTERY_LEVEL} --icon=custom_battery_${battery_icon}"
 
 # Reset state files if not charging.
 if [ "${BATTERY_IS_CHARGING}" -eq 1 ]; then

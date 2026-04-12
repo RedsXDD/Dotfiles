@@ -5,22 +5,8 @@ if ! which wpctl >/dev/null 2>&1; then
         exit 1
 fi
 
-# Calculate REPLACE_ID for notify-send '--replace-id' option.
-SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
-REPLACE_ID="$(echo "${SCRIPT_NAME}" | awk 'BEGIN{
-        for(n=0; n < 256; n++)
-        ord[sprintf("%c",n)]=n
-} {
-        str = $1
-        seed = 0
-        for (i = 1; i <= length(str); i++) {
-                seed += ord[substr(str, i, 1)]
-        }
-        srand(seed)
-        print int(rand() * 32768) % 40
-}')"
-
 #: Help page {{{
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
 help_page() {
         # shfmt: ignore
         yellow="$(
@@ -82,13 +68,13 @@ volume_notify() {
                 ICON='high'
         fi
 
-        notify-send --expire-time=2000 --replace-id="${REPLACE_ID}" --app-name='Volume' --icon="custom_volume_${ICON}" --hint=int:value:"${VOLUME}" 'Volume' "${NOTIFICATION_CONTENTS}"
+        notify-send --expire-time=2000 --replace-id=2 --app-name='Volume' --icon="custom_volume_${ICON}" --hint=int:value:"${VOLUME}" 'Volume' "${NOTIFICATION_CONTENTS}"
 }
 
 case "${ACTION}" in
-'peek') volume_notify ;;
-'set')
-        user_input="$(echo "${2}" | awk '{
+        'peek') volume_notify ;;
+        'set')
+                user_input="$(echo "${2}" | awk '{
                 if ($0 ~ /^[0-9]+$/) {
                         print $0 "%"
                 } else if ($0 ~ /^[0-9]+\+$/) {
@@ -99,29 +85,29 @@ case "${ACTION}" in
                         print $0
                 }
         }')"
-        wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ "${user_input}" && volume_notify
-        ;;
+                wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ "${user_input}" && volume_notify
+                ;;
 
-'mute')
-        wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-        case "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)" in
-        *MUTED*) volume_notify mute ;;
-        *) volume_notify ;;
-        esac
-        ;;
+        'mute')
+                wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+                case "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)" in
+                        *MUTED*) volume_notify mute ;;
+                        *) volume_notify ;;
+                esac
+                ;;
 
-'up')
-        # Unmute audio if neeeded.
-        wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
-        wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 1%+ && volume_notify
-        ;;
+        'up')
+                # Unmute audio if neeeded.
+                wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+                wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 1%+ && volume_notify
+                ;;
 
-'down')
-        # Unmute audio if neeeded.
-        wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
-        wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 1%- && volume_notify
-        ;;
+        'down')
+                # Unmute audio if neeeded.
+                wpctl set-mute @DEFAULT_AUDIO_SINK@ 0
+                wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 1%- && volume_notify
+                ;;
 
-'' | 'help' | '-h' | '--help') help_page ;;
-*) echo "ERROR: option '${1}' could not be found, please refer to '--help' for a list of all possible options." ;;
+        '' | 'help' | '-h' | '--help') help_page ;;
+        *) echo "ERROR: option '${1}' could not be found, please refer to '--help' for a list of all possible options." ;;
 esac

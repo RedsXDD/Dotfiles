@@ -10,22 +10,8 @@ if ! groups "${USER}" | grep 'video' >/dev/null 2>&1; then
         exit 1
 fi
 
-# Calculate REPLACE_ID for notify-send '--replace-id' option.
-SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
-REPLACE_ID="$(echo "${SCRIPT_NAME}" | awk 'BEGIN{
-        for(n=0; n < 256; n++)
-        ord[sprintf("%c",n)]=n
-} {
-        str = $1
-        seed = 0
-        for (i = 1; i <= length(str); i++) {
-                seed += ord[substr(str, i, 1)]
-        }
-        srand(seed)
-        print int(rand() * 32768) % 40
-}')"
-
 #: Help page {{{
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
 help_page() {
         # shfmt: ignore
         yellow="$(
@@ -88,7 +74,7 @@ brightness_notify() {
         fi
 
         [ "${notify_action}" = 'capped' ] && NOTIFICATION_CONTENTS="${NOTIFICATION_CONTENTS} (Capped!)"
-        notify-send --expire-time=2000 --replace-id="${REPLACE_ID}" --app-name='Brillo' --icon="custom_brightness_${ICON}" --hint=int:value:"${BRIGHTNESS_LEVEL}" 'Brightness' "${NOTIFICATION_CONTENTS}"
+        notify-send --expire-time=2000 --replace-id=5 --app-name='Brillo' --icon="custom_brightness_${ICON}" --hint=int:value:"${BRIGHTNESS_LEVEL}" 'Brightness' "${NOTIFICATION_CONTENTS}"
 }
 
 case "${ACTION}" in
