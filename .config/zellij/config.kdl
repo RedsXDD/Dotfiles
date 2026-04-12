@@ -252,7 +252,7 @@ keybinds clear-defaults=true {
         bind "[" { BreakPaneLeft; SwitchToMode "Normal"; }
 
         // Tab management:
-        bind "t"     { NewTab; SwitchToMode "Normal"; }
+        bind "c"     { NewTab; SwitchToMode "Normal"; }
         bind "X"     { CloseTab; SwitchToMode "Normal"; }
         bind "Space" { ToggleTab; SwitchToMode "Normal"; }
         bind "1"     { GoToTab 1; SwitchToMode "Normal"; }
