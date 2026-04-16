@@ -12,7 +12,7 @@ set completion-highlight-bg "{{color4}}"
 set completion-highlight-fg "{{background}}"
 
 set inputbar-bg "{{color4}}"
-set inputbar-fg "{{foreground}}"
+set inputbar-fg "{{background}}"
 set statusbar-bg "{{color4}}"
 set statusbar-fg "{{background}}"
 
