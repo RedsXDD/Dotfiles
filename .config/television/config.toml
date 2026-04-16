@@ -127,6 +127,7 @@ fallback_channel = "channels"
 "git-log" = ["git log", "git show"]
 "docker-images" = ["docker run"]
 "git-repos" = ["nvim", "code", "hx", "git clone"]
+"pacman-packages" = ["paru", "pacman"]
 
 [shell_integration.keybindings]
 "smart_autocomplete" = "ctrl-o"
