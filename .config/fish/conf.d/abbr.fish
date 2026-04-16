@@ -61,13 +61,5 @@ set -l choosen_editor "$EDITOR"
 end
 abbr v "$choosen_editor"
 
-function bang_bang
-    echo $history[1]
-end
-
-function bang_dollar
-    echo $history[1] | read -t -a tokens
-    echo $tokens[-1]
-end
 abbr -a !! --position anywhere --function bang_bang
 abbr -a !'$' --position anywhere --function bang_dollar

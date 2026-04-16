@@ -1,8 +1,10 @@
 function yazicd
     set -l yazi_path "$(pwd)"
-    set -l exited_path "$(mktemp -t "yazi_cwd.XXXXXXXXXX")"
     set -l zoxide_query
     set -l cwd
+
+    set -l exited_path "$(mktemp -t "yazi_cwd.XXXXXXXXXX")"
+    trap 'rm -rf "$exited_path"' EXIT HUP INT TERM
 
     [ -n "$argv" ] &&
         if [ -d "$argv" ]
