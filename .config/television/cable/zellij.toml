@@ -14,8 +14,8 @@ no_sort = true
 frecency = false
 output = "{strip_ansi}"
 
-[preview]
-command = "zel preview '{}'"
+# [preview]
+# command = "zel preview '{}'"
 
 [ui]
 layout = "portrait"
