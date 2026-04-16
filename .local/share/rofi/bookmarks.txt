@@ -82,3 +82,4 @@ https://gist.github.com/themagicalmammal/37276c97897d40598e975f5e563252a6
 https://fonts.google.com/icons
 https://www.lazyvim.org/
 https://rosmur.github.io/zellij-theme-configurator/
+https://lrclib.net/

@@ -14,8 +14,8 @@ THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-6/style-1.
 # Note that the paths at the top of the list will show first on the rofi menu.
 WALLPAPERS_DIRECTORIES="$(
         printf '%s ' \
-                "${HOME}/Pictures/wallpapers/best" \
                 "${HOME}/Pictures/wallpapers/anime" \
+                "${HOME}/Pictures/wallpapers/best" \
                 "${HOME}/Pictures/wallpapers/all"
 )"
 

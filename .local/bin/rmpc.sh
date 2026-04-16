@@ -1,9 +1,12 @@
 #!/usr/bin/sh
 
 rmpcmng peek
+
+LRCLIB_INSTANCE="https://lrclib.net"
 if [ "${HAS_LRC}" != "false" ]; then return; fi
 
 mkdir -p "$(dirname "${LRC_FILE}")"
+rmpc remote --pid "${PID}" status --level info "Downloading lyrics for ${ARTIST} - ${TITLE} ..."
 LYRICS="$(curl -X GET -sG \
         -H "Lrclib-Client: rmpc-${VERSION}" \
         --data-urlencode "artist_name=${ARTIST}" \
@@ -12,12 +15,12 @@ LYRICS="$(curl -X GET -sG \
         "${LRCLIB_INSTANCE}/api/get" | jq -r '.syncedLyrics')"
 
 if [ -z "${LYRICS}" ]; then
-        rmpc remote --pid "${PID}" status "Failed to download lyrics for ${ARTIST} - ${TITLE}" --level error
+        rmpc remote --pid "${PID}" status --level error "Failed to download lyrics for ${ARTIST} - ${TITLE}"
         exit
 fi
 
 if [ "${LYRICS}" = "null" ]; then
-        rmpc remote --pid "${PID}" status "Lyrics for ${ARTIST} - ${TITLE} not found" --level warn
+        rmpc remote --pid "${PID}" status --level warn "Lyrics for ${ARTIST} - ${TITLE} not found"
         exit
 fi
 
@@ -29,4 +32,4 @@ echo "[ar:${ARTIST}]" >"${LRC_FILE}"
 echo "${LYRICS}" | sed -E '/^\[(ar|al|ti):/d' >>"${LRC_FILE}"
 
 rmpc remote --pid "${PID}" indexlrc --path "${LRC_FILE}"
-rmpc remote --pid "${PID}" status "Downloaded lyrics for ${ARTIST} - ${TITLE}" --level info
+rmpc remote --pid "${PID}" status --level info "Downloaded lyrics for ${ARTIST} - ${TITLE}"
