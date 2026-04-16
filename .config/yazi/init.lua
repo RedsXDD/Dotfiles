@@ -1,57 +1,12 @@
-require("zoxide"):setup({
-	update_db = true,
-})
-
-require("copy-file-contents"):setup({
-	append_char = "\n",
-	notification = true,
-})
-
--- Git.yazi
-THEME.git = THEME.git or {}
-THEME.git.added = ui.Style():fg("green")
-THEME.git.deleted = ui.Style():fg("red")
-THEME.git.ignored = ui.Style():fg("lightmagenta")
-THEME.git.modified = ui.Style():fg("cyan")
-THEME.git.untracked = ui.Style():fg("magenta")
-THEME.git.updated = ui.Style():fg("lightcyan")
-
-if os.getenv("DISPLAY") then
-	THEME.git.added_sign = "✚"
-	THEME.git.deleted_sign = "✖"
-	THEME.git.ignored_sign = ""
-	THEME.git.modified_sign = ""
-	THEME.git.untracked_sign = ""
-	THEME.git.updated_sign = ""
-else
-	THEME.git.added_sign = "+"
-	THEME.git.deleted_sign = "-"
-	THEME.git.ignored_sign = "#"
-	THEME.git.modified_sign = "~"
-	THEME.git.untracked_sign = "?"
-	THEME.git.updated_sign = "@"
+local xdg_cache_dir = "" .. os.getenv("XDG_CACHE_HOME") or os.getenv("HOME") .. "/.cache"
+local has_C, C = pcall(dofile, xdg_cache_dir .. "/wallust/colors.lua")
+if not has_C then
+	C = { foreground = "white" }
 end
 
-require("git"):setup()
-
--- Show symlinks on status bar.
-function Status:name()
-	local h = self._current.hovered
-	if not h then
-		return ""
-	end
-
-	local linked = ""
-	if h.link_to ~= nil then
-		linked = " -> " .. tostring(h.link_to)
-	end
-	return ui.Line(" " .. h.name .. linked)
-end
-
--- Show user/group of files in status bar.
 Status:children_add(function()
 	local h = cx.active.current.hovered
-	if h == nil or ya.target_family() ~= "unix" then
+	if not h or ya.target_family() ~= "unix" then
 		return ""
 	end
 
@@ -62,3 +17,43 @@ Status:children_add(function()
 		" ",
 	})
 end, 500, Status.RIGHT)
+
+---@diagnostic disable-next-line: undefined-field
+require("full-border"):setup({ type = ui.Border.PLAIN })
+require("recycle-bin"):setup()
+require("starship"):setup({
+	config_file = "~/.config/yazi/starship.toml",
+	count_separator = " ",
+})
+
+require("font-sample"):setup({
+	text = [[ABCÇDEFGHIJKLM\nabcçdefghijklm\n123456789oO0\niIlL 8%& .,;:\n@#$-_="^<([{}])>\n== <= >= != ffi\n âéùïøçÃĒÆœ\n및개요これ直楽糸]],
+	canvas_size = "1000x900",
+	font_size = 65,
+	bg = "#00000000",
+	fg = C.foreground,
+})
+
+require("spot"):setup({
+	metadata_section = {
+		enable = true,
+		hash_cmd = "xxhsum", -- other hashing commands may be slower
+		hash_filesize_limit = 150, -- in MB, set 0 to disable
+		relative_time = true, -- 2026-01-01 or n days ago
+		time_format = "%Y-%m-%d %H:%M", -- https://www.man7.org/linux/man-pages/man3/strftime.3.html
+		show_compression = "size", ---@type false|"size"|"percentage"
+	},
+	plugins_section = {
+		enable = true,
+	},
+	style = {
+		section = "green",
+		key = "reset",
+		value = "blue",
+		selected = "blue",
+		colorize_metadata = true,
+		height = 20,
+		width = 60,
+		key_length = 15,
+	},
+})

@@ -23,6 +23,7 @@ cava = { template = "colors_cava", target = "~/.config/cava/config" }
 gnuplotrc = { template = "colors_gnuplotrc", target = "~/.config/gnuplot/gnuplotrc" }
 zathurarc = { template = "colors_zathurarc", target = "~/.config/zathura/zathurarc_wallust" }
 kdeglobals = { template = "colors_kdeglobals", target = "~/.config/kdeglobals" }
+colors_lua = { template = "colors.lua", target = "~/.cache/wallust/colors.lua" }
 colors_sh = { template = "colors.sh", target = "~/.cache/wallust/colors.sh" }
 fish = { template = "colors_fish.fish", target = "~/.cache/wallust/colors_fish.fish" }
 neopywal = { template = "colors_neopywal.vim", target = "~/.cache/wallust/colors_neopywal.vim" }
@@ -31,6 +32,7 @@ waterfall = { template = "colors_waterfall.css", target = "~/.librewolf/default/
 inlyne = { template = "colors_inlyne.toml", target = "~/.config/inlyne/inlyne.toml" }
 tmTheme = { template = "colors.tmTheme", target = "~/.cache/wallust/colors.tmTheme" }
 bat = { template = "colors.tmTheme", target = "~/.config/bat/themes/wallust.tmTheme" }
+yazi = { template = "colors.tmTheme", target = "~/.config/yazi/flavors/wallust.yazi/tmtheme.xml" }
 sddm = { template = "colors_sddm.conf", target = "~/.config/sddm/theme.conf" }
 tv = { template = "colors_tv.toml", target = "~/.config/television/themes/wallust.toml" }
 rmpc_theme = { template = "colors_rmpc_theme.ron", target = "~/.config/rmpc/theme.ron" }

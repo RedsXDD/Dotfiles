@@ -36,7 +36,6 @@ fi
 mkdir -pv \
         "${XDG_CACHE_HOME:-${HOME}/.cache}/zellij" \
         "${XDG_CONFIG_HOME:-${HOME}/.config}/mpd" \
-        "${XDG_CONFIG_HOME:-${HOME}/.config}/yazi" \
         "${XDG_CONFIG_HOME:-${HOME}/.config}/transmission" \
         "${XDG_DATA_HOME:-${HOME}/.local/share}" \
         "${HOME}/.librewolf"
