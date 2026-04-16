@@ -1,13 +1,14 @@
+vim.g.neopywal_debug = true
 return {
     dir = os.getenv("HOME") .. "/.local/sources/Reds/neopywal.nvim",
     name = "neopywal",
     lazy = false,
     priority = 1000,
     opts = {
-        transparent_background = false,
         use_palette = "wallust",
+        transparent_background = false,
         dim_inactive = true,
-        show_end_of_buffer = true,
+        show_end_of_buffer = false,
         show_split_lines = false,
         default_plugins = false,
         plugins = {

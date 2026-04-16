@@ -46,11 +46,13 @@ map("n", "<Leader>oq", ":cdo %s///gc" .. string.rep("<Left>", 4), "Substitute st
 map({ "n", "x", "o" }, "n", [['Nn'[v:searchforward].'zzzv']], "Center cursor when moving to the next search result.", { silent = true, expr = true })
 map({ "n", "x", "o" }, "N", [['nN'[v:searchforward].'zzzv']], "Center cursor when moving to the previous search result.", { silent = true, expr = true })
 -- stylua: ignore end
-center_map("G", "Center cursor when moving to the last line of buffer.")
-center_map("<C-d>", "Center cursor when moving a half page down.")
-center_map("<C-u>", "Center cursor when moving a half page up.")
-center_map("<C-f>", "Center cursor when moving a page down.")
-center_map("<C-b>", "Center cursor when moving a page up.")
+if not vim.g.snacks_animate then
+    center_map("G", "Center cursor when moving to the last line of buffer.")
+    center_map("<C-d>", "Center cursor when moving a half page down.")
+    center_map("<C-u>", "Center cursor when moving a half page up.")
+    center_map("<C-f>", "Center cursor when moving a page down.")
+    center_map("<C-b>", "Center cursor when moving a page up.")
+end
 
 -- Remove some LazyVim default keymaps:
 delmap("n", "<leader>`")

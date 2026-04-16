@@ -50,19 +50,7 @@ end
 ---@param keys string
 ---@param desc string
 function M.center_map(keys, desc)
-    -- The cursor centering will only occur when cursor animations are not enabled.
-    vim.keymap.set("n", keys, function()
-        if vim.g.snack_animate == true then
-            vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(keys, true, false, true), "n", false)
-            return
-        end
-
-        vim.api.nvim_feedkeys(
-            vim.api.nvim_replace_termcodes(keys .. "<CMD>norm! zvzz<CR>", true, false, true),
-            "n",
-            false
-        )
-    end, { noremap = true, silent = true, desc = "" .. desc })
+    vim.keymap.set("n", keys, keys .. "<CMD>norm! zvzz<CR>", { noremap = true, silent = true, desc = "" .. desc })
 end
 
 return M
