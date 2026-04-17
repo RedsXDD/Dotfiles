@@ -23,9 +23,6 @@ Please choose what you want to get info about:
 	winfo)
 		(Hyprland) Gather Information of an active window 5 seconds after running the command.
 
-	news)
-		Get some news articles from the topic of your choice.
-
 	get-urls)
 		Outputs only the urls of a given file.
 
@@ -41,11 +38,7 @@ Please choose what you want to get info about:
 	runfor)
 		Run forest run!
 
-	emoji-race)
-		Watch an emoji race.
-
 	nyan) Who doesn't love nyan cat?
-	NYAN) Who doesn't love a colored version of nyan cat?
 
 	speedtest)
 		Test your internet speed with curl and speedtest-cli.
@@ -53,20 +46,11 @@ Please choose what you want to get info about:
 	date)
 		Get the current date and time.
 
-	bdate)
-		Same as date but more awesome.
-
 	clock)
 		A clock that ticks every second.
 
-	bclock)
-		Same as clock but more awesome.
-
 	cdown)
 		Countdown from how many seconds you want.
-
-	bcdown)
-		Same as cdown but more awesome.
 
 	colcp)
 		Copies the color code from whatever you click onto your clipboard.
@@ -86,19 +70,15 @@ case "$function" in
         parrot) curl parrot.live ;;
         runfor) curl ascii.live/forrest ;;
         dict) curl dict://dict.org/d:"$arg1" ;;
-        tinyurl) curl -s https://tinyurl.com/api-create.php?url=http://"$arg1" ;;
+        tinyurl) curl -s https://tinyurl.com/api-create.php?url=http://"${arg1#*://}" ;;
         colcp) hyprpicker -a | wl-copy || colorpicker --short --one-shot --preview | xclip -selection clipboard ;;
-        date) figlet -c "$(date +"%T %nOR %n%I:%M:%S %p%n%A -> Day %d %n%B %Y")" | lolcat ;;
-        bdate) figlet -c "$(date +"%T %nOR %n%I:%M:%S %p%n%A -> Day %d %n%B %Y")" | lolcat ;;
+        date) figlet -c "$(date +"%T %nOR %n%I:%M:%S %p%n%A -> Day %d %n%B %Y")" ;;
         get-urls) grep -aEo '(((http|https|gopher|gemini|ftp|ftps|git)://|www\\.)[a-zA-Z0-9.]*[:;a-zA-Z0-9./+@$&%?$\#=_~-]*)|((magnet:\\?xt=urn:btih:)[a-zA-Z0-9]*)' "$arg1" ;;
-        emoji-race) curl node-web-console.glitch.me ;;
         nyan) curl ascii.live/nyan ;;
-        NYAN) curl https://poptart.spinda.net ;;
         speedtest) curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python - ;;
         genqr) curl qrenco.de/"$arg1" ;;
-        weather) [ -n "$arg1" ] && curl wttr.in/"$arg1" ;;
-        news) [ -z "$arg1" ] && curl getnews.tech || curl getnews.tech/"$arg1" ;;
-        cryptinfo) [ -z "$arg1" ] && curl rate.sx || curl rate.sx/"$arg1" ;;
+        weather) curl wttr.in/"$arg1" ;;
+        cryptinfo) curl rate.sx/"$arg1" ;;
         #: }}}
         #: Window info {{{
         winfo)
@@ -120,32 +100,12 @@ case "$function" in
                 done
                 ;;
         #: }}}
-        #: Better clock display {{{
-        bclock)
-                while true; do
-                        clear
-                        figlet -c "$(date +"%T %nOR %n%I:%M:%S %p")" | lolcat
-                        sleep 1
-                done
-                ;;
-        #: }}}
         #: Normal countdown display {{{
         cdown)
                 i="$arg1"
                 until [ "$i" = '-1' ]; do
                         clear
                         figlet -c "$i"
-                        sleep 1
-                        i="$((i - 1))"
-                done
-                ;;
-        #: }}}
-        #: Better countdown display {{{
-        bcdown)
-                i="$arg1"
-                until [ "$i" = '-1' ]; do
-                        clear
-                        figlet -c "$i" | lolcat
                         sleep 1
                         i="$((i - 1))"
                 done
