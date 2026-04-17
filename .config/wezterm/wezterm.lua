@@ -1,20 +1,33 @@
--- Pull in the wezterm API
 local wezterm = require("wezterm")
+local theme = require("theme")
+local tabbar = require("tabbar")
+local keymaps = require("keymaps")
+local config = wezterm.config_builder()
 
-local opts = {
+config = {
 	term = "wezterm",
-	color_scheme = "Wallust",
 	font_size = 14,
 	font = wezterm.font("JetBrainsMonoNerdFont"),
+
 	warn_about_missing_glyphs = false,
-	-- window_background_opacity = 0.9,
-	window_background_opacity = 1,
+	check_for_updates = false,
+	disable_default_key_bindings = true,
+	exit_behavior = "Close",
 	window_decorations = "NONE",
-	enable_tab_bar = false,
+	window_background_opacity = 1,
+	-- window_background_opacity = 0.9,
+	-- color_scheme = "Catppuccin Mocha",
+	-- window_background_image = os.getenv("HOME") .. "/.cache/waybg/wall.png",
+
 	scrollback_lines = 100000,
 	enable_scroll_bar = false,
-	check_for_updates = false,
-	exit_behavior = "Close",
+
+	tab_max_width = 50,
+	enable_tab_bar = true,
+	tab_bar_at_bottom = false,
+	use_fancy_tab_bar = false,
+	hide_tab_bar_if_only_one_tab = true,
+	tab_and_split_indices_are_zero_based = false,
 
 	window_padding = {
 		left = 10,
@@ -23,101 +36,39 @@ local opts = {
 		bottom = 10,
 	},
 
-	-- Keybindings:
-	disable_default_key_bindings = true,
-	keys = {
-		-- Activate Vi mode
-		{
-			key = "Space",
-			mods = "CTRL|SHIFT",
-			action = wezterm.action.ActivateCopyMode,
-		},
-		-- Search
-		{
-			key = "/",
-			mods = "CTRL|ALT",
-			action = wezterm.action.Search({ CaseSensitiveString = "" }),
-		},
-		-- Clipboard
-		{
-			key = "y",
-			mods = "ALT",
-			action = wezterm.action.CopyTo("Clipboard"),
-		},
-		{
-			key = "p",
-			mods = "ALT",
-			action = wezterm.action.PasteFrom("Clipboard"),
-		},
-		-- Font size
-		{
-			key = "-",
-			mods = "CTRL",
-			action = wezterm.action.DecreaseFontSize,
-		},
-		{
-			key = "=",
-			mods = "CTRL",
-			action = wezterm.action.IncreaseFontSize,
-		},
-		{
-			key = "0",
-			mods = "CTRL",
-			action = wezterm.action.ResetFontSize,
-		},
-		-- Opacity
-		{
-			key = "-",
-			mods = "CTRL|ALT",
-			action = wezterm.action.EmitEvent("reduce_opacity"),
-		},
-		{
-			key = "=",
-			mods = "CTRL|ALT",
-			action = wezterm.action.EmitEvent("increase_opacity"),
-		},
-		{
-			key = "0",
-			mods = "CTRL|ALT",
-			action = wezterm.action.EmitEvent("toggle_opacity"),
-		},
-	},
+	-- https://wezterm.org/config/keys.html#leader-key
+	leader = keymaps.leader,
+	keys = keymaps.keys,
+	key_tables = keymaps.key_tables,
+	colors = theme.colors,
+	window_frame = theme.window_frame,
 }
+config.window_frame.font = config.font
+config.window_frame.font_size = config.font_size
 
-wezterm.on("reduce_opacity", function(window)
-	local overrides = window:get_config_overrides() or {}
+tabbar.setup({
+	leader_icon = " ",
+	tab_style = "plain",
+	prefix_style = "plain",
+	add_left_prefix_padding = true,
+	add_right_prefix_padding = true,
+	prefix_bg_color = theme.palette.color1,
+	use_fancy_tab_bar = config.use_fancy_tab_bar,
+	index_from_zero = config.tab_and_split_indices_are_zero_based,
+})
 
-	if not overrides.window_background_opacity then
-		overrides.window_background_opacity = 1
+-- LEADER + number to activate tab at index i.
+for i = 0, 9 do
+	local index = i
+	if not config.tab_and_split_indices_are_zero_based then
+		index = index - 1
 	end
 
-	overrides.window_background_opacity = math.max(0, overrides.window_background_opacity - 0.05)
+	table.insert(config.keys, {
+		key = tostring(i),
+		mods = "LEADER",
+		action = wezterm.action.ActivateTab(index),
+	})
+end
 
-	window:set_config_overrides(overrides)
-end)
-
-wezterm.on("increase_opacity", function(window)
-	local overrides = window:get_config_overrides() or {}
-
-	if not overrides.window_background_opacity then
-		overrides.window_background_opacity = 1
-	end
-
-	overrides.window_background_opacity = math.min(overrides.window_background_opacity + 0.05, 1)
-
-	window:set_config_overrides(overrides)
-end)
-
-wezterm.on("toggle_opacity", function(window)
-	local overrides = window:get_config_overrides() or {}
-
-	if not overrides.window_background_opacity then
-		overrides.window_background_opacity = 0.5
-	else
-		overrides.window_background_opacity = nil
-	end
-
-	window:set_config_overrides(overrides)
-end)
-
-return opts
+return config

@@ -17,4 +17,7 @@ return {
 	color13 = "{{color13}}",
 	color14 = "{{color14}}",
 	color15 = "{{color15}}",
+	color16 = "{{color3 | blend(color1)}}",
+	dim_bg = "{{background | blend(background | darken(0.3))}}",
+	visual = "{{color5 | blend(background) | darken(0.3)}}",
 }

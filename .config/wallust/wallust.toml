@@ -7,7 +7,6 @@ saturation = 10
 
 [templates]
 alacritty = { template = "colors_alacritty.toml", target = "~/.config/alacritty/alacritty_wallust.toml" }
-wezterm = { template = "colors_wezterm.toml", target = "~/.config/wezterm/colors/Wallust.toml" }
 zellij = { template = "colors_zellij.kdl", target = "~/.config/zellij/themes/wallust.kdl" }
 glow = { template = "colors_glow.json", target = "~/.config/glow/glow_wallust.json" }
 hypr = { template = "colors_hypr.conf", target = "~/.config/hypr/hypr_wallust.conf" }
