@@ -1,6 +1,6 @@
 #!/bin/bash
 
-case "$1" in
+case "${1}" in
         '256')
                 for i in {0..255}; do
                         printf "\x1b[48;5;%sm%3d\e[0m " "$i" "$i"
@@ -24,6 +24,98 @@ case "$1" in
 				}
 				printf "\n";
 			}'
+                ;;
+
+        'table')
+                #   This code echoes a bunch of color codes to the
+                #   terminal to demonstrate what's available.  Each
+                #   line is the color code of one forground color,
+                #   out of 17 (default + 16 escapes), followed by a
+                #   test use of that color on all nine background
+                #   colors (default + 8 escapes).
+                #
+                #   Copied from http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html
+                T='gYw' # The test text
+
+                printf "\n         def     40m     41m     42m     43m     44m     45m     46m     47m\n"
+
+                for FGs in '    m' '   1m' '  30m' '1;30m' '  31m' '1;31m' '  32m' \
+                        '1;32m' '  33m' '1;33m' '  34m' '1;34m' '  35m' '1;35m' \
+                        '  36m' '1;36m' '  37m' '1;37m'; do
+                        FG=${FGs// /}
+                        printf '%b' " $FGs \033[$FG  $T  "
+
+                        for BG in 40m 41m 42m 43m 44m 45m 46m 47m; do
+                                printf '%b' "$EINS \033[$FG\033[$BG  $T  \033[0m"
+                        done
+                        echo
+                done
+                echo
+                ;;
+
+        'space')
+                perl <<-EOF
+print "256 color mode\n\n";
+
+# display back ground colors
+
+for (\$fgbg = 38; \$fgbg <= 48; \$fgbg +=10) {
+        # first the system ones:
+        print "System colors:\n";
+        for (\$color = 0; \$color < 8; \$color++) {
+                print "\x1b[\${fgbg};5;\${color}m::";
+        }
+        print "\x1b[0m\n";
+
+        for (\$color = 8; \$color < 16; \$color++) {
+                print "\x1b[\${fgbg};5;\${color}m::";
+        }
+        print "\x1b[0m\n\n";
+
+        # now the color cube
+        print "Color cube, 6x6x6:\n";
+        for (\$green = 0; \$green < 6; \$green++) {
+                for (\$red = 0; \$red < 6; \$red++) {
+                        for (\$blue = 0; \$blue < 6; \$blue++) {
+                                \$color = 16 + (\$red * 36) + (\$green * 6) + \$blue;
+                                print "\x1b[\${fgbg};5;\${color}m::";
+                        }
+                        print "\x1b[0m ";
+                }
+                print "\n";
+        }
+
+        # now the grayscale ramp
+        print "Grayscale ramp:\n";
+        for (\$color = 232; \$color < 256; \$color++) {
+                print "\x1b[\${fgbg};5;\${color}m::";
+        }
+        print "\x1b[0m\n\n";
+}
+
+print "Examples for the 3-byte color mode\n\n";
+
+for (\$fgbg = 38; \$fgbg <= 48; \$fgbg +=10) {
+        # now the color cube
+        print "Color cube\n";
+        for (\$green = 0; \$green < 256; \$green+=51) {
+                for (\$red = 0; \$red < 256; \$red+=51) {
+                        for (\$blue = 0; \$blue < 256; \$blue+=51) {
+                                print "\x1b[\${fgbg};2;\${red};\${green};\${blue}m::";
+                        }
+                        print "\x1b[0m ";
+                }
+                print "\n";
+        }
+
+        # now the grayscale ramp
+        print "Grayscale ramp:\n";
+        for (\$gray = 8; \$gray < 256; \$gray+=10) {
+                print "\x1b[\${fgbg};2;\${gray};\${gray};\${gray}m::";
+        }
+        print "\x1b[0m\n\n";
+}
+EOF
                 ;;
 
         '24bit')
@@ -121,9 +213,11 @@ case "$1" in
                 ;;
 
         *)
-                cat <<-EOF
-			Please choose one of the following display methods: 256, line, 24bit
-		EOF
-                exit 1
+                SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
+                printf '%s\n' \
+                        '' \
+                        'Description: Displays color previews for checking your terminal capabilities.' \
+                        "Usage: ${SCRIPT_NAME} 256 || line || table || space || 24bit"
+                exit 0
                 ;;
 esac
