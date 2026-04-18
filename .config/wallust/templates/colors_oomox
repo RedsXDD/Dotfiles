@@ -1,3 +1,6 @@
+# NOTE: You can preview gtk widgets with the gtk[version]-widget-factory program,
+# found in the gtk[version]-demos package on Arch Linux.
+
 # General options:
 NAME="oomox_wallust"
 THEME_STYLE=oomox
@@ -27,13 +30,13 @@ BG={{background | strip}}
 FG={{foreground | strip}}
 MENU_BG={{background | darken(0.15) | strip}}
 MENU_FG={{foreground | strip}}
-SEL_BG={{color4 | darken(0.15) | strip}}
+SEL_BG={{color4 | strip}}
 SEL_FG={{background | strip}}
-TXT_BG={{background | darken(0.3) | strip}}
+TXT_BG={{background | strip}}
 TXT_FG={{foreground | strip}}
-BTN_BG={{background | darken(0.15) | strip}}
+BTN_BG={{background | blend( background | blend( background | blend( background | blend(foreground) ) ) ) | strip}}
 BTN_FG={{foreground | strip}}
-HDR_BTN_BG={{background | darken(0.1) | strip}}
+HDR_BTN_BG={{background | darken(0.15) | strip}}
 HDR_BTN_FG={{foreground | strip}}
 HDR_BG={{background | darken(0.15) | strip}}
 HDR_FG={{foreground | strip}}
