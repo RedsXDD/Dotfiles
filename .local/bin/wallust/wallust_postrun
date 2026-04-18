@@ -1,53 +1,104 @@
 #!/usr/bin/env sh
 
-# shellcheck disable=1091,2034,2154
+# shellcheck disable=1003,1091,2016,2034,2154
 
 # Necessary wallust files:
 WALLUST_CACHE_DIR="${XDG_CACHE_HOME:-${HOME}/.cache}/wallust"
-WALLUST_OOMOX_THEMEFILE="${XDG_CONFIG_HOME:-${HOME}/.config}/oomox/colors/wallust/wallust"
-OOMOX_PLUGINS_DIR='/opt/oomox/plugins'
 OOMOX_THEME_NAME='oomox_wallust'
+OOMOX_PLUGINS_DIR='/opt/oomox/plugins'
+WALLUST_MPVDIR="${WALLUST_CACHE_DIR}/mpv"
+WALLUST_OOMOX_THEMEFILE="${XDG_CONFIG_HOME:-${HOME}/.config}/oomox/colors/wallust/wallust"
+OOMOX_SUPPORT_ICONTHEMES='all | archdroid | numix | papirus | gnome-colors | suruplus-aspromauros'
 
 # SDDM variables:
+SDDM_THEME_NAME="Wallust"
 SDDM_PYWAL_THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/sddm"
 SDDM_CONF_DIR='/etc/sddm.conf.d'
 SDDM_THEMES_DIR='/usr/share/sddm/themes'
 SDDM_CONF_FILE="${SDDM_CONF_DIR}/kde_settings.conf"
-SDDM_OUTPUT_DIR="${SDDM_THEMES_DIR}/Pywal"
+SDDM_OUTPUT_DIR="${SDDM_THEMES_DIR}/${SDDM_THEME_NAME}"
 
-send_notification() { notify-send --expire-time=3000 --app-name='Wallust' --icon='custom_palette' 'Wallust_postrun' "${1}"; }
+send_notification() {
+        echo ">> $(echo "${1}" | tr -cd '[:print:]' | sed 's/^\s\+//g')"
+        notify-send --expire-time=3000 --app-name='Wallust' --icon='custom_palette' 'Wallust_postrun' "${1}"
+}
 
-#: Restart processes function {{{
-restart_processes() {
-        killall -SIGUSR2 waybar >/dev/null 2>&1
-        swaync-client -R -rs >/dev/null 2>&1
+#: Help page {{{
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
+help_page() {
+        # shfmt: ignore
+        green="$(
+                tput bold
+                tput setaf 2
+        )"
+        yellow="$(
+                tput bold
+                tput setaf 3
+        )"
+        blue="$(
+                tput bold
+                tput setaf 4
+        )"
+        reset="$(
+                tput sgr0
+                tput bold
+        )"
+
+        cat <<EOF
+${yellow}DESCRIPTION:${reset}
+        "${SCRIPT_NAME}" is a tool with the aim of theming certain programs that wallust has some level of dificulty theming on his own.
+        It's designed exclusively to work on one system and one system only, which is my own, and it is not a tool for general purposes at all.
+
+${yellow}OPTIONS:${reset}
+${blue}    -r | --reload)${reset}
+        Reloads some programs such as waybar or tmux so that the new wallust colorscheme colors are applies correctly.
+
+${blue}    -b | --bat)${reset}
+        Regenerates the bat cache to update the wallust theme within it.
+
+${blue}    -s | --sddm)${reset}
+        Looks at the sddm theme folder '${SDDM_PYWAL_THEME}' so that the folder can be copied to '${SDDM_OUTPUT_DIR}', allowing for a neat sddm theme.
+
+${blue}    -m | --mpv)${reset}
+        Takes the colors from present in the '${WALLUST_MPVDIR}' directory and correctly applies them to mpv.
+
+${blue}    -o | --oomox)${reset}
+        Generates an full oomox theme with the base oomox theme file "${WALLUST_OOMOX_THEMEFILE}".
+
+${blue}    -i <icon-theme> | --oomox-icon <icon-theme>)${reset}
+        Takes an addition <icon-theme> argument and generates an oomox icon theme with it.
+        The possible <icon-theme> values are: '${OOMOX_SUPPORT_ICONTHEMES}'
+
+${blue}    -a | --all)${reset}
+        Generates all the supported theming options at once, and also reloads programs with -r.
+        Note that this option does NOT generate all icons together with the other theming options, that's because
+        the icon themes in general take muuuuuuch longer to compile than everything else. If you do want to generate all
+        the icon themes too run:
+
+        ${green}\$${reset} ${SCRIPT_NAME} -a -i all
+
+${blue}    help | -h | --help)${reset}
+        Display this help message and exit with exit code 0.
+$(tput sgr0)
+EOF
+
+        exit 0
 }
 #: }}}
-#: SDDM theming {{{
-gen_sddm_theme() {
-        sddm_text() {
-                cat <<-SDDM_EOF
-[General]
-HaltCommand=/usr/bin/loginctl poweroff
-RebootCommand=/usr/bin/loginctl reboot
-
-[Theme]
-Current=Pywal
-Font=JetBrainsMonoNerdFont
-SDDM_EOF
-        }
-
-        echo "NOTE: Theming SDDM requires root privileges so that files can be copied into /usr/share/sddm/themes/"
-        [ ! -d "${SDDM_CONF_DIR}" ] && sudo mkdir -pv "${SDDM_CONF_DIR}"
-
-        [ -f "${SDDM_CONF_FILE}" ] && sudo cp -rvf "${SDDM_CONF_FILE}" "${SDDM_CONF_FILE}.bak"
-        sddm_text | sudo tee "${SDDM_CONF_FILE}" 2>&1
-
-        [ -d "${SDDM_OUTPUT_DIR}" ] && sudo -- rm -rvf "${SDDM_OUTPUT_DIR}"
-        sudo cp -Lrvf "${SDDM_PYWAL_THEME}" "${SDDM_OUTPUT_DIR}"
+#: Bat {{{
+did_theme_bat=false
+gen_bat_theme() {
+        # Mainly added this /tmp directory gen
+        # so that "bat cache" doesn't try to read any local files named "cache".
+        tmp="$(mktemp -d)"
+        trap 'rm -rf "${tmp}"' 0 1 15
+        cd "${tmp}" || exit 1
+        bat cache --build && did_theme_bat=true
+        rm -rf "${tmp}"
 }
 #: }}}
-#: Mpv theming {{{
+#: Mpv {{{
+did_theme_mpv=false
 gen_mpv_theme() {
         # This defines which file will be patched by awk.
         # Basically, i couldn't find an easy way for wallust to convert colors
@@ -56,13 +107,12 @@ gen_mpv_theme() {
         # we patch them in-place with awk, sending the output into the their respective places on the ~/.config/mpv/script-opts directory.
         choosen_mpv_instance="${1}"
         choosen_config_file="${2}.conf"
-        wallust_mpv_dir="${WALLUST_CACHE_DIR}/mpv"
         MPV_SCRIPTOPTS_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/${choosen_mpv_instance:-mpv}/script-opts"
         [ ! -d "${MPV_SCRIPTOPTS_DIR}" ] && mkdir -pv "${MPV_SCRIPTOPTS_DIR}"
 
-        [ ! -f "${wallust_mpv_dir}/${choosen_config_file}" ] && printf '%s\n' \
-                "ERROR: base mpv template file '${wallust_mpv_dir}/${choosen_config_file}' was not found!" \
-                "Make sure to generate it at '${wallust_mpv_dir}/${choosen_config_file}' with wallust." '' && return 1
+        [ ! -f "${WALLUST_MPVDIR}/${choosen_config_file}" ] && printf '%s\n' \
+                "ERROR: base mpv template file '${WALLUST_MPVDIR}/${choosen_config_file}' was not found!" \
+                "Make sure to generate it at '${WALLUST_MPVDIR}/${choosen_config_file}' with wallust." '' && return 1
 
         tmp_mpv_output_file="$(mktemp "/tmp/tmp-mpv-${choosen_config_file%.conf}-XXXXXXXXXX")"
         trap 'rm -rf "${tmp_mpv_output_file}"' 0 1 15
@@ -73,13 +123,13 @@ gen_mpv_theme() {
                 b=substr($2,4,2);
                 c=substr($2,6,2);
                 $2 = c b a
-         } 1' "${wallust_mpv_dir}/${choosen_config_file}" >"${tmp_mpv_output_file}" && mv -f "${tmp_mpv_output_file}" "${MPV_SCRIPTOPTS_DIR}/${choosen_config_file}" && printf '%s\n' "Successfully generated mpv config file: ${MPV_SCRIPTOPTS_DIR}/${choosen_config_file}" ''
+         } 1' "${WALLUST_MPVDIR}/${choosen_config_file}" >"${tmp_mpv_output_file}" && mv -f "${tmp_mpv_output_file}" "${MPV_SCRIPTOPTS_DIR}/${choosen_config_file}" && printf '%s\n' "Successfully generated mpv config file: ${MPV_SCRIPTOPTS_DIR}/${choosen_config_file}" ''
 
         rm -rf "${tmp_mpv_output_file}" >/dev/null 2>&1
 }
 #: }}}
-#: Oomox theming {{{
-# Auto generate themix/oomox theme:
+#: Oomox {{{
+did_theme_oomox=false
 gen_oomox_theme() {
         [ ! -f "${WALLUST_OOMOX_THEMEFILE}" ] && return 1
 
@@ -109,9 +159,16 @@ gen_oomox_theme() {
         [ -f "${qt_template_file}" ] && themix-base16-cli "${qt_template_file}" "${WALLUST_OOMOX_THEMEFILE}" | sed '/^ERROR:/d; /^Import/d' >"${qt_output_dir}/${OOMOX_THEME_NAME}.css"
 
         send_notification '✅ Oomox colorscheme generated successfully!'
-}
 
-# Auto generate oomox icon theme:
+        did_theme_oomox=true
+}
+#: }}}
+#: Oomox icon {{{
+did_theme_archdroid=false
+did_theme_numix=false
+did_theme_papirus=false
+did_theme_gnome_colors=false
+did_theme_suruplus_aspromauros=false
 gen_oomox_icon_theme() {
         [ ! -f "${WALLUST_OOMOX_THEMEFILE}" ] && return 1
 
@@ -120,19 +177,42 @@ gen_oomox_icon_theme() {
         output_name="oomox_wallust_${icon_theme_name}"
         output_dir="${XDG_DATA_HOME:-${HOME}/.local/share}/icons/${output_name}"
 
-        send_notification "Generating Oomox icon theme '$(echo "${icon_theme_name}" | sed 's/_/ /g')' ..."
+        # All of this just to make the icon theme name look cool on the notifications ...
+        notification_icon_name="$(
+                echo "${icon_theme_name}" |
+                        awk '{
+                                # Replace underscores and hyphens with spaces
+                                gsub(/-/, " ");
+                                gsub(/_/, " ");
 
+                                # Capitalize the first letter of the line
+                                first = substr($0, 1, 1);
+                                rest = substr($0, 2);
+                                $0 = toupper(first) tolower(rest);
+
+                                # Capitalize the first letter of each word
+                                for (i=1; i<=NF; i++) {
+                                	if (i>1) {
+                                		$i = toupper(substr($i, 1, 1)) tolower(substr($i, 2));
+                                	}
+                                }
+	                }1'
+        )"
+
+        send_notification "Generating Oomox icon theme '${notification_icon_name}' ..."
         case "${icon_theme_name}" in
                 'archdroid')
-                        # oomox-archdroid-icons-cli -d "${output_dir}" -o "${output_name}" "${wallust_oomox_theme_file}" || return 1
-                        send_notification "✅ Oomox icon theme '$(echo "${icon_theme_name}" | sed 's/_/ /g')' generateted successfully!"
+                        oomox-archdroid-icons-cli -d "${output_dir}" -o "${output_name}" "${WALLUST_OOMOX_THEMEFILE}" || return 1
+                        send_notification "✅ Oomox icon theme '${notification_icon_name}' generateted successfully!"
                         return 0
                         ;;
+
                 'gnome_colors')
-                        # oomox-gnome-colors-icons-cli -d "${output_dir}" -o "${output_name}" "${wallust_oomox_theme_file}" || return 1
-                        send_notification "✅ Oomox icon theme '$(echo "${icon_theme_name}" | sed 's/_/ /g')' generateted successfully!"
+                        oomox-gnome-colors-icons-cli -d "${output_dir}" -o "${output_name}" "${WALLUST_OOMOX_THEMEFILE}" || return 1
+                        send_notification "✅ Oomox icon theme '${notification_icon_name}' generateted successfully!"
                         return 0
                         ;;
+
                 'papirus')
                         # This all is used to fix a bug on oomox's papirus plugin were it won't properly export the theme.
                         patch_tmpfile="$(mktemp /tmp/tmp_XXXXXXXXXX.patch)"
@@ -166,7 +246,7 @@ gen_oomox_icon_theme() {
                                         '' \
                                         'Asking for root permissions ...'
 
-                                pkexec patch -p0 "${papirus_changecolor_file}" "${patch_tmpfile}" || return 1
+                                pkexec patch -p0 "${papirus_changecolor_file}" "${patch_tmpfile}" || echo "ERROR: Couldn't apply papirus icon theme patch" && return 1
                         fi
                         ;;
         esac
@@ -178,46 +258,136 @@ gen_oomox_icon_theme() {
                         -o "${output_name}" \
                         "${WALLUST_OOMOX_THEMEFILE}" || return 1
 
-        send_notification "✅ Oomox icon theme '$(echo "${icon_theme_name}" | sed 's/_/ /g')' generateted successfully!"
+        send_notification "✅ Oomox icon theme '${notification_icon_name}' generateted successfully!"
 }
 #: }}}
-#: Main function {{{
+#: SDDM {{{
+did_theme_sddm=false
+gen_sddm_theme() {
+        sddm_text() {
+                cat <<-SDDM_EOF
+[General]
+HaltCommand=/usr/bin/loginctl poweroff
+RebootCommand=/usr/bin/loginctl reboot
+
+[Theme]
+Current=${SDDM_THEME_NAME}
+Font=JetBrainsMonoNerdFont
+SDDM_EOF
+        }
+
+        printf '%s\n' \
+                'NOTE: Theming SDDM requires root privileges so that the necessary files can be copied into /usr/share/sddm/themes/' \
+                'Asking for permissions ...' | fold --spaces --width="$(tput cols)"
+
+        sudo echo '' # lol
+        [ ! -d "${SDDM_CONF_DIR}" ] && sudo mkdir -pv "${SDDM_CONF_DIR}"
+
+        [ -f "${SDDM_CONF_FILE}" ] && [ ! -f "${SDDM_CONF_FILE}.bak" ] && sudo cp -rvb "${SDDM_CONF_FILE}" "${SDDM_CONF_FILE}.bak"
+        sddm_text | sudo tee "${SDDM_CONF_FILE}" 2>&1
+
+        [ -d "${SDDM_OUTPUT_DIR}" ] && sudo -- rm -rvf "${SDDM_OUTPUT_DIR}"
+        sudo cp -Lrv "${SDDM_PYWAL_THEME}" "${SDDM_OUTPUT_DIR}"
+
+        did_theme_sddm=true
+}
+#: }}}
+#: Main {{{
 main() {
-        # Mainly added so that "bat cache" doesn't try to read any local files named "cache".
-        tmp="$(mktemp -d)"
-        trap 'rm -rf "${tmp}"' 0 1 15
-        cd "${tmp}" || exit 1
+        while [ "${1}" ]; do
+                case "${1}" in
+                        '-a' | '--all') main -r -s -b -m -o ;;
+                        '-b' | '--bat') [ "${did_theme_bat}" != true ] && gen_bat_theme ;;
+                        '-s' | '--sddm') [ "${did_theme_sddm}" != true ] && gen_sddm_theme ;;
+                        '-r' | '--reload')
+                                killall -SIGUSR2 waybar >/dev/null 2>&1
+                                swaync-client -R -rs >/dev/null 2>&1
+                                [ -n "${TMUX}" ] && [ -f "${XDG_CONFIG_HOME:-${HOME}/.config}/tmux/tmux.conf" ] && tmux source-file "${XDG_CONFIG_HOME:-${HOME}/.config}/tmux/tmux.conf" # Auto reload tmux config.
+                                ;;
 
-        # Generate SDDM theme.
-        gen_sddm_theme
+                        '-m' | '--mpv')
+                                [ "${did_theme_mpv}" != true ]
 
-        # Auto reload tmux theming:
-        [ -n "${TMUX}" ] && [ -f "${XDG_CONFIG_HOME:-${HOME}/.config}/tmux/tmux.conf" ] && tmux source-file "${XDG_CONFIG_HOME:-${HOME}/.config}/tmux/tmux.conf"
+                                gen_mpv_theme 'mpv' 'stats'
+                                gen_mpv_theme 'mpv' 'contact_sheet'
+                                gen_mpv_theme 'mpv' 'playlist_view'
+                                gen_mpv_theme 'mvi' 'stats'
+                                gen_mpv_theme 'mvi' 'contact_sheet'
+                                gen_mpv_theme 'mvi' 'playlist_view'
 
-        # Restart main programs:
-        restart_processes
+                                did_theme_mpv=true
+                                ;;
+                        '-o' | '--oomox') [ "${did_theme_oomox}" != true ] && gen_oomox_theme ;;
+                        '-i' | '--oomox-icon')
+                                shift
+                                ICONTYPE="${1}"
+                                case "${ICONTYPE}" in
+                                        'all')
+                                                [ "${did_theme_archdroid}" != true ] && gen_oomox_icon_theme archdroid
+                                                [ "${did_theme_numix}" != true ] && gen_oomox_icon_theme numix
+                                                [ "${did_theme_papirus}" != true ] && gen_oomox_icon_theme papirus
+                                                [ "${did_theme_gnome_colors}" != true ] && gen_oomox_icon_theme gnome_colors
+                                                [ "${did_theme_suruplus_aspromauros}" != true ] && gen_oomox_icon_theme suruplus_aspromauros
 
-        # Rebuilt bat cache.
-        bat cache --build
+                                                did_theme_archdroid=true
+                                                did_theme_numix=true
+                                                did_theme_papirus=true
+                                                did_theme_gnome_colors=true
+                                                did_theme_suruplus_aspromauros=true
+                                                ;;
 
-        # MPV/MVI themes:
-        gen_mpv_theme 'mpv' 'stats'
-        gen_mpv_theme 'mpv' 'contact_sheet'
-        gen_mpv_theme 'mpv' 'playlist_view'
-        gen_mpv_theme 'mvi' 'stats'
-        gen_mpv_theme 'mvi' 'contact_sheet'
-        gen_mpv_theme 'mvi' 'playlist_view'
+                                        'archdroid')
+                                                [ "${did_theme_archdroid}" != true ] && gen_oomox_icon_theme archdroid
+                                                did_theme_archdroid=true
+                                                ;;
 
-        # Oomux theme:
-        gen_oomox_theme
-        # gen_oomox_icon_theme 'archdroid' # Mostly broken icon pack.
-        # gen_oomox_icon_theme 'gnome_colors' # Mostly broken icon pack.
-        gen_oomox_icon_theme 'papirus'
-        gen_oomox_icon_theme 'numix'
-        gen_oomox_icon_theme 'suruplus_aspromauros'
+                                        'numix')
+                                                [ "${did_theme_numix}" != true ] && gen_oomox_icon_theme numix
+                                                did_theme_numix=true
+                                                ;;
+
+                                        'papirus')
+                                                [ "${did_theme_papirus}" != true ] && gen_oomox_icon_theme papirus
+                                                did_theme_papirus=true
+                                                ;;
+
+                                        'gnome'[-_]'colors')
+                                                [ "${did_theme_gnome_colors}" != true ] && gen_oomox_icon_theme gnome_colors
+                                                did_theme_gnome_colors=true
+                                                ;;
+
+                                        'suruplus'[-_]'aspromauros')
+                                                [ "${did_theme_suruplus_aspromauros}" != true ] && gen_oomox_icon_theme suruplus_aspromauros
+                                                did_theme_suruplus_aspromauros=true
+                                                ;;
+
+                                        '')
+                                                echo "ERROR: Please specify an icon type, the supported values are: ${OOMOX_SUPPORT_ICONTHEMES}"
+                                                exit 1
+                                                ;;
+                                        *)
+                                                printf '%s\n' \
+                                                        "Unsupportted icon type: ${ICONTYPE}!" \
+                                                        "Supported values are: ${OOMOX_SUPPORT_ICONTHEMES}"
+
+                                                exit 1
+                                                ;;
+                                esac
+                                ;;
+
+                        '' | 'help' | '-h' | '--help') help_page ;;
+                        *)
+                                echo "ERROR: option '${1}' could not be found, please refer to '--help' for a list of all possible options."
+                                exit 1
+                                ;;
+                esac
+                shift
+        done
 }
 
-main
+main "$@"
+exit 0
+
 #: }}}
 
 # vim:fileencoding=utf-8:foldmethod=marker:foldenable
