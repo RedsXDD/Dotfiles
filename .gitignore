@@ -8,8 +8,6 @@
 /.config/cava/config
 /.config/glow/glow_wallust.json
 /.config/hypr/hypr_wallust.conf
-/.config/mpv/script-opts/stats.conf
-/.config/mvi/script-opts/stats.conf
 /.config/rofi/colors.rasi
 /.config/swaync/swaync_wallust.css
 /.config/waybar/shared/clock_wallust.jsonc
@@ -94,3 +92,9 @@
 /.config/yazi/plugins/reflink.yazi
 /.config/yazi/plugins/vcs-files.yazi
 /.config/yazi/flavors/wallust.yazi/tmtheme.xml
+/.config/mpv/script-opts/contact_sheet.conf
+/.config/mpv/script-opts/playlist_view.conf
+/.config/mpv/script-opts/stats.conf
+/.config/mvi/script-opts/contact_sheet.conf
+/.config/mvi/script-opts/playlist_view.conf
+/.config/mvi/script-opts/stats.conf
