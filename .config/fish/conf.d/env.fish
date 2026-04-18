@@ -70,14 +70,14 @@ set -Ux SDL_IM_MODULE fcitx
 set -Ux GLFW_IM_MODULE ibus # IME support for kitty
 
 # Swww.
-set -Ux SWWW_TRANSITION any
-set -Ux SWWW_TRANSITION_STEP 90
-set -Ux SWWW_TRANSITION_DURATION 1
-set -Ux SWWW_TRANSITION_FPS 60
-set -Ux SWWW_TRANSITION_ANGLE 45
-# set -Ux SWWW_TRANSITION_POS 'center'
-set -Ux SWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
-# set -Ux SWWW_TRANSITION_WAVE '20,20'
+set -Ux AWWW_TRANSITION any
+set -Ux AWWW_TRANSITION_STEP 90
+set -Ux AWWW_TRANSITION_DURATION 1
+set -Ux AWWW_TRANSITION_FPS 60
+set -Ux AWWW_TRANSITION_ANGLE 45
+# set -Ux AWWW_TRANSITION_POS 'center'
+set -Ux AWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
+# set -Ux AWWW_TRANSITION_WAVE '20,20'
 
 # Waybg.
 set -Ux WAYBG_EXPORT_PATHS "$HOME/.config/rofi/images/:$HOME/.local/sources/Reds/Bento/assets/:$HOME/.config/sddm/assets/"

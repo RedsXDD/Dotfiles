@@ -4,10 +4,11 @@
 # $1 mode comands: clear; clear-cache; query
 # Warn when selected wallpaper was already set before (may require wallpaper querying).
 # FIX cache not handling multiple outputs.
-# FIX swww running before daemon after setting video
+# FIX awww running before daemon after setting video
 # FIX disable enable_audio when setting images.
 # FIX error checking on invalid arguments, e.g.: -o -h
 # TODO check_dependencies() with cache included on it
+# TODO add --pause option for mpvpaper with echo 'cycle pause' | socat - "${MPVPAPER_SOCKET}"
 
 SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
 MPVPAPER_SOCKET='/tmp/mpvpaper_socket'
@@ -91,19 +92,19 @@ handle_set_and_restore() {
 handle_kill() {
         while [ "${1}" ]; do
                 case "${1}" in
-                        '-s' | '--swww') KILL_SWWW=true ;;
+                        '-s' | '--awww') KILL_awww=true ;;
                         '-m' | '--mpvpaper') KILL_MPVPAPER=true ;;
-                        '-a' | '--all') KILL_SWWW=true KILL_MPVPAPER=true ;;
+                        '-a' | '--all') KILL_awww=true KILL_MPVPAPER=true ;;
                         '-h' | '--help') help_page kill ;;
                         '-'*) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try '--help'" ;;
                 esac
                 shift
         done
-        [ "${KILL_SWWW}" != true ] && [ "${KILL_MPVPAPER}" != true ] && print_exitcode ERROR "An action must be given to be given to 'kill'. For more information, try '--help'"
+        [ "${KILL_awww}" != true ] && [ "${KILL_MPVPAPER}" != true ] && print_exitcode ERROR "An action must be given to be given to 'kill'. For more information, try '--help'"
 
-        if [ "${KILL_SWWW}" = true ]; then
-                (swww kill >/dev/null 2>&1 && print_exitcode sucess 'Killed swww-daemon') || print_exitcode error "Couldn't kill swww-daemon"
-                while pgrep -x swww-daemon; do
+        if [ "${KILL_awww}" = true ]; then
+                (awww kill >/dev/null 2>&1 && print_exitcode sucess 'Killed awww-daemon') || print_exitcode error "Couldn't kill awww-daemon"
+                while pgrep -x awww-daemon; do
                         sleep 0.1
                 done >/dev/null 2>&1
 
@@ -219,7 +220,7 @@ process_wallpaper() {
                 [ -z "${wallpaper}" ] && print_exitcode ERROR "No valid image/video file was found inside the specified directory, try increasing the recursiveness depth for directory searches with the --max-depth option"
         fi
 
-        # Set wallpaper with swww only if it's a supported image format.
+        # Set wallpaper with awww only if it's a supported image format.
         wallpaper_mime_type="$(file --mime-type -Lb "${wallpaper}" | tr '[:upper:]' '[:lower:]')"
         echo "${wallpaper_mime_type}" | grep -q '^image/\(png\|jpeg\|gif\|tiff\|webp\|.*bmp\|x-portable-pixmap\)' && set_image_wallpaper "${wallpaper}"
 
@@ -243,15 +244,15 @@ set_image_wallpaper() {
                 sleep 0.1
         done >/dev/null 2>&1
 
-        # Start swww daemon if it's not running already.
-        while ! pgrep -x swww-daemon; do
-                swww-daemon >/dev/null 2>&1 &
+        # Start awww daemon if it's not running already.
+        while ! pgrep -x awww-daemon; do
+                awww-daemon >/dev/null 2>&1 &
                 sleep 1
         done >/dev/null 2>&1
 
         [ -n "${OUTPUT_LIST}" ] && outputs="--outputs ${OUTPUT_LIST}"
         # shellcheck disable=2086
-        swww img --fill-color "${FILL_COLOR###}" --resize "${RESIZE_MODE}" ${outputs} -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
+        awww img --fill-color "${FILL_COLOR###}" --resize "${RESIZE_MODE}" ${outputs} -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
         handle_postrun "${wallpaper}" "${wallpaper}"
 
         sucess_msg="Successfully changed wallpaper to the image ${wallpaper}"
@@ -276,11 +277,11 @@ set_video_wallpaper() {
                         '</svg>' >"${tmp_svg}"
 
                 magick "${tmp_svg}" "${tmp_png}"
-                swww query | grep -q "${tmp_png}" || swww img "${tmp_png}" && sleep "${SWWW_TRANSITION_DURATION:-1}"
+                awww query | grep -q "${tmp_png}" || awww img "${tmp_png}" && sleep "${awww_TRANSITION_DURATION:-1}"
         fi >/dev/null 2>&1
 
-        swww kill >/dev/null 2>&1 # kills swww-daemon.
-        while pgrep -x swww-daemon; do
+        awww kill >/dev/null 2>&1 # kills awww-daemon.
+        while pgrep -x awww-daemon; do
                 sleep 0.1
         done >/dev/null 2>&1
 
