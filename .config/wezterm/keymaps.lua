@@ -2,6 +2,20 @@ local M = {}
 local wezterm = require("wezterm")
 local action = wezterm.action
 
+wezterm.on("reload-theme", function(window, pane)
+	package.loaded["theme"] = nil
+
+	local success, theme = pcall(require, "theme")
+	if success and theme and theme.colors then
+		local overrides = window:get_config_overrides() or {}
+		overrides.colors = theme.colors
+		window:set_config_overrides(overrides)
+		wezterm.log_info("Theme reloaded successfully")
+	else
+		wezterm.log_error("Failed to reload theme:", theme)
+	end
+end)
+
 wezterm.on("reduce_opacity", function(window)
 	local overrides = window:get_config_overrides() or {}
 
@@ -70,6 +84,11 @@ M.key_tables = {
 }
 
 M.keys = {
+	{
+		key = "Space",
+		mods = "LEADER|CTRL",
+		action = wezterm.action.SendKey({ key = "Space", mods = "CTRL" }),
+	},
 	-- Activate VI mode.
 	{ key = "Space", mods = "CTRL|SHIFT", action = action.ActivateCopyMode },
 	{ key = "/", mods = "LEADER", action = action.Search({ CaseSensitiveString = "" }) },
@@ -82,6 +101,7 @@ M.keys = {
 	{ key = "-", mods = "CTRL", action = action.DecreaseFontSize },
 	{ key = "=", mods = "CTRL", action = action.IncreaseFontSize },
 	{ key = "0", mods = "CTRL", action = action.ResetFontSize },
+	{ key = "R", mods = "SHIFT|CTRL", action = wezterm.action.EmitEvent("reload-theme") },
 
 	-- Opacity.
 	{ key = "-", mods = "CTRL|ALT", action = action.EmitEvent("reduce_opacity") },
