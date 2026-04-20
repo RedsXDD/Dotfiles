@@ -34,8 +34,6 @@ keybinds clear-defaults=true {
 
         bind "Alt m" { TogglePaneInGroup; }
         bind "Alt Shift m" { ToggleGroupMarking; }
-        bind "Alt {" { PreviousSwapLayout; }
-        bind "Alt }" { NextSwapLayout; }
         bind "Ctrl h" { MoveFocusOrTab "Left"; }
         bind "Ctrl j" { MoveFocus "Down"; }
         bind "Ctrl k" { MoveFocus "Up"; }
@@ -250,6 +248,8 @@ keybinds clear-defaults=true {
         bind "b" { BreakPane; SwitchToMode "Normal"; }
         bind "]" { BreakPaneRight; SwitchToMode "Normal"; }
         bind "[" { BreakPaneLeft; SwitchToMode "Normal"; }
+        bind "{" { PreviousSwapLayout; SwitchToMode "Normal"; }
+        bind "}" { NextSwapLayout; SwitchToMode "Normal"; }
 
         // Tab management:
         bind "c"     { NewTab; SwitchToMode "Normal"; }
