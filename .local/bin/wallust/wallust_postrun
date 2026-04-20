@@ -11,7 +11,7 @@ WALLUST_OOMOX_THEMEFILE="${XDG_CONFIG_HOME:-${HOME}/.config}/oomox/colors/wallus
 OOMOX_SUPPORT_ICONTHEMES='all | archdroid | numix | papirus | gnome-colors | suruplus-aspromauros'
 
 # SDDM variables:
-SDDM_THEME_NAME="Wallust"
+SDDM_THEME_NAME="Pywal"
 SDDM_PYWAL_THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/sddm"
 SDDM_CONF_DIR='/etc/sddm.conf.d'
 SDDM_THEMES_DIR='/usr/share/sddm/themes'
