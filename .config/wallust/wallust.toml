@@ -1,7 +1,7 @@
-backend = "wal"
-color_space = "lab"
-threshold = 1
-palette = "dark16"
+backend = "thumb"
+# color_space = "lchmixed"
+threshold = 11
+palette = "softdark16"
 check_contrast = true
 saturation = 10
 
