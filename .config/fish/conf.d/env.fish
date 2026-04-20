@@ -54,7 +54,11 @@ set -Ux RUSTC_WRAPPER sccache
 set -Ux BAT_THEME wallust
 set -Ux ZELLIJ_AUTO_ATTACH true
 set -Ux ZELLIJ_AUTO_EXIT true
-set -Ux _ZO_EXCLUDE_DIRS "$XDG_CACHE_HOME:$XDG_CACHE_HOME/*" # Zoxide.
+
+# Zoxide.
+set -Ux _ZO_EXCLUDE_DIRS "$XDG_CACHE_HOME:$XDG_CACHE_HOME/*"
+set -Ux _ZO_RESOLVE_SYMLINKS 1
+set -Ux _ZO_ECHO 1
 
 # Ls colors (perhaps not needed).
 dircolors | sed '/export/d; s/^/set -Ux /; s/;$//; s/LS_COLORS=/LS_COLORS /' | source
