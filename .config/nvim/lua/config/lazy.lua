@@ -17,7 +17,7 @@ vim.opt.rtp:prepend(lazypath)
 local has_lazy, lazy = pcall(require, "lazy")
 if not has_lazy then return end
 
-local has_icons, icons = pcall(require, "custom.icons")
+local has_icons, icons = pcall(require, "config.icons")
 if not has_icons then return {} end
 
 lazy.setup({
@@ -58,13 +58,12 @@ lazy.setup({
                 colorscheme = function()
                     local has_neopywal, _ = pcall(require, "neopywal")
                     if not has_neopywal then
-                        vim.cmd.colorscheme("desert")
+                        vim.cmd.colorscheme(vim.env.DISPLAY ~= nil and "desert" or "wildcharm")
+                        vim.opt.termguicolors = vim.env.DISPLAY ~= nil
                         return
                     end
-
                     if vim.env.DISPLAY == nil then
                         vim.cmd.colorscheme("wildcharm")
-                        vim.opt.termguicolors = false
                         return
                     end
 
@@ -82,11 +81,11 @@ lazy.setup({
     install = { colorscheme = { "neopywal", vim.env.DISPLAY ~= nil and "habamax" or "desert" } },
     checker = {
         enabled = true, -- Automatically check for plugin updates.
-        notify = true, -- Turn on/off notifications whenever plugin updates are avaliable.
+        notify = false, -- Turn on/off notifications whenever plugin updates are avaliable.
     },
     change_detection = {
-        enabled = true, -- Automatically check for config file changes and reload the ui.
-        notify = true, -- Turn on/off notifications whenever plugin changes are made.
+        enabled = false, -- Automatically check for config file changes and reload the ui.
+        notify = false, -- Turn on/off notifications whenever plugin changes are made.
     },
     ui = {
         border = icons.misc.border,

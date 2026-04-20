@@ -1,7 +1,7 @@
 return {
     "nvim-mini/mini.diff",
     opts = function(_, opts)
-        local has_icons, icons = pcall(require, "custom.icons")
+        local has_icons, icons = pcall(require, "config.icons")
         if not has_icons then return {} end
 
         opts.view.signs.add = icons.gitsigns.add

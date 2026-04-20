@@ -4,7 +4,7 @@ return {
         {
             "<leader>fm",
             function()
-                local has_utils, utils = pcall(require, "custom.utils")
+                local has_utils, utils = pcall(require, "config.utils")
                 if not has_utils then return end
                 utils.toggle_mini_files(true)
             end,
@@ -13,7 +13,7 @@ return {
         {
             "<leader>fM",
             function()
-                local has_utils, utils = pcall(require, "custom.utils")
+                local has_utils, utils = pcall(require, "config.utils")
                 if not has_utils then return end
                 utils.toggle_mini_files()
             end,
@@ -21,7 +21,7 @@ return {
         },
     },
     opts = function(_, opts)
-        local has_icons, icons = pcall(require, "custom.icons")
+        local has_icons, icons = pcall(require, "config.icons")
         if not has_icons then return opts end
 
         -- Window options

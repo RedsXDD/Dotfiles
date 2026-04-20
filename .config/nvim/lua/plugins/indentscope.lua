@@ -1,7 +1,7 @@
 return {
     "nvim-mini/mini.indentscope",
     opts = function(_, opts)
-        local has_icons, icons = pcall(require, "custom.icons")
+        local has_icons, icons = pcall(require, "config.icons")
         if not has_icons then return opts end
 
         opts.symbol = icons.misc.indent

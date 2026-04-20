@@ -29,7 +29,7 @@ vim.g.root_spec = { "lsp", { ".git", "lua" }, "cwd" }
 vim.g.trouble_lualine = true
 
 local o = vim.opt
-local has_icons, icons = pcall(require, "custom.icons")
+local has_icons, icons = pcall(require, "config.icons")
 
 --: File history {{{
 o.backup = true -- Creates a backup file.
@@ -48,7 +48,7 @@ o.wildmenu = true -- When on, pressing <Tab> on the command-line will open a com
 o.wildmode = "longest,list,full" -- Make wildmenu behave like similar to bash completion.
 o.pumblend = 0 -- Pop up menu transparency.
 o.pumheight = 15 -- Maximum number of entries in a popup.
-o.completeopt = "menuone,longest,preview,fuzzy" -- options for completion menu.
+o.completeopt = "menuone,noinsert,preview,fuzzy" -- options for completion menu.
 o.complete:append(",kspell") -- Enable auto complete with spell checking.
 --: }}}
 --: Indentation {{{

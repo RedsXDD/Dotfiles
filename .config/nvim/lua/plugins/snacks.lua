@@ -1,7 +1,7 @@
-local has_icons, icons = pcall(require, "custom.icons")
+local has_icons, icons = pcall(require, "config.icons")
 if not has_icons then return {} end
 
-local has_utils, utils = pcall(require, "custom.utils")
+local has_utils, utils = pcall(require, "config.utils")
 if not has_utils then return {} end
 
 ---@param icon string

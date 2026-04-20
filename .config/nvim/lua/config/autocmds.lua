@@ -1,4 +1,5 @@
 local function augroup(name) return vim.api.nvim_create_augroup("augroup_" .. name, { clear = true }) end
+vim.api.nvim_create_user_command("RR", function() vim.cmd("wa! | restart") end, {})
 
 -- Don't insert comments on newlines.
 vim.api.nvim_create_autocmd("FileType", {

@@ -10,7 +10,7 @@
 	"t" = terminal mode.
 ]]
 
-local has_utils, utils = pcall(require, "custom.utils")
+local has_utils, utils = pcall(require, "config.utils")
 if not has_utils then return end
 
 local map = utils.map
