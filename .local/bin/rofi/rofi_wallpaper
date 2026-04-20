@@ -14,8 +14,8 @@ THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-6/style-1.
 # Note that the paths at the top of the list will show first on the rofi menu.
 WALLPAPERS_DIRECTORIES="$(
         printf '%s ' \
-                "${HOME}/Pictures/wallpapers/anime" \
                 "${HOME}/Pictures/wallpapers/best" \
+                "${HOME}/Pictures/wallpapers/anime" \
                 "${HOME}/Pictures/wallpapers/all"
 )"
 
@@ -27,7 +27,7 @@ run_rofi() {
         [ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 
         # shellcheck disable=2086
-        find ${WALLPAPERS_DIRECTORIES} -maxdepth 1 -type f -not -path "${CURRENT_WALLPAPER}" -regextype posix-extended -regex "${SEARCH_REGEX}" -printf '%p\000icon\037%p\n' |
+        find ${WALLPAPERS_DIRECTORIES} -maxdepth 1 -type f -not -path "${CURRENT_WALLPAPER}" -regextype posix-extended -regex "${SEARCH_REGEX}" -printf '%p\000icon\037%p\n' | shuf |
                 rofi -i -dmenu \
                         -mesg "󰸉 Current Wallpaper: ${CURRENT_WALLPAPER}" \
                         -theme "${THEME}" \
