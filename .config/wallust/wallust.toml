@@ -29,6 +29,7 @@ kdeglobals = { template = "colors_kdeglobals", target = "~/.config/kdeglobals" }
 colors_lua = { template = "colors.lua", target = "~/.cache/wallust/colors.lua" }
 colors_sh = { template = "colors.sh", target = "~/.cache/wallust/colors.sh" }
 fish = { template = "colors_fish.fish", target = "~/.cache/wallust/colors_fish.fish" }
+wal = { template = "colors_neopywal.vim", target = "~/.cache/wal/colors-wal.vim" }
 neopywal = { template = "colors_neopywal.vim", target = "~/.cache/wallust/colors_neopywal.vim" }
 bento = { template = "colors_bento.css", target = "~/.local/sources/Reds/Bento/assets/style/colors.css" }
 waterfall = { template = "colors_waterfall.css", target = "~/.librewolf/default/chrome/userChrome.css" }
