@@ -13,7 +13,6 @@ options() {
 		LazyVim
 		AstroVim
 		NvChad
-		Neopywal
 		nvim2k
 	EOF
 }
