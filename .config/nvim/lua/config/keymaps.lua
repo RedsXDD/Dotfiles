@@ -33,7 +33,8 @@ map("", "<C-S-Right>", "<CMD>wincmd L<CR>", "Move split window to the right.")
 
 -- Substitute commands:
 -- stylua: ignore start
-map("v", "<Leader>o-", ":s///gc" .. string.rep("<Left>", 3), "Substitute string on selection.")
+map("v", "<Leader>o-", ":s///gc" .. string.rep("<Left>", 4), "Choose string to substitute on selection.")
+map("v", "<Leader>o_", ":s///gc" .. string.rep("<Left>", 3), "Substitute on selection.")
 map("n", "<Leader>o-", ":s///gc" .. string.rep("<Left>", 4), "Substitute string.")
 map("n", "<Leader>o_", ":%s///gc" .. string.rep("<Left>", 4), "Substitute string on the whole file.")
 map("n", "<Leader>ow", ":s/\\<<C-r><C-w>\\>//gc" .. string.rep("<Left>", 3), "Substitute word under cursor.")
