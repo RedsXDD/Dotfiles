@@ -20,6 +20,7 @@ return {
             show_split_lines = false,
             default_plugins = false,
             plugins = {
+                todo_comments = true,
                 dap = true,
                 dap_ui = true,
                 grug_far = true,
@@ -44,6 +45,7 @@ return {
                     style = "nvchad",
                 },
                 mini = {
+                    hipatterns = true,
                     completion = true,
                     diff = true,
                     files = true,
