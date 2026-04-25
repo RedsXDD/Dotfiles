@@ -67,7 +67,7 @@ lazy.setup({
                         return
                     end
 
-                    vim.cmd.colorscheme("neopywal")
+                    vim.cmd.colorscheme("neopywal-dark")
                 end,
             },
         },
