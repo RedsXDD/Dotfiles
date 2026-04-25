@@ -30,7 +30,7 @@ return {
             callback = function(args)
                 local win_id = args.data.win_id
                 -- vim.wo[win_id].winblend = 90 -- Window opacity.
-                vim.api.nvim_win_set_config(win_id, { border = icons.misc.border })
+                vim.api.nvim_win_set_config(win_id, { border = icons.misc.border_alt })
             end,
         })
 

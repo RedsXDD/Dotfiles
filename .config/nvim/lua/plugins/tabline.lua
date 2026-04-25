@@ -1,18 +1,11 @@
+local use_tabline = false
 return {
-    {
-        "akinsho/bufferline.nvim",
-        enabled = false,
-        opts = function(_, opts)
-            local has_neopywal, neopywal = pcall(require, "neopywal.theme.plugins.bufferline")
-            if not has_neopywal then return end
-            opts.highlights = neopywal.setup()
-            return opts
-        end,
-    },
+    { "akinsho/bufferline.nvim", enabled = not use_tabline },
     {
         "nvim-mini/mini.tabline",
         dependencies = { "nvim-mini/mini.icons" },
         event = "LazyFile",
+        enabled = use_tabline,
         opts = function()
             local show_icons = true
             if vim.env.DISPLAY == nil then show_icons = false end

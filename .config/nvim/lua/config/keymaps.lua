@@ -56,7 +56,9 @@ if not vim.g.snacks_animate then
 end
 
 -- Remove some LazyVim default keymaps:
-delmap("n", "<leader>`")
+delmap("n", "<Leader><Leader>")
+delmap("n", "<Leader>:")
+delmap("n", "<Leader>`")
 delmap({ "i", "x", "n", "s" }, "<C-s>")
 delmap("n", "<Leader>K")
 delmap("n", "<Leader>l")

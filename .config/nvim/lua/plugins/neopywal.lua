@@ -8,6 +8,15 @@ return {
         end,
     },
     {
+        "akinsho/bufferline.nvim",
+        opts = function(_, opts)
+            local has_neopywal, neopywal = pcall(require, "neopywal.theme.plugins.bufferline")
+            if not has_neopywal then return end
+            opts.highlights = neopywal.setup()
+            return opts
+        end,
+    },
+    {
         dir = os.getenv("HOME") .. "/.local/sources/Reds/neopywal.nvim",
         name = "neopywal",
         lazy = false,
@@ -53,7 +62,6 @@ return {
                     jump = true,
                     jump2d = true,
                     surround = true,
-                    tabline = true,
                     indentscope = {
                         enabled = true,
                         scope_color = function(C) return C.color4 end,
@@ -62,21 +70,9 @@ return {
             },
             custom_highlights = {
                 all = function(C)
-                    local U = require("neopywal.utils.color")
-                    local lualine_bg = U.blend(C.color8, C.background, 0.3)
                     return {
-                        -- For lualine diff and noice sectionc.
-                        LuaLineDap = { bg = lualine_bg, fg = C.debug },
-                        LuaLineLazyUpdates = { bg = lualine_bg, fg = C.special },
-                        LuaLineSnacksProfiler = { bg = lualine_bg, fg = C.error },
-                        LuaLineNoiceKeys = { bg = lualine_bg, fg = C.warn },
-                        LuaLineDiffAdd = { bg = lualine_bg, fg = C.diff_added },
-                        LuaLineDiffChange = { bg = lualine_bg, fg = C.diff_changed },
-                        LuaLineDiffDelete = { bg = lualine_bg, fg = C.diff_removed },
-
                         SnacksPickerInput = { bg = C.background },
                         SnacksPickerInputBorder = { bg = C.background, fg = C.background },
-
                         BlinkCmpKindArray = { bg = C.special, fg = C.background },
                         BlinkCmpKindBoolean = { bg = C.boolean, fg = C.background },
                         BlinkCmpKindClass = { bg = C.type, fg = C.background },
