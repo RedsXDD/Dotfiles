@@ -5,10 +5,11 @@ return {
             keymap = {
                 preset = "default",
                 ["<C-p>"] = { "snippet_backward", "select_prev", "fallback" },
+                ["<C-j>"] = { "show", "select_next", "fallback" },
                 ["<C-n>"] = {
                     function(cmp)
                         local mode = vim.api.nvim_get_mode().mode
-                        if not cmp.snippet_active() and mode == "i" then return cmp.show() end
+                        if mode == "i" and not cmp.snippet_active() then return cmp.show() end
                     end,
                     "snippet_forward",
                     "show",
