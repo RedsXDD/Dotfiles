@@ -1,5 +1,6 @@
 # Only run on login.
 not status is-login && return
+[ -f "$HOME/.config/fish/fish_variables" ] && return
 
 #: XDG directory specifications {{{
 set -Ux XDG_CONFIG_HOME "$HOME/.config"

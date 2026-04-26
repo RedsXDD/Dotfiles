@@ -23,8 +23,8 @@ atuin init fish --disable-up-arrow | source
 pgrep -x atuin >/dev/null 2>&1 || atuin daemon restart >/dev/null 2>&1 # Make sure the atuin daemon is properly running.
 source "$HOME/.config/fish/functions/zi.fish"
 
-set --erase STARSHIP_CONFIG
 if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" != /dev/pts/1 ]
+    set --erase STARSHIP_CONFIG
     set -Ux STARSHIP_CONFIG "$HOME/.config/starship/tty.toml"
     [ -f "$HOME/.cache/wallust/colors_tty.sh" ] && . "$HOME/.cache/wallust/colors_tty.sh" # Load pywal/wallust tty theme.
 else
