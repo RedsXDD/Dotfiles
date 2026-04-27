@@ -74,7 +74,13 @@ return {
                     separator = not is_tty and "" or "|",
                     padding = { left = 1, right = padding },
                 },
-                { LazyVim.lualine.pretty_path(), padding = { left = padding, right = 1 } },
+                {
+                    LazyVim.lualine.pretty_path({
+                        directory_hl = "Normal",
+                        filename_hl = "Normal",
+                    }),
+                    padding = { left = padding, right = 1 },
+                },
             },
             lualine_x = {
                 (function()

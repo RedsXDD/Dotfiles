@@ -3,7 +3,7 @@ return {
     keys = function(_, keys)
         local opts = LazyVim.opts("mini.surround")
         local mappings = {
-            { "'s", desc = "surround", mode = { "n", "x" } },
+            { "'s", group = "surround", mode = { "n", "x" } },
             { opts.mappings.add, desc = "Add Surrounding", mode = { "n", "x" } },
             { opts.mappings.delete, desc = "Delete Surrounding" },
             { opts.mappings.find, desc = "Find Right Surrounding" },
@@ -14,10 +14,12 @@ return {
         }
         mappings = vim.tbl_filter(function(m) return m[1] and #m[1] > 0 end, mappings)
 
-        -- Apply keymaps to which-key.
-        local has_which_key, which_key = pcall(require, "which-key")
-        if not has_which_key then return end
-        which_key.add(mappings)
+        -- Lazy load keymaps onto which-key.
+        LazyVim.on_load("which-key.nvim", function()
+            local has_which_key, which_key = pcall(require, "which-key")
+            if not has_which_key then return end
+            which_key.add(mappings)
+        end)
 
         return vim.list_extend(mappings, keys)
     end,

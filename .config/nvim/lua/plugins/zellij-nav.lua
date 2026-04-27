@@ -1,6 +1,6 @@
 return {
     "swaits/zellij-nav.nvim",
-    enabled = vim.env.ZELLIJ and true or false,
+    cond = vim.env.ZELLIJ and true or false,
     keys = {
         { "<C-H>", "<CMD>ZellijNavigateLeftTab<CR>", { silent = true, desc = "navigate left or tab" } },
         { "<C-J>", "<CMD>ZellijNavigateDown<CR>", { silent = true, desc = "navigate down" } },

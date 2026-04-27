@@ -24,13 +24,13 @@ return {
         local has_icons, icons = pcall(require, "config.icons")
         if not has_icons then return opts end
 
-        -- Window options
+        -- Window options.
         vim.api.nvim_create_autocmd("User", {
             pattern = "MiniFilesWindowOpen",
             callback = function(args)
                 local win_id = args.data.win_id
                 -- vim.wo[win_id].winblend = 90 -- Window opacity.
-                vim.api.nvim_win_set_config(win_id, { border = icons.misc.border_alt })
+                vim.api.nvim_win_set_config(win_id, { border = icons.mini_files.border })
             end,
         })
 
@@ -63,6 +63,14 @@ return {
             synchronize = "=",
             trim_left = "<",
             trim_right = ">",
+
+            -- NOTE: These are from LazyVim.
+            toggle_hidden = "g.",
+            change_cwd = "gc",
+            go_in_vertical = "-",
+            go_in_horizontal = "_",
+            go_in_vertical_plus = "<C-w>-",
+            go_in_horizontal_plus = "<C-w>_",
         }
 
         return opts

@@ -1,5 +1,5 @@
 return {
-    { "nvim-tree/nvim-web-devicons", enabled = false, optional = true },
+    { "nvim-tree/nvim-web-devicons", enabled = false },
     {
         "nvim-mini/mini.icons",
         event = "VeryLazy",

@@ -4,6 +4,18 @@ if not has_icons then return {} end
 local has_utils, utils = pcall(require, "config.utils")
 if not has_utils then return {} end
 
+local indent_hl = nil
+-- local indent_hl = {
+--     "SnacksIndent1",
+--     "SnacksIndent2",
+--     "SnacksIndent3",
+--     "SnacksIndent4",
+--     "SnacksIndent5",
+--     "SnacksIndent6",
+--     "SnacksIndent7",
+--     "SnacksIndent8",
+-- }
+
 ---@param icon string
 ---@param key string
 ---@param desc string
@@ -23,20 +35,21 @@ local dashboard = {
 
             return logo
         end)(),
-            --stylua: ignore
-            keys = {
-                new_section(icons.snacks.new_file, "n", "New File", function() vim.cmd("enew | startinsert") end),
-                new_section(icons.snacks.quit, "q", "Quit Neovim", function() vim.cmd("qa!") end),
-                new_section(icons.snacks.file_explorer, "e", "Open File Explorer", utils.toggle_mini_files),
-                new_section(icons.snacks.recent_files, "r", "Recent Files", ":lua Snacks.dashboard.pick('oldfiles')"),
-                new_section(icons.snacks.find_files, "f", "Find Files", ":lua Snacks.dashboard.pick('files')"),
-                new_section(icons.snacks.config_files, "c", "Config Files", ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})"),
-                new_section(icons.snacks.live_grep, "g", "Live Grep", ":lua Snacks.dashboard.pick('live_grep')"),
-                { icon = icons.snacks.sessions, key = "s", desc = "Restore Session", section = "session" },
-                new_section(icons.snacks.lazy, "l", "Open Lazy.nvim", function() vim.cmd("Lazy") end),
-                new_section(icons.snacks.lazy_extras, "x", "Open LazyExtras", function() vim.cmd("LazyExtras") end),
-                new_section(icons.snacks.mason, "m", "Open Mason", function() vim.cmd("Mason") end),
-            },
+
+        --stylua: ignore
+        keys = {
+            new_section(icons.snacks.new_file, "n", "New File", function() vim.cmd("enew | startinsert") end),
+            new_section(icons.snacks.quit, "q", "Quit Neovim", function() vim.cmd("qa!") end),
+            new_section(icons.snacks.file_explorer, "e", "Open File Explorer", utils.toggle_mini_files),
+            new_section(icons.snacks.recent_files, "r", "Recent Files", ":lua Snacks.dashboard.pick('oldfiles')"),
+            new_section(icons.snacks.find_files, "f", "Find Files", ":lua Snacks.dashboard.pick('files')"),
+            new_section(icons.snacks.config_files, "c", "Config Files", ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})"),
+            new_section(icons.snacks.live_grep, "g", "Live Grep", ":lua Snacks.dashboard.pick('live_grep')"),
+            { icon = icons.snacks.sessions, key = "s", desc = "Restore Session", section = "session" },
+            new_section(icons.snacks.lazy, "l", "Open Lazy.nvim", function() vim.cmd("Lazy") end),
+            new_section(icons.snacks.lazy_extras, "x", "Open LazyExtras", function() vim.cmd("LazyExtras") end),
+            new_section(icons.snacks.mason, "m", "Open Mason", function() vim.cmd("Mason") end),
+        },
     },
     sections = {
         { section = "header" },
@@ -61,10 +74,51 @@ local dashboard = {
 
 return {
     "folke/snacks.nvim",
+    keys = function(_, keys)
+        local timeout = 1000
+        local mappings = {
+            -- stylua: ignore start
+            { "<Leader>t", desc = "terminal" },
+            { "<Leader>tT", function() Snacks.terminal() end, desc = "Terminal (cwd)", mode = { "n", "x" } },
+            { "<Leader>tt", function() Snacks.terminal(nil, { cwd = LazyVim.root() }) end, desc = "Terminal (Root Dir)", mode = { "n", "x" } },
+            { "<Leader>tl", function() Snacks.terminal("lua") end, desc = "Terminal (lua)", mode = { "n", "x" } },
+            { "<Leader>tp", function() Snacks.terminal("python") end, desc = "Terminal (python)", mode = { "n", "x" } },
+            { "<Leader>tn", function() Snacks.terminal("node") end, desc = "Terminal (node)", mode = { "n", "x" } },
+            { "<Leader>tb", function() Snacks.terminal("btm") end, desc = "Terminal (btm)", mode = { "n", "x" } },
+            -- stylua: ignore end
+        }
+        mappings = vim.tbl_filter(function(m) return m[1] and #m[1] > 0 end, mappings)
+
+        -- Lazy load keymaps onto which-key.
+        LazyVim.on_load("which-key.nvim", function()
+            local has_which_key, which_key = pcall(require, "which-key")
+            if not has_which_key then return end
+            which_key.add(mappings)
+        end)
+
+        return vim.list_extend(mappings, keys)
+    end,
     opts = {
-        bigfile = { enabled = true },
-        scroll = { enabled = true },
-        indent = { enabled = false },
         dashboard = dashboard,
+        indent = {
+            char = icons.misc.indent,
+            hl = indent_hl,
+            scope = {
+                enabled = true,
+                char = icons.misc.indent,
+                hl = indent_hl,
+            },
+            chunk = {
+                enabled = false,
+                hl = indent_hl,
+                char = {
+                    corner_top = icons.snacks.corner_top,
+                    corner_bottom = icons.snacks.corner_bottom,
+                    horizontal = icons.snacks.indent_horizontal,
+                    vertical = icons.misc.indent,
+                    arrow = ">",
+                },
+            },
+        },
     },
 }

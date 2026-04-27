@@ -7,9 +7,6 @@ return {
         event = "LazyFile",
         enabled = use_tabline,
         opts = function()
-            local show_icons = true
-            if vim.env.DISPLAY == nil then show_icons = false end
-
             local disabled_filetypes = { "snacks_dashboard", "dashboard", "alpha", "starter" }
             vim.api.nvim_create_autocmd("FileType", {
                 desc = "Auto disable mini.tabline on certain filetypes.",
@@ -19,7 +16,7 @@ return {
             })
 
             return {
-                show_icons = show_icons,
+                show_icons = vim.env.DISPLAY ~= nil,
                 set_vim_settings = true, -- Whether to set Vim's settings for tabline (make it always shown and allow hidden buffers).
                 tabpage_section = "right", -- Where to show tabpage section in case of multiple vim tabpages.
             }

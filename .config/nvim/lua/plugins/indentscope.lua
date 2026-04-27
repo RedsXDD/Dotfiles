@@ -1,5 +1,6 @@
 return {
     "nvim-mini/mini.indentscope",
+    optional = true,
     opts = function(_, opts)
         local has_icons, icons = pcall(require, "config.icons")
         if not has_icons then return opts end
