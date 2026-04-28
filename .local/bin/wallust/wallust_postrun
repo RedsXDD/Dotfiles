@@ -100,8 +100,9 @@ gen_bat_theme() {
         # so that "bat cache" doesn't try to read any local files named "cache".
         tmp="$(mktemp -d)"
         trap 'rm -rf "${tmp}"' 0 1 15
-        cd "${tmp}" || exit 1
+        cd "${tmp}" || return 1
         bat cache --build && did_theme_bat=true
+        cd - || return 1
         rm -rf "${tmp}"
 }
 #: }}}
