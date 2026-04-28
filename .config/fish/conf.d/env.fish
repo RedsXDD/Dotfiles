@@ -65,6 +65,9 @@ set -Ux _ZO_ECHO 1
 # Ls colors (perhaps not needed).
 dircolors | sed '/export/d; s/^/set -Ux /; s/;$//; s/LS_COLORS=/LS_COLORS /' | source
 
+set -Ux QT_AUTO_SCREEN_SCALE_FACTOR 1
+set -Ux QT_ENABLE_HIGHDPI_SCALING 1
+set -Ux QT_SCALE_FACTOR 1.4
 set -Ux QT_QPA_PLATFORMTHEME qt6ct # Qt style.
 set -Ux OOMOX_QTSTYLEPLUGIN_THEME oomox_wallust # Qt oomox config.
 
