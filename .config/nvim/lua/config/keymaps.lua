@@ -63,13 +63,14 @@ map({ modes = "n", icon = { icon = "󰙅", color = "red" }, keys = "<Leader>oq",
 
 -- stylua: ignore start
 map({ modes = "n", keys = "<Leader>p",  icon = { icon = "", color = "purple" }, group = "packages", desc = "packages" })
-map({ modes = "n", keys = "<Leader>pl", icon = { icon = "󰒲", color = "purple" }, func = "<CMD>Lazy<CR>", desc = "Lazy.nvim" })
 map({ modes = "n", keys = "<Leader>pm", icon = { icon = "", color = "purple" }, func = "<CMD>Mason<CR>", desc = "Mason" })
-map({ modes = "n", keys = "<Leader>pu", icon = { icon = "󰚰", color = "purple" }, func = "<CMD>Lazy update<CR>", desc = "Update plugins" })
-map({ modes = "n", keys = "<Leader>pU", icon = { icon = "󰚰", color = "purple" }, func = "<CMD>MasonUpdate<CR>", desc = "Update Mason" })
-map({ modes = "n", keys = "<Leader>pc", icon = { icon = "", color = "purple" }, func = "<CMD>Lazy check<CR>", desc = "Check plugins updates" })
-map({ modes = "n", keys = "<Leader>ps", icon = { icon = "", color = "purple" }, func = "<CMD>Lazy sync<CR>", desc = "Plugins sync" })
-map({ modes = "n", keys = "<Leader>pi", icon = { icon = "󰇚", color = "purple" }, func = "<CMD>Lazy install<CR>", desc = "Plugins install" })
+map({ modes = "n", keys = "<Leader>pl", icon = { icon = "󰒲", color = "purple" }, func = "<CMD>Lazy<CR>", desc = "Lazy.nvim" })
+map({ modes = "n", keys = "<Leader>pc", icon = { icon = "", color = "purple" }, func = "<CMD>Lazy check<CR>", desc = "Lazy.nvim check" })
+map({ modes = "n", keys = "<Leader>ps", icon = { icon = "", color = "purple" }, func = "<CMD>Lazy sync<CR>", desc = "Lazy.nvim sync" })
+map({ modes = "n", keys = "<Leader>pi", icon = { icon = "󰇚", color = "purple" }, func = "<CMD>Lazy install<CR>", desc = "Lazy.nvim install" })
+map({ modes = "n", keys = "<Leader>pu", icon = { icon = "󰚰", color = "purple" }, func = "<CMD>Lazy update<CR>", desc = "Lazy.nvim update" })
+map({ modes = "n", keys = "<Leader>pU", icon = { icon = "󰚰", color = "purple" }, func = "<CMD>MasonUpdate<CR>", desc = "Mason update" })
+map({ modes = "n", keys = "<Leader>pe", icon = { icon = "", color = "purple" }, func = "<CMD>LazyExtras<CR>", desc = "LazyVim Extras" })
 -- stylua: ignore end
 
 -- Automatically center cursor.
