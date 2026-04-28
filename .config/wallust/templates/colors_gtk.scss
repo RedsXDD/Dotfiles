@@ -1,0 +1,72 @@
+// Default Theme Color Palette
+
+// Red
+$red-light: {{color1 | blend("ffffff") | saturate(0.15)}};
+$red-dark: {{color1}};
+
+// Pink
+$pink-light: {{color5 | blend("ffffff") | saturate(0.15)}};
+$pink-dark: {{color5}};
+
+// Purple
+$purple-light: {{color5 | blend(color4) | saturate(0.15) | blend("ffffff") | saturate(0.15)}};
+$purple-dark: {{color5 | blend(color4) | saturate(0.15)}};
+
+// Blue
+$blue-light: {{color4 | blend("ffffff") | saturate(0.15)}};
+$blue-dark: {{color4}};
+
+// Teal
+$teal-light: {{color6 | blend("ffffff") | saturate(0.15)}};
+$teal-dark: {{color6}};
+
+// Green
+$green-light: {{color2 | blend("ffffff") | saturate(0.15)}};
+$green-dark: {{color2}};
+
+// Yellow
+$yellow-light: {{color3 | blend("ffffff") | saturate(0.15)}};
+$yellow-dark: {{color3}};
+
+// Orange
+$orange-light: {{color3 | blend(color1) | blend("ffffff") | saturate(0.15)}};
+$orange-dark: {{color3 | blend(color1)}};
+
+// Grey
+$grey-050: {{ foreground }}; // = 0% bg + 100% fg
+$grey-100: {{ foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend(background) ) ) ) ) ) ) ) ) }};
+$grey-150: {{ foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend(background) ) ) ) ) ) ) ) }};
+$grey-200: {{ foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend(background) ) ) ) ) ) ) }};
+$grey-250: {{ foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend(background) ) ) ) ) ) }};
+$grey-300: {{ foreground | blend( foreground | blend( foreground | blend( foreground | blend( foreground | blend(background) ) ) ) ) }};
+$grey-350: {{ foreground | blend( foreground | blend( foreground | blend( foreground | blend(background) ) ) ) }};
+$grey-400: {{ foreground | blend( foreground | blend( foreground | blend(background) ) ) }};
+$grey-450: {{ foreground | blend( foreground | blend(background) ) }};
+$grey-500: {{ background | blend(foreground) | saturate(0.2) }}; // = 50% bg + 50% fg + some saturation for better coloring
+$grey-550: {{ background | blend( background | blend(foreground) ) }};
+$grey-600: {{ background | blend( background | blend( background | blend(foreground) ) ) }};
+$grey-650: {{ background | blend( background | blend( background | blend( background | blend(foreground) ) ) ) }};
+$grey-700: {{ background | blend( background | blend( background | blend( background | blend( background | blend(foreground) ) ) ) ) }};
+$grey-750: {{ background | blend( background | blend( background | blend( background | blend( background | blend( background | blend(foreground) ) ) ) ) ) }};
+$grey-800: {{ background | blend( background | blend( background | blend( background | blend( background | blend( background | blend( background | blend(foreground) ) ) ) ) ) ) }};
+$grey-850: {{ background | blend( background | blend( background | blend( background | blend( background | blend( background | blend( background | blend( background | blend(foreground) ) ) ) ) ) ) ) }};
+$grey-900: {{ background | blend( background | blend( background | blend( background | blend( background | blend( background | blend( background | blend( background | blend( background | blend(foreground) ) ) ) ) ) ) ) ) }};
+$grey-950: {{ background }}; // = 100% bg
+
+// White
+$white: {{foreground}};
+
+// Black
+$black: {{background}};
+
+// Button
+$button-close: if($variant == 'light', {{color1}}, {{color1 | blend("ffffff") | saturate(0.15)}});
+$button-max: if($variant == 'light', {{color2}}, {{color2 | blend("ffffff") | saturate(0.15)}});
+$button-min: if($variant == 'light', {{color3}}, {{color3 | blend("ffffff") | saturate(0.15)}});
+
+// Link
+$links: {{color4 | blend(color6) | blend("ffffff") | saturate(0.15)}};
+
+// Theme
+$default-light: $blue-light;
+$default-dark: $blue-dark;

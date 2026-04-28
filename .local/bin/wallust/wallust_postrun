@@ -10,6 +10,10 @@ WALLUST_MPVDIR="${WALLUST_CACHE_DIR}/mpv"
 WALLUST_OOMOX_THEMEFILE="${XDG_CONFIG_HOME:-${HOME}/.config}/oomox/colors/wallust/wallust"
 OOMOX_SUPPORT_ICONTHEMES='all | archdroid | numix | papirus | gnome-colors | suruplus-aspromauros'
 
+# Colloid gtk variables:
+WALLUST_COLLOID_THEMEFILE="${WALLUST_CACHE_DIR}/gtk_colloid.scss"
+COLLOID_GITCLONE_DIR="${XDG_CACHE_HOME:-${HOME}/.cache}/colloid-gtk-theme"
+
 # SDDM variables:
 SDDM_THEME_NAME="Pywal"
 SDDM_PYWAL_THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/sddm"
@@ -61,6 +65,10 @@ ${blue}    -s | --sddm)${reset}
 
 ${blue}    -m | --mpv)${reset}
         Takes the colors from present in the '${WALLUST_MPVDIR}' directory and correctly applies them to mpv.
+
+${blue}    -c | --colloid-gtk)${reset}
+        Generates an full Colloid GTK theme with the base theme file "${WALLUST_COLLOID_THEMEFILE}".
+        Reference: "https://github.com/vinceliuice/Colloid-gtk-theme"
 
 ${blue}    -o | --oomox)${reset}
         Generates an full oomox theme with the base oomox theme file "${WALLUST_OOMOX_THEMEFILE}".
@@ -126,6 +134,28 @@ gen_mpv_theme() {
          } 1' "${WALLUST_MPVDIR}/${choosen_config_file}" >"${tmp_mpv_output_file}" && mv -f "${tmp_mpv_output_file}" "${MPV_SCRIPTOPTS_DIR}/${choosen_config_file}" && printf '%s\n' "Successfully generated mpv config file: ${MPV_SCRIPTOPTS_DIR}/${choosen_config_file}" ''
 
         rm -rf "${tmp_mpv_output_file}" >/dev/null 2>&1
+}
+#: }}}
+#: Colloid Gtk {{{
+did_theme_colloid_gtk=false
+gen_gtk_colloid_theme() {
+        [ ! -f "${WALLUST_COLLOID_THEMEFILE}" ] && return 1
+        [ ! -d "${COLLOID_GITCLONE_DIR}" ] && git clone --depth 1 https://github.com/vinceliuice/Colloid-gtk-theme.git "${COLLOID_GITCLONE_DIR}"
+        [ ! -d "${COLLOID_GITCLONE_DIR}" ] && echo 'ERROR: Unable to clone colloid gtk theme repo!' && return 1
+
+        LOCAL=$(git -C "${COLLOID_GITCLONE_DIR}" rev-parse HEAD)
+        REMOTE=$(git -C "${COLLOID_GITCLONE_DIR}" rev-parse '@{u}')
+
+        # Check for updates on the theme.
+        if [ "${LOCAL}" != "${REMOTE}" ]; then
+                git -C "${COLLOID_GITCLONE_DIR}" restore .
+                git -C "${COLLOID_GITCLONE_DIR}" pull
+        fi
+
+        send_notification 'Generating Colloid gtk theme ...'
+        cp -rf "${WALLUST_COLLOID_THEMEFILE}" "${COLLOID_GITCLONE_DIR}/src/sass/_color-palette-default.scss"
+        bash "${COLLOID_GITCLONE_DIR}"/install.sh --libadwaita --tweaks rimless --tweaks normal --name colloid_wallust &&
+                send_notification 'Successfully generated Colloid gtk theme ...'
 }
 #: }}}
 #: Oomox {{{
@@ -296,7 +326,7 @@ SDDM_EOF
 main() {
         while [ "${1}" ]; do
                 case "${1}" in
-                        '-a' | '--all') main -r -s -b -m -o ;;
+                        '-a' | '--all') main -r -s -b -m -c -o ;;
                         '-b' | '--bat') [ "${did_theme_bat}" != true ] && gen_bat_theme ;;
                         '-s' | '--sddm') [ "${did_theme_sddm}" != true ] && gen_sddm_theme ;;
                         '-r' | '--reload')
@@ -317,6 +347,7 @@ main() {
 
                                 did_theme_mpv=true
                                 ;;
+                        '-c' | '--colloid-gtk') [ "${did_theme_colloid_gtk}" != true ] && gen_gtk_colloid_theme ;;
                         '-o' | '--oomox') [ "${did_theme_oomox}" != true ] && gen_oomox_theme ;;
                         '-i' | '--oomox-icon')
                                 shift

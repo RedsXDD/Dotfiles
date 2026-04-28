@@ -10,6 +10,7 @@ mpv_stats = { template = "mpv/colors_stats.conf", target = "~/.cache/wallust/mpv
 mpv_contact_sheet = { template = "mpv/colors_contact_sheet.conf", target = "~/.cache/wallust/mpv/contact_sheet.conf" }
 mpv_playlist_preview = { template = "mpv/colors_playlist_view.conf", target = "~/.cache/wallust/mpv/playlist_view.conf" }
 
+gtk_colloid = { template = "colors_gtk.scss", target = "~/.cache/wallust/gtk_colloid.scss" }
 alacritty = { template = "colors_alacritty.toml", target = "~/.config/alacritty/alacritty_wallust.toml" }
 zellij = { template = "colors_zellij.kdl", target = "~/.config/zellij/themes/wallust.kdl" }
 glow = { template = "colors_glow.json", target = "~/.config/glow/glow_wallust.json" }
