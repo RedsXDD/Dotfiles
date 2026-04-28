@@ -7,7 +7,7 @@ return {
         local is_tty = vim.env.DISPLAY == nil
         icons = icons.get({ "misc", "which_key" })
 
-        local preset = "helix"
+        local preset = "classic"
         local opts = {
             preset = preset,
             icons = {
