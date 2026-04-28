@@ -71,6 +71,7 @@ return {
             custom_highlights = {
                 all = function(C)
                     return {
+                        Comment = { fg = C.foreground },
                         SnacksPickerInput = { bg = C.background },
                         SnacksPickerInputBorder = { bg = C.background, fg = C.background },
                         BlinkCmpKindArray = { bg = C.special, fg = C.background },

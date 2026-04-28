@@ -1,6 +1,6 @@
 local has_icons, icons = pcall(require, "config.icons")
 if not has_icons then return {} end
-
+icons = icons.get({ "misc", "lazy" })
 return {
     install = { colorscheme = {} },
     defaults = {
@@ -19,8 +19,8 @@ return {
     ui = {
         backdrop = 50,
         border = icons.misc.border,
-        title = " Lazy.nvim ",
         icons = icons.lazy,
+        title = " Lazy.nvim ",
     },
     profiling = {
         -- Enables extra stats on the debug tab related to the loader cache.

@@ -30,6 +30,7 @@ vim.g.trouble_lualine = true
 
 local o = vim.opt
 local has_icons, icons = pcall(require, "config.icons")
+icons = icons.get({ "listchars", "fillchars" })
 
 --: File history {{{
 o.backup = true -- Creates a backup file.

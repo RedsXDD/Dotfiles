@@ -23,6 +23,7 @@ return {
     opts = function(_, opts)
         local has_icons, icons = pcall(require, "config.icons")
         if not has_icons then return opts end
+        icons = icons.get("misc")
 
         -- Window options.
         vim.api.nvim_create_autocmd("User", {
@@ -30,14 +31,14 @@ return {
             callback = function(args)
                 local win_id = args.data.win_id
                 -- vim.wo[win_id].winblend = 90 -- Window opacity.
-                vim.api.nvim_win_set_config(win_id, { border = icons.mini_files.border })
+                vim.api.nvim_win_set_config(win_id, { border = icons.float_border })
             end,
         })
 
         opts.options.permanent_delete = false
         opts.content = {
             prefix = function(fs_entry)
-                local directory_icon = icons.mini_files.directory_icon
+                local directory_icon = icons.directory_icon
                 if fs_entry.fs_type == "directory" then return directory_icon, "MiniFilesDirectory" end
                 return require("mini.files").default_prefix(fs_entry)
             end,

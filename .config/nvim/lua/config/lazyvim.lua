@@ -1,12 +1,10 @@
 local has_icons, icons = pcall(require, "config.icons")
 if not has_icons then return {} end
-
+icons = icons.get({ "kinds", "misc", "dap", "diagnostics", "git" })
 return {
     icons = {
         kinds = icons.kinds,
-        misc = {
-            dots = icons.misc.dots,
-        },
+        misc = { dots = icons.misc.dots },
         ft = {
             octo = icons.misc.gh,
             gh = icons.misc.gh,

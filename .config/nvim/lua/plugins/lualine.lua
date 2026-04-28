@@ -3,6 +3,8 @@ return {
     opts = function(_, opts)
         local has_icons, icons = pcall(require, "config.icons")
         if not has_icons then return opts end
+        icons = icons.get({ "misc", "git", "diagnostics" })
+
         local is_tty = vim.env.DISPLAY == nil
         local padding = not is_tty and 0 or 1
         local location_fn = function() return "ln:" .. "%l" .. " cl:" .. "%v" end
@@ -66,7 +68,7 @@ return {
                 },
             },
             lualine_c = {
-                LazyVim.lualine.root_dir({ icon = icons.snacks.file_explorer:gsub(" ", "") }),
+                LazyVim.lualine.root_dir({ icon = icons.misc.directory_icon:gsub(" ", "") }),
                 {
                     "filetype",
                     icons_enabled = not is_tty,

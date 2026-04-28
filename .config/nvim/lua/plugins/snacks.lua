@@ -1,5 +1,6 @@
 local has_icons, icons = pcall(require, "config.icons")
 if not has_icons then return {} end
+icons = icons.get({ "misc", "snacks", "lazy" })
 
 local has_utils, utils = pcall(require, "config.utils")
 if not has_utils then return {} end
@@ -40,13 +41,13 @@ local dashboard = {
         keys = {
             new_section(icons.snacks.new_file, "n", "New File", function() vim.cmd("enew | startinsert") end),
             new_section(icons.snacks.quit, "q", "Quit Neovim", function() vim.cmd("qa!") end),
-            new_section(icons.snacks.file_explorer, "e", "Open File Explorer", utils.toggle_mini_files),
+            new_section(icons.misc.file_explorer, "e", "Open File Explorer", utils.toggle_mini_files),
             new_section(icons.snacks.recent_files, "r", "Recent Files", ":lua Snacks.dashboard.pick('oldfiles')"),
             new_section(icons.snacks.find_files, "f", "Find Files", ":lua Snacks.dashboard.pick('files')"),
             new_section(icons.snacks.config_files, "c", "Config Files", ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})"),
             new_section(icons.snacks.live_grep, "g", "Live Grep", ":lua Snacks.dashboard.pick('live_grep')"),
             { icon = icons.snacks.sessions, key = "s", desc = "Restore Session", section = "session" },
-            new_section(icons.snacks.lazy, "l", "Open Lazy.nvim", function() vim.cmd("Lazy") end),
+            new_section(icons.lazy.lazy, "l", "Open Lazy.nvim", function() vim.cmd("Lazy") end),
             new_section(icons.snacks.lazy_extras, "x", "Open LazyExtras", function() vim.cmd("LazyExtras") end),
             new_section(icons.snacks.mason, "m", "Open Mason", function() vim.cmd("Mason") end),
         },
@@ -75,7 +76,6 @@ local dashboard = {
 return {
     "folke/snacks.nvim",
     keys = function(_, keys)
-        local timeout = 1000
         local mappings = {
             -- stylua: ignore start
             { "<Leader>t", desc = "terminal" },
