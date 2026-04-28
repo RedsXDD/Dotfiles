@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-# shellcheck disable=1003,1091,2016,2034,2154
+# shellcheck disable=1003,1091,2016,2034,2154,2329
 
 # Necessary wallust files:
 WALLUST_CACHE_DIR="${XDG_CACHE_HOME:-${HOME}/.cache}/wallust"
@@ -155,8 +155,10 @@ gen_gtk_colloid_theme() {
 
         send_notification 'Generating Colloid gtk theme ...'
         cp -rf "${WALLUST_COLLOID_THEMEFILE}" "${COLLOID_GITCLONE_DIR}/src/sass/_color-palette-default.scss"
-        bash "${COLLOID_GITCLONE_DIR}"/install.sh --libadwaita --tweaks rimless --tweaks normal --name colloid_wallust &&
+        bash "${COLLOID_GITCLONE_DIR}"/install.sh --tweaks rimless --tweaks normal --name colloid_wallust &&
                 send_notification 'Successfully generated Colloid gtk theme ...'
+
+        did_theme_colloid_gtk=true
 }
 #: }}}
 #: Oomox {{{
