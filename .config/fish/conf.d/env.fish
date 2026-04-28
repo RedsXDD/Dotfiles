@@ -27,6 +27,8 @@ set -Ux WGETRC "$XDG_CONFIG_HOME/wget/wgetrc"
 set -Ux XINITRC "$XDG_CONFIG_HOME/X11/xinitrc"
 set -Ux XSERVERRC "$XDG_CONFIG_HOME/X11/xserverrc"
 set -Ux _JAVA_OPTIONS "-Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java"
+set -Ux NODE_REPL_HISTORY "$XDG_CACHE_HOME/node_repl_history"
+set -Ux PYTHON_HISTORY "$XDG_CACHE_HOME/python_history"
 #: }}}
 #: Defaults {{{
 set -Ux BROWSER librewolf
