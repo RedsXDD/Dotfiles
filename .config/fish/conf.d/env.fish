@@ -1,6 +1,7 @@
 # Only run on login.
 not status is-login && return
-[ -f "$HOME/.config/fish/fish_variables" ] && return
+[ -n "$FISH_HASSET_GLOBAL_VARS" ] && return
+set -Ux FISH_HASSET_GLOBAL_VARS 1
 
 #: XDG directory specifications {{{
 set -Ux XDG_CONFIG_HOME "$HOME/.config"
