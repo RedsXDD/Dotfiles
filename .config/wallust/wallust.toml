@@ -6,6 +6,8 @@ check_contrast = true
 saturation = 10
 
 [templates]
+mpv = { template = "mpv/mpv.conf", target = "~/.config/mpv/mpv.conf" }
+mvi = { template = "mpv/mvi.conf", target = "~/.config/mvi/mpv.conf" }
 mpv_stats = { template = "mpv/colors_stats.conf", target = "~/.cache/wallust/mpv/stats.conf" }
 mpv_contact_sheet = { template = "mpv/colors_contact_sheet.conf", target = "~/.cache/wallust/mpv/contact_sheet.conf" }
 mpv_playlist_preview = { template = "mpv/colors_playlist_view.conf", target = "~/.cache/wallust/mpv/playlist_view.conf" }

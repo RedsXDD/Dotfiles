@@ -99,3 +99,5 @@
 /.config/mvi/script-opts/playlist_view.conf
 /.config/mvi/script-opts/stats.conf
 /.config/gtk-4.0/assets
+/.config/mpv/mpv.conf
+/.config/mvi/mpv.conf

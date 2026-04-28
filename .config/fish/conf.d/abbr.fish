@@ -31,8 +31,8 @@ abbr yazi yazicd
 abbr y yazicd
 abbr yi 'cdi && yazicd'
 abbr pacman 'pacman --color=always'
-alias mpv 'mpv_wallust --fs'
-alias mvi 'mvi_wallust --fs'
+alias mpv 'mpv --fs'
+alias mvi 'mvi --fs'
 
 for command in locale-gen mount passwd mandb umount updatedb useradd userdel usermod smartctl
     abbr "$command" "sudo $command"
