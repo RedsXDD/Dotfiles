@@ -5,7 +5,7 @@
 NAME="oomox_wallust"
 THEME_STYLE=oomox
 GTK3_GENERATE_DARK=False
-ROUNDNESS=3
+ROUNDNESS=4
 SPACING=3
 GRADIENT=0.0
 ICONS_NUMIX_STYLE=0
@@ -20,10 +20,10 @@ TERMINAL_THEME_AUTO_BGFG=True
 TERMINAL_THEME_EXTEND_PALETTE=False
 UNITY_DEFAULT_LAUNCHER_STYLE=False
 BTN_OUTLINE_OFFSET=-3
-BTN_OUTLINE_WIDTH=1
+BTN_OUTLINE_WIDTH=0
 CARET_SIZE=0.04
 CINNAMON_OPACITY=1.0
-OUTLINE_WIDTH=1
+OUTLINE_WIDTH=0
 
 # Main colors:
 BG={{background | strip}}
@@ -34,7 +34,7 @@ SEL_BG={{color4 | strip}}
 SEL_FG={{background | strip}}
 TXT_BG={{background | strip}}
 TXT_FG={{foreground | strip}}
-BTN_BG={{background | blend( background | blend( background | blend( background | blend(foreground) ) ) ) | strip}}
+BTN_BG={{background | blend( background | blend( background | blend(foreground) ) ) | strip}}
 BTN_FG={{foreground | strip}}
 HDR_BTN_BG={{background | darken(0.15) | strip}}
 HDR_BTN_FG={{foreground | strip}}

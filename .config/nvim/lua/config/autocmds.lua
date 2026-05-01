@@ -19,6 +19,14 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- Properly highlight .kvconfig files.
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+    desc = "Properly highlight.",
+    group = augroup("hightlight_kvconfig_files"),
+    pattern = "*.kvconfig",
+    callback = function() vim.bo.filetype = "dosini" end,
+})
+
 -- Disable line numbers inside neovim's terminal.
 vim.api.nvim_create_autocmd("TermOpen", {
     desc = "Disable line numbers inside neovim's terminal.",
