@@ -52,7 +52,7 @@ tabbar.setup({
 	prefix_style = "plain",
 	add_left_prefix_padding = true,
 	add_right_prefix_padding = true,
-	prefix_bg_color = theme.palette.color1,
+	prefix_bg_color = theme.palette.color4,
 	use_fancy_tab_bar = config.use_fancy_tab_bar,
 	index_from_zero = config.tab_and_split_indices_are_zero_based,
 })
