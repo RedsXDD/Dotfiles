@@ -1,7 +1,7 @@
-backend = "thumb"
-# color_space = "lchmixed"
+backend = "wal"
+color_space = "lchmixed"
 threshold = 11
-palette = "softdark16"
+palette = "ansi"
 check_contrast = true
 saturation = 10
 
@@ -35,7 +35,6 @@ fish = { template = "colors_fish.fish", target = "~/.cache/wallust/colors_fish.f
 wal = { template = "colors_neopywal.vim", target = "~/.cache/wal/colors-wal.vim" }
 neopywal = { template = "colors_neopywal.vim", target = "~/.cache/wallust/colors_neopywal.vim" }
 bento = { template = "colors_bento.css", target = "~/.local/sources/Reds/Bento/assets/style/colors.css" }
-waterfall = { template = "colors_waterfall.css", target = "~/.librewolf/default/chrome/userChrome.css" }
 inlyne = { template = "colors_inlyne.toml", target = "~/.config/inlyne/inlyne.toml" }
 tmTheme = { template = "colors.tmTheme", target = "~/.cache/wallust/colors.tmTheme" }
 bat = { template = "colors.tmTheme", target = "~/.config/bat/themes/wallust.tmTheme" }
