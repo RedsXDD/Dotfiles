@@ -35,7 +35,7 @@ local has_lazyvim, lazyvim_opts = pcall(require, "config.lazyvim")
 if not has_lazy or not has_lazyvim or not has_lazy_opts then return end
 
 local colorscheme = {
-    main = "neopywal",
+    main = "neopywal-dark",
     normal = "habamax",
     tty = "desert",
 }
