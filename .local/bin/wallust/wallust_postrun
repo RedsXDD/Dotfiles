@@ -248,38 +248,17 @@ gen_oomox_icon_theme() {
 
                 'papirus')
                         # This all is used to fix a bug on oomox's papirus plugin were it won't properly export the theme.
-                        patch_tmpfile="$(mktemp /tmp/tmp_XXXXXXXXXX.patch)"
-                        oomox_tmpfile="$(mktemp /tmp/tmp_XXXXXXXXXX.sh)"
-                        papirus_changecolor_file="${OOMOX_PLUGINS_DIR}/icons_papirus/change_color.sh"
-                        trap 'rm -rf "${patch_tmpfile}" "${oomox_tmpfile}"' 0 1 15
-
-                        printf '%s\n' \
-                                "--- ${papirus_changecolor_file}	2026-04-02 05:17:26.959092758 -0300" \
-                                "+++ ${patch_tmpfile}	2026-04-02 05:14:19.070969016 -0300" \
-                                '@@ -144,6 +144,7 @@' \
-                                '' \
-                                ' if [ -n "${ICONS_SYMBOLIC_ACTION:-}" ]; then' \
-                                ' 	echo ":: Replacing symbolic actions colors..."' \
-                                '+	[ ! -d "$tmp_dir/Papirus/symbolic" ] && mkdir -p "$tmp_dir/Papirus/symbolic" >/dev/null 2>&1' \
-                                ' 	find "$tmp_dir"/Papirus/{16x16,22x22,24x24}/actions \' \
-                                ' 		"$tmp_dir"/Papirus/16x16/{devices,places} \' \
-                                ' 		"$tmp_dir"/Papirus/symbolic \' >"${patch_tmpfile}"
-
-                        cp -rf "${papirus_changecolor_file}" "${oomox_tmpfile}"
-                        if ! patch -R -p0 -s -f --dry-run "${oomox_tmpfile}" "${patch_tmpfile}" >/dev/null 2>&1; then
-                                printf '%s\n' '' \
-                                        'NOTICE: due to a bug present on the original themix papirus' \
-                                        'plugin code base, a patch will have to be applied to the' \
-                                        'original papirus color generation script.' \
-                                        "Since the file is present at ${papirus_changecolor_file}," \
-                                        'any changes made to it will require root privileges ...' \
-                                        "Here's the patch being applied:" \
-                                        '' \
-                                        "$(cat "${patch_tmpfile}")" \
-                                        '' \
-                                        'Asking for root permissions ...'
-
-                                pkexec patch -p0 "${papirus_changecolor_file}" "${patch_tmpfile}" || echo "ERROR: Couldn't apply papirus icon theme patch" && return 1
+                        papirus_icon_basedir="${OOMOX_PLUGINS_DIR}/icons_papirus/papirus-icon-theme"
+                        if [ ! -d "${papirus_icon_basedir}/Papirus/symbolic" ] || [ ! -d "${papirus_icon_basedir}/Papirus-Dark/symbolic" ] || [ ! -d "${papirus_icon_basedir}/Papirus-Light/symbolic" ]; then
+                                echo "NOTICE: due to a bug present on the original papirus themix plugin codebase, some directories will have to be created inside themix's papirus plugin directory. This operation does require root permissions." | fold --spaces --width="$(tput cols)"
+                                echo 'Asking for root permissions ...'
+                                if ! pkexec mkdir -pv \
+                                        "${papirus_icon_basedir}/Papirus/symbolic" \
+                                        "${papirus_icon_basedir}/Papirus-Dark/symbolic" \
+                                        "${papirus_icon_basedir}/Papirus-Light/symbolic"; then
+                                        echo "ERROR: Couldn't apply papirus icon theme patch"
+                                        return 1
+                                fi
                         fi
                         ;;
         esac
