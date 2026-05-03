@@ -83,3 +83,4 @@ https://fonts.google.com/icons
 https://www.lazyvim.org/
 https://rosmur.github.io/zellij-theme-configurator/
 https://lrclib.net/
+https://lucide.dev/icons/
