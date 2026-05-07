@@ -15,22 +15,22 @@ hash = "8714306b5cac6359edbacbf545fbd691"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:chmod"
-rev = "442d908"
+rev = "4ffa48f"
 hash = "f0c8c378184d5f8abd1b095a443d336d"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "442d908"
+rev = "4ffa48f"
 hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:toggle-pane"
-rev = "442d908"
-hash = "4c0260feb50ea2437380690ffc241da7"
+rev = "4ffa48f"
+hash = "9c7987da2d2a2120dac33abb64132004"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-filter"
-rev = "442d908"
+rev = "4ffa48f"
 hash = "c887903a63a2ff520081b6d90a4b3392"
 
 [[plugin.deps]]
@@ -40,8 +40,8 @@ hash = "635b0feb9215772d22020eb0abf0bb34"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:types"
-rev = "442d908"
-hash = "4161cfa043b5ba3341d82c6869007b41"
+rev = "4ffa48f"
+hash = "9105494e98299f392aee95340066da9f"
 
 [[plugin.deps]]
 use = "alberti42/faster-piper"
@@ -55,8 +55,8 @@ hash = "f5afc904d5106ee368c8aa2ded43bd74"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:preview-cbz"
-rev = "a36ff71"
-hash = "209e1cdb345b2143f75c0f9d1412bd0c"
+rev = "695c58b"
+hash = "aa9f29ace28b2aacfdde46f50df4d293"
 
 [[plugin.deps]]
 use = "Shallow-Seek/djvu-view"
@@ -65,7 +65,7 @@ hash = "522db0412d7839c8c343f9c733713d24"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:font-sample"
-rev = "a36ff71"
+rev = "695c58b"
 hash = "92458a50ecdd278bf36f95dec6aa52b1"
 
 [[plugin.deps]]
@@ -80,33 +80,33 @@ hash = "5805affd3ae8adcb3c72b6997d21c0a6"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot"
-rev = "a36ff71"
+rev = "695c58b"
 hash = "3f00d7ee38f3d5baccb13c26f9269cf1"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot-audio"
-rev = "a36ff71"
+rev = "695c58b"
 hash = "5f55cfa8993d3cb94ed217ffabda9366"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot-cbz"
-rev = "a36ff71"
+rev = "695c58b"
 hash = "58a1e2153b8aa9479052a0fa7696cfe5"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot-image"
-rev = "a36ff71"
+rev = "695c58b"
 hash = "16bac225055838248ac978804cdec094"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot-video"
-rev = "a36ff71"
+rev = "695c58b"
 hash = "3e437d65ebb31ac1ce2e1a20c93f3357"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "442d908"
-hash = "6fa6a05a81c98dd000fbca3cca6e9682"
+rev = "4ffa48f"
+hash = "eff8ff12fa4e5f035a10d8aeeb4c258d"
 
 [[plugin.deps]]
 use = "Ape/reflink"
@@ -115,7 +115,7 @@ hash = "4a64788e4802ad27c75a9977c29f0e55"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:vcs-files"
-rev = "442d908"
+rev = "4ffa48f"
 hash = "6b141fbed3c74b45558fbc7088c805ee"
 
 [flavor]
