@@ -84,6 +84,7 @@ spotters = [
 #: Previewers {{{
 previewers = [
   { url = "*/", run = "folder" },
+  { mime = "image/svg+xml", run = "svg" },
 
   { mime = "{font/*,application/ms-opentype}", run = "font-sample" },
   { url = "*.{otf,ttf,woff,woff2}", run = "font-sample" },
@@ -127,6 +128,7 @@ previewers = [
 preloaders = [
   { mime = "{font/*,application/ms-opentype}", run = "font-sample" },
   { url = "*.{otf,ttf,woff,woff2}", run = "font-sample" },
+  { mime = "image/svg+xml", run = "svg" },
 
   # .mo fonts.
   { url = "*.mo", run = 'faster-piper -- msgunfmt --width="$w" --color --indent -- "$1"' },
