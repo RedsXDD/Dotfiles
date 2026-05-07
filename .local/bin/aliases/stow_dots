@@ -5,6 +5,6 @@ if ! which stow >/dev/null 2>&1; then
         exit 1
 fi
 
-stow --adopt -d "$HOME/.local/sources/Reds/dotfiles" -t "$HOME" .
+stow --adopt -d "$HOME/Projects/dotfiles" -t "$HOME" .
 
 # vim:fileencoding=utf-8:foldmethod=marker

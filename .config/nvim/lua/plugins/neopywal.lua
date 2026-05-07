@@ -17,7 +17,7 @@ return {
         end,
     },
     {
-        dir = os.getenv("HOME") .. "/.local/sources/Reds/neopywal.nvim",
+        dir = os.getenv("HOME") .. "/Projects/neopywal.nvim",
         name = "neopywal",
         lazy = false,
         priority = 1000,
