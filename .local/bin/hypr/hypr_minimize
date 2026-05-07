@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+
+IS_MINIMIZED="$(hyprctl activewindow | grep -c 'special:minimized')"
+[ -z "${IS_MINIMIZED}" ] && exit 1
+
+ACTIVE_WORKSPACE="$(hyprctl activeworkspace | grep --max-count=1 'ID' | cut -d' ' -f3)"
+ORIGINAL_WORKSPACE="$(hyprctl activewindow | grep 'special:minimized' | cut -d':' -f3 | tr -cd '[:digit:][:space:]')"
+
+MINIMIZED_WORKSPACE_NAME="special:minimized-${ACTIVE_WORKSPACE}"
+if [ "${IS_MINIMIZED}" -eq 0 ]; then
+        hyprctl dispatch movetoworkspacesilent "${MINIMIZED_WORKSPACE_NAME}"
+else
+        hyprctl dispatch movetoworkspace "${ORIGINAL_WORKSPACE}"
+fi

@@ -35,9 +35,9 @@ case "${ACTION}" in
                 [ -z "${WORKSPACE_OF_ACTIVE_WINDOW}" ] && exit 1
 
                 if [ ! "${WORKSPACE_OF_ACTIVE_WINDOW}" -eq -99 ]; then
-                        hyprctl dispatch movetoworkspacesilent special && hypr_notify 'Toggle window scratchpad state ON.'
+                        hyprctl dispatch movetoworkspacesilent special
                 else
-                        hyprctl dispatch movetoworkspacesilent "${ACTIVE_WORKSPACE}" && hypr_notify 'Toggle window scratchpad state OFF.'
+                        hyprctl dispatch movetoworkspacesilent "${ACTIVE_WORKSPACE}"
                 fi
                 ;;
 esac >/dev/null # Supress any non-error output from hyprctl.

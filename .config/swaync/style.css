@@ -35,13 +35,14 @@ slider {
   background-color: @color4;
 }
 
-/* background behind the main swaync menu */
-.blank-window {
-  background: transparent;
-
-  /* You can use this if you want to create a dim effect when opening swaync menu for example */
-  background: rgba(0, 0, 0, 0.3);
-}
+// /* background behind the main swaync menu */
+// /* NOTE: Controlled by Hyprland */
+// .blank-window {
+//   background: transparent;
+//
+//   /* You can use this if you want to create a dim effect when opening swaync menu for example */
+//   background: rgba(0, 0, 0, 0.3);
+// }
 /* Floating Notifications {{{ */
 .floating-notifications.background .notification-row .notification-background {
   border-radius: 12.6px;
