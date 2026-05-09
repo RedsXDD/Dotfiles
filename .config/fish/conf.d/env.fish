@@ -91,7 +91,7 @@ set -Ux AWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
 # set -Ux AWWW_TRANSITION_WAVE '20,20'
 
 # Waybg.
-set -Ux WAYBG_EXPORT_PATHS "$HOME/.config/rofi/images/:$HOME/Projects/Bento/assets/:$HOME/.config/sddm/assets/"
+set -Ux WAYBG_EXPORT_PATHS "$HOME/.config/rofi/images/:$HOME/Projects/Bento/assets/:$HOME/.config/sddm/assets/:/home/Reds/.config/BraveSoftware/Brave-Browser/Default/sanitized_background_images"
 
 # Skim.
 set -Ux SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'
