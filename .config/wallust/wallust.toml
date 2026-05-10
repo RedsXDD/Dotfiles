@@ -37,7 +37,6 @@ rmpc_theme = { template = "rmpc/theme.ron", target = "~/.config/rmpc/theme.ron" 
 # Colors.css
 css = { template = "colors/colors.css", target = "~/.cache/wallust/colors.css" }
 swaync = { template = "colors/colors.css", target = "~/.config/swaync/colors.css" }
-waybar = { template = "colors/colors.css", target = "~/.config/waybar/shared/colors.css" }
 
 # Colors.tmTheme:
 bat = { template = "colors/colors.tmTheme", target = "~/.config/bat/themes/wallust.tmTheme" }
@@ -46,7 +45,6 @@ yazi = { template = "colors/colors.tmTheme", target = "~/.config/yazi/flavors/wa
 # General programs:
 bento = { template = "bento.css", target = "~/Projects/Bento/assets/style/colors.css" }
 cava = { template = "cava", target = "~/.config/cava/config" }
-clock = { template = "clock.jsonc", target = "~/.config/waybar/shared/clock.jsonc" }
 gnuplotrc = { template = "gnuplotrc", target = "~/.config/gnuplot/gnuplotrc" }
 inlyne = { template = "inlyne.toml", target = "~/.config/inlyne/inlyne.toml" }
 kdeglobals = { template = "kdeglobals", target = "~/.config/kdeglobals" }
