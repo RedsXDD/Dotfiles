@@ -152,12 +152,12 @@ configuration {
 	kb-accept-entry: "Control+m,Return,KP_Enter";
 	kb-accept-alt: "Shift+Return";
 	kb-delete-entry: "Shift+Delete";
-	kb-mode-next: "Alt+Tab";
-	kb-mode-previous: "Alt+ISO_Left_Tab";
+	kb-mode-next: "Control+Tab";
+	kb-mode-previous: "Control+ISO_Left_Tab";
 	kb-mode-complete: "Alt+n";
 
 	// List movement:
-	kb-row-tab: "Control+Tab";
+	kb-row-tab: "";
 	kb-row-left: "Left,Control+h";
 	kb-row-right: "Right,Control+l";
 	kb-row-up: "Up,Control+k";
