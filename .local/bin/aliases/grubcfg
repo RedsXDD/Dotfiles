@@ -6,5 +6,3 @@ if ! which grub-mkconfig >/dev/null 2>&1; then
 fi
 
 sudo grub-mkconfig -o /boot/grub/grub.cfg
-
-# vim:fileencoding=utf-8:foldmethod=marker

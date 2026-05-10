@@ -5,5 +5,3 @@
 SHELL="$(which sh)" # This forces a posix shell to be used on preview panes.
 [ -n "$TMUX" ] && tmux_flags='--tmux center,75%,50%'
 sk ${tmux_flags} "$@"
-
-# vim:fileencoding=utf-8:foldmethod=marker

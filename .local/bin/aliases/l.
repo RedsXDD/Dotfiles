@@ -1,7 +1,6 @@
 #!/usr/bin/env sh
 
-# shellcheck disable=2145
-# shellcheck disable=2012
+# shellcheck disable=2012,2145
 if [ "${USE_LS}" ] || ! which eza >/dev/null 2>&1; then
         [ -z "$1" ] && ls --group-directories-first --color=always=always -1d .* && return 0
         ls --group-directories-first --color=always=always -1d -- "$@"/.* | awk -F '/' '{print $NF}'
@@ -16,5 +15,3 @@ else
         [ -z "$1" ] && main_cmd --icons .* && return 0
         main_cmd --icons -- "$@"/.* | awk -F '/' '{print $NF}'
 fi
-
-# vim:fileencoding=utf-8:foldmethod=marker

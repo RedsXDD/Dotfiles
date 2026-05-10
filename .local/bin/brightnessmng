@@ -10,22 +10,11 @@ if ! groups "${USER}" | grep 'video' >/dev/null 2>&1; then
         exit 1
 fi
 
-#: Help page {{{
 SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
 help_page() {
-        # shfmt: ignore
-        yellow="$(
-                tput bold
-                tput setaf 3
-        )"
-        blue="$(
-                tput bold
-                tput setaf 4
-        )"
-        reset="$(
-                tput sgr0
-                tput bold
-        )"
+        yellow="$(tput setaf 3)"
+        blue="$(tput setaf 4)"
+        reset="$(tput sgr0)"
 
         cat <<EOF
 ${yellow}DESCRIPTION:${reset}
@@ -51,10 +40,8 @@ ${blue}    help | -h | --help)${reset}
         Display this help message and exit with exit code 0.
 $(tput sgr0)
 EOF
-
         exit 0
 }
-#: }}}
 
 ACTION="${1}"
 BRIGHTNESS_MINIMUM_CAP=5

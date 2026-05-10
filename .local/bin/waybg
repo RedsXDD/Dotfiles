@@ -1,14 +1,17 @@
 #!/usr/bin/env sh
 
-# TODO
-# $1 mode comands: clear; clear-cache; query
-# Warn when selected wallpaper was already set before (may require wallpaper querying).
-# FIX cache not handling multiple outputs.
-# FIX awww running before daemon after setting video
-# FIX disable enable_audio when setting images.
-# FIX error checking on invalid arguments, e.g.: -o -h
-# TODO check_dependencies() with cache included on it
-# TODO add --pause option for mpvpaper with echo 'cycle pause' | socat - "${MPVPAPER_SOCKET}"
+# FIX:
+#       - cache not handling multiple outputs.
+#       - awww running before daemon after setting video
+#       - disable enable_audio when setting images.
+#       - error checking on invalid arguments, e.g.: -o -h
+
+# TODO:
+#       - more: $1 mode comands: clear; clear-cache; query
+#       - warn when selected wallpaper was already set before (may require wallpaper querying).
+#       - check_dependencies() with cache included on it
+#       - add --pause option for mpvpaper with echo 'cycle pause' | socat - "${MPVPAPER_SOCKET}"
+#       - add -t or -T option to set so that it doesn't generate waybg's caches, aka waybg restore still loads prev wallpaper.
 
 SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
 MPVPAPER_SOCKET='/tmp/mpvpaper_socket'
@@ -317,5 +320,3 @@ case "${1}" in
         'help') help_page modes ;;
         *) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try 'help'" ;;
 esac
-
-# vim:fileencoding=utf-8:foldmethod=marker

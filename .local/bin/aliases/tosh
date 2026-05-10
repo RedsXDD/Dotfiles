@@ -18,5 +18,3 @@ case "$shell" in
                 exit 1
                 ;;
 esac
-
-# vim:fileencoding=utf-8:foldmethod=marker

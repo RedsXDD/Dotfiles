@@ -1,7 +1,5 @@
 #!/usr/bin/env sh
 
-# Script dependencies: gnutls
-
 # * TR_APP_VERSION
 # * TR_TIME_LOCALTIME
 # * TR_TORRENT_DIR
@@ -10,5 +8,3 @@
 # * TR_TORRENT_NAME
 
 notify-send '✅ Transmission-daemon' "$TR_TORRENT_NAME has completely downloaded."
-
-# vim:fileencoding=utf-8:foldmethod=marker

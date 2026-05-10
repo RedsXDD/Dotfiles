@@ -122,7 +122,7 @@ keymap = [
   { on = [
     "m",
     "f",
-  ], run = 'shell --interactive --noconfirm --block "mf "', desc = "Create file(s) and/or directories using the 'mf' script (end name with '/' for directories or '.sh' for scripts)" },
+  ], run = 'shell --interactive --noconfirm --block "mkfile "', desc = "Create file(s) and/or directories using the 'mf' script (end name with '/' for directories or '.sh' for scripts)" },
 
   { on = [
     "d",

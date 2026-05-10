@@ -56,5 +56,3 @@ file_list |
         fuzzy_finder --prompt "$FZF_PROMPT" --preview "echo {} | sed 's/.*-> //g' | xargs -ro -I {} wallust cs -T ${WALLUST_COLORSCHEMES_DIR}/{}" |
         sed "s/.*-> //g" |
         xargs -ro -I {} wallust cs "${WALLUST_COLORSCHEMES_DIR}/{}"
-
-# vim:fileencoding=utf-8:foldmethod=marker

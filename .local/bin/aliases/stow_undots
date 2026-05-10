@@ -6,5 +6,3 @@ if ! which stow >/dev/null 2>&1; then
 fi
 
 stow -d "$HOME/Projects/dotfiles" -t "$HOME" -D .
-
-# vim:fileencoding=utf-8:foldmethod=marker

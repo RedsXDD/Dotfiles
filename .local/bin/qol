@@ -4,7 +4,6 @@ function="$1"
 arg1="$2"
 arg2="$3"
 
-#: Help page {{{
 gen_help() {
         cat <<EOF
 Please choose what you want to get info about:
@@ -61,10 +60,8 @@ Please choose what you want to get info about:
 EOF
 }
 help_page() { gen_help | less; }
-#: }}}
 
 case "$function" in
-        #: General {{{
         cheat) curl cheat.sh/"$arg1" ;;
         ipon) curl ifconfig.co ;;
         parrot) curl parrot.live ;;
@@ -79,8 +76,6 @@ case "$function" in
         genqr) curl qrenco.de/"$arg1" ;;
         weather) curl wttr.in/"$arg1" ;;
         cryptinfo) curl rate.sx/"$arg1" ;;
-        #: }}}
-        #: Window info {{{
         winfo)
                 i='1'
                 until [ "$i" -eq 6 ]; do
@@ -90,8 +85,6 @@ case "$function" in
                 done
                 hyprctl activewindow
                 ;;
-        #: }}}
-        #: Normal clock display {{{
         clock)
                 while true; do
                         clear
@@ -99,8 +92,6 @@ case "$function" in
                         sleep 1
                 done
                 ;;
-        #: }}}
-        #: Normal countdown display {{{
         cdown)
                 i="$arg1"
                 until [ "$i" = '-1' ]; do
@@ -110,8 +101,6 @@ case "$function" in
                         i="$((i - 1))"
                 done
                 ;;
-        #: }}}
-        #: Password generator {{{
         genpw)
                 if [ -z "$arg2" ]; then
                         [ -z "$arg1" ] &&
@@ -132,8 +121,5 @@ case "$function" in
                         done
                 fi
                 ;;
-        #: }}}
         *) help_page ;;
 esac
-
-# vim:fileencoding=utf-8:foldmethod=marker

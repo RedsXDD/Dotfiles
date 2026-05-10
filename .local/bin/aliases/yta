@@ -31,5 +31,3 @@ case "$1" in
 esac
 
 main_cmd --audio-format "$audio_format" "$@"
-
-# vim:fileencoding=utf-8:foldmethod=marker

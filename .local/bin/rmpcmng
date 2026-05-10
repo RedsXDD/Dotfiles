@@ -10,22 +10,11 @@ if ! which jq >/dev/null 2>&1; then
         exit 1
 fi
 
-#: Help page {{{
 SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
 help_page() {
-        # shfmt: ignore
-        yellow="$(
-                tput bold
-                tput setaf 3
-        )"
-        blue="$(
-                tput bold
-                tput setaf 4
-        )"
-        reset="$(
-                tput sgr0
-                tput bold
-        )"
+        yellow="$(tput setaf 3)"
+        blue="$(tput setaf 4)"
+        reset="$(tput sgr0)"
 
         cat <<EOF
 ${yellow}DESCRIPTION:${reset}
@@ -100,10 +89,8 @@ ${blue}    help | -h | --help)${reset}
         Display this help message and exit with exit code 0.
 $(tput sgr0)
 EOF
-
         exit 0
 }
-#: }}}
 
 rmpc_elapsed_time() {
         output_format="${1}"
@@ -323,5 +310,3 @@ case "${1}" in
         '' | 'help' | '-h' | '--help') help_page ;;
         *) echo "ERROR: option '${1}' could not be found, please refer to '--help' for a list of all possible options." ;;
 esac
-
-# vim:fileencoding=utf-8:foldmethod=marker

@@ -5,5 +5,3 @@ if ! which zellij >/dev/null 2>&1; then
 fi
 
 zellij kill-all-sessions
-
-# vim:fileencoding=utf-8:foldmethod=marker

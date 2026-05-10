@@ -27,26 +27,12 @@ send_notification() {
         notify-send --expire-time=3000 --app-name='Wallust' --icon='custom_palette' 'Wallust_postrun' "${1}"
 }
 
-#: Help page {{{
 SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
 help_page() {
-        # shfmt: ignore
-        green="$(
-                tput bold
-                tput setaf 2
-        )"
-        yellow="$(
-                tput bold
-                tput setaf 3
-        )"
-        blue="$(
-                tput bold
-                tput setaf 4
-        )"
-        reset="$(
-                tput sgr0
-                tput bold
-        )"
+        green="$(tput setaf 2)"
+        yellow="$(tput setaf 3)"
+        blue="$(tput setaf 4)"
+        reset="$(tput sgr0)"
 
         cat <<EOF
 ${yellow}DESCRIPTION:${reset}
@@ -89,11 +75,9 @@ ${blue}    help | -h | --help)${reset}
         Display this help message and exit with exit code 0.
 $(tput sgr0)
 EOF
-
         exit 0
 }
-#: }}}
-#: Bat {{{
+
 did_theme_bat=false
 gen_bat_theme() {
         # Mainly added this /tmp directory gen
@@ -105,8 +89,7 @@ gen_bat_theme() {
         cd - || return 1
         rm -rf "${tmp}"
 }
-#: }}}
-#: Mpv {{{
+
 did_theme_mpv=false
 gen_mpv_theme() {
         # This defines which file will be patched by awk.
@@ -136,8 +119,7 @@ gen_mpv_theme() {
 
         rm -rf "${tmp_mpv_output_file}" >/dev/null 2>&1
 }
-#: }}}
-#: Colloid Gtk {{{
+
 did_theme_colloid_gtk=false
 gen_gtk_colloid_theme() {
         [ ! -f "${WALLUST_COLLOID_THEMEFILE}" ] && return 1
@@ -160,8 +142,7 @@ gen_gtk_colloid_theme() {
 
         did_theme_colloid_gtk=true
 }
-#: }}}
-#: Oomox {{{
+
 did_theme_oomox=false
 gen_oomox_theme() {
         [ ! -f "${WALLUST_OOMOX_THEMEFILE}" ] && return 1
@@ -195,8 +176,7 @@ gen_oomox_theme() {
 
         did_theme_oomox=true
 }
-#: }}}
-#: Oomox icon {{{
+
 did_theme_archdroid=false
 did_theme_numix=false
 did_theme_papirus=false
@@ -272,8 +252,7 @@ gen_oomox_icon_theme() {
 
         send_notification "✅ Oomox icon theme '${notification_icon_name}' generateted successfully!"
 }
-#: }}}
-#: SDDM {{{
+
 did_theme_sddm=false
 gen_sddm_theme() {
         sddm_text() {
@@ -303,8 +282,7 @@ SDDM_EOF
 
         did_theme_sddm=true
 }
-#: }}}
-#: Main {{{
+
 main() {
         while [ "${1}" ]; do
                 case "${1}" in
@@ -400,7 +378,3 @@ main() {
 
 main "$@"
 exit 0
-
-#: }}}
-
-# vim:fileencoding=utf-8:foldmethod=marker:foldenable

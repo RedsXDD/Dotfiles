@@ -18,6 +18,3 @@ else
         cp "${MAIN_ICON}" "${CRABFETCH_DIR}/ascii"
         crabfetch -c=preset:pfetch
 fi
-
-
-# vim:fileencoding=utf-8:foldmethod=marker

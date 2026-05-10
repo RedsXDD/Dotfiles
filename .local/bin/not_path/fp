@@ -42,5 +42,3 @@ case "${1:--S}" in
 
         *) paru "$@" ;;
 esac
-
-# vim:fileencoding=utf-8:foldmethod=marker

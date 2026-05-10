@@ -140,5 +140,3 @@ case "${ACTION}" in
                 fi
                 ;;
 esac
-
-# vim:fileencoding=utf-8:foldmethod=marker
