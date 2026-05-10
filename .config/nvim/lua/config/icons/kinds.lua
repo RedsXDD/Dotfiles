@@ -88,7 +88,9 @@ function M.get(has_display)
         }
 
     ret.Folder = require("config.icons.misc").get(has_display).directory_icon
-    if not has_display then ret.Folder = " " .. ret.Folder:gsub(" ", "ir") .. " " end
+    if not has_display then ret.Folder = ret.Folder:gsub(" ", "ir") end
+    ret.Folder = " " .. ret.Folder:gsub(" ", "") .. " "
+
     return ret
 end
 
