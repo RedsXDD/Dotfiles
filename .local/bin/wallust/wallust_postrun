@@ -11,7 +11,7 @@ WALLUST_OOMOX_THEMEFILE="${XDG_CONFIG_HOME:-${HOME}/.config}/oomox/colors/wallus
 OOMOX_SUPPORT_ICONTHEMES='all | archdroid | numix | papirus | gnome-colors | suruplus-aspromauros'
 
 # Colloid gtk variables:
-WALLUST_COLLOID_THEMEFILE="${WALLUST_CACHE_DIR}/gtk_colloid.scss"
+WALLUST_COLLOID_THEMEFILE="${WALLUST_CACHE_DIR}/colloid.scss"
 COLLOID_GITCLONE_DIR="${XDG_CACHE_HOME:-${HOME}/.cache}/colloid-gtk-theme"
 
 # SDDM variables:

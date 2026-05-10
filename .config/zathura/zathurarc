@@ -10,7 +10,7 @@
 # ------------------------------------------------------------------------ #
 
 # Include wallust colorschem:
-include zathurarc_wallust
+include colorsrc
 
 # Options:
 set font "JetBrainsMonoNerdFont normal 15"

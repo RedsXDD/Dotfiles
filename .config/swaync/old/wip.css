@@ -1,5 +1,5 @@
 /* Import wallust theme */
-@import "swaync_wallust.css";
+@import "colors.css";
 
 @define-color cc-bg @background;
 
