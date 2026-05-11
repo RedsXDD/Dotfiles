@@ -43,14 +43,12 @@ set -Ux _JAVA_OPTIONS "-Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java"
 # set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
 
 # PATH.
-find "$HOME/.local/bin" \
-    -follow \
-    -type d \
-    -not -path "$HOME/.local/bin/not_path/*" \
-    -not -path "$HOME/.local/bin/not_path" \
-    -not -path "$HOME/.local/bin/src/*" \
-    -not -path "$HOME/.local/bin/src" | xargs -I {} fish -c 'fish_add_path "$argv"' {}
-fish_add_path "$HOME/Applications" "$CARGO_HOME/bin" "$GOPATH/bin"
+eval "$(find "$HOME/.local/bin" \
+        -follow \
+        -type d \
+        -not -path "$HOME/.local/bin/not_path/*" \
+        -not -path "$HOME/.local/bin/not_path" -printf 'fish_add_path --append %p\n')"
+fish_add_path --append "$HOME/Applications" "$CARGO_HOME/bin" "$GOPATH/bin"
 
 # Program configs.
 set -Ux RUSTC_WRAPPER sccache
