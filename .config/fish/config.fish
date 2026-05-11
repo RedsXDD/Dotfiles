@@ -31,3 +31,10 @@ else
     set -Ux STARSHIP_CONFIG "$HOME/.config/starship/theme.toml"
 end
 starship init fish | source
+
+# Fix unset DBUS variables on fish.
+if not set -q DBUS_SESSION_BUS_ADDRESS || not set -q DBUS_SESSION_BUS_PID
+    export $(dbus-launch)
+    set -gx DBUS_SESSION_BUS_ADDRESS "$DBUS_SESSION_BUS_ADDRESS"
+    set -gx DBUS_SESSION_BUS_PID "$DBUS_SESSION_BUS_PID"
+end
