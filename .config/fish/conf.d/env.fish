@@ -3,34 +3,7 @@ not status is-login && return
 [ -n "$__FISH_HASSET_UVARS" ] && return
 set -Ux __FISH_HASSET_UVARS 1
 
-#: XDG directory specifications {{{
-set -Ux XDG_CONFIG_HOME "$HOME/.config"
-set -Ux XDG_CACHE_HOME "$HOME/.cache"
-set -Ux XDG_DATA_HOME "$HOME/.local/share"
-set -Ux XDG_STATE_HOME "$HOME/.local/state"
-
-# set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
-set -Ux HISTFILE "$XDG_STATE_HOME/fish/history"
-set -Ux RUSTUP_HOME "$XDG_DATA_HOME/rustup"
-set -Ux CARGO_HOME "$XDG_DATA_HOME/cargo"
-set -Ux GNUPGHOME "$XDG_DATA_HOME/gnupg"
-set -Ux GOMODCACHE "$XDG_CACHE_HOME/go/mod"
-set -Ux GOPATH "$XDG_DATA_HOME/go"
-set -Ux GTK2_RC_FILES "$XDG_CONFIG_HOME/gtk-2.0/gtkrc"
-set -Ux LYNX_CFG_PATH "$XDG_CONFIG_HOME/lynx.cfg"
-set -Ux NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
-set -Ux SQLITE_HISTORY "$XDG_DATA_HOME/sqlite_history"
-set -Ux TERMINFO "$XDG_DATA_HOME/terminfo"
-set -Ux TERMINFO_DIRS "$XDG_DATA_HOME/terminfo:/usr/share/terminfo"
-set -Ux TMUX_TMPDIR "$XDG_RUNTIME_DIR"
-set -Ux WGETRC "$XDG_CONFIG_HOME/wget/wgetrc"
-set -Ux XINITRC "$XDG_CONFIG_HOME/X11/xinitrc"
-set -Ux XSERVERRC "$XDG_CONFIG_HOME/X11/xserverrc"
-set -Ux _JAVA_OPTIONS "-Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java"
-set -Ux NODE_REPL_HISTORY "$XDG_CACHE_HOME/node_repl_history"
-set -Ux PYTHON_HISTORY "$XDG_CACHE_HOME/python_history"
-#: }}}
-#: Defaults {{{
+# Defaults.
 set -Ux BROWSER librewolf
 set -Ux COLORTERM truecolor
 set -Ux EDITOR nvim
@@ -42,8 +15,34 @@ set -Ux OPENER xdg-open
 set -Ux READER zathura
 set -Ux TERMINAL wezterm
 set -Ux VIDEO mpv
-#: }}}
-#: PATH {{{
+
+# XDG directory specifications.
+set -Ux XDG_CONFIG_HOME "$HOME/.config"
+set -Ux XDG_CACHE_HOME "$HOME/.cache"
+set -Ux XDG_DATA_HOME "$HOME/.local/share"
+set -Ux XDG_STATE_HOME "$HOME/.local/state"
+set -Ux CARGO_HOME "$XDG_DATA_HOME/cargo"
+set -Ux GNUPGHOME "$XDG_DATA_HOME/gnupg"
+set -Ux GOMODCACHE "$XDG_CACHE_HOME/go/mod"
+set -Ux GOPATH "$XDG_DATA_HOME/go"
+set -Ux GTK2_RC_FILES "$XDG_CONFIG_HOME/gtk-2.0/gtkrc"
+set -Ux HISTFILE "$XDG_STATE_HOME/fish/history"
+set -Ux LYNX_CFG_PATH "$XDG_CONFIG_HOME/lynx.cfg"
+set -Ux NODE_REPL_HISTORY "$XDG_CACHE_HOME/node_repl_history"
+set -Ux NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
+set -Ux PYTHON_HISTORY "$XDG_CACHE_HOME/python_history"
+set -Ux RUSTUP_HOME "$XDG_DATA_HOME/rustup"
+set -Ux SQLITE_HISTORY "$XDG_DATA_HOME/sqlite_history"
+set -Ux TERMINFO "$XDG_DATA_HOME/terminfo"
+set -Ux TERMINFO_DIRS "$XDG_DATA_HOME/terminfo:/usr/share/terminfo"
+set -Ux TMUX_TMPDIR "$XDG_RUNTIME_DIR"
+set -Ux WGETRC "$XDG_CONFIG_HOME/wget/wgetrc"
+set -Ux XINITRC "$XDG_CONFIG_HOME/X11/xinitrc"
+set -Ux XSERVERRC "$XDG_CONFIG_HOME/X11/xserverrc"
+set -Ux _JAVA_OPTIONS "-Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java"
+# set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
+
+# PATH.
 find "$HOME/.local/bin" \
     -follow \
     -type d \
@@ -52,8 +51,8 @@ find "$HOME/.local/bin" \
     -not -path "$HOME/.local/bin/src/*" \
     -not -path "$HOME/.local/bin/src" | xargs -I {} fish -c 'fish_add_path "$argv"' {}
 fish_add_path "$HOME/Applications" "$CARGO_HOME/bin" "$GOPATH/bin"
-#: }}}
-#: Program configs {{{
+
+# Program configs.
 set -Ux RUSTC_WRAPPER sccache
 set -Ux BAT_THEME wallust
 set -Ux ZELLIJ_AUTO_ATTACH true
@@ -67,6 +66,7 @@ set -Ux _ZO_ECHO 1
 # Ls colors (perhaps not needed).
 dircolors | sed '/export/d; s/^/set -Ux /; s/;$//; s/LS_COLORS=/LS_COLORS /' | source
 
+# QT.
 set -Ux QT_AUTO_SCREEN_SCALE_FACTOR 1
 set -Ux QT_ENABLE_HIGHDPI_SCALING 1
 set -Ux QT_SCALE_FACTOR 1.2
@@ -80,28 +80,26 @@ set -Ux XMODIFIERS '@im=fcitx'
 set -Ux SDL_IM_MODULE fcitx
 set -Ux GLFW_IM_MODULE ibus # IME support for kitty
 
-# Swww.
+# Awww.
+# set -Ux AWWW_TRANSITION_POS 'center'
+# set -Ux AWWW_TRANSITION_WAVE '20,20'
 set -Ux AWWW_TRANSITION any
-set -Ux AWWW_TRANSITION_STEP 90
+set -Ux AWWW_TRANSITION_ANGLE 45
+set -Ux AWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
 set -Ux AWWW_TRANSITION_DURATION 1
 set -Ux AWWW_TRANSITION_FPS 60
-set -Ux AWWW_TRANSITION_ANGLE 45
-# set -Ux AWWW_TRANSITION_POS 'center'
-set -Ux AWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
-# set -Ux AWWW_TRANSITION_WAVE '20,20'
+set -Ux AWWW_TRANSITION_STEP 90
 
 # Waybg.
 set -Ux WAYBG_EXPORT_PATHS "$HOME/.config/rofi/images/:$HOME/Projects/Bento/assets/:$HOME/.config/sddm/assets/:/home/Reds/.config/BraveSoftware/Brave-Browser/Default/sanitized_background_images"
 
 # Skim.
 set -Ux SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'
-#: }}}
-#: Less {{{
+
+# Less (tput information can be found at man terminfo).
 set -Ux LESS '--exit-follow-on-close --mouse --wheel-lines=5 --wordwrap --ignore-case --quit-if-one-screen --LONG-PROMPT --RAW-CONTROL-CHARS'
 set -Ux LESSHISTFILE "$XDG_CACHE_HOME/lesshst"
 set -Ux LESSHISTSIZE 10000
-
-# Less color configuration, tput information can be found at man terminfo.
 set -Ux LESS_TERMCAP_mb "$(tput bold; tput setaf 2)" # Start blinking, green
 set -Ux LESS_TERMCAP_md "$(tput bold; tput setaf 4)" # Start bold, cyan
 set -Ux LESS_TERMCAP_me "$(tput sgr0)" # End bold, blinking, standout, underline
@@ -115,4 +113,3 @@ set -Ux LESS_TERMCAP_ZN "$(tput ssubm)" # Enter subscript mode.
 set -Ux LESS_TERMCAP_ZV "$(tput rsubm)" # End subscript mode.
 set -Ux LESS_TERMCAP_ZO "$(tput ssupm)" # Enter superscript mode.
 set -Ux LESS_TERMCAP_ZW "$(tput rsupm)" # End superscript mode.
-#: }}}
