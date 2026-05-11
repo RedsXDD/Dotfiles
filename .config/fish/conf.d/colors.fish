@@ -1,5 +1,7 @@
 # Only run on login.
 not status is-interactive && return
+[ -n "$__FISH_HASSET_COLORS" ] && return
+set -gx __FISH_HASSET_COLORS 1
 
 # Erase any previously set color variable (prevents variable shadowing).
 set --erase fish_color_normal
