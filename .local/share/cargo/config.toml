@@ -1,0 +1,51 @@
+[alias]
+b = "build"
+bb = "build --release"
+c = "check"
+f = "fix"
+r = "run"
+rr = "run --release"
+t = "test"
+clippy-all = "clippy --all-targets --all-features -- -D warnings"
+check-all = "check --workspace --all-targets"
+test-no-default = "test --no-default-features"
+bench-ci = "bench --no-run --message-format=json"
+
+[build]
+rustflags = [
+  "-C", "link-arg=-Wl,-fuse-ld=mold",
+  "-C", "target-cpu=native",
+  "-D", "warnings",
+  "-D", "unsafe-op-in-unsafe-fn",
+]
+
+[term]
+verbose = false
+color = "auto"
+hyperlinks = true
+unicode = true
+progress.width = 100
+progress.term-integration = true
+
+[net]
+git-fetch-with-cli = true
+retry = 3
+
+[profile.dev]
+opt-level = 0
+debug = true
+debug-assertions = true
+overflow-checks = true
+
+[profile.release]
+opt-level = 3
+debug = 1
+debug-assertions = false
+overflow-checks = false
+lto = "thin"
+
+[profile.release.package."*"]
+strip = true
+
+[target.'cfg(target_os = "linux")']
+linker = "clang"
