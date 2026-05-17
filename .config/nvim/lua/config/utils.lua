@@ -21,16 +21,15 @@ function M.toggle_mini_files(chdir)
     if not files.close() then files.open(filepath, true) end
 end
 
----@class MapOpts
----@field desc string
----@field func string|function?
----@field group string?
----@field icon string|wk.Icon?
----@field keys string
----@field modes string|table?
----@field vimopts table?
-
----@param opts MapOpts
+---@param opts {
+---    desc: string,
+---    func: string|function?,
+---    group: string?,
+---    icon: string|wk.Icon?,
+---    keys: string,
+---    modes: string|table?,
+---    vimopts: table?,
+---}
 function M.map(opts)
     opts = opts or {}
     if not opts.modes then opts.modes = { "n" } end
