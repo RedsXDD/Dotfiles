@@ -29,7 +29,7 @@ delmap("n", "<Leader>ft")
 delmap("n", "<Leader>fT")
 delmap({ "i", "x", "n", "s" }, "<C-s>")
 
-map({ mode = "i", keys = "<C-u>", func = "<Nop>", desc = "Disable <C-u> on insert mode." })
+map({ modes = "i", keys = "<C-u>", func = "<Nop>", desc = "Disable <C-u> on insert mode." })
 
 -- Window split.
 -- stylua: ignore start
