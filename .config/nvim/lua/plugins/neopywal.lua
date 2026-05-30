@@ -70,8 +70,9 @@ return {
             },
             custom_highlights = {
                 all = function(C)
+                    local U = require("neopywal.utils.color")
                     return {
-                        Comment = { fg = C.foreground },
+                        Comment = { fg = U.brighten(C.color8, 0.2) },
                         SnacksPickerInput = { bg = C.background },
                         SnacksPickerInputBorder = { bg = C.background, fg = C.background },
                         BlinkCmpKindArray = { bg = C.special, fg = C.background },
