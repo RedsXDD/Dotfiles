@@ -37,7 +37,7 @@ mkdir -pv \
         "${XDG_CACHE_HOME:-${HOME}/.cache}/zellij" \
         "${XDG_CONFIG_HOME:-${HOME}/.config}/mpd" \
         "${XDG_CONFIG_HOME:-${HOME}/.config}/transmission" \
-        "${XDG_DATA_HOME:-${HOME}/.local/share}" \
+        "${XDG_DATA_HOME:-${HOME}/.local/share}/cargo" \
         "${HOME}/.librewolf"
 
 stow --adopt -d "${current_pwd}" -t "${HOME}" . # Symlink dotfiles with stow.
