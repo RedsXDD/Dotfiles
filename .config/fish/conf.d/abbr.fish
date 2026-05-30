@@ -1,6 +1,8 @@
 # If not running interactively, don't do anything.
 not status is-interactive && return
 
+alias mpv 'mpv --fs'
+alias mvi 'mvi --fs'
 abbr bc 'bc -lq'
 abbr cal 'cal --color=auto -sy'
 abbr chmod 'chmod --preserve-root -c'
@@ -31,8 +33,7 @@ abbr yazi yazicd
 abbr y yazicd
 abbr yi 'cdi && yazicd'
 abbr pacman 'pacman --color=always'
-alias mpv 'mpv --fs'
-alias mvi 'mvi --fs'
+abbr --add objdump --position command --set-cursor='%' 'objdump --show-all-symbols --unicode=highlight --disassembler-color=on --disassembler-options=intel --disassemble % | less'
 
 for command in locale-gen mount passwd mandb umount updatedb useradd userdel usermod smartctl
     abbr "$command" "sudo $command"
