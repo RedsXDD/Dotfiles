@@ -18,8 +18,26 @@ return {
                 "fallback",
             },
         },
-        cmdline = { completion = { list = { selection = { preselect = false } } } },
-        completion = { menu = { draw = { columns = { { "kind_icon" }, { "label", "label_description" } } } } },
-        signature = { enabled = true },
+        cmdline = {
+            completion = {
+                list = {
+                    selection = {
+                        preselect = false,
+                    },
+                },
+            },
+        },
+        completion = {
+            menu = {
+                auto_show = false,
+                auto_show_delay_ms = 1000,
+                draw = {
+                    columns = { { "kind_icon" }, { "label", "label_description" } },
+                },
+            },
+        },
+        signature = {
+            enabled = true,
+        },
     },
 }
