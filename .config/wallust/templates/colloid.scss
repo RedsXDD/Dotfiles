@@ -54,10 +54,10 @@ $grey-900: {{ background | blend( background | blend( background | blend( backgr
 $grey-950: {{ background }}; // = 100% bg
 
 // White
-$white: {{foreground}};
+$white: #ffffff;
 
 // Black
-$black: {{background}};
+$black: #000000;
 
 // Button
 $button-close: if($variant == 'light', {{color1}}, {{color1 | blend("ffffff") | saturate(0.15)}});
