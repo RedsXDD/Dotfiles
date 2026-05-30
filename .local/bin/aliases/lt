@@ -2,33 +2,33 @@
 
 RECURSION_LVL="${RECURSION_LVL:-3}"
 if [ "${USE_LS}" ] || ! which eza >/dev/null 2>&1; then
-        if which tree >/dev/null 2>&1; then
-                tree --dirsfirst --gitignore -aFC -L "${RECURSION_LVL}" "$@"
-                return 0
-        fi
+  if which tree >/dev/null 2>&1; then
+    tree --dirsfirst --gitignore -aFC -L "${RECURSION_LVL}" "$@"
+    return 0
+  fi
 
-        printf '%s\n' \
-                'Neither Tree or eza commands were not found!' \
-                'Executing lt with USE_LS=true will cause the script to recursively list all directories within the current path.'
+  printf '%s\n' \
+    'Neither Tree or eza commands were not found!' \
+    'Executing lt with USE_LS=true will cause the script to recursively list all directories within the current path.'
 
-        printf 'Proceed? (y\N): '
-        read -r answer
+  printf 'Proceed? (y\N): '
+  read -r answer
 
-        case "$(echo "$answer" | tr '[:upper:]' '[:lower:]')" in
-                'y' | 'yes')
-                        ls --group-directories-first --color=always -R "$@"
-                        ;;
-                *)
-                        echo 'User choose to not list files.'
-                        ;;
-        esac
+  case "$(echo "$answer" | tr '[:upper:]' '[:lower:]')" in
+    'y' | 'yes')
+      ls --group-directories-first --color=always -R "$@"
+      ;;
+    *)
+      echo 'User choose to not list files.'
+      ;;
+  esac
 
-        return 0
+  return 0
 fi
 
-main_cmd() { eza --group-directories-first --color=always --git-ignore --tree -a -L "${RECURSION_LVL}" "$@"; }
+main_cmd() { eza --group-directories-first --color=always --tree -a -L "${RECURSION_LVL}" "$@"; }
 if [ -z "$DISPLAY" ]; then
-        main_cmd "$@"
+  main_cmd "$@"
 else
-        main_cmd --icons "$@"
+  main_cmd --icons "$@"
 fi
