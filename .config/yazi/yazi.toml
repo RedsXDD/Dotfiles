@@ -13,7 +13,7 @@
 
 # A TOML linter such as https://taplo.tamasfe.dev/ can use this schema to validate your config.
 # If you encounter any issues, please make an issue at https://github.com/yazi-rs/schemas.
-"$schema" = "https://yazi-rs.github.io/schemas/yazi.json"
+#:schema https://yazi-rs.github.io/schemas/yazi.json
 
 #: Manager {{{
 [mgr]
@@ -28,12 +28,14 @@ show_hidden = true
 show_symlink = true
 scrolloff = 8
 mouse_events = ["click", "scroll"]
-title_format = "Yazi: {cwd}"
 #: }}}
 #: Tasks {{{
 [tasks]
-micro_workers = 10
-macro_workers = 10
+file_workers = 3
+plugin_workers = 5
+fetch_workers = 5
+preload_workers = 2
+process_workers = 5
 bizarre_retry = 3
 image_alloc = 1073741824     # = 1024*1024*1024 = 1024MB
 image_bound = [10000, 10000]
@@ -57,9 +59,9 @@ ueberzug_offset = [0, 0, 0, 0]
 #: Fetchers {{{
 fetchers = [
   # Mimetype
-  { id = "mime", url = "*/", run = "mime.dir", prio = "high" },
-  { id = "mime", url = "local://*", run = "mime.local", prio = "high" },
-  { id = "mime", url = "remote://*", run = "mime.remote", prio = "high" },
+  { group = "mime", url = "*/", run = "mime.dir", prio = "high" },
+  { group = "mime", url = "local://*", run = "mime.local", prio = "high" },
+  { group = "mime", url = "remote://*", run = "mime.remote", prio = "high" },
 ]
 #: }}}
 #: Spotters {{{
@@ -89,7 +91,18 @@ previewers = [
   { mime = "{font/*,application/ms-opentype}", run = "font-sample" },
   { url = "*.{otf,ttf,woff,woff2}", run = "font-sample" },
 
-  { url = "*.{asc,md,mo,csv,rst,ipynb,gnumeric,1.gz}", run = "faster-piper --rely-on-preloader" },
+  { url = "*.mo", run = 'faster-piper -- msgunfmt --width="$w" --color --indent -- "$1"' },
+  { mime = "application/gettext-translation", run = 'faster-piper -- msgunfmt --width="$w" --color --indent -- "$1"' },
+  { url = "*.{md,csv,rst,ipynb}", run = 'faster-piper -- rich --left --emoji --panel=rounded --guides --line-numbers --force-terminal -- "$1"' },
+  { url = "*.gnumeric", run = 'faster-piper -- ssconvert --export-type=Gnumeric_stf:stf_csv "$1" "fd://1" | rich --csv --left --emoji --panel=rounded --guides --line-numbers --force-terminal -' },
+  { url = "*.1.gz", run = 'faster-piper -- MAN_KEEP_FORMATTING="true" MANWIDTH="$w" man ./ -- "$1" | less -RF' },
+  { mime = "text/troff", run = 'faster-piper -- MAN_KEEP_FORMATTING="true" MANWIDTH="$w" man ./ -- "$1" | less -RF' },
+  { url = "*.asc", run = 'faster-piper -- gpg -d -- "$1"' },
+  { mime = "application/pgp", run = 'faster-piper -- gpg -d -- "$1"' },
+  { mime = "application/sqlite3", run = 'faster-piper -- sqlite3 "$1" ".schema --indent"' },
+  { mime = "text/html", run = 'faster-piper -- lynx -width="$w" -display_charset=utf-8 -dump -- "$1"' },
+  { mime = "text/rtf", run = 'faster-piper -- catdoc -- "$1"' },
+
   { mime = "application/{json,ndjson}", run = "json" },
 
   { mime = "application/{openxmlformats-officedocument.*,oasis.opendocument.*,ms-*,msword}", run = "office" },
@@ -101,9 +114,6 @@ previewers = [
   { mime = "application/dvi", run = "dvi-preview" },
   { mime = "application/postscript", run = "ghostscript" },
   { mime = "application/{epub+zip,mobipocket-ebook,fictionbook+xml}", run = "preview-epub" },
-
-  { mime = "application/{gettext-translation,pgp,PGP,sqlite3,linux-kernel,object,executable,pie-executable,sharedlib}", run = "faster-piper --rely-on-preloader" },
-  { mime = "text/{troff,html,rtf}", run = "faster-piper --rely-on-preloader" },
 
   { mime = "text/*", run = "code" },
   { mime = "application/{mbox,javascript,wine-extension-ini}", run = "code" },
@@ -121,6 +131,7 @@ previewers = [
   { mime = "application/{eps,subrip,illustrator,dvb.ait,vnd.adobe.illustrator}", run = "mediainfo" },
   { url = "*.{ai,eps,ait}", run = "mediainfo" },
 
+  { mime = "application/{linux-kernel,object,executable,pie-executable,sharedlib}", run = 'faster-piper --rely-on-preloader' },
   { url = "*", run = 'faster-piper -- hexyl --length=1MiB --color always --border "unicode" --terminal-width "$w" -- "$1"' },
 ]
 #: }}}
@@ -129,13 +140,6 @@ preloaders = [
   { mime = "{font/*,application/ms-opentype}", run = "font-sample" },
   { url = "*.{otf,ttf,woff,woff2}", run = "font-sample" },
   { mime = "image/svg+xml", run = "svg" },
-
-  # .mo fonts.
-  { url = "*.mo", run = 'faster-piper -- msgunfmt --width="$w" --color --indent -- "$1"' },
-  { mime = "application/gettext-translation", run = 'faster-piper -- msgunfmt --width="$w" --color --indent -- "$1"' },
-
-  { url = "*.{md,csv,rst,ipynb}", run = 'faster-piper -- rich --left --emoji --panel=rounded --guides --line-numbers --force-terminal -- "$1"' },
-  { url = "*.gnumeric", run = 'faster-piper -- ssconvert --export-type=Gnumeric_stf:stf_csv "$1" "fd://1" | rich --csv --left --emoji --panel=rounded --guides --line-numbers --force-terminal -' },
 
   { mime = "application/{openxmlformats-officedocument.*,oasis.opendocument.*,ms-*,msword}", run = "office" },
   { url = "*.docx", run = "office" },
@@ -147,18 +151,10 @@ preloaders = [
   { mime = "application/postscript", run = "ghostscript" },
   { mime = "application/{epub+zip,mobipocket-ebook,fictionbook+xml}", run = "preview-epub" },
 
-  { url = "*.1.gz", run = 'faster-piper -- MAN_KEEP_FORMATTING="true" MANWIDTH="$w" man ./ -- "$1" | less -RF' },
-  { mime = "text/troff", run = 'faster-piper -- MAN_KEEP_FORMATTING="true" MANWIDTH="$w" man ./ -- "$1" | less -RF' },
-  { url = "*.asc", run = 'faster-piper -- gpg -d -- "$1"' },
-  { mime = "application/{pgp,PGP}", run = 'faster-piper -- gpg -d -- "$1"' },
-  { mime = "application/sqlite3", run = 'faster-piper -- sqlite3 "$1" ".schema --indent"' },
-  { mime = "text/html", run = 'faster-piper -- lynx -width="$w" -display_charset=utf-8 -dump -- "$1"' },
-  { mime = "text/rtf", run = 'faster-piper -- catdoc -- "$1"' },
-
   { mime = "{audio,video,image}/*", run = "mediainfo" },
   { mime = "application/{eps,subrip,illustrator,dvb.ait,vnd.adobe.illustrator}", run = "mediainfo" },
   { url = "*.{ai,eps,ait}", run = "mediainfo" },
-  { mime = "application/{linux-kernel,object,executable,pie-executable,sharedlib}", run = 'faster-piper -- objdump --disassembler-color=on --unicode=highlight --show-all-symbols --disassemble -- "$1"' },
+  { mime = "application/{linux-kernel,object,executable,pie-executable,sharedlib}", run = 'faster-piper -- objdump --show-all-symbols --unicode=highlight --disassembler-color=on --disassembler-options=intel --disassemble -- "$1"' },
 ]
 #: }}}
 #: }}}
