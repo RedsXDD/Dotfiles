@@ -3,6 +3,5 @@
 pgrep -x keepassxc >/dev/null 2>&1 || keepassxc &
 pgrep -x awww-daemon >/dev/null 2>&1 || awww-daemon &
 pgrep -x keepassxc >/dev/null 2>&1 || keepassxc &
-pgrep -x swaync >/dev/null 2>&1 || swaync &
 pgrep -x transmission-daemon >/dev/null 2>&1 || transmission-daemon &
 runsvdir "${XDG_DATA_HOME:-${HOME}/.local/share}/runit/runsvdir"
