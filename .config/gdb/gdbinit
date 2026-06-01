@@ -1,4 +1,29 @@
+# Set the prompt color (supports ANSI escape sequences)
+set prompt \033[31m(gdb) \033[0m
+
+set tui compact-source on
+# set tui border-kind space
+set tui border-mode normal
+set tui active-border-mode bold
 set debuginfod enabled on
-set dusassenbly-flavour intel
-# Enable reverse gdb execution commands (e.g.: rn or reverse-next).
-target record-full
+set disassembly-flavor intel
+
+set style tui-border foreground white
+set style tui-border background black
+set style tui-active-border foreground green
+set style tui-active-border background black
+set style filename foreground green
+set style function foreground green
+set style variable foreground blue
+
+set pagination off
+tui enable
+tui new-layout side-by-side src 2 {-horizontal asm 1 regs 1 } 1 status 0 cmd 1
+layout side-by-side
+
+define hookpost-file
+    # Enable reverse gdb execution commands (e.g.: rn or reverse-next).
+    target record-full
+    focus src
+    set pagination on
+end
