@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 if ! which crabfetch >/dev/null 2>&1; then
-        exit 1
+    exit 1
 fi
 
 CRABFETCH_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/CrabFetch"
@@ -12,9 +12,9 @@ MAIN_ICON="${THEME_DIR}/arch_pfetch.txt"
 [ ! -d "${THEME_DIR}" ] && echo "ERROR: theme dir ${THEME_DIR} could not be found."
 
 if [ -z "$DISPLAY" ]; then
-        cp "${TTY_ICON}" "${CRABFETCH_DIR}/ascii"
-        crabfetch -c=preset:tty
+    cp "${TTY_ICON}" "${CRABFETCH_DIR}/ascii"
+    crabfetch -c=preset:tty
 else
-        cp "${MAIN_ICON}" "${CRABFETCH_DIR}/ascii"
-        crabfetch -c=preset:pfetch
+    cp "${MAIN_ICON}" "${CRABFETCH_DIR}/ascii"
+    crabfetch -c=preset:pfetch
 fi

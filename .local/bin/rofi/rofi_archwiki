@@ -7,21 +7,21 @@ THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-6/style-1.
 
 [ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 find "${WIKIDIR}" -type f -iname '*.html' |
-        awk 'BEGIN { n=8; FS = "/"; OFS="/" } { gsub(/\.html/, ""); for (i=n; i<=NF; i++) printf "%s%s", $i, (i<NF ? OFS : ORS) }' | # This huge awk command is just a fancier way of doing `cut -d'/' -f8- | sed 's/.html//g'`
-        rofi -i -dmenu -p ' ' -mesg "Browser: ${BROWSER:-$(xdg-mime query default 'x-scheme-handler/https' | sed 's/\.desktop$//g')}" -theme "${THEME}" -theme-str "
-                        ${border_setup}
-                        configuration           { show-icons: false; }
-                        entry                   { placeholder: \"Choose Arch Wiki Page ...\"; }
-                        button selected         { text-color: @background; }
-                        element normal.urgent   { text-color: @background; }
-                        element normal.active   { text-color: @background; }
-                        element selected.normal { text-color: @background; }
-                        element selected.urgent { text-color: @background; }
-                        element selected.active { text-color: @background; }" | xargs -ro -I {} sh -c "
-                                if which hyprctl >/dev/null 2>&1; then
-                                        hyprctl dispatch workspace 3
-                                fi
+    awk 'BEGIN { n=8; FS = "/"; OFS="/" } { gsub(/\.html/, ""); for (i=n; i<=NF; i++) printf "%s%s", $i, (i<NF ? OFS : ORS) }' | # This huge awk command is just a fancier way of doing `cut -d'/' -f8- | sed 's/.html//g'`
+    rofi -i -dmenu -p ' ' -mesg "Browser: ${BROWSER:-$(xdg-mime query default 'x-scheme-handler/https' | sed 's/\.desktop$//g')}" -theme "${THEME}" -theme-str "
+        ${border_setup}
+        configuration           { show-icons: false; }
+        entry                   { placeholder: \"Choose Arch Wiki Page ...\"; }
+        button selected         { text-color: @background; }
+        element normal.urgent   { text-color: @background; }
+        element normal.active   { text-color: @background; }
+        element selected.normal { text-color: @background; }
+        element selected.urgent { text-color: @background; }
+        element selected.active { text-color: @background; }" | xargs -ro -I {} sh -c "
+            if which hyprctl >/dev/null 2>&1; then
+                hyprctl dispatch workspace 3
+            fi
 
-                                notify-send --expire-time=2000 --app-name='Rofi Archwiki' --icon='custom_web' 'Opening page' 'Opening arch wiki page for {}'
-                                \"${BROWSER:-xdg-open}\" \"${WIKIDIR}/{}.html\"
-                        "
+            notify-send --expire-time=2000 --app-name='Rofi Archwiki' --icon='custom_web' 'Opening page' 'Opening arch wiki page for {}'
+            \"${BROWSER:-xdg-open}\" \"${WIKIDIR}/{}.html\"
+        "

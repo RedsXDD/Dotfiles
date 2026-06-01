@@ -1,18 +1,18 @@
 #!/usr/bin/env sh
 
 if ! which wtype >/dev/null 2>&1; then
-        echo 'ERROR: wtype not installed!'
-        exit 1
+    echo 'ERROR: wtype not installed!'
+    exit 1
 fi
 
 if ! which wl-copy >/dev/null 2>&1; then
-        echo 'ERROR: wl-copy not installed!'
-        exit 1
+    echo 'ERROR: wl-copy not installed!'
+    exit 1
 fi
 
 if ! which wl-paste >/dev/null 2>&1; then
-        echo 'ERROR: wl-paste not installed!'
-        exit 1
+    echo 'ERROR: wl-paste not installed!'
+    exit 1
 fi
 
 killall rofi >/dev/null 2>&1
@@ -29,123 +29,123 @@ ACTION_ADD='󱇬 Add Bookmark'
 ACTION_EDIT_BOOKMARK_FILE=' Edit File'
 
 if [ "$(grep 'USE_ICON' "${ACTIONS_THEME}" | cut -d'=' -f2)" = 'YES' ]; then
-        ACTION_OPEN="${ACTION_OPEN%% *}"
-        ACTION_TYPE="${ACTION_TYPE%% *}"
-        ACTION_COPY="${ACTION_COPY%% *}"
-        ACTION_COPY_TYPE="${ACTION_COPY_TYPE%% *}"
-        ACTION_ADD="${ACTION_ADD%% *}"
-        ACTION_EDIT_BOOKMARK_FILE="${ACTION_EDIT_BOOKMARK_FILE%% *}"
+    ACTION_OPEN="${ACTION_OPEN%% *}"
+    ACTION_TYPE="${ACTION_TYPE%% *}"
+    ACTION_COPY="${ACTION_COPY%% *}"
+    ACTION_COPY_TYPE="${ACTION_COPY_TYPE%% *}"
+    ACTION_ADD="${ACTION_ADD%% *}"
+    ACTION_EDIT_BOOKMARK_FILE="${ACTION_EDIT_BOOKMARK_FILE%% *}"
 fi
 
 run_rofi() {
-        case "${1}" in
-                'action')
-                        [ "$(awk '/fullscreen:/ {print $2}' "${ACTIONS_THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+    case "${1}" in
+        'action')
+            [ "$(awk '/fullscreen:/ {print $2}' "${ACTIONS_THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 
-                        list_col="$(grep 'list_col' "${ACTIONS_THEME}" | cut -d'=' -f2)"
-                        list_row="$(grep 'list_row' "${ACTIONS_THEME}" | cut -d'=' -f2)"
+            list_col="$(grep 'list_col' "${ACTIONS_THEME}" | cut -d'=' -f2)"
+            list_row="$(grep 'list_row' "${ACTIONS_THEME}" | cut -d'=' -f2)"
 
-                        printf '%s\n' "${ACTION_OPEN}" "${ACTION_TYPE}" "${ACTION_COPY}" "${ACTION_COPY_TYPE}" "${ACTION_ADD}" "${ACTION_EDIT_BOOKMARK_FILE}" |
-                                rofi -i -dmenu \
-                                        -p 'Bookmarks' \
-                                        -mesg "Bookmark File: ${BOOKMARK_FILE}" \
-                                        -theme "${ACTIONS_THEME}" \
-                                        -theme-str "
-                                                ${border_setup}
-                                                listview                { columns: ${list_col}; lines: ${list_row}; }
-                                                prompt                  { text-color: @background; }
-                                                button selected         { text-color: @background; }
-                                                element normal.urgent   { text-color: @background; }
-                                                element normal.active   { text-color: @background; }
-                                                element selected.normal { text-color: @background; }
-                                                element selected.urgent { text-color: @background; }
-                                                element selected.active { text-color: @background; }
-                                                textbox-prompt-colon {
-                                                	str: \"\";
-                                                	padding: 10px 20px 10px 13px;
-                                                	text-color: @background;
-                                                }"
-                        ;;
+            printf '%s\n' "${ACTION_OPEN}" "${ACTION_TYPE}" "${ACTION_COPY}" "${ACTION_COPY_TYPE}" "${ACTION_ADD}" "${ACTION_EDIT_BOOKMARK_FILE}" |
+                rofi -i -dmenu \
+                    -p 'Bookmarks' \
+                    -mesg "Bookmark File: ${BOOKMARK_FILE}" \
+                    -theme "${ACTIONS_THEME}" \
+                    -theme-str "
+                        ${border_setup}
+                        listview                { columns: ${list_col}; lines: ${list_row}; }
+                        prompt                  { text-color: @background; }
+                        button selected         { text-color: @background; }
+                        element normal.urgent   { text-color: @background; }
+                        element normal.active   { text-color: @background; }
+                        element selected.normal { text-color: @background; }
+                        element selected.urgent { text-color: @background; }
+                        element selected.active { text-color: @background; }
+                        textbox-prompt-colon {
+                            str: \"\";
+                            padding: 10px 20px 10px 13px;
+                            text-color: @background;
+                        }"
+            ;;
 
-                'add')
-                        ADD_BOOKMARK_THEME="${XGD_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-2/style-1.rasi"
-                        PROMPT_ICON="${ACTION_ADD%% *}"
+        'add')
+            ADD_BOOKMARK_THEME="${XGD_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-2/style-1.rasi"
+            PROMPT_ICON="${ACTION_ADD%% *}"
 
-                        [ "$(awk '/fullscreen:/ {print $2}' "${ADD_BOOKMARK_THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+            [ "$(awk '/fullscreen:/ {print $2}' "${ADD_BOOKMARK_THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 
-                        rofi -dmenu \
-                                -p "${PROMPT_ICON}" \
-                                -theme "${ADD_BOOKMARK_THEME}" \
-                                -theme-str "
-                                        ${border_setup}
-                                        configuration { show-icons: false; }
-                                        entry         { placeholder: \"Type New Bookmark ...\"; }
-                                        window        { height: 4%; }" </dev/null
-                        ;;
+            rofi -dmenu \
+                -p "${PROMPT_ICON}" \
+                -theme "${ADD_BOOKMARK_THEME}" \
+                -theme-str "
+                    ${border_setup}
+                    configuration { show-icons: false; }
+                    entry         { placeholder: \"Type New Bookmark ...\"; }
+                    window        { height: 4%; }" </dev/null
+            ;;
 
-                'bookmarks')
-                        [ "$(awk '/fullscreen:/ {print $2}' "${BOOKMARKS_THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+        'bookmarks')
+            [ "$(awk '/fullscreen:/ {print $2}' "${BOOKMARKS_THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 
-                        rofi -i -dmenu \
-                                -p ' ' \
-                                -mesg "Browser: ${BROWSER:-$(xdg-mime query default 'x-scheme-handler/https' | sed 's/\.desktop$//g')}" \
-                                -theme "${BOOKMARKS_THEME}" \
-                                -theme-str "
-                                        ${border_setup}
-                                        configuration           { show-icons: false; }
-                                        entry                   { placeholder: \"Choose Bookmark ...\"; }
-                                        button selected         { text-color: @background; }
-                                        element normal.urgent   { text-color: @background; }
-                                        element normal.active   { text-color: @background; }
-                                        element selected.normal { text-color: @background; }
-                                        element selected.urgent { text-color: @background; }
-                                        element selected.active { text-color: @background; }" <"${BOOKMARK_FILE}"
-                        ;;
-        esac
+            rofi -i -dmenu \
+                -p ' ' \
+                -mesg "Browser: ${BROWSER:-$(xdg-mime query default 'x-scheme-handler/https' | sed 's/\.desktop$//g')}" \
+                -theme "${BOOKMARKS_THEME}" \
+                -theme-str "
+                    ${border_setup}
+                    configuration           { show-icons: false; }
+                    entry                   { placeholder: \"Choose Bookmark ...\"; }
+                    button selected         { text-color: @background; }
+                    element normal.urgent   { text-color: @background; }
+                    element normal.active   { text-color: @background; }
+                    element selected.normal { text-color: @background; }
+                    element selected.urgent { text-color: @background; }
+                    element selected.active { text-color: @background; }" <"${BOOKMARK_FILE}"
+            ;;
+    esac
 }
 
 send_notification() { notify-send --expire-time=2000 --app-name='Bookmarks' --icon='custom_web' "${1}" "${2}"; }
 ROFI_ACTION="$(run_rofi action)"
 case "${ROFI_ACTION}" in
-        "${ACTION_EDIT_BOOKMARK_FILE}") send_notification 'Opening bookmark file' "${BOOKMARK_FILE}" && "${TERMINAL:-alacritty}" -e "${EDITOR:-xdg-open}" "${BOOKMARK_FILE}" ;;
-        "${ACTION_OPEN}")
-                choosen_bookmark="$(run_rofi bookmarks)"
-                if [ -n "${choosen_bookmark}" ] && which hyprctl >/dev/null 2>&1; then
-                        hyprctl dispatch workspace 3
-                fi
+    "${ACTION_EDIT_BOOKMARK_FILE}") send_notification 'Opening bookmark file' "${BOOKMARK_FILE}" && "${TERMINAL:-alacritty}" -e "${EDITOR:-xdg-open}" "${BOOKMARK_FILE}" ;;
+    "${ACTION_OPEN}")
+        choosen_bookmark="$(run_rofi bookmarks)"
+        if [ -n "${choosen_bookmark}" ] && which hyprctl >/dev/null 2>&1; then
+            hyprctl dispatch workspace 3
+        fi
 
-                [ -n "${choosen_bookmark}" ] &&
-                        send_notification 'Opening bookmark' "${choosen_bookmark}" &&
-                        echo "${choosen_bookmark}" | xargs -ro "${BROWSER:-xdg-open}"
-                ;;
+        [ -n "${choosen_bookmark}" ] &&
+            send_notification 'Opening bookmark' "${choosen_bookmark}" &&
+            echo "${choosen_bookmark}" | xargs -ro "${BROWSER:-xdg-open}"
+        ;;
 
-        "${ACTION_TYPE}")
-                choosen_bookmark="$(run_rofi bookmarks)"
-                [ -n "${choosen_bookmark}" ] && wtype "${choosen_bookmark}"
-                ;;
+    "${ACTION_TYPE}")
+        choosen_bookmark="$(run_rofi bookmarks)"
+        [ -n "${choosen_bookmark}" ] && wtype "${choosen_bookmark}"
+        ;;
 
-        "${ACTION_COPY}")
-                choosen_bookmark="$(run_rofi bookmarks)"
-                [ -n "${choosen_bookmark}" ] &&
-                        wl-copy "${choosen_bookmark}" &&
-                        send_notification 'Copied bookmark' "${choosen_bookmark}\nbookmark was successfully copied to the clipboard!"
-                ;;
+    "${ACTION_COPY}")
+        choosen_bookmark="$(run_rofi bookmarks)"
+        [ -n "${choosen_bookmark}" ] &&
+            wl-copy "${choosen_bookmark}" &&
+            send_notification 'Copied bookmark' "${choosen_bookmark}\nbookmark was successfully copied to the clipboard!"
+        ;;
 
-        "${ACTION_COPY_TYPE}")
-                choosen_bookmark="$(run_rofi bookmarks)"
-                [ -n "${choosen_bookmark}" ] &&
-                        wtype "${choosen_bookmark}" &&
-                        wl-copy "${choosen_bookmark}" &&
-                        send_notification 'Copied bookmark' "${choosen_bookmark}\nbookmark was successfully copied to the clipboard!"
-                ;;
+    "${ACTION_COPY_TYPE}")
+        choosen_bookmark="$(run_rofi bookmarks)"
+        [ -n "${choosen_bookmark}" ] &&
+            wtype "${choosen_bookmark}" &&
+            wl-copy "${choosen_bookmark}" &&
+            send_notification 'Copied bookmark' "${choosen_bookmark}\nbookmark was successfully copied to the clipboard!"
+        ;;
 
-        "${ACTION_ADD}")
-                new_bookmark="$(run_rofi add)"
-                [ -n "${new_bookmark}" ] &&
-                        if ! grep -q "${new_bookmark}" "${BOOKMARK_FILE}"; then
-                                echo "${new_bookmark}" >>"${BOOKMARK_FILE}" && send_notification 'Bookmark added' "${new_bookmark}\nwas added to the bookmarks file"
-                        else
-                                send_notification 'Bookmark exists' "${new_bookmark}\nalready exists on the bookmarks file"
-                        fi
-                ;;
+    "${ACTION_ADD}")
+        new_bookmark="$(run_rofi add)"
+        [ -n "${new_bookmark}" ] &&
+            if ! grep -q "${new_bookmark}" "${BOOKMARK_FILE}"; then
+                echo "${new_bookmark}" >>"${BOOKMARK_FILE}" && send_notification 'Bookmark added' "${new_bookmark}\nwas added to the bookmarks file"
+            else
+                send_notification 'Bookmark exists' "${new_bookmark}\nalready exists on the bookmarks file"
+            fi
+        ;;
 esac

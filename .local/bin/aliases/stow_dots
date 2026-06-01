@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 
 if ! which stow >/dev/null 2>&1; then
-        echo 'ERROR: stow not installed!'
-        exit 1
+    echo 'ERROR: stow not installed!'
+    exit 1
 fi
 
 stow --adopt -d "$HOME/Projects/dotfiles" -t "$HOME" .

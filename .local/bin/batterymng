@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 
 if ! which acpi >/dev/null 2>&1; then
-        echo 'ERROR: acpi not installed!'
-        exit 1
+    echo 'ERROR: acpi not installed!'
+    exit 1
 fi
 
 # For udev rules:
@@ -23,14 +23,14 @@ BATTERY_LEVEL="$(acpi -b | sed '/Battery 0/ s/.*[^0-9]\([0-9]\+\)%.*/\1/')"
 BATTERY_IS_CHARGING="$(acpi -b | grep "Battery 0" | grep -c "Discharging")"
 
 help_page() {
-        red="$(tput setaf 1)"
-        green="$(tput setaf 2)"
-        yellow="$(tput setaf 3)"
-        blue="$(tput setaf 4)"
-        gray="$(tput setaf 8)"
-        reset="$(tput sgr0)"
+    red="$(tput setaf 1)"
+    green="$(tput setaf 2)"
+    yellow="$(tput setaf 3)"
+    blue="$(tput setaf 4)"
+    gray="$(tput setaf 8)"
+    reset="$(tput sgr0)"
 
-        cat <<EOF
+    cat <<EOF
 ${yellow}DESCRIPTION:${reset}
         "${SCRIPT_NAME}" is a tool for checking your current battery level and status with the help of the 'acpi' tool, it also provides pretty notifications displaying the current state of battery.
 
@@ -75,47 +75,47 @@ ${blue}    help | -h | --help)${reset}
         Display this help message and exit with exit code 0.
 $(tput sgr0)
 EOF
-        exit 0
+    exit 0
 }
 
 battery_icon() {
-        # If the battery is charging, the only icons that matter are if it is full or not.
-        [ "${BATTERY_IS_CHARGING}" -eq 0 ] &&
-                if [ "${BATTERY_LEVEL}" -gt "${MAX_CHARGE_LEVEL}" ]; then
-                        echo 'charged'
-                        return
-                else
-                        echo 'charging'
-                        return
-                fi
+    # If the battery is charging, the only icons that matter are if it is full or not.
+    [ "${BATTERY_IS_CHARGING}" -eq 0 ] &&
+        if [ "${BATTERY_LEVEL}" -gt "${MAX_CHARGE_LEVEL}" ]; then
+            echo 'charged'
+            return
+        else
+            echo 'charging'
+            return
+        fi
 
-        # Define battery level thresholds.
-        thresholds="88 75 63 50 38 25"
+    # Define battery level thresholds.
+    thresholds="88 75 63 50 38 25"
 
-        # Check levels 7 through 2.
-        level=7
-        for threshold in ${thresholds}; do
-                [ "${BATTERY_LEVEL}" -ge "${threshold}" ] && echo "level_${level}" && return
-                level=$((level - 1))
-        done
+    # Check levels 7 through 2.
+    level=7
+    for threshold in ${thresholds}; do
+        [ "${BATTERY_LEVEL}" -ge "${threshold}" ] && echo "level_${level}" && return
+        level=$((level - 1))
+    done
 
-        # Handle level 1 battery aswell as warning and critical levels.
-        [ "${BATTERY_LEVEL}" -gt "${WARNING_LEVEL}" ] && echo 'level_1' && return
-        [ "${BATTERY_LEVEL}" -gt "${CRITICAL_LEVEL}" ] && echo 'warning' && return
-        echo 'critical'
+    # Handle level 1 battery aswell as warning and critical levels.
+    [ "${BATTERY_LEVEL}" -gt "${WARNING_LEVEL}" ] && echo 'level_1' && return
+    [ "${BATTERY_LEVEL}" -gt "${CRITICAL_LEVEL}" ] && echo 'warning' && return
+    echo 'critical'
 }
 
 ACTION="${1}"
 case "${ACTION}" in
-        'peek') MODE='peek' ;;
-        'warn') MODE='warn' ;;
-        'daemon')
-                shift
-                sleep_time_in_min="${1:-5}"
-                while true; do sleep "$((sleep_time_in_min * 60))" && sh "${0}" warn; done
-                ;;
-        '' | 'help' | '-h' | '--help') help_page ;;
-        *) echo "ERROR: option '${1}' could not be found, please refer to '--help' for a list of all possible options." ;;
+    'peek') MODE='peek' ;;
+    'warn') MODE='warn' ;;
+    'daemon')
+        shift
+        sleep_time_in_min="${1:-5}"
+        while true; do sleep "$((sleep_time_in_min * 60))" && sh "${0}" warn; done
+        ;;
+    '' | 'help' | '-h' | '--help') help_page ;;
+    *) echo "ERROR: option '${1}' could not be found, please refer to '--help' for a list of all possible options." ;;
 esac
 
 battery_icon="$(battery_icon)"
@@ -123,75 +123,75 @@ DEFAULT_NOTIFY_FLAGS="--expire-time=2000 --replace-id=3 --app-name=Battery --hin
 
 # Reset state files if not charging.
 if [ "${BATTERY_IS_CHARGING}" -eq 1 ]; then
-        [ -f "${STATE_FILE_CHARGING}" ] && rm -f "${STATE_FILE_CHARGING}"
-        [ -f "${STATE_FILE_CHARGED}" ] && rm -f "${STATE_FILE_CHARGED}"
+    [ -f "${STATE_FILE_CHARGING}" ] && rm -f "${STATE_FILE_CHARGING}"
+    [ -f "${STATE_FILE_CHARGED}" ] && rm -f "${STATE_FILE_CHARGED}"
 fi
 
 case "${battery_icon}" in
-        'charging')
-                urgency='low'
-                notification_title='Charging'
-                notification_contents="$(printf '%s\n' 'Battery is now charging ...' "Battery currently at ${BATTERY_LEVEL}%.")"
+    'charging')
+        urgency='low'
+        notification_title='Charging'
+        notification_contents="$(printf '%s\n' 'Battery is now charging ...' "Battery currently at ${BATTERY_LEVEL}%.")"
 
-                # Early notify if mode is 'peek'.
-                if [ "${MODE}" = 'peek' ]; then
-                        # shellcheck disable=2086
-                        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
-                        exit 0
-                fi
+        # Early notify if mode is 'peek'.
+        if [ "${MODE}" = 'peek' ]; then
+            # shellcheck disable=2086
+            notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+            exit 0
+        fi
 
-                # If battery has started charging, only notify it once.
-                if [ "${MODE}" = 'warn' ] && [ ! -f "${STATE_FILE_CHARGING}" ]; then
-                        # shellcheck disable=2086
-                        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
-                        touch "${STATE_FILE_CHARGING}"
-                fi
-                ;;
+        # If battery has started charging, only notify it once.
+        if [ "${MODE}" = 'warn' ] && [ ! -f "${STATE_FILE_CHARGING}" ]; then
+            # shellcheck disable=2086
+            notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+            touch "${STATE_FILE_CHARGING}"
+        fi
+        ;;
 
-        'charged')
-                urgency='low'
-                notification_title='Charged'
-                notification_contents="$(printf '%s\n' 'Battery is now fully charged.' 'You can unplug the charger if you want!')"
+    'charged')
+        urgency='low'
+        notification_title='Charged'
+        notification_contents="$(printf '%s\n' 'Battery is now fully charged.' 'You can unplug the charger if you want!')"
 
-                # Early notify if mode is 'peek'.
-                if [ "${MODE}" = 'peek' ]; then
-                        # shellcheck disable=2086
-                        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
-                        exit 0
-                fi
+        # Early notify if mode is 'peek'.
+        if [ "${MODE}" = 'peek' ]; then
+            # shellcheck disable=2086
+            notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+            exit 0
+        fi
 
-                # If battery got fully charged, only notify it once.
-                if [ "${MODE}" = 'warn' ] && [ ! -f "${STATE_FILE_CHARGED}" ]; then
-                        # shellcheck disable=2086
-                        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
-                        touch "${STATE_FILE_CHARGED}"
-                fi
-                ;;
+        # If battery got fully charged, only notify it once.
+        if [ "${MODE}" = 'warn' ] && [ ! -f "${STATE_FILE_CHARGED}" ]; then
+            # shellcheck disable=2086
+            notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+            touch "${STATE_FILE_CHARGED}"
+        fi
+        ;;
 
-        'warning' | 'critical')
-                if [ "${battery_icon}" = 'warning' ]; then
-                        notification_title='Low Battery'
-                        notification_contents="$(printf '%s\n' 'Remember to plug the charger ...' "Battery currently at ${BATTERY_LEVEL}%!")"
-                else
-                        notification_title='Critical Battery'
-                        notification_contents="$(printf '%s\n' 'The computer will shutdown soon!' "Battery currently at ${BATTERY_LEVEL}%!!!")"
-                fi
+    'warning' | 'critical')
+        if [ "${battery_icon}" = 'warning' ]; then
+            notification_title='Low Battery'
+            notification_contents="$(printf '%s\n' 'Remember to plug the charger ...' "Battery currently at ${BATTERY_LEVEL}%!")"
+        else
+            notification_title='Critical Battery'
+            notification_contents="$(printf '%s\n' 'The computer will shutdown soon!' "Battery currently at ${BATTERY_LEVEL}%!!!")"
+        fi
 
-                # Battery in warning/critical levels should always be notified.
-                urgency='critical'
-                # shellcheck disable=2086
-                notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
-                ;;
+        # Battery in warning/critical levels should always be notified.
+        urgency='critical'
+        # shellcheck disable=2086
+        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+        ;;
 
-        *)
-                urgency='normal'
-                notification_title='Battery'
-                notification_contents="Battery currently at ${BATTERY_LEVEL}%."
+    *)
+        urgency='normal'
+        notification_title='Battery'
+        notification_contents="Battery currently at ${BATTERY_LEVEL}%."
 
-                # Don't notify on warn mode.
-                [ "${MODE}" = 'warn' ] && exit 0
+        # Don't notify on warn mode.
+        [ "${MODE}" = 'warn' ] && exit 0
 
-                # shellcheck disable=2086
-                notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
-                ;;
+        # shellcheck disable=2086
+        notify-send ${DEFAULT_NOTIFY_FLAGS} --urgency="${urgency}" "${notification_title}" "${notification_contents}"
+        ;;
 esac

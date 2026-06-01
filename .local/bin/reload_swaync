@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 
 if pgrep -x swaync >/dev/null 2>&1; then
-        swaync-client --reload-config --reload-css >/dev/null
-        notify-send -u low 'Testing notification' "Low Urgency"
-        notify-send -u normal 'Testing notification' "Normal Urgency"
-        notify-send -u critical 'Testing notification' "Critical Urgency"
+    swaync-client --reload-config --reload-css >/dev/null
+    notify-send -u low 'Testing notification' "Low Urgency"
+    notify-send -u normal 'Testing notification' "Normal Urgency"
+    notify-send -u critical 'Testing notification' "Critical Urgency"
 fi

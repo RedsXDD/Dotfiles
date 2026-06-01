@@ -4,7 +4,7 @@ hyprctl --quiet --batch 'dispatch togglefloating; dispatch pin'
 
 STATE="$(hyprctl activewindow | grep 'pinned' | cut -d' ' -f2)"
 case "${STATE}" in
-        '0') hypr_notify '❌ Disabled pin on active window.' ;;
-        '1') hypr_notify '✅ Enabled pin on active window.' ;;
-        *) echo 'ERROR: invalid pin state' && exit 1 ;;
+    '0') hypr_notify '❌ Disabled pin on active window.' ;;
+    '1') hypr_notify '✅ Enabled pin on active window.' ;;
+    *) echo 'ERROR: invalid pin state' && exit 1 ;;
 esac

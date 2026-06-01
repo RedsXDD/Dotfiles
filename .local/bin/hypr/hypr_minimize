@@ -8,7 +8,7 @@ ORIGINAL_WORKSPACE="$(hyprctl activewindow | grep 'special:minimized' | cut -d':
 
 MINIMIZED_WORKSPACE_NAME="special:minimized-${ACTIVE_WORKSPACE}"
 if [ "${IS_MINIMIZED}" -eq 0 ]; then
-        hyprctl dispatch movetoworkspacesilent "${MINIMIZED_WORKSPACE_NAME}"
+    hyprctl dispatch movetoworkspacesilent "${MINIMIZED_WORKSPACE_NAME}"
 else
-        hyprctl dispatch movetoworkspace "${ORIGINAL_WORKSPACE}"
+    hyprctl dispatch movetoworkspace "${ORIGINAL_WORKSPACE}"
 fi

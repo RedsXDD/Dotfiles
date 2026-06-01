@@ -12,20 +12,20 @@ filelist="$(echo "$files" | awk '{gsub(/\\ /, "§§"); gsub(/\s+/, "\n"); gsub(/
 # Use xargs to process each file or directory in the list:
 # shellcheck disable=2016
 printf '%s\n' "${filelist}" | xargs -ro -I {} sh -c '
-        if echo "{}" | grep -q "/$"; then
-                # Create directory if filename ends with a trailing slash:
-                mkdir -vp "{}"
-                exit 0
-        fi
+    if echo "{}" | grep -q "/$"; then
+        # Create directory if filename ends with a trailing slash:
+        mkdir -vp "{}"
+        exit 0
+    fi
 
-        if [ ! -f "$(dirname "{}")/${filename}" ]; then
-                # Create directory and file if filename contains a slash:
-                if echo "{}" | grep -q "/"; then mkdir -vp "$(dirname "{}")"; fi
+    if [ ! -f "$(dirname "{}")/${filename}" ]; then
+        # Create directory and file if filename contains a slash:
+        if echo "{}" | grep -q "/"; then mkdir -vp "$(dirname "{}")"; fi
 
-                filename="$(basename {} .sh)"
-                touch "$(dirname "{}")/${filename}"
-                if echo "{}" | grep -q "\.sh$"; then
-                        chmod --preserve-root -c 755 "$(dirname "{}")/${filename}" && echo "#!/usr/bin/env sh" >"$(dirname "{}")/${filename}"
-                fi
+        filename="$(basename {} .sh)"
+        touch "$(dirname "{}")/${filename}"
+        if echo "{}" | grep -q "\.sh$"; then
+            chmod --preserve-root -c 755 "$(dirname "{}")/${filename}" && echo "#!/usr/bin/env sh" >"$(dirname "{}")/${filename}"
         fi
+    fi
 '

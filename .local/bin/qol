@@ -5,121 +5,121 @@ arg1="$2"
 arg2="$3"
 
 gen_help() {
-        cat <<EOF
+    cat <<EOF
 Please choose what you want to get info about:
-	cheat)
-		A curl based manpage.
+    cheat)
+        A curl based manpage.
 
-	weather)
-		You get the weather information from the location you want.
+    weather)
+        You get the weather information from the location you want.
 
-	dict)
-		Quick dictionary for any word.
+    dict)
+        Quick dictionary for any word.
 
-	cryptinfo)
-		Some infomation about the cryptocurrency of your choice.
+    cryptinfo)
+        Some infomation about the cryptocurrency of your choice.
 
-	winfo)
-		(Hyprland) Gather Information of an active window 5 seconds after running the command.
+    winfo)
+        (Hyprland) Gather Information of an active window 5 seconds after running the command.
 
-	get-urls)
-		Outputs only the urls of a given file.
+    get-urls)
+        Outputs only the urls of a given file.
 
-	tinyurl)
-		Shorten an url of your choice.
+    tinyurl)
+        Shorten an url of your choice.
 
-	ipon)
-		Check your online ip.
+    ipon)
+        Check your online ip.
 
-	parrot)
-		Displays a dancing parrot.
+    parrot)
+        Displays a dancing parrot.
 
-	runfor)
-		Run forest run!
+    runfor)
+        Run forest run!
 
-	nyan) Who doesn't love nyan cat?
+    nyan) Who doesn't love nyan cat?
 
-	speedtest)
-		Test your internet speed with curl and speedtest-cli.
+    speedtest)
+        Test your internet speed with curl and speedtest-cli.
 
-	date)
-		Get the current date and time.
+    date)
+        Get the current date and time.
 
-	clock)
-		A clock that ticks every second.
+    clock)
+        A clock that ticks every second.
 
-	cdown)
-		Countdown from how many seconds you want.
+    cdown)
+        Countdown from how many seconds you want.
 
-	colcp)
-		Copies the color code from whatever you click onto your clipboard.
+    colcp)
+        Copies the color code from whatever you click onto your clipboard.
 
-	genqr) Generate a QR code from string.
-	genpw) Generates a password of any choosen lenght
-		( + another number as an argument to get an choosen amount of diff passwords).
+    genqr) Generate a QR code from string.
+    genpw) Generates a password of any choosen lenght
+        ( + another number as an argument to get an choosen amount of diff passwords).
 EOF
 }
 help_page() { gen_help | less; }
 
 case "$function" in
-        cheat) curl cheat.sh/"$arg1" ;;
-        ipon) curl ifconfig.co ;;
-        parrot) curl parrot.live ;;
-        runfor) curl ascii.live/forrest ;;
-        dict) curl dict://dict.org/d:"$arg1" ;;
-        tinyurl) curl -s https://tinyurl.com/api-create.php?url=http://"${arg1#*://}" ;;
-        colcp) hyprpicker -a | wl-copy || colorpicker --short --one-shot --preview | xclip -selection clipboard ;;
-        date) figlet -c "$(date +"%T %nOR %n%I:%M:%S %p%n%A -> Day %d %n%B %Y")" ;;
-        get-urls) grep -aEo '(((http|https|gopher|gemini|ftp|ftps|git)://|www\\.)[a-zA-Z0-9.]*[:;a-zA-Z0-9./+@$&%?$\#=_~-]*)|((magnet:\\?xt=urn:btih:)[a-zA-Z0-9]*)' "$arg1" ;;
-        nyan) curl ascii.live/nyan ;;
-        speedtest) curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python - ;;
-        genqr) curl qrenco.de/"$arg1" ;;
-        weather) curl wttr.in/"$arg1" ;;
-        cryptinfo) curl rate.sx/"$arg1" ;;
-        winfo)
-                i='1'
-                until [ "$i" -eq 6 ]; do
-                        echo "$i"
-                        sleep 1
-                        i="$((i + 1))"
-                done
-                hyprctl activewindow
-                ;;
-        clock)
-                while true; do
-                        clear
-                        figlet -c "$(date +"%T %nOR %n%I:%M:%S %p")"
-                        sleep 1
-                done
-                ;;
-        cdown)
-                i="$arg1"
-                until [ "$i" = '-1' ]; do
-                        clear
-                        figlet -c "$i"
-                        sleep 1
-                        i="$((i - 1))"
-                done
-                ;;
-        genpw)
-                if [ -z "$arg2" ]; then
-                        [ -z "$arg1" ] &&
-                                generated_password="$(head /dev/urandom | tr -cd '[:print:]' | head -c 50)" ||
-                                generated_password="$(head /dev/urandom | tr -cd '[:print:]' | head -c "$arg1")"
+    cheat) curl cheat.sh/"$arg1" ;;
+    ipon) curl ifconfig.co ;;
+    parrot) curl parrot.live ;;
+    runfor) curl ascii.live/forrest ;;
+    dict) curl dict://dict.org/d:"$arg1" ;;
+    tinyurl) curl -s https://tinyurl.com/api-create.php?url=http://"${arg1#*://}" ;;
+    colcp) hyprpicker -a | wl-copy || colorpicker --short --one-shot --preview | xclip -selection clipboard ;;
+    date) figlet -c "$(date +"%T %nOR %n%I:%M:%S %p%n%A -> Day %d %n%B %Y")" ;;
+    get-urls) grep -aEo '(((http|https|gopher|gemini|ftp|ftps|git)://|www\\.)[a-zA-Z0-9.]*[:;a-zA-Z0-9./+@$&%?$\#=_~-]*)|((magnet:\\?xt=urn:btih:)[a-zA-Z0-9]*)' "$arg1" ;;
+    nyan) curl ascii.live/nyan ;;
+    speedtest) curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python - ;;
+    genqr) curl qrenco.de/"$arg1" ;;
+    weather) curl wttr.in/"$arg1" ;;
+    cryptinfo) curl rate.sx/"$arg1" ;;
+    winfo)
+        i='1'
+        until [ "$i" -eq 6 ]; do
+            echo "$i"
+            sleep 1
+            i="$((i + 1))"
+        done
+        hyprctl activewindow
+        ;;
+    clock)
+        while true; do
+            clear
+            figlet -c "$(date +"%T %nOR %n%I:%M:%S %p")"
+            sleep 1
+        done
+        ;;
+    cdown)
+        i="$arg1"
+        until [ "$i" = '-1' ]; do
+            clear
+            figlet -c "$i"
+            sleep 1
+            i="$((i - 1))"
+        done
+        ;;
+    genpw)
+        if [ -z "$arg2" ]; then
+            [ -z "$arg1" ] &&
+                generated_password="$(head /dev/urandom | tr -cd '[:print:]' | head -c 50)" ||
+                generated_password="$(head /dev/urandom | tr -cd '[:print:]' | head -c "$arg1")"
 
-                        printf 'Generated Password: %s\n' "$generated_password"
-                else
-                        total_passwords="$arg2"
-                        i='1'
-                        while [ ! "$i" -gt "$total_passwords" ]; do
-                                [ -z "$arg1" ] &&
-                                        generated_password="$(head /dev/urandom | tr -cd '[:print:]' | head -c 50)" ||
-                                        generated_password="$(head /dev/urandom | tr -cd '[:print:]' | head -c "$arg1")"
+            printf 'Generated Password: %s\n' "$generated_password"
+        else
+            total_passwords="$arg2"
+            i='1'
+            while [ ! "$i" -gt "$total_passwords" ]; do
+                [ -z "$arg1" ] &&
+                    generated_password="$(head /dev/urandom | tr -cd '[:print:]' | head -c 50)" ||
+                    generated_password="$(head /dev/urandom | tr -cd '[:print:]' | head -c "$arg1")"
 
-                                printf 'Generated Password %s: %s\n' "$i" "$generated_password"
-                                i="$((i + 1))"
-                        done
-                fi
-                ;;
-        *) help_page ;;
+                printf 'Generated Password %s: %s\n' "$i" "$generated_password"
+                i="$((i + 1))"
+            done
+        fi
+        ;;
+    *) help_page ;;
 esac

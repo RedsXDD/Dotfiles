@@ -5,24 +5,24 @@ selected_nvim="$(echo "${1}" | tr '[:upper:]' '[:lower:]')"
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 setup() {
-        gitrepo="${1}"
-        appname="${2}"
-        nvim_appname="${appname}"
-        config_dir="${CONFIG_HOME}/${appname}"
-        if [ ! -d "${config_dir}" ]; then
-                git clone --filter=blob:none --depth 1 "${gitrepo}" "${config_dir}" &&
-                        rm -rf "${config_dir}"/.git
+    gitrepo="${1}"
+    appname="${2}"
+    nvim_appname="${appname}"
+    config_dir="${CONFIG_HOME}/${appname}"
+    if [ ! -d "${config_dir}" ]; then
+        git clone --filter=blob:none --depth 1 "${gitrepo}" "${config_dir}" &&
+            rm -rf "${config_dir}"/.git
 
-                [ "${appname}" = 'nvim-minimax' ] && NVIM_APPNAME="nvim-minimax" nvim -l "${CONFIG_HOME}/nvim-minimax/setup.lua"
-        fi
+        [ "${appname}" = 'nvim-minimax' ] && NVIM_APPNAME="nvim-minimax" nvim -l "${CONFIG_HOME}/nvim-minimax/setup.lua"
+    fi
 }
 
 case "${selected_nvim}" in
-        'chad' | 'nvchad') setup 'https://github.com/NvChad/starter' 'nvim-nvchad' ;;
-        'astro' | 'astronvim') setup 'https://github.com/AstroNvim/template' 'nvim-astronvim' ;;
-        'lazy' | 'lazyvim') setup 'https://github.com/LazyVim/starter' 'nvim-lazyvim' ;;
-        'kickstart') setup 'https://github.com/nvim-lua/kickstart.nvim.git' 'nvim-kickstart' ;;
-        'mini' | 'minimax') setup 'https://github.com/nvim-mini/MiniMax' 'nvim-minimax' ;;
+    'chad' | 'nvchad') setup 'https://github.com/NvChad/starter' 'nvim-nvchad' ;;
+    'astro' | 'astronvim') setup 'https://github.com/AstroNvim/template' 'nvim-astronvim' ;;
+    'lazy' | 'lazyvim') setup 'https://github.com/LazyVim/starter' 'nvim-lazyvim' ;;
+    'kickstart') setup 'https://github.com/nvim-lua/kickstart.nvim.git' 'nvim-kickstart' ;;
+    'mini' | 'minimax') setup 'https://github.com/nvim-mini/MiniMax' 'nvim-minimax' ;;
 esac
 
 shift

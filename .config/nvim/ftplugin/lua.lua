@@ -1,5 +1,3 @@
-vim.opt_local.tabstop = 4
-
 local has_splitjoin, splitjoin = pcall(require, "mini.splitjoin")
 if not has_splitjoin then return end
 

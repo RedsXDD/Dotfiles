@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 
 if ! which gitui >/dev/null 2>&1; then
-        echo 'ERROR: gitui not installed!'
-        exit 1
+    echo 'ERROR: gitui not installed!'
+    exit 1
 fi
 
 eval "$(ssh-agent)" >/dev/null && ssh-add "$HOME/.ssh/id_ed25519" 2>/dev/null && gitui "$@"

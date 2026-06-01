@@ -8,21 +8,21 @@
 
 paccmd() { pacman "$@"; }
 if which yay >/dev/null 2>&1; then
-        has_yay=true
-        paccmd() { yay "$@"; }
+    has_yay=true
+    paccmd() { yay "$@"; }
 fi
 if which paru >/dev/null 2>&1; then
-        has_paru=true
-        paccmd() { paru "$@"; }
+    has_paru=true
+    paccmd() { paru "$@"; }
 fi
 
 SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
 help_page() {
-        yellow="$(tput setaf 3)"
-        blue="$(tput setaf 4)"
-        reset="$(tput sgr0)"
+    yellow="$(tput setaf 3)"
+    blue="$(tput setaf 4)"
+    reset="$(tput sgr0)"
 
-        cat <<EOF
+    cat <<EOF
 ${yellow}DESCRIPTION:${reset}
         "${SCRIPT_NAME}" is a tool with the aim of providing control over the pacman's/aur cache and unneeded dependencies.
 
@@ -43,47 +43,47 @@ ${blue}    help | -h | --help)${reset}
         Display this help message and exit with exit code 0.
 $(tput sgr0)
 EOF
-        exit 0
+    exit 0
 }
 
 list_aur_cache() {
-        # The location of the aur helper cache.
-        aur_cache_dir="${XDG_CACHE_HOME:-${HOME}/.cache}/${1}/clone"
-        find "${aur_cache_dir}" -maxdepth 1 -type d -not -path "${aur_cache_dir}"
+    # The location of the aur helper cache.
+    aur_cache_dir="${XDG_CACHE_HOME:-${HOME}/.cache}/${1}/clone"
+    find "${aur_cache_dir}" -maxdepth 1 -type d -not -path "${aur_cache_dir}"
 }
 
 clear_aur_cache() {
-        # The location of the aur helper cache.
-        aur_cache_dir="${XDG_CACHE_HOME:-${HOME}/.cache}/${1}/clone"
+    # The location of the aur helper cache.
+    aur_cache_dir="${XDG_CACHE_HOME:-${HOME}/.cache}/${1}/clone"
 
-        # Remove everything for uninstalled AUR packages.
-        aur_removed_cache="$(find "${aur_cache_dir}" -maxdepth 1 -type d -printf '-c %p ')"
-        aur_removed="$(paccache --remove --uninstalled --verbose --keep 0 ${aur_removed_cache} | sed '/\.cache/!d' | cut -d \' -f2 | rev | cut -d / -f2- | rev)"
-        [ -n "${aur_removed}" ] && rm -rf "${aur_removed}"
+    # Remove everything for uninstalled AUR packages.
+    aur_removed_cache="$(find "${aur_cache_dir}" -maxdepth 1 -type d -printf '-c %p ')"
+    aur_removed="$(paccache --remove --uninstalled --verbose --keep 0 ${aur_removed_cache} | sed '/\.cache/!d' | cut -d \' -f2 | rev | cut -d / -f2- | rev)"
+    [ -n "${aur_removed}" ] && rm -rf "${aur_removed}"
 
-        # Keep latest version for uninstalled native packages, keep two latest versions for installed packages.
-        # Get all cache directories for AUR helper (without removed packages).
-        aur_cache="$(find "${aur_cache_dir}" -maxdepth 1 -type d -printf '-c %p ')"
-        paccache --remove --uninstalled --verbose --keep 1
-        paccache --remove --uninstalled --verbose --keep 2 --cachedir /var/cache/pacman/pkg ${aur_cache}
+    # Keep latest version for uninstalled native packages, keep two latest versions for installed packages.
+    # Get all cache directories for AUR helper (without removed packages).
+    aur_cache="$(find "${aur_cache_dir}" -maxdepth 1 -type d -printf '-c %p ')"
+    paccache --remove --uninstalled --verbose --keep 1
+    paccache --remove --uninstalled --verbose --keep 2 --cachedir /var/cache/pacman/pkg ${aur_cache}
 }
 
 ACTION="${1}"
 case "${ACTION}" in
-        '-dl' | '--deps-list') paccmd -Qqd | paccmd -Rsu --print - ;;
-        '-dr' | '--deps-remove') paccmd -Qqdt | sudo pacman -Rusnv - ;;
-        '-cl' | '--cache-list')
-                if [ "${has_yay}" = true ]; then list_aur_cache yay; fi
-                if [ "${has_paru}" = true ]; then list_aur_cache paru; fi
-                ;;
-        '-cr' | '--cache-remove')
-                if ! which paccache >/dev/null 2>&1; then
-                        echo "ERROR: paccache not installed (get it from pacman-contrib pkg)."
-                        exit 1
-                fi
-                if [ "${has_yay}" = true ]; then clear_aur_cache yay; fi
-                if [ "${has_paru}" = true ]; then clear_aur_cache paru; fi
-                ;;
-        '' | 'help' | '-h' | '--help') help_page ;;
-        *) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try 'help'" ;;
+    '-dl' | '--deps-list') paccmd -Qqd | paccmd -Rsu --print - ;;
+    '-dr' | '--deps-remove') paccmd -Qqdt | sudo pacman -Rusnv - ;;
+    '-cl' | '--cache-list')
+        if [ "${has_yay}" = true ]; then list_aur_cache yay; fi
+        if [ "${has_paru}" = true ]; then list_aur_cache paru; fi
+        ;;
+    '-cr' | '--cache-remove')
+        if ! which paccache >/dev/null 2>&1; then
+            echo "ERROR: paccache not installed (get it from pacman-contrib pkg)."
+            exit 1
+        fi
+        if [ "${has_yay}" = true ]; then clear_aur_cache yay; fi
+        if [ "${has_paru}" = true ]; then clear_aur_cache paru; fi
+        ;;
+    '' | 'help' | '-h' | '--help') help_page ;;
+    *) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try 'help'" ;;
 esac

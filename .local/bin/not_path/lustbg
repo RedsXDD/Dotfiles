@@ -2,26 +2,26 @@
 
 # Exit if necessary scripts aren't in PATH:
 if ! which waybg || ! which wallust || ! which wallust_postrun || ! which flust; then
-        echo "ERROR: You don't have the required dependency scripts in your PATH variable, make sure to install && setup them correctly."
-        echo 'Dependency scripts required: waybg, wallust, wallust_postrun, flust.'
-        exit 1
+    echo "ERROR: You don't have the required dependency scripts in your PATH variable, make sure to install && setup them correctly."
+    echo 'Dependency scripts required: waybg, wallust, wallust_postrun, flust.'
+    exit 1
 fi >/dev/null 2>&1
 
 # Change theme with flust if no arguments were given.
 if [ -z "$*" ]; then
-        theme="$(flust)"
-        [ -n "${theme}" ] && wallust_postrun && exit 0
+    theme="$(flust)"
+    [ -n "${theme}" ] && wallust_postrun && exit 0
 fi
 
 # Change wallpaper and switch to specified colorscheme if two arguments were given.
 if [ -n "$2" ]; then
-        wallpaper="$(dirname -- "$1")/$(basename -- "$1")"
-        theme="$(dirname -- "$2")/$(basename -- "$2")"
-        waybg set -w "${wallpaper}" && wallust cs "${theme}" && wallust_postrun
-	exit 0
+    wallpaper="$(dirname -- "$1")/$(basename -- "$1")"
+    theme="$(dirname -- "$2")/$(basename -- "$2")"
+    waybg set -w "${wallpaper}" && wallust cs "${theme}" && wallust_postrun
+    exit 0
 fi
 
 wallpaper="$(dirname "$1")/$(basename "$1")"
 waybg set -w "${wallpaper}" &&
-	notify-send --expire-time=2000 --app-name='Wallust' --icon='custom_palette' 'Wallust theming' 'Generating wallust theme.' &&
-	wallust run -k "$(head -n1 "$HOME/.cache/waybg/wall.txt")" && wallust_postrun
+    notify-send --expire-time=2000 --app-name='Wallust' --icon='custom_palette' 'Wallust theming' 'Generating wallust theme.' &&
+    wallust run -k "$(head -n1 "$HOME/.cache/waybg/wall.txt")" && wallust_postrun

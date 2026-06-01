@@ -1,13 +1,13 @@
 #!/usr/bin/env sh
 
 if [ "${USE_LS}" ] || ! which eza >/dev/null 2>&1; then
-        ls --group-directories-first --color=always -lAhp "$@"
-        return 0
+    ls --group-directories-first --color=always -lAhp "$@"
+    return 0
 fi
 
 main_cmd() { eza --group-directories-first --color=always --git -lah "$@"; }
 if [ -z "$DISPLAY" ]; then
-        main_cmd "$@"
+    main_cmd "$@"
 else
-        main_cmd --icons "$@"
+    main_cmd --icons "$@"
 fi

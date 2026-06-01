@@ -2,16 +2,16 @@
 
 # shellcheck disable=2012,2145
 if [ "${USE_LS}" ] || ! which eza >/dev/null 2>&1; then
-        [ -z "$1" ] && ls --group-directories-first --color=always=always -1d .* && return 0
-        ls --group-directories-first --color=always=always -1d -- "$@"/.* | awk -F '/' '{print $NF}'
-        return 0
+    [ -z "$1" ] && ls --group-directories-first --color=always=always -1d .* && return 0
+    ls --group-directories-first --color=always=always -1d -- "$@"/.* | awk -F '/' '{print $NF}'
+    return 0
 fi
 
 main_cmd() { eza --group-directories-first --color=always -1d "$@"; }
 if [ -z "$DISPLAY" ]; then
-        [ -z "$1" ] && main_cmd .* && return 0
-        main_cmd -- "$@"/.* | awk -F '/' '{print $NF}'
+    [ -z "$1" ] && main_cmd .* && return 0
+    main_cmd -- "$@"/.* | awk -F '/' '{print $NF}'
 else
-        [ -z "$1" ] && main_cmd --icons .* && return 0
-        main_cmd --icons -- "$@"/.* | awk -F '/' '{print $NF}'
+    [ -z "$1" ] && main_cmd --icons .* && return 0
+    main_cmd --icons -- "$@"/.* | awk -F '/' '{print $NF}'
 fi

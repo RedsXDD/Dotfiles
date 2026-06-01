@@ -37,126 +37,126 @@ COMMAND_SHELL="${WAYBG_COMMAND_SHELL}"
 FILL_COLOR="${WAYBG_FILL_COLOR:-#000000}"
 
 handle_set_and_restore() {
-        mode="${1}" && shift
-        case "${mode}" in
-                'restore') RESTORE=true ;;
-                'set') SET=true ;;
+    mode="${1}" && shift
+    case "${mode}" in
+        'restore') RESTORE=true ;;
+        'set') SET=true ;;
+    esac
+
+    while [ "${1}" ]; do
+        invalid_flags_text="Unexpected option '${1}' found. For more information, try '--help'"
+
+        # Options for restore mode only.
+        case "${1}" in
+            '-c' | '--command') shift && COMMAND="${1}" ;;
+            '-e' | '--export') shift && EXPORT_PATHS="${1}" ;;
+            '-f' | '--fill-color')
+                shift && FILL_COLOR="${1}"
+                echo "${FILL_COLOR}" | grep -q '^#\([A-F]\|[a-f]\|[0-9]\)\{6\}' || print_exitcode ERROR "Invalid fill color '${FILL_COLOR}', it must be an hexadecimal value containing a '#' character"
+                ;;
+            '-o' | '--outputs') shift && OUTPUT_LIST="${1}" ;;
+            '-r' | '--resize')
+                shift && RESIZE_MODE="${1}"
+                if [ "${RESIZE_MODE}" != 'no' ] && [ "${RESIZE_MODE}" != 'fit' ] && [ "${RESIZE_MODE}" != 'crop' ]; then
+                    print_exitcode ERROR "Invalid resize mode '${RESIZE_MODE}', can only be one of 'no', 'fit' or 'crop'"
+                fi
+                ;;
+            '-s' | '--with-sh') shift && COMMAND_SHELL="${1}" ;;
+            # '-v' | '--verbose') VERBOSE=true ;;
+            '-h' | '--help') help_page restore ;;
+
+            # This case should only be triggerred if you're on restore mode. Since set mode has an additional set of flags
+            # this error will be ignored for now and will only be triggered if the flags given don't match the ones available on the set mode aswell.
+            '-'*) [ "${RESTORE}" = true ] && print_exitcode ERROR "${invalid_flags_text}" ;;
         esac
 
-        while [ "${1}" ]; do
-                invalid_flags_text="Unexpected option '${1}' found. For more information, try '--help'"
+        # Additional subset of options for set mode.
+        [ "${SET}" = true ] && case "${1}" in
+            '-a' | '--audio') ENABLE_AUDIO=true ;;
+            '-d' | '--depth') shift && MAX_DEPTH="${1}" ;;
+            '-m' | '--search-mimes') SEARCH_MIMETYPES=true ;;
+            '-w' | '--wallpaper') shift && WALLPAPER="${1}" ;; # "shift" makes sure wallpapers that are like '--filename.png' are properly read.
+            '-h' | '--help') help_page set ;;
+            '-'*) print_exitcode ERROR "${invalid_flags_text}" ;;
+        esac
+        shift
+    done
 
-                # Options for restore mode only.
-                case "${1}" in
-                        '-c' | '--command') shift && COMMAND="${1}" ;;
-                        '-e' | '--export') shift && EXPORT_PATHS="${1}" ;;
-                        '-f' | '--fill-color')
-                                shift && FILL_COLOR="${1}"
-                                echo "${FILL_COLOR}" | grep -q '^#\([A-F]\|[a-f]\|[0-9]\)\{6\}' || print_exitcode ERROR "Invalid fill color '${FILL_COLOR}', it must be an hexadecimal value containing a '#' character"
-                                ;;
-                        '-o' | '--outputs') shift && OUTPUT_LIST="${1}" ;;
-                        '-r' | '--resize')
-                                shift && RESIZE_MODE="${1}"
-                                if [ "${RESIZE_MODE}" != 'no' ] && [ "${RESIZE_MODE}" != 'fit' ] && [ "${RESIZE_MODE}" != 'crop' ]; then
-                                        print_exitcode ERROR "Invalid resize mode '${RESIZE_MODE}', can only be one of 'no', 'fit' or 'crop'"
-                                fi
-                                ;;
-                        '-s' | '--with-sh') shift && COMMAND_SHELL="${1}" ;;
-                        # '-v' | '--verbose') VERBOSE=true ;;
-                        '-h' | '--help') help_page restore ;;
+    if [ "${RESTORE}" = true ]; then
+        [ ! -f "${CACHE_WALLTXT}" ] && print_exitcode ERROR "Reload file not found"
+        ENABLE_AUDIO="${ENABLE_AUDIO:-$(tail -n1 -- "${CACHE_WALLTXT}")}"
+        WALLPAPER="$(head -n1 -- "${CACHE_WALLTXT}")"
+        [ -z "${WALLPAPER}" ] && print_exitcode ERROR "Couldn't query wallpaper to be reloaded."
+    fi
 
-                        # This case should only be triggerred if you're on restore mode. Since set mode has an additional set of flags
-                        # this error will be ignored for now and will only be triggered if the flags given don't match the ones available on the set mode aswell.
-                        '-'*) [ "${RESTORE}" = true ] && print_exitcode ERROR "${invalid_flags_text}" ;;
-                esac
-
-                # Additional subset of options for set mode.
-                [ "${SET}" = true ] && case "${1}" in
-                        '-a' | '--audio') ENABLE_AUDIO=true ;;
-                        '-d' | '--depth') shift && MAX_DEPTH="${1}" ;;
-                        '-m' | '--search-mimes') SEARCH_MIMETYPES=true ;;
-                        '-w' | '--wallpaper') shift && WALLPAPER="${1}" ;; # "shift" makes sure wallpapers that are like '--filename.png' are properly read.
-                        '-h' | '--help') help_page set ;;
-                        '-'*) print_exitcode ERROR "${invalid_flags_text}" ;;
-                esac
-                shift
-        done
-
-        if [ "${RESTORE}" = true ]; then
-                [ ! -f "${CACHE_WALLTXT}" ] && print_exitcode ERROR "Reload file not found"
-                ENABLE_AUDIO="${ENABLE_AUDIO:-$(tail -n1 -- "${CACHE_WALLTXT}")}"
-                WALLPAPER="$(head -n1 -- "${CACHE_WALLTXT}")"
-                [ -z "${WALLPAPER}" ] && print_exitcode ERROR "Couldn't query wallpaper to be reloaded."
-        fi
-
-        process_wallpaper "${WALLPAPER}"
+    process_wallpaper "${WALLPAPER}"
 }
 
 handle_kill() {
-        while [ "${1}" ]; do
-                case "${1}" in
-                        '-s' | '--awww') KILL_awww=true ;;
-                        '-m' | '--mpvpaper') KILL_MPVPAPER=true ;;
-                        '-a' | '--all') KILL_awww=true KILL_MPVPAPER=true ;;
-                        '-h' | '--help') help_page kill ;;
-                        '-'*) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try '--help'" ;;
-                esac
-                shift
-        done
-        [ "${KILL_awww}" != true ] && [ "${KILL_MPVPAPER}" != true ] && print_exitcode ERROR "An action must be given to be given to 'kill'. For more information, try '--help'"
+    while [ "${1}" ]; do
+        case "${1}" in
+            '-s' | '--awww') KILL_awww=true ;;
+            '-m' | '--mpvpaper') KILL_MPVPAPER=true ;;
+            '-a' | '--all') KILL_awww=true KILL_MPVPAPER=true ;;
+            '-h' | '--help') help_page kill ;;
+            '-'*) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try '--help'" ;;
+        esac
+        shift
+    done
+    [ "${KILL_awww}" != true ] && [ "${KILL_MPVPAPER}" != true ] && print_exitcode ERROR "An action must be given to be given to 'kill'. For more information, try '--help'"
 
-        if [ "${KILL_awww}" = true ]; then
-                (awww kill >/dev/null 2>&1 && print_exitcode sucess 'Killed awww-daemon') || print_exitcode error "Couldn't kill awww-daemon"
-                while pgrep -x awww-daemon; do
-                        sleep 0.1
-                done >/dev/null 2>&1
+    if [ "${KILL_awww}" = true ]; then
+        (awww kill >/dev/null 2>&1 && print_exitcode sucess 'Killed awww-daemon') || print_exitcode error "Couldn't kill awww-daemon"
+        while pgrep -x awww-daemon; do
+            sleep 0.1
+        done >/dev/null 2>&1
 
-        fi
+    fi
 
-        if [ "${KILL_MPVPAPER}" = true ]; then
-                (killall -9 display mpvpaper >/dev/null 2>&1 && print_exitcode sucess 'Killed mpvpaper') || print_exitcode ERROR "Couldn't kill mpvpaper"
-                while pgrep -x display || pgrep -x mpvpaper; do
-                        sleep 0.1
-                done >/dev/null 2>&1
+    if [ "${KILL_MPVPAPER}" = true ]; then
+        (killall -9 display mpvpaper >/dev/null 2>&1 && print_exitcode sucess 'Killed mpvpaper') || print_exitcode ERROR "Couldn't kill mpvpaper"
+        while pgrep -x display || pgrep -x mpvpaper; do
+            sleep 0.1
+        done >/dev/null 2>&1
 
-        fi
+    fi
 }
 
 print_exitcode() {
-        exit_code="${1}"
-        message="${2}"
+    exit_code="${1}"
+    message="${2}"
 
-        case "${exit_code}" in
-                'sucess')
-                        echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
-                        ;;
-                'error')
-                        echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
-                        ;;
-                'SUCESS')
-                        echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
-                        exit 0
-                        ;;
-                'ERROR')
-                        echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
-                        exit 1
-                        ;;
-        esac
+    case "${exit_code}" in
+        'sucess')
+            echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+            ;;
+        'error')
+            echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+            ;;
+        'SUCESS')
+            echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+            exit 0
+            ;;
+        'ERROR')
+            echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+            exit 1
+            ;;
+    esac
 
 }
 
 handle_postrun() {
-        wallpng_contents="${1}"
-        walltxt_contents="${2}"
+    wallpng_contents="${1}"
+    walltxt_contents="${2}"
 
-        if [ "${RESTORE}" != true ]; then
-                ln -sf "${wallpng_contents}" "${CACHE_WALLPNG}" || print_exitcode ERROR "Couldn't create symlink cache wallpaper file"
-                echo "${walltxt_contents}" >"${CACHE_WALLTXT}"
-                [ "${ENABLE_AUDIO}" = true ] && echo 'true' >>"${CACHE_WALLTXT}"
-        fi
+    if [ "${RESTORE}" != true ]; then
+        ln -sf "${wallpng_contents}" "${CACHE_WALLPNG}" || print_exitcode ERROR "Couldn't create symlink cache wallpaper file"
+        echo "${walltxt_contents}" >"${CACHE_WALLTXT}"
+        [ "${ENABLE_AUDIO}" = true ] && echo 'true' >>"${CACHE_WALLTXT}"
+    fi
 
-        # shellcheck disable=2016
-        [ -n "${EXPORT_PATHS}" ] && echo "${EXPORT_PATHS}" | tr ':' '\n' | sort -u | xargs -rI {} sh -c '
+    # shellcheck disable=2016
+    [ -n "${EXPORT_PATHS}" ] && echo "${EXPORT_PATHS}" | tr ':' '\n' | sort -u | xargs -rI {} sh -c '
                 input_wall="'"${CACHE_WALLPNG}"'"
 
                 path="{}"
@@ -169,154 +169,154 @@ handle_postrun() {
                 printf "%s\n" "$(tput setaf 6 bold)EXPORTED: $(tput sgr0)$(cp -vfL -- "${input_wall}" "${path}")"
         '
 
-        # Setup shell used for --command flag but only if both --command and --with-sh flags were provided.
-        if [ -n "${COMMAND_SHELL}" ] && [ -n "${COMMAND}" ]; then
-                shell="${COMMAND_SHELL}"
-                shell_path=$(which "${shell}" 2>/dev/null)
-                [ -z "${shell_path}" ] && print_exitcode ERROR "The shell '${shell}' defined with the '--with-sh' option isn't installed"
-                sed '/^#/d; s/#.*//g; /^$/d' /etc/shells | grep -q "${shell_path}" || print_exitcode ERROR "The shell defined with the option '--with-sh' is not a valid shell"
-                COMMAND_SHELL="${shell_path}"
-        fi
+    # Setup shell used for --command flag but only if both --command and --with-sh flags were provided.
+    if [ -n "${COMMAND_SHELL}" ] && [ -n "${COMMAND}" ]; then
+        shell="${COMMAND_SHELL}"
+        shell_path=$(which "${shell}" 2>/dev/null)
+        [ -z "${shell_path}" ] && print_exitcode ERROR "The shell '${shell}' defined with the '--with-sh' option isn't installed"
+        sed '/^#/d; s/#.*//g; /^$/d' /etc/shells | grep -q "${shell_path}" || print_exitcode ERROR "The shell defined with the option '--with-sh' is not a valid shell"
+        COMMAND_SHELL="${shell_path}"
+    fi
 
-        if [ -n "${COMMAND}" ]; then
-                COMMAND="$(printf '%s\n' "${COMMAND}" | sed "s|{wallpaper}|${wallpng_contents}|g")"
-                "${COMMAND_SHELL:-$(which sh)}" -c -- "${COMMAND}"
-        fi
+    if [ -n "${COMMAND}" ]; then
+        COMMAND="$(printf '%s\n' "${COMMAND}" | sed "s|{wallpaper}|${wallpng_contents}|g")"
+        "${COMMAND_SHELL:-$(which sh)}" -c -- "${COMMAND}"
+    fi
 
-        return 0
+    return 0
 }
 
 search_directory() {
-        directory="${1}"
-        which fd >/dev/null 2>&1 && use_fd=true
+    directory="${1}"
+    which fd >/dev/null 2>&1 && use_fd=true
 
-        [ "${SEARCH_MIMETYPES}" = true ] && if [ "${use_fd}" = true ]; then
-                fd . "${directory}" --color never --type f --max-depth "${MAX_DEPTH}" --exec file -LF '§§' --mime-type "{}" \;
-        else
-                find "${directory}" -maxdepth "${MAX_DEPTH}" -type f -exec file -LF '§§' --mime-type "{}" \;
-        fi | awk 'BEGIN { FS = "§§" } /§§\s+video\/.*/ || /§§\s+image\/(png|jpeg|gif|tiff|webp|.*bmp|x-portable-pixmap)/ { print $1 }' && return
+    [ "${SEARCH_MIMETYPES}" = true ] && if [ "${use_fd}" = true ]; then
+        fd . "${directory}" --color never --type f --max-depth "${MAX_DEPTH}" --exec file -LF '§§' --mime-type "{}" \;
+    else
+        find "${directory}" -maxdepth "${MAX_DEPTH}" -type f -exec file -LF '§§' --mime-type "{}" \;
+    fi | awk 'BEGIN { FS = "§§" } /§§\s+video\/.*/ || /§§\s+image\/(png|jpeg|gif|tiff|webp|.*bmp|x-portable-pixmap)/ { print $1 }' && return
 
-        if [ "${use_fd}" = true ]; then
-                fd "${SEARCH_REGEX}" "${directory}" --color never --type f --max-depth "${MAX_DEPTH}"
-                return
-        fi
+    if [ "${use_fd}" = true ]; then
+        fd "${SEARCH_REGEX}" "${directory}" --color never --type f --max-depth "${MAX_DEPTH}"
+        return
+    fi
 
-        find "${directory}" -maxdepth "${MAX_DEPTH}" -type f -regextype posix-extended -regex "${SEARCH_REGEX}"
+    find "${directory}" -maxdepth "${MAX_DEPTH}" -type f -regextype posix-extended -regex "${SEARCH_REGEX}"
 }
 
 process_wallpaper() {
-        wallpaper="${1}"
+    wallpaper="${1}"
 
-        [ -z "${wallpaper}" ] && print_exitcode ERROR "Wallpaper path MUST be given as an argument!"
-        if echo "${wallpaper}" | grep -q "${YT_REGEX}"; then
-                video_thumbnail="${CACHE_THUMBS}/thumb-$(echo "${wallpaper}" | sha256sum | cut -d' ' -f1).png"
-                [ ! -f "${video_thumbnail}" ] && (yt-dlp --write-thumbnail --convert-thumbnails png --skip-download --output "${video_thumbnail%%.png}" -- "${wallpaper}" || print_exitcode ERROR "Unable to extract thumbnail from video ${wallpaper}")
-                set_video_wallpaper "${video_thumbnail}" "${wallpaper}"
-        fi
+    [ -z "${wallpaper}" ] && print_exitcode ERROR "Wallpaper path MUST be given as an argument!"
+    if echo "${wallpaper}" | grep -q "${YT_REGEX}"; then
+        video_thumbnail="${CACHE_THUMBS}/thumb-$(echo "${wallpaper}" | sha256sum | cut -d' ' -f1).png"
+        [ ! -f "${video_thumbnail}" ] && (yt-dlp --write-thumbnail --convert-thumbnails png --skip-download --output "${video_thumbnail%%.png}" -- "${wallpaper}" || print_exitcode ERROR "Unable to extract thumbnail from video ${wallpaper}")
+        set_video_wallpaper "${video_thumbnail}" "${wallpaper}"
+    fi
 
-        wallpaper="$(readlink -f -- "${wallpaper}")"
-        [ ! -f "${wallpaper}" ] && [ ! -d "${wallpaper}" ] && print_exitcode ERROR "The specified wallpaper path '${wallpaper}' doesn't exist"
+    wallpaper="$(readlink -f -- "${wallpaper}")"
+    [ ! -f "${wallpaper}" ] && [ ! -d "${wallpaper}" ] && print_exitcode ERROR "The specified wallpaper path '${wallpaper}' doesn't exist"
 
-        # Select a random image/video file if wallpaper path given is a directory.
-        if [ -d "${wallpaper}" ]; then
-                wallpaper="$(search_directory "${wallpaper}" | shuf -n1)"
-                [ -z "${wallpaper}" ] && print_exitcode ERROR "No valid image/video file was found inside the specified directory, try increasing the recursiveness depth for directory searches with the --max-depth option"
-        fi
+    # Select a random image/video file if wallpaper path given is a directory.
+    if [ -d "${wallpaper}" ]; then
+        wallpaper="$(search_directory "${wallpaper}" | shuf -n1)"
+        [ -z "${wallpaper}" ] && print_exitcode ERROR "No valid image/video file was found inside the specified directory, try increasing the recursiveness depth for directory searches with the --max-depth option"
+    fi
 
-        # Set wallpaper with awww only if it's a supported image format.
-        wallpaper_mime_type="$(file --mime-type -Lb "${wallpaper}" | tr '[:upper:]' '[:lower:]')"
-        echo "${wallpaper_mime_type}" | grep -q '^image/\(png\|jpeg\|gif\|tiff\|webp\|.*bmp\|x-portable-pixmap\)' && set_image_wallpaper "${wallpaper}"
+    # Set wallpaper with awww only if it's a supported image format.
+    wallpaper_mime_type="$(file --mime-type -Lb "${wallpaper}" | tr '[:upper:]' '[:lower:]')"
+    echo "${wallpaper_mime_type}" | grep -q '^image/\(png\|jpeg\|gif\|tiff\|webp\|.*bmp\|x-portable-pixmap\)' && set_image_wallpaper "${wallpaper}"
 
-        if echo "${wallpaper_mime_type}" | grep -q '^video/*'; then
-                tmp_output_filename="$(mktemp)"
-                trap 'rm -rf "${tmp_output_filename}"' 0 1 15
-                video_thumbnail="${CACHE_THUMBS}/thumb-$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f -- "${wallpaper}")" | sha256sum | cut -d' ' -f1).png"
-                [ ! -f "${video_thumbnail}" ] && (ffmpeg -y -i "${wallpaper}" -frames:v 1 "${tmp_output_filename}-%03d.png" || print_exitcode ERROR "Unable to extract thumbnail from video ${wallpaper}")
-                mv -vf "${tmp_output_filename}-001.png" "${video_thumbnail}" 2>/dev/null
-                set_video_wallpaper "${video_thumbnail}" "${wallpaper}"
-        fi
+    if echo "${wallpaper_mime_type}" | grep -q '^video/*'; then
+        tmp_output_filename="$(mktemp)"
+        trap 'rm -rf "${tmp_output_filename}"' 0 1 15
+        video_thumbnail="${CACHE_THUMBS}/thumb-$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f -- "${wallpaper}")" | sha256sum | cut -d' ' -f1).png"
+        [ ! -f "${video_thumbnail}" ] && (ffmpeg -y -i "${wallpaper}" -frames:v 1 "${tmp_output_filename}-%03d.png" || print_exitcode ERROR "Unable to extract thumbnail from video ${wallpaper}")
+        mv -vf "${tmp_output_filename}-001.png" "${video_thumbnail}" 2>/dev/null
+        set_video_wallpaper "${video_thumbnail}" "${wallpaper}"
+    fi
 
-        print_exitcode ERROR "Could not handle wallpaper input ${wallpaper}"
+    print_exitcode ERROR "Could not handle wallpaper input ${wallpaper}"
 }
 
 set_image_wallpaper() {
-        wallpaper="${1}"
+    wallpaper="${1}"
 
-        killall -9 display mpvpaper >/dev/null 2>&1
-        while pgrep -x display || pgrep -x mpvpaper; do
-                sleep 0.1
-        done >/dev/null 2>&1
+    killall -9 display mpvpaper >/dev/null 2>&1
+    while pgrep -x display || pgrep -x mpvpaper; do
+        sleep 0.1
+    done >/dev/null 2>&1
 
-        # Start awww daemon if it's not running already.
-        while ! pgrep -x awww-daemon; do
-                awww-daemon >/dev/null 2>&1 &
-                sleep 1
-        done >/dev/null 2>&1
+    # Start awww daemon if it's not running already.
+    while ! pgrep -x awww-daemon; do
+        awww-daemon >/dev/null 2>&1 &
+        sleep 1
+    done >/dev/null 2>&1
 
-        [ -n "${OUTPUT_LIST}" ] && outputs="--outputs ${OUTPUT_LIST}"
-        # shellcheck disable=2086
-        awww img --fill-color "${FILL_COLOR###}" --resize "${RESIZE_MODE}" ${outputs} -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
-        handle_postrun "${wallpaper}" "${wallpaper}"
+    [ -n "${OUTPUT_LIST}" ] && outputs="--outputs ${OUTPUT_LIST}"
+    # shellcheck disable=2086
+    awww img --fill-color "${FILL_COLOR###}" --resize "${RESIZE_MODE}" ${outputs} -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
+    handle_postrun "${wallpaper}" "${wallpaper}"
 
-        sucess_msg="Successfully changed wallpaper to the image ${wallpaper}"
-        [ "${RESTORE}" = true ] && sucess_msg="Restored the wallpaper $(cat "${CACHE_WALLTXT}")"
-        print_exitcode SUCESS "${sucess_msg}"
+    sucess_msg="Successfully changed wallpaper to the image ${wallpaper}"
+    [ "${RESTORE}" = true ] && sucess_msg="Restored the wallpaper $(cat "${CACHE_WALLTXT}")"
+    print_exitcode SUCESS "${sucess_msg}"
 }
 
 set_video_wallpaper() {
-        video_thumbnail="${1}"
-        wallpaper="${2}"
+    video_thumbnail="${1}"
+    wallpaper="${2}"
 
-        if ! pgrep -x mpvpaper >/dev/null 2>&1; then
-                tmp_svg="$(mktemp "/tmp/${SCRIPT_NAME}_fill_XXXXXXXXXX.svg")"
-                trap 'rm -rf "${tmp_svg}"' 0 1 15
+    if ! pgrep -x mpvpaper >/dev/null 2>&1; then
+        tmp_svg="$(mktemp "/tmp/${SCRIPT_NAME}_fill_XXXXXXXXXX.svg")"
+        trap 'rm -rf "${tmp_svg}"' 0 1 15
 
-                tmp_png="$(mktemp "/tmp/${SCRIPT_NAME}_fill_XXXXXXXXXX.png")"
-                trap 'rm -rf "${tmp_png}"' 0 1 15
+        tmp_png="$(mktemp "/tmp/${SCRIPT_NAME}_fill_XXXXXXXXXX.png")"
+        trap 'rm -rf "${tmp_png}"' 0 1 15
 
-                printf '%s\n' \
-                        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1" height="1" version="1">' \
-                        '<rect id="rectangle" style="fill:'"${FILL_COLOR}"'" width="1" height="1"/>' \
-                        '</svg>' >"${tmp_svg}"
+        printf '%s\n' \
+            '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1" height="1" version="1">' \
+            '<rect id="rectangle" style="fill:'"${FILL_COLOR}"'" width="1" height="1"/>' \
+            '</svg>' >"${tmp_svg}"
 
-                magick "${tmp_svg}" "${tmp_png}"
-                awww query | grep -q "${tmp_png}" || awww img "${tmp_png}" && sleep "${awww_TRANSITION_DURATION:-1}"
-        fi >/dev/null 2>&1
+        magick "${tmp_svg}" "${tmp_png}"
+        awww query | grep -q "${tmp_png}" || awww img "${tmp_png}" && sleep "${awww_TRANSITION_DURATION:-1}"
+    fi >/dev/null 2>&1
 
-        awww kill >/dev/null 2>&1 # kills awww-daemon.
-        while pgrep -x awww-daemon; do
-                sleep 0.1
-        done >/dev/null 2>&1
+    awww kill >/dev/null 2>&1 # kills awww-daemon.
+    while pgrep -x awww-daemon; do
+        sleep 0.1
+    done >/dev/null 2>&1
 
-        if pgrep -x mpvpaper >/dev/null 2>&1; then
-                echo "loadfile ${wallpaper}" | socat - "${MPVPAPER_SOCKET}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
-        else
-                [ -n "${OUTPUT_LIST}" ] && outputs="$(echo "${OUTPUT_LIST}" | tr ',' ' ')"
-                [ "${ENABLE_AUDIO}" != true ] && mpvpaper_audio_opts='--no-audio'
-                mpvpaper --fork --mpv-options "input-ipc-server=${MPVPAPER_SOCKET} --loop ${mpvpaper_audio_opts}" "${outputs:-*}" -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
-        fi
+    if pgrep -x mpvpaper >/dev/null 2>&1; then
+        echo "loadfile ${wallpaper}" | socat - "${MPVPAPER_SOCKET}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
+    else
+        [ -n "${OUTPUT_LIST}" ] && outputs="$(echo "${OUTPUT_LIST}" | tr ',' ' ')"
+        [ "${ENABLE_AUDIO}" != true ] && mpvpaper_audio_opts='--no-audio'
+        mpvpaper --fork --mpv-options "input-ipc-server=${MPVPAPER_SOCKET} --loop ${mpvpaper_audio_opts}" "${outputs:-*}" -- "${wallpaper}" || print_exitcode ERROR "Couldn't set the wallpaper ${wallpaper}"
+    fi
 
-        handle_postrun "${video_thumbnail}" "${wallpaper}"
+    handle_postrun "${video_thumbnail}" "${wallpaper}"
 
-        sucess_msg="Successfully changed wallpaper to the video ${wallpaper}"
-        [ "${RESTORE}" = true ] && sucess_msg="Restored the wallpaper $(head -n1 -- "${CACHE_WALLTXT}")"
-        print_exitcode SUCESS "${sucess_msg}"
+    sucess_msg="Successfully changed wallpaper to the video ${wallpaper}"
+    [ "${RESTORE}" = true ] && sucess_msg="Restored the wallpaper $(head -n1 -- "${CACHE_WALLTXT}")"
+    print_exitcode SUCESS "${sucess_msg}"
 }
 
 help_page() {
-        case "${1}" in
-                'modes') echo mkhelp modes ;;
-                'set') echo mkhelp set ;;
-                'restore') echo mkhelp restore ;;
-                'kill') echo mkhelp kill ;;
-        esac
-        exit 0
+    case "${1}" in
+        'modes') echo mkhelp modes ;;
+        'set') echo mkhelp set ;;
+        'restore') echo mkhelp restore ;;
+        'kill') echo mkhelp kill ;;
+    esac
+    exit 0
 }
 
 case "${1}" in
-        'set') shift && handle_set_and_restore set "$@" ;;
-        'restore') shift && handle_set_and_restore restore "$@" ;;
-        'kill') shift && handle_kill "$@" ;;
-        'help') help_page modes ;;
-        *) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try 'help'" ;;
+    'set') shift && handle_set_and_restore set "$@" ;;
+    'restore') shift && handle_set_and_restore restore "$@" ;;
+    'kill') shift && handle_kill "$@" ;;
+    'help') help_page modes ;;
+    *) print_exitcode ERROR "Unexpected option '${1}' found. For more information, try 'help'" ;;
 esac

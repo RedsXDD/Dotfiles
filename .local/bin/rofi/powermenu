@@ -18,8 +18,8 @@ OPTION_YES='󰄬 Yes'
 OPTION_NO='󰅖 No'
 
 if [ "$(grep 'USE_BUTTONS' "${CONFIRMATION_THEME}" | cut -d'=' -f2)" = 'YES' ]; then
-        OPTION_YES="${OPTION_YES%% *}"
-        OPTION_NO="${OPTION_NO%% *}"
+    OPTION_YES="${OPTION_YES%% *}"
+    OPTION_NO="${OPTION_NO%% *}"
 fi
 
 OPTION_SHUTDOWN='󰐥 Shutdown'
@@ -30,65 +30,65 @@ OPTION_LOGOUT='󰗼 Logout'
 OPTION_LOCK='󰌾 Lock'
 
 if [ "$(grep 'USE_BUTTONS' "${THEME}" | cut -d'=' -f2)" = 'YES' ]; then
-        OPTION_SHUTDOWN="${OPTION_SHUTDOWN%% *}"
-        OPTION_REBOOT="${OPTION_REBOOT%% *}"
-        OPTION_SUSPEND="${OPTION_SUSPEND%% *}"
-        OPTION_HIBERNATE="${OPTION_HIBERNATE%% *}"
-        OPTION_LOGOUT="${OPTION_LOGOUT%% *}"
-        OPTION_LOCK="${OPTION_LOCK%% *}"
+    OPTION_SHUTDOWN="${OPTION_SHUTDOWN%% *}"
+    OPTION_REBOOT="${OPTION_REBOOT%% *}"
+    OPTION_SUSPEND="${OPTION_SUSPEND%% *}"
+    OPTION_HIBERNATE="${OPTION_HIBERNATE%% *}"
+    OPTION_LOGOUT="${OPTION_LOGOUT%% *}"
+    OPTION_LOCK="${OPTION_LOCK%% *}"
 fi
 
 # Pass variables to rofi dmenu
 run_rofi() {
-        [ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+    [ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 
-        printf '%s\n' "${OPTION_SHUTDOWN}" "${OPTION_REBOOT}" "${OPTION_SUSPEND}" "${OPTION_HIBERNATE}" "${OPTION_LOGOUT}" "${OPTION_LOCK}" |
-                rofi -i -dmenu \
-                        -p "${prompt}" \
-                        -mesg "Uptime: ${uptime}" \
-                        -theme "${THEME}" \
-                        -theme-str "
-                                ${border_setup}
-                                button selected         { text-color: @background; }
-                                element normal.urgent   { text-color: @background; }
-                                element normal.active   { text-color: @background; }
-                                element selected.normal { text-color: @background; }
-                                element selected.urgent { text-color: @background; }
-                                element selected.active { text-color: @background; }"
+    printf '%s\n' "${OPTION_SHUTDOWN}" "${OPTION_REBOOT}" "${OPTION_SUSPEND}" "${OPTION_HIBERNATE}" "${OPTION_LOGOUT}" "${OPTION_LOCK}" |
+        rofi -i -dmenu \
+            -p "${prompt}" \
+            -mesg "Uptime: ${uptime}" \
+            -theme "${THEME}" \
+            -theme-str "
+                ${border_setup}
+                button selected         { text-color: @background; }
+                element normal.urgent   { text-color: @background; }
+                element normal.active   { text-color: @background; }
+                element selected.normal { text-color: @background; }
+                element selected.urgent { text-color: @background; }
+                element selected.active { text-color: @background; }"
 }
 
 # Ask for confirmation
 confirm_exit() {
-        printf '%s\n' "${OPTION_NO}" "${OPTION_YES}" |
-                rofi -i -dmenu \
-                        -p 'Confirmation' \
-                        -mesg 'Are you Sure?' \
-                        -theme "${CONFIRMATION_THEME}" \
-                        -theme-str "
-                                mainbox      { children: [ \"message\", \"listview\" ]; }
-                                listview     { columns: 2; lines: 1; }
-                                textbox      { horizontal-align: 0.5; }
-                                element-text { horizontal-align: 0.5; }
-                                window {
-                                	border: 0px solid;
-                                	border-color: @border-colour;
-                                	location: center;
-                                	anchor: center;
-                                	fullscreen: false;
-                                	width: 250px;
-                                }"
+    printf '%s\n' "${OPTION_NO}" "${OPTION_YES}" |
+        rofi -i -dmenu \
+            -p 'Confirmation' \
+            -mesg 'Are you Sure?' \
+            -theme "${CONFIRMATION_THEME}" \
+            -theme-str "
+                mainbox      { children: [ \"message\", \"listview\" ]; }
+                listview     { columns: 2; lines: 1; }
+                textbox      { horizontal-align: 0.5; }
+                element-text { horizontal-align: 0.5; }
+                window {
+                    border: 0px solid;
+                    border-color: @border-colour;
+                    location: center;
+                    anchor: center;
+                    fullscreen: false;
+                    width: 250px;
+                }"
 }
 
 # Actions
 case "$(run_rofi)" in
-        "${OPTION_SHUTDOWN}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl poweroff ;;
-        "${OPTION_REBOOT}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl reboot ;;
-        "${OPTION_SUSPEND}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl suspend ;;
-        "${OPTION_HIBERNATE}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl suspend-then-hibernate ;;
-        "${OPTION_LOCK}")
-                rmpc pause
-                hyprlock
-                ;;
-        "${OPTION_LOGOUT}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && hyprctl dispatch exit ;;
-        *) exit 1 ;;
+    "${OPTION_SHUTDOWN}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl poweroff ;;
+    "${OPTION_REBOOT}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl reboot ;;
+    "${OPTION_SUSPEND}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl suspend ;;
+    "${OPTION_HIBERNATE}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && loginctl suspend-then-hibernate ;;
+    "${OPTION_LOCK}")
+        rmpc pause
+        hyprlock
+        ;;
+    "${OPTION_LOGOUT}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && hyprctl dispatch exit ;;
+    *) exit 1 ;;
 esac

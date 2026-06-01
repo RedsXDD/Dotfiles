@@ -2,72 +2,72 @@
 
 [ -n "$DISPLAY" ] && FZF_PROMPT='󰍉 Edit File: ' || FZF_PROMPT='* Edit File: '
 fuzzy_finder() {
-        SHELL="$(which sh)" # This forces a posix shell to be used on preview panes.
-        [ -n "$TMUX" ] && tmux_flags='--tmux center,75%,50%'
-        if which fzf >/dev/null 2>&1; then
-                fzf ${tmux_flags} "$@"
-        elif which sk >/dev/null 2>&1; then
-                sk ${tmux_flags} "$@"
-        fi
+    SHELL="$(which sh)" # This forces a posix shell to be used on preview panes.
+    [ -n "$TMUX" ] && tmux_flags='--tmux center,75%,50%'
+    if which fzf >/dev/null 2>&1; then
+        fzf ${tmux_flags} "$@"
+    elif which sk >/dev/null 2>&1; then
+        sk ${tmux_flags} "$@"
+    fi
 }
 
 # Fallback opener function.
 file_editor() {
-        file="$*"
-        if [ -n "$EDITOR" ]; then
-                "$EDITOR" "$file"
-        else
-                for editor in nvim vim vi; do
-                        [ -x "$(command -v "$editor")" ] && "$editor" "$file" && continue
-                done
-        fi
+    file="$*"
+    if [ -n "$EDITOR" ]; then
+        "$EDITOR" "$file"
+    else
+        for editor in nvim vim vi; do
+            [ -x "$(command -v "$editor")" ] && "$editor" "$file" && continue
+        done
+    fi
 }
 
 # Generate a blacklist for files on a format that can be read by grep:
 blacklist() {
-        cat <<-EOFBc
-		electron
-		blockbench
-		dolphin_anty
-		brave
-		cryptomator
-		fcitx
-		dconf
-		gimp
-		google
-		gtk
-		htop
-		keepassxc
-		libfm
-		libreoffice
-		mozc
-		nwg-look
-		pulse
-		qt
-		webcord
-		zsh/plugins
-	EOFBc
+    cat <<-EOFBc
+electron
+blockbench
+dolphin_anty
+brave
+cryptomator
+fcitx
+dconf
+gimp
+google
+gtk
+htop
+keepassxc
+libfm
+libreoffice
+mozc
+nwg-look
+pulse
+qt
+webcord
+zsh/plugins
+EOFBc
 }
 blacklist="$(blacklist | awk '!/^$/ {gsub(/\s+/, ""); printf("%s\\|",$0)}')" # Remove all empty lines & replace every whitespace/newline with '\|'
 blacklist="${blacklist%%\\|}"                                                # Remove the trailing '\|' from the output.
 
 # Generate a whitelist for files on a format that can be read by grep:
 whitelist() {
-        cat <<-EOFWl
-		bin
-		share/applications
-		share/bindings
-		share/bookmark_files
-	EOFWl
+    cat <<EOFWl
+bin
+share/applications
+share/bindings
+share/bookmark_files
+EOFWl
 }
 whitelist="$(whitelist | awk '!/^$/ {gsub(/\s+/, ""); printf("%s\\|",$0)}')" # Remove all empty lines & replace every whitespace/newline with '\|'
 whitelist="${whitelist%%\\|}"                                                # Remove the trailing '\|' from the output.
 
 # Generate the list of files that can be edited:
 file_list() {
-        find "$HOME"/.config/* -maxdepth 3 -type f | grep -iv "$blacklist" 2>/dev/null
-        find "$HOME"/.local/* -maxdepth 3 -type f | grep -i "$whitelist" 2>/dev/null
-        find ~/.bash_profile ~/.bashrc ~/.zshenv 2>/dev/null
+    find "$HOME"/.config/* -maxdepth 3 -type f | grep -iv "$blacklist" 2>/dev/null
+    find "$HOME"/.local/* -maxdepth 3 -type f | grep -i "$whitelist" 2>/dev/null
+    find ~/.bash_profile ~/.bashrc ~/.zshenv 2>/dev/null
 }
 
 # shellcheck disable=2016

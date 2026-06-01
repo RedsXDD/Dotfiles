@@ -9,21 +9,21 @@ THEME="${XDG_CONFIG_HOME:-${HOME}/.config}/rofi/themes/launchers/type-6/style-1.
 NERDFONT_CHEATSHEET_FILE="${XDG_DATA_HOME:-${HOME}/.local/share}/rofi/nerdfonts.txt"
 
 run_rofi() {
-        [ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
+    [ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 
-        rofi -i -dmenu \
-                -p ' ' \
-                -theme "${THEME}" \
-                -theme-str "
-                        ${border_setup}
-                        configuration           { show-icons: false; }
-                        entry                   { placeholder: \"Select Icon ...\"; }
-                        button selected         { text-color: @background; }
-                        element normal.urgent   { text-color: @background; }
-                        element normal.active   { text-color: @background; }
-                        element selected.normal { text-color: @background; }
-                        element selected.urgent { text-color: @background; }
-                        element selected.active { text-color: @background; }" <"${NERDFONT_CHEATSHEET_FILE}"
+    rofi -i -dmenu \
+        -p ' ' \
+        -theme "${THEME}" \
+        -theme-str "
+            ${border_setup}
+            configuration           { show-icons: false; }
+            entry                   { placeholder: \"Select Icon ...\"; }
+            button selected         { text-color: @background; }
+            element normal.urgent   { text-color: @background; }
+            element normal.active   { text-color: @background; }
+            element selected.normal { text-color: @background; }
+            element selected.urgent { text-color: @background; }
+            element selected.active { text-color: @background; }" <"${NERDFONT_CHEATSHEET_FILE}"
 }
 
 icon="$(run_rofi | cut -d' ' -f2)"
