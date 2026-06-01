@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+
+[ -r ./conf ] && . ./conf
+
+exec keepassxc --minimized ${OPTS:-} 3>&1

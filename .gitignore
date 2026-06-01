@@ -98,4 +98,6 @@
 /.local/share/runit/sv/wireplumber/supervise
 /.local/share/runit/sv/swaync/log/supervise
 /.local/share/runit/sv/swaync/supervise
+/.local/share/runit/sv/keepassxc/log/supervise
+/.local/share/runit/sv/keepassxc/supervise
 /.local/share/sddm/wayland-session.log
