@@ -55,6 +55,7 @@ set -Ux RUSTC_WRAPPER sccache
 set -Ux BAT_THEME wallust
 set -Ux ZELLIJ_AUTO_ATTACH true
 set -Ux ZELLIJ_AUTO_EXIT true
+set -Ux XMAKE_THEME wallust
 
 # Zoxide.
 set -Ux _ZO_EXCLUDE_DIRS "$XDG_CACHE_HOME:$XDG_CACHE_HOME/*"
