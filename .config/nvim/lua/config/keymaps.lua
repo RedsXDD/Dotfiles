@@ -72,14 +72,3 @@ map({ modes = "n", keys = "<Leader>pu", icon = { icon = "󰚰", color = "purple"
 map({ modes = "n", keys = "<Leader>pU", icon = { icon = "󰚰", color = "purple" }, func = "<CMD>MasonUpdate<CR>", desc = "Mason update" })
 map({ modes = "n", keys = "<Leader>pe", icon = { icon = "", color = "purple" }, func = "<CMD>LazyExtras<CR>", desc = "LazyVim Extras" })
 -- stylua: ignore end
-
--- Automatically center cursor.
-if not vim.g.snacks_animate then
-    center_map("G", "Center cursor when moving to the last line of buffer.")
-    center_map("<C-d>", "Center cursor when moving a half page down.")
-    center_map("<C-u>", "Center cursor when moving a half page up.")
-    center_map("<C-f>", "Center cursor when moving a page down.")
-    center_map("<C-b>", "Center cursor when moving a page up.")
-    vim.keymap.set({ "n", "x" }, "n", [['Nn'[v:searchforward].'zzzv']], { silent = true, expr = true })
-    vim.keymap.set({ "n", "x" }, "N", [['nN'[v:searchforward].'zzzv']], { silent = true, expr = true })
-end
