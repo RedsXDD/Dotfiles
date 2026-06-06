@@ -26,6 +26,7 @@ catdoc
 cava
 chaotic-keyring
 chaotic-mirrorlist
+clang
 cmake
 colord
 colord-runit
@@ -34,8 +35,6 @@ crab-fetch-git
 cryptomator
 dart-sass
 dash
-djvulibre
-dvisvgm
 earlyoom
 earlyoom-runit
 efibootmgr
@@ -51,6 +50,7 @@ gammastep
 gdb
 gimp
 git
+git-delta
 git-interactive-rebase-tool
 github-cli
 gitui
@@ -84,6 +84,7 @@ lynx
 man-db
 man-pages
 mediainfo
+mold
 mpd
 mpv
 mpvpaper
@@ -151,7 +152,6 @@ ufw
 unicode-character-database
 vim
 wallust-git
-waybar
 wev
 wezterm
 wget
@@ -162,10 +162,7 @@ xdg-user-dirs
 yazi
 yt-dlp
 zathura
-zathura-cb
-zathura-djvu
 zathura-pdf-mupdf
-zathura-ps
 zellij
 zip
 zoxide
