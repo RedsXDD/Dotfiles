@@ -18,14 +18,15 @@ printf '%s\n' "${filelist}" | xargs -ro -I {} sh -c '
         exit 0
     fi
 
-    if [ ! -f "$(dirname "{}")/${filename}" ]; then
+    filename="$(basename {} .sh)"
+    fullpath="$(dirname "{}")/${filename}"
+    if [ ! -f "${fullpath}" ]; then
         # Create directory and file if filename contains a slash:
         if echo "{}" | grep -q "/"; then mkdir -vp "$(dirname "{}")"; fi
 
-        filename="$(basename {} .sh)"
-        touch "$(dirname "{}")/${filename}"
+        touch "${fullpath}" && printf "%s '\''%s'\''\n" "touch: created file:" "${fullpath}"
         if echo "{}" | grep -q "\.sh$"; then
-            chmod --preserve-root -c 755 "$(dirname "{}")/${filename}" && echo "#!/usr/bin/env sh" >"$(dirname "{}")/${filename}"
+            chmod --preserve-root -c 755 "${fullpath}" && echo "#!/usr/bin/env sh" >"${fullpath}"
         fi
     fi
 '
