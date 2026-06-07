@@ -14,6 +14,7 @@ local function peekfolds_or_hover()
             -- if Neovim is 0.8.0 before, remap yourself.
             vim.keymap.set("n", k, "<CR>" .. k, { noremap = false, buffer = bufnr })
         end
+        return
     end
 
     ::fallback::
