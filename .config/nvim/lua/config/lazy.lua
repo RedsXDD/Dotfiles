@@ -18,7 +18,7 @@ return {
     },
     ui = {
         backdrop = 50,
-        border = icons.misc.border,
+        border = "none",
         icons = icons.lazy,
         title = " Lazy.nvim ",
     },

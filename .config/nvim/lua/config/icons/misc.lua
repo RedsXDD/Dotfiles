@@ -11,7 +11,6 @@ function M.get(has_display)
                 indent_left = "└",
                 file_explorer = "󰉋 ",
                 directory_icon = "󰉋 ",
-                border = "none",
                 float_border = "single",
             }
         or {
@@ -21,7 +20,6 @@ function M.get(has_display)
             indent_left = "`-",
             file_explorer = "E ",
             directory_icon = "D ",
-            border = "none",
             float_border = { "+", "-", "+", "|", "+", "-", "+", "|" },
         }
 end
