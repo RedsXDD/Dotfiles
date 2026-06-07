@@ -1,5 +1,3 @@
-// vim:fileencoding=utf-8:foldmethod=marker:foldenable
-
 layout {
     tab_template name="ui" {
         pane size=1 borderless=true {
@@ -7,7 +5,7 @@ layout {
         }
         children // The position of this entry in the code defines the position of the status bar (top/bottom).
     }
-    //: Swap layout "Vertical" {{{
+
     swap_tiled_layout name="vertical" {
         tab max_panes=5 {
             pane {
@@ -56,8 +54,7 @@ layout {
             }
         }
     }
-    //: }}}
-    //: Swap layout "Horizontal" {{{
+
     swap_tiled_layout name="horizontal" {
         tab max_panes=4 {
             pane {
@@ -102,8 +99,7 @@ layout {
             }
         }
     }
-    //: }}}
-    //: Swap layout "Stacked" {{{
+
     swap_tiled_layout name="stacked" {
         tab min_panes=5 {
             pane {
@@ -116,14 +112,12 @@ layout {
             }
         }
     }
-    //: }}}
-    //: Swap layout "Staggered" {{{
+
     swap_floating_layout name="staggered" {
         floating_panes {
         }
     }
-    //: }}}
-    //: Swap layout "Enlarged" {{{
+
     swap_floating_layout name="enlarged" {
         floating_panes max_panes=10 {
             pane {
@@ -188,8 +182,7 @@ layout {
             }
         }
     }
-    //: }}}
-    //: Swap layout "Spread" {{{
+
     swap_floating_layout name="spread" {
         floating_panes max_panes=1 {
             pane {
@@ -253,20 +246,19 @@ layout {
             }
         }
     }
-    //: }}}
-    //: Zjstatus {{{
+
     default_tab_template {
         pane size=1 borderless=true {
             plugin location="file:$HOME/.config/zellij/plugins/zjstatus.wasm" {
                 hide_frame_for_single_pane "false"
 
-                // Zjstatus border options:
+                // Zjstatus border options.
                 border_enabled  "false"
                 border_char     "─"
                 border_format   "#[fg=blue]{char}"
                 border_position "bottom"
 
-                // Main status bar configuration:
+                // Main status bar configuration.
                 format_left   "{mode} #[bold]{session} #[bold,fg=green]{swap_layout}"
                 format_center "{tabs}"
                 format_right  "{command_battery} #[bold]{datetime} #[fg=cyan] "
@@ -281,7 +273,7 @@ layout {
                 command_battery_interval   "60"
                 command_battery_rendermode "static"
 
-                // Mode configuration:
+                // Mode configuration.
                 mode_enter_search "#[bold,fg=yellow] {name}"
                 mode_locked       "#[bold,fg=red] {name}"
                 mode_move         "#[bold,fg=green] {name}"
@@ -297,19 +289,19 @@ layout {
                 mode_tab          "#[bold,fg=magenta] {name}"
                 mode_tmux         "#[bold,fg=red] {name}"
 
-                // General tab formatting options:
+                // General tab formatting options.
                 tab_separator "  "
                 tab_sync_indicator ""
                 tab_floating_indicator "⬚"
                 tab_fullscreen_indicator "󰍋"
 
-                // Formatting for inactive tabs:
+                // Formatting for inactive tabs.
                 tab_rename            "#[bold,fg=cyan]{index}{name}{floating_indicator}"
                 tab_normal            "#[bold]{index}"
                 tab_normal_sync       "#[bold]{index}{sync_indicator}"
                 tab_normal_fullscreen "#[bold]{index}{fullscreen_indicator}"
 
-                // Formatting for active tabs:
+                // Formatting for active tabs.
                 tab_active            "#[bold,fg=green]{index}{name}{floating_indicator}"
                 tab_active_sync       "#[bold,fg=green]{index}{name}{sync_indicator}"
                 tab_active_fullscreen "#[bold,fg=green]{index}{name}{fullscreen_indicator}"
@@ -323,5 +315,4 @@ layout {
             }
         }
     }
-    //: }}}
 }

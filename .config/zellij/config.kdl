@@ -1,5 +1,3 @@
-// vim:fileencoding=utf-8:foldmethod=marker:foldenable
-
 // ------------------------------------------- //
 //                                             //
 // ███████╗███████╗██╗     ██╗     ██╗     ██╗ //
@@ -11,9 +9,7 @@
 //                                             //
 // ------------------------------------------- //
 
-//: Tmux keybindings: {{{
 keybinds clear-defaults=true {
-    // Shared across all modes:
     shared {
         bind "Alt z" {
             MessagePlugin "autolock" { payload "enable"; };
@@ -25,7 +21,6 @@ keybinds clear-defaults=true {
         bind "Alt ]" { GoToNextTab; }
     }
 
-    // Shared except:
     shared_except "tmux" "locked" {
         bind "Alt g" {
             MessagePlugin "autolock" { payload "disable"; };
@@ -40,14 +35,12 @@ keybinds clear-defaults=true {
         bind "Ctrl l" { MoveFocusOrTab "Right"; }
     }
 
-    // Normal mode:
     normal {
         // key if 'copy_on_select=false'
         bind "Alt y" { Copy; };
         bind "Enter" { WriteChars "\u{000D}"; MessagePlugin "autolock" {}; };
     }
 
-    // Locked mode:
     locked {
         bind "Alt y" { Copy; }
         bind "Alt g" {
@@ -56,13 +49,17 @@ keybinds clear-defaults=true {
         }
     }
 
-    // Pane mode:
     pane { bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }; }
-
-    // Tab mode:
     tab { bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }; }
+    renametab {
+        bind "Ctrl c" "Esc" { UndoRenameTab; SwitchToMode "Normal"; }
+        bind "Enter"        { SwitchToMode "Normal"; }
+    }
+    renamepane {
+        bind "Ctrl c" "Esc" { UndoRenamePane; SwitchToMode "Normal"; }
+        bind "Enter"        { SwitchToMode "Normal"; }
+    }
 
-    // Resize mode:
     resize {
         bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }
         bind "=" "+"        { Resize "Increase"; }
@@ -77,7 +74,6 @@ keybinds clear-defaults=true {
         bind "L"            { Resize "Decrease Right"; }
     }
 
-    // Move mode:
     move {
         bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }
         bind "]"            { MovePane; }
@@ -88,7 +84,6 @@ keybinds clear-defaults=true {
         bind "l"            { MovePane "Right"; }
     }
 
-    // Scroll mode:
     scroll {
         bind "Ctrl c" "Esc" "i" { ScrollToBottom; SwitchToMode "Normal"; }
         bind "/"                { SwitchToMode "EnterSearch"; SearchInput 0; }
@@ -103,7 +98,6 @@ keybinds clear-defaults=true {
         bind "Alt y"            { Copy; } // key if 'copy_on_select=false'
     }
 
-    // Search mode:
     search {
         bind "Ctrl c" "Esc" "i" { ScrollToBottom; SwitchToMode "Normal"; }
         bind "j"                { ScrollDown; }
@@ -125,21 +119,10 @@ keybinds clear-defaults=true {
         bind "Alt y"        { Copy; } // key if 'copy_on_select=false'
     }
 
-    // Renaming modes:
-    renametab {
-        bind "Ctrl c" "Esc" { UndoRenameTab; SwitchToMode "Normal"; }
-        bind "Enter"        { SwitchToMode "Normal"; }
-    }
-    renamepane {
-        bind "Ctrl c" "Esc" { UndoRenamePane; SwitchToMode "Normal"; }
-        bind "Enter"        { SwitchToMode "Normal"; }
-    }
-
-    // Session mode:
     session {
         bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }
 
-        // Zel session fuzzy picker script:
+        // Zel session fuzzy picker script.
         bind "o" {
             Run "tv" args="--no-remote" args="zellij" {
                 name "Smartly switch zellij sessions"
@@ -154,7 +137,7 @@ keybinds clear-defaults=true {
             SwitchToMode "Normal"
         }
 
-        // Session manager:
+        // Session manager.
         bind "s" {
             SwitchToMode "Normal"
             LaunchOrFocusPlugin "zellij:session-manager" {
@@ -163,7 +146,7 @@ keybinds clear-defaults=true {
             }
         }
 
-        // Open Lazygit/GitUI
+        // Open Lazygit/GitUI.
         bind "g" {
             Run "lg" {
                 name "Lazygit/GitUI"
@@ -178,7 +161,7 @@ keybinds clear-defaults=true {
             SwitchToMode "Normal"
         }
 
-        // Configuration manager:
+        // Configuration manager.
         bind "c" {
             LaunchOrFocusPlugin "configuration" {
                 floating true
@@ -187,7 +170,7 @@ keybinds clear-defaults=true {
             SwitchToMode "Normal"
         }
 
-        // Plugin manager:
+        // Plugin manager.
         bind "p" {
             LaunchOrFocusPlugin "plugin-manager" {
                 floating true
@@ -196,7 +179,7 @@ keybinds clear-defaults=true {
             SwitchToMode "Normal"
         }
 
-        // Zellij's about page:
+        // Zellij's about page.
         bind "a" {
             LaunchOrFocusPlugin "zellij:about" {
                 floating true
@@ -205,7 +188,7 @@ keybinds clear-defaults=true {
             SwitchToMode "Normal"
         }
 
-        // Share sessions:
+        // Share sessions.
         bind "y" {
             LaunchOrFocusPlugin "zellij:share" {
                 floating true
@@ -214,7 +197,7 @@ keybinds clear-defaults=true {
             SwitchToMode "Normal"
         }
 
-        // Zellij's layout manager:
+        // Zellij's layout manager.
         bind "l" {
             LaunchOrFocusPlugin "zellij:layout-manager" {
                 floating true
@@ -224,16 +207,15 @@ keybinds clear-defaults=true {
         }
     }
 
-    // Tmux mode:
     tmux {
-        // General:
+        // General.
         bind "Ctrl c" "Esc" { SwitchToMode "Normal"; }
         bind "Ctrl a"       { Write 1; SwitchToMode "Normal"; }
         bind "Ctrl s"       { SwitchToMode "Session"; }
         bind "d"            { Detach; }
         bind "q"            { Quit; }
 
-        // Pane management:
+        // Pane management.
         bind "n" { NewPane; SwitchToMode "Normal"; }
         bind "-" { NewPane "Right"; SwitchToMode "Normal"; }
         bind "_" { NewPane "Down"; SwitchToMode "Normal"; }
@@ -251,7 +233,7 @@ keybinds clear-defaults=true {
         bind "{" { PreviousSwapLayout; SwitchToMode "Normal"; }
         bind "}" { NextSwapLayout; SwitchToMode "Normal"; }
 
-        // Tab management:
+        // Tab management.
         bind "c"     { NewTab; SwitchToMode "Normal"; }
         bind "X"     { CloseTab; SwitchToMode "Normal"; }
         bind "Space" { ToggleTab; SwitchToMode "Normal"; }
@@ -265,7 +247,7 @@ keybinds clear-defaults=true {
         bind "9"     { GoToTab 8; SwitchToMode "Normal"; }
         bind "9"     { GoToTab 9; SwitchToMode "Normal"; }
 
-        // Modes switching:
+        // Modes switching.
         bind "o" { SwitchToMode "Session"; }
         bind "r" { SwitchToMode "Resize"; }
         bind "s" { SwitchToMode "Scroll"; }
@@ -275,8 +257,8 @@ keybinds clear-defaults=true {
         bind "I" { SwitchToMode "RenamePane"; PaneNameInput 0; }
     }
 }
-//: }}}
-//: Plugin startup {{{
+
+// Plugin startup.
 plugins {
     compact-bar location="zellij:compact-bar"
     configuration location="zellij:configuration"
@@ -306,21 +288,18 @@ plugins {
         hide_in_base_mode false
     }
 }
-
-// Plugins to load in the background when a new session starts
 load_plugins {
     "zellij:link"
     zjstatus-hints
     autolock
 }
-//: }}}
 
-// Theming:
+// Theming.
 // layout_dir ""
 // theme_dir ""
 theme "wallust"
 
-// UI configuration:
+// UI configuration.
 ui {
     pane_frames {
         rounded_corners false
@@ -328,14 +307,14 @@ ui {
     }
 }
 
-// Clipboard:
+// Clipboard.
 // copy_command "xclip -selection clipboard" // x11
 copy_command "wl-copy"                    // wayland
 // copy_command "pbcopy"                     // osx
 copy_clipboard "primary"
 copy_on_select false
 
-// Options:
+// Options.
 show_release_notes true
 on_force_close "detach"
 // osc8_hyperlinks false

@@ -1,5 +1,3 @@
-// vim:fileencoding=utf-8:foldmethod=marker:filetype=scss:foldenable
-
 /* Source theme file */
 // @theme "~/.config/rofi/themes/launchers/type-7/style-1.rasi"
 
@@ -16,7 +14,7 @@ configuration {
 	cache-dir: "/home/Reds/.cache/rofi";
 	steal-focus: false;
 	hide-scrollbar: false;
-/*	dpi: -1;*/
+    // dpi: -1;
 
 	/*---------- Matching setting ----------*/
 	matching: "normal";
@@ -37,10 +35,8 @@ configuration {
 	drun-use-desktop-cache: false;
 	drun-reload-desktop-cache: false;
 	drun {
-		/** Parse user desktop files. */
-		parse-user:   true;
-		/** Parse system desktop files. */
-		parse-system: true;
+		parse-user:   true; // Parse user desktop files.
+		parse-system: true; // Parse system desktop files.
 	}
 
 	/*---------- Run settings ----------*/
@@ -60,9 +56,9 @@ configuration {
 	window-thumbnail: false;
 
 	/*---------- Combi settings ----------*/
-/*	combi-modi: "window,run";*/
-/*	combi-hide-mode-prefix: false;*/
-/*	combi-display-format: "{mode} {text}";*/
+    // combi-modi: "window,run";
+    // combi-hide-mode-prefix: false;
+    // combi-display-format: "{mode} {text}";
 
 	/*---------- History and Sorting ----------*/
 	disable-history: false;
@@ -106,12 +102,12 @@ configuration {
 	sort: false;
 	threads: 0;
 	click-to-exit: true;
-	/* ignored-prefixes: "";*/
-	/* pid: "/run/user/1000/rofi.pid";*/
+	// ignored-prefixes: "";
+	// pid: "/run/user/1000/rofi.pid";
 
 	/*---------- File browser settings ----------*/
 	filebrowser {
-		/* directory: "/home";*/
+		// directory: "/home";
 		directories-first: true;
 		sorting-method:    "name";
 	}
@@ -124,16 +120,16 @@ configuration {
 
 	/*---------- Keybindings ----------*/
 
-	// Clipboard:
+	// Clipboard.
 	kb-primary-paste: "Control+V,Shift+Insert";
 	kb-secondary-paste: "Control+v,Insert";
 	kb-secondary-copy: "Control+y";
 
-	// History:
+	// History.
 	kb-entry-history-up: "Control+K";
 	kb-entry-history-down: "Control+J";
 
-	// Prompt editing:
+	// Prompt editing.
 	kb-clear-line: "Alt+L";
 	kb-move-front: "Alt+i,Alt+0";
 	kb-move-end: "Alt+a,Alt+4";
@@ -148,7 +144,7 @@ configuration {
 	kb-remove-to-eol: "Alt+S";
 	kb-remove-to-sol: "Alt+s";
 
-	// List management:
+	// List management.
 	kb-accept-entry: "Control+m,Return,KP_Enter";
 	kb-accept-alt: "Shift+Return";
 	kb-delete-entry: "Shift+Delete";
@@ -156,7 +152,7 @@ configuration {
 	kb-mode-previous: "Control+ISO_Left_Tab";
 	kb-mode-complete: "Alt+n";
 
-	// List movement:
+	// List movement.
 	kb-row-tab: "";
 	kb-row-left: "Left,Control+h";
 	kb-row-right: "Right,Control+l";
@@ -170,14 +166,14 @@ configuration {
 	kb-row-last: "Control+G";
 	kb-row-select: "Control+space";
 
-	// Misc:
+	// Misc.
 	kb-screenshot: "Alt+Print";
 	kb-ellipsize: "Alt+period";
 	kb-toggle-case-sensitivity: "Control+Alt+i";
 	kb-toggle-sort: "Control+s";
 	kb-cancel: "Escape,Control+c";
 
-	// Mouse:
+	// Mouse.
 	ml-row-left: "ScrollLeft";
 	ml-row-right: "ScrollRight";
 	ml-row-up: "ScrollUp";
@@ -185,7 +181,7 @@ configuration {
 	me-select-entry: "MousePrimary";
 	me-accept-entry: "MouseDPrimary";
 
-	// Disabled:
+	// Disabled.
 	kb-accept-custom: "";
 	kb-accept-custom-alt: "";
 	me-accept-custom: "";
@@ -220,7 +216,7 @@ configuration {
 	kb-select-10: "";
 
 	/*
-	 * // Default keybindings:
+	 * // Default keybindings.
 	 * kb-primary-paste: "Control+V,Shift+Insert";
 	 * kb-secondary-paste: "Control+v,Insert";
 	 * kb-secondary-copy: "Control+c";

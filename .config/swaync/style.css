@@ -43,7 +43,7 @@ slider {
 //   /* You can use this if you want to create a dim effect when opening swaync menu for example */
 //   background: rgba(0, 0, 0, 0.3);
 // }
-/* Floating Notifications {{{ */
+/* Floating Notifications */
 .floating-notifications.background .notification-row .notification-background {
   border-radius: 12.6px;
   margin: 10px;
@@ -104,8 +104,8 @@ slider {
   border-radius: 12.6px;
   padding: 5px 0;
 }
-/* }}} */
-/* Control Center Notifications {{{ */
+
+/* Control Center Notifications */
 .control-center {
   border-radius: 12.6px;
   margin: 18px;
@@ -147,8 +147,8 @@ slider {
   background-color: @color8;
   color: @text;
 }
-/* }}} */
-/* Notification Titles {{{ */
+
+/* Notification Titles */
 .floating-notifications.background .notification-row .notification-background .notification .notification-content .summary,
 .control-center .notification-row .notification-background .notification .notification-content .summary {
   font-size: 20px;
@@ -182,8 +182,8 @@ slider {
 .control-center .notification-row .notification-background .notification.critical .notification-content .summary {
   background-image: linear-gradient(90deg, @gradient_critical_first, @gradient_critical_second);
 }
-/* }}} */
-/* Close button {{{ */
+
+/* Close button */
 .close-button {
   border-radius: 6.3px;
 }
@@ -204,8 +204,8 @@ slider {
   background: linear-gradient(90deg, @gradient_critical_first, @gradient_critical_second);
   color: @black-text;
 }
-/* }}} */
-/* Clear Button {{{ */
+
+/* Clear Button */
 /* Control Center Title */
 .control-center .widget-title > label {
   margin: 8px;
@@ -230,8 +230,8 @@ slider {
   background: linear-gradient(90deg, @gradient_critical_first, @gradient_critical_second);
   color: @black-text;
 }
-/* }}} */
-/* DND button {{{ */
+
+/* DND button */
 .control-center-dnd {
   margin-top: 5px;
   border-radius: 8px;
@@ -270,8 +270,8 @@ slider {
   background: mix(@background, @foreground, 0.2);
   border-radius: 10px;
 }
-/* }}} */
-/* Widgets {{{ */
+
+/* Widgets */
 .widget-mpris .widget-mpris-player {
   background: mix(@background, @foreground, 0.05);
   padding: 7px;
@@ -357,8 +357,3 @@ slider {
 .image {
   padding-right: 0.5rem;
 }
-/* }}} */
-
-/*
- * vim:ft=less:fileencoding=utf-8:foldmethod=marker:foldenable
- */

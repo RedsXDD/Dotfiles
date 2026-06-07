@@ -1,5 +1,3 @@
-# vim:fileencoding=utf-8:foldmethod=marker:foldenable
-
 # ---------------------------------------------------------- #
 
 # ███████╗████████╗ █████╗ ██████╗ ███████╗██╗  ██╗██╗██████╗
@@ -11,7 +9,6 @@
 
 # ---------------------------------------------------------- #
 
-#: Formatting {{{
 format = """
 ╭─\
 $os$username$hostname\
@@ -25,8 +22,7 @@ $line_break\
 ╰─\
 $cmd_duration$character
 """
-#: }}}
-#: OS {{{
+
 [os]
 disabled = false
 style = "fg:blue"
@@ -71,22 +67,19 @@ SUSE = " "
 Ubuntu = " "
 Unknown = " "
 Windows = "󰍲 "
-#: }}}
-#: Username {{{
+
 [username]
 show_always = true
 style_user = "fg:blue bold"
 style_root = "fg:blue bold"
 format = '[$user]($style)'
-#: }}}
-#: Hostname {{{
+
 [hostname]
 ssh_only = false
 ssh_symbol = " "
 style = "fg:blue bold"
 format = ' at [$ssh_symbol$hostname]($style)'
-#: }}}
-#: Directory {{{
+
 [directory]
 read_only = "󰌾 "
 truncation_length = 3
@@ -101,8 +94,7 @@ format = " on [󰉋 $path ]($style)"
 'Music' = '󰝚 '
 'Pictures' = ' '
 'Videos' = ' '
-#: }}}
-#: Shell {{{
+
 [shell]
 disabled = false
 bash_indicator = 'bash'
@@ -118,139 +110,98 @@ zsh_indicator = 'zsh'
 unknown_indicator = '?sh'
 style = "fg:green bold"
 format = "with [ $indicator ]($style)"
-#: }}}
-#: Yazi {{{
+
 [env_var.yazi_level]
 description = "Indicate the shell was launched by `yazi`"
 variable = "YAZI_LEVEL"
 symbol = "󰇥 yazi"
 style = "fg:yellow bold"
 format = 'inside [$symbol ]($style)'
-#: }}}
-#: Git {{{
+
 [git_branch]
 symbol = " "
 style = ""
 format = '[on [$symbol$branch ](fg:purple bold)]($style)'
-#: }}}
-#: Nerd fonts {{{
+
 [aws]
 symbol = "  "
-
 [buf]
 symbol = " "
-
 [c]
 symbol = " "
-
 [conda]
 symbol = " "
-
 [crystal]
 symbol = " "
-
 [dart]
 symbol = " "
-
 [elixir]
 symbol = " "
-
 [elm]
 symbol = " "
-
 [fennel]
 symbol = " "
-
 [fossil_branch]
 symbol = " "
-
 [golang]
 symbol = " "
-
 [guix_shell]
 symbol = " "
-
 [haskell]
 symbol = " "
-
 [haxe]
 symbol = " "
-
 [hg_branch]
 symbol = " "
-
 [java]
 symbol = " "
-
 [julia]
 symbol = " "
-
 [kotlin]
 symbol = " "
-
 [lua]
 symbol = " "
-
 [memory_usage]
 symbol = "󰍛 "
-
 [meson]
 symbol = "󰔷 "
-
 [nim]
 symbol = "󰆥 "
-
 [nix_shell]
 symbol = " "
-
 [nodejs]
 symbol = " "
-
 [ocaml]
 symbol = " "
-
 [package]
 symbol = "󰏗 "
-
 [perl]
 symbol = " "
-
 [php]
 symbol = " "
-
 [pijul_channel]
 symbol = " "
-
 [python]
 symbol = " "
-
 [rlang]
 symbol = "󰟔 "
-
 [ruby]
 symbol = " "
-
 [rust]
 symbol = " "
-
 [scala]
 symbol = " "
-
 [swift]
 symbol = " "
-
 [zig]
 symbol = " "
-
 [docker_context]
 symbol = " "
-#: }}}
-#: Cmd duration {{{
+
 [cmd_duration]
 style = "fg:yellow bold"
 format = 'took [$duration]($style) '
-#: }}}
-#: Line break & Character {{{
+
 [character]
 success_symbol = '[❯](bold fg:green)'
 error_symbol = '[󰖭](bold fg:red)'
@@ -258,4 +209,3 @@ vimcmd_symbol = '[❮](bold fg:yellow)'
 vimcmd_visual_symbol = '[❮](bold fg:purple)'
 vimcmd_replace_symbol = '[❮](bold fg:purple)'
 vimcmd_replace_one_symbol = '[❮](bold fg:purple)'
-#: }}}

@@ -1,5 +1,3 @@
-# vim:fileencoding=utf-8:foldmethod=marker:foldenable:foldmarker={{{,}}}
-
 # -------------------------------------------------------------------------------------- #
 
 # ██╗    ██╗ █████╗ ██╗     ██╗     ██╗   ██╗███████╗████████╗██╗   ██╗ █████╗ ███████╗██╗
@@ -16,73 +14,56 @@
 
 # If you want to dynamically override their content based on dark/light mode, you can specify two different flavors
 # for dark and light modes under `[flavor]`, and do so in those flavors instead.
-#:schema https://yazi-rs.github.io/schemas/theme.json
+#schema https://yazi-rs.github.io/schemas/theme.json
 
-# : App {{{
 [app]
 overall = {}
-# : }}}
-# : Manager {{{
+
 [mgr]
 cwd = { fg = "cyan" }
 
-# Find.
 find_keyword = { fg = "yellow", reversed = true, bold = true, italic = true }
 find_position = { bg = "reset", fg = "magenta", bold = true, italic = true }
 
-# Symlinks.
 symlink_target = { fg = "lightcyan", italic = true }
 
-# Marker.
 marker_copied = { bg = "lightyellow", fg = "lightyellow" }
 marker_cut = { bg = "lightred", fg = "lightred" }
 marker_marked = { bg = "lightcyan", fg = "lightcyan" }
 marker_selected = { bg = "lightmagenta", fg = "lightmagenta" }
 
-# Count.
 count_copied = { fg = "yellow", reversed = true, bold = true }
 count_cut = { fg = "red", reversed = true, bold = true }
 count_selected = { fg = "magenta", reversed = true, bold = true }
 
-# Border.
 # border_symbol = " "
 border_symbol = "│"
 border_style = { fg = "gray" }
-# : }}}
-# : Tabs {{{
+
 [tabs]
 active = { bg = "reset", fg = "green", bold = true }
 inactive = { bg = "reset", fg = "reset", bold = true }
 
-# Separator
 sep_inner = { open = "", close = "" }
 sep_outer = { open = "", close = "" }
 # sep_inner = { open = "", close = "" }
 # sep_outer = { open = "", close = "" }
-# : }}}
-# : Mode {{{
+
 [mode]
-# Normal mode.
 normal_main = { bg = "blue", fg = "darkgray", bold = true }
 normal_alt = { bg = "darkgray", fg = "reset", bold = true }
-
-# Select mode.
 select_main = { bg = "magenta", fg = "darkgray", bold = true }
 select_alt = { bg = "darkgray", fg = "reset", bold = true }
-
-# Unset mode.
 unset_main = { bg = "red", fg = "darkgray", bold = true }
 unset_alt = { bg = "darkgray", fg = "reset", bold = true }
-# : }}}
-# : Indicator of hovered file. {{{
+
 [indicator]
 parent = { reversed = true, bold = true }
 current = { reversed = true, bold = true }
 preview = { reversed = true, bold = true }
 padding = { open = "█", close = "" }
 # padding = { open = "", close = "" }
-# : }}}
-# : Status bar {{{
+
 [status]
 overall = {}
 sep_left = { open = "", close = "" }
@@ -90,19 +71,16 @@ sep_right = { open = "", close = "" }
 # sep_left  = { open = "", close = "" }
 # sep_right = { open = "", close = "" }
 
-# Permissions.
 perm_sep = { fg = "darkgray", bold = true }
 perm_type = { fg = "blue", bold = true }
 perm_read = { fg = "yellow", bold = true }
 perm_write = { fg = "red", bold = true }
 perm_exec = { fg = "green", bold = true, underline = true }
 
-# Progress.
 progress_label = { bold = true }
 progress_normal = { bg = "darkgray", fg = "green" }
 progress_error = { bg = "red", fg = "yellow" }
-# : }}}
-# : Which {{{
+
 [which]
 cols = 1
 mask = { bg = "black" }
@@ -111,8 +89,7 @@ rest = { fg = "darkgray" }
 desc = { fg = "reset", bold = true }
 separator = "  "
 separator_style = { fg = "lightyellow", bold = true }
-# : }}}
-# : Confirmation {{{
+
 [confirm]
 border = { fg = "lightyellow", bold = true }
 title = { fg = "lightyellow", bold = true }
@@ -121,209 +98,196 @@ list = {}
 btn_yes = { bg = "lightyellow", fg = "#000000", bold = true }
 btn_no = {}
 btn_labels = ["  [Y]es  ", "  (N)o  "]
-# : }}}
-# : Spotter {{{
+
 [spot]
 border = { fg = "cyan", bold = true }
 title = { fg = "cyan", bold = true }
-
-# Table.
 tbl_col = { fg = "blue", bold = true }
 tbl_cell = { bg = "darkgray", bold = true }
-# : }}}
-# : Notification {{{
+
 [notify]
 title_info = { fg = "green", bold = true }
 title_warn = { fg = "yellow", bold = true }
 title_error = { fg = "red", bold = true }
 
-# Icons
 icon_info = ""
 icon_warn = ""
 icon_error = ""
-# : }}}
-# : Picker {{{
+
 [pick]
 border = { fg = "blue", bold = true }
 active = { fg = "magenta", bold = true }
 inactive = {}
-# : }}}
-# : Input {{{
+
 [input]
 border = { fg = "cyan", bold = true }
 title = {}
 value = {}
 selected = { reversed = true }
-# : }}}
-# : Completion {{{
+
 [cmp]
 border = { fg = "blue", bold = true }
 active = { reversed = true, bold = true }
 inactive = {}
 
-# Icons
 icon_file = ""
 icon_folder = ""
 icon_command = ""
-# : }}}
-# : Task manager {{{
+
 [tasks]
 border = { fg = "cyan", bold = true }
 title = {}
 hovered = { fg = "magenta", bold = true }
-# : }}}
-# : Help menu {{{
+
 [help]
 on = { fg = "cyan" }
 run = { fg = "lightyellow" }
 desc = {}
 hovered = { bg = "darkgray", bold = true }
 footer = { bg = "darkgray", bold = true }
-# : }}}
-# : Filetypes {{{
+
 [filetype]
 rules = [
-  # Symbolic links.
-  { url = "*", is = "link", fg = "lightcyan" },
-  { url = "*/", is = "link", fg = "lightcyan" },
-  { url = "*", is = "orphan", fg = "red" },
-  { url = "*/", is = "orphan", fg = "red" },
+    # Symbolic links.
+    { url = "*", is = "link", fg = "lightcyan" },
+    { url = "*/", is = "link", fg = "lightcyan" },
+    { url = "*", is = "orphan", fg = "red" },
+    { url = "*/", is = "orphan", fg = "red" },
 
-  # Special files.
-  { url = "*", is = "fifo", fg = "yellow" },
-  { url = "*", is = "char", fg = "yellow" },
-  { url = "*", is = "block", fg = "yellow" },
-  { url = "*", is = "sticky", fg = "yellow" },
-  { url = "*", is = "sock", fg = "lightmagenta" },
-  { url = "*/", is = "fifo", fg = "yellow" },
-  { url = "*/", is = "char", fg = "yellow" },
-  { url = "*/", is = "block", fg = "yellow" },
-  { url = "*/", is = "sticky", fg = "yellow" },
-  { url = "*/", is = "sock", fg = "lightmagenta" },
-  { url = "*.lock", fg = "red" },
-  { url = "*", is = "dummy", bg = "gray" },
-  { url = "*/", is = "dummy", bg = "gray" },
+    # Special files.
+    { url = "*", is = "fifo", fg = "yellow" },
+    { url = "*", is = "char", fg = "yellow" },
+    { url = "*", is = "block", fg = "yellow" },
+    { url = "*", is = "sticky", fg = "yellow" },
+    { url = "*", is = "sock", fg = "lightmagenta" },
+    { url = "*/", is = "fifo", fg = "yellow" },
+    { url = "*/", is = "char", fg = "yellow" },
+    { url = "*/", is = "block", fg = "yellow" },
+    { url = "*/", is = "sticky", fg = "yellow" },
+    { url = "*/", is = "sock", fg = "lightmagenta" },
+    { url = "*.lock", fg = "red" },
+    { url = "*", is = "dummy", bg = "gray" },
+    { url = "*/", is = "dummy", bg = "gray" },
 
-  # Virtual file system.
-  { mime = "vfs/{absent,stale}", fg = "gray" },
+    # Virtual file system.
+    { mime = "vfs/{absent,stale}", fg = "gray" },
 
-  # General.
-  { url = "*.mo", fg = "#9772fb" },
-  { url = "*.{svg,svgz}", fg = "#ffb13b" },
-  { url = "*.{awk,csh,fish,ksh,sh}", fg = "gray" },
-  { url = "*.{image,img,iso}", fg = "red" },
-  { url = "*.{bak,cfg,conf,gd,gnumakefile,godot,gpr,ini,makefile,mk,pck,tscn,tres,yaml,yml}", fg = "darkgray" },
+    # General.
+    { url = "*.mo", fg = "#9772fb" },
+    { url = "*.{svg,svgz}", fg = "#ffb13b" },
+    { url = "*.{awk,csh,fish,ksh,sh}", fg = "gray" },
+    { url = "*.{image,img,iso}", fg = "red" },
+    { url = "*.{bak,cfg,conf,gd,gnumakefile,godot,gpr,ini,makefile,mk,pck,tscn,tres,yaml,yml}", fg = "darkgray" },
 
-  # Media.
-  { mime = "image/*", fg = "magenta" },
-  { mime = "video/*", fg = "lightyellow" },
-  { mime = "audio/*", fg = "green" },
+    # Media.
+    { mime = "image/*", fg = "magenta" },
+    { mime = "video/*", fg = "lightyellow" },
+    { mime = "audio/*", fg = "green" },
 
-  # Fallback.
-  { url = "*/", fg = "blue" },
-  { url = "*", is = "exec", fg = "lightgreen" },
-  { url = "*", fg = "reset" },
+    # Fallback.
+    { url = "*/", fg = "blue" },
+    { url = "*", is = "exec", fg = "lightgreen" },
+    { url = "*", fg = "reset" },
 ]
-# : }}}
-# : Icons {{{
+
 [icon]
 globs = []
 conds = [
-  # Special files.
-  { if = "orphan", text = "", fg = "red" },
-  { if = "link", text = "", fg = "lightcyan" },
-  { if = "block", text = "", fg = "yellow" },
-  { if = "char", text = "", fg = "yellow" },
-  { if = "fifo", text = "", fg = "yellow" },
-  { if = "sock", text = "", fg = "lightmagenta" },
-  { if = "sticky", text = "", fg = "yellow" },
-  { if = "dummy", text = "", fg = "gray" },
+    # Special files.
+    { if = "orphan", text = "", fg = "red" },
+    { if = "link", text = "", fg = "lightcyan" },
+    { if = "block", text = "", fg = "yellow" },
+    { if = "char", text = "", fg = "yellow" },
+    { if = "fifo", text = "", fg = "yellow" },
+    { if = "sock", text = "", fg = "lightmagenta" },
+    { if = "sticky", text = "", fg = "yellow" },
+    { if = "dummy", text = "", fg = "gray" },
 
-  # Fallback.
-  { if = "dir", text = "", fg = "blue" },
-  { if = "exec", text = "", fg = "lightgreen" },
-  { if = "!dir", text = "", fg = "reset" },
+    # Fallback.
+    { if = "dir", text = "", fg = "blue" },
+    { if = "exec", text = "", fg = "lightgreen" },
+    { if = "!dir", text = "", fg = "reset" },
 ]
 dirs = [
-  { name = ".config", text = "" },
-  { name = ".local", text = "" },
-  { name = ".git", text = "" },
-  { name = ".pki", text = "󱆈" },
-  { name = ".java", text = "" },
-  { name = ".ssh", text = "󰷖" },
-  { name = ".github", text = "" },
-  { name = ".npm", text = "" },
-  { name = "Desktop", text = "" },
-  { name = "Development", text = "" },
-  { name = "Documents", text = "" },
-  { name = "Downloads", text = "" },
-  { name = "Library", text = "" },
-  { name = "Movies", text = "" },
-  { name = "Music", text = "" },
-  { name = "Pictures", text = "" },
-  { name = "Projects", text = "" },
-  { name = "Public", text = "" },
-  { name = "Videos", text = "" },
+    { name = ".config", text = "" },
+    { name = ".local", text = "" },
+    { name = ".git", text = "" },
+    { name = ".pki", text = "󱆈" },
+    { name = ".java", text = "" },
+    { name = ".ssh", text = "󰷖" },
+    { name = ".github", text = "" },
+    { name = ".npm", text = "" },
+    { name = "Desktop", text = "" },
+    { name = "Development", text = "" },
+    { name = "Documents", text = "" },
+    { name = "Downloads", text = "" },
+    { name = "Library", text = "" },
+    { name = "Movies", text = "" },
+    { name = "Music", text = "" },
+    { name = "Pictures", text = "" },
+    { name = "Projects", text = "" },
+    { name = "Public", text = "" },
+    { name = "Videos", text = "" },
 ]
 prepend_exts = [
-  { name = "mo", text = "", fg = "#9772fb" },
-  { name = "svg", text = "󰜡", fg = "#ffb13b" },
-  { name = "svgz", text = "󰜡", fg = "#ffb13b" },
+    { name = "mo", text = "", fg = "#9772fb" },
+    { name = "svg", text = "󰜡", fg = "#ffb13b" },
+    { name = "svgz", text = "󰜡", fg = "#ffb13b" },
 
-  { name = "image", text = "", fg = "red" },
-  { name = "img", text = "", fg = "red" },
-  { name = "iso", text = "", fg = "red" },
+    { name = "image", text = "", fg = "red" },
+    { name = "img", text = "", fg = "red" },
+    { name = "iso", text = "", fg = "red" },
 
-  { name = "awk", text = "", fg = "gray" },
-  { name = "csh", text = "", fg = "gray" },
-  { name = "fish", text = "", fg = "gray" },
-  { name = "ksh", text = "", fg = "gray" },
-  { name = "sh", text = "", fg = "gray" },
+    { name = "awk", text = "", fg = "gray" },
+    { name = "csh", text = "", fg = "gray" },
+    { name = "fish", text = "", fg = "gray" },
+    { name = "ksh", text = "", fg = "gray" },
+    { name = "sh", text = "", fg = "gray" },
 
-  { name = "aac", text = "", fg = "green" },
-  { name = "aif", text = "", fg = "green" },
-  { name = "aiff", text = "", fg = "green" },
-  { name = "ape", text = "", fg = "green" },
-  { name = "m4a", text = "", fg = "green" },
-  { name = "mp3", text = "", fg = "green" },
-  { name = "wav", text = "", fg = "green" },
-  { name = "wma", text = "", fg = "green" },
-  { name = "wv", text = "", fg = "green" },
-  { name = "wvc", text = "", fg = "green" },
+    { name = "aac", text = "", fg = "green" },
+    { name = "aif", text = "", fg = "green" },
+    { name = "aiff", text = "", fg = "green" },
+    { name = "ape", text = "", fg = "green" },
+    { name = "m4a", text = "", fg = "green" },
+    { name = "mp3", text = "", fg = "green" },
+    { name = "wav", text = "", fg = "green" },
+    { name = "wma", text = "", fg = "green" },
+    { name = "wv", text = "", fg = "green" },
+    { name = "wvc", text = "", fg = "green" },
 
-  { name = "jxl", text = "", fg = "magenta" },
-  { name = "png", text = "", fg = "magenta" },
-  { name = "webp", text = "", fg = "magenta" },
-  { name = "avif", text = "", fg = "magenta" },
-  { name = "bmp", text = "", fg = "magenta" },
-  { name = "jpeg", text = "", fg = "magenta" },
-  { name = "gif", text = "", fg = "magenta" },
-  { name = "jpg", text = "", fg = "magenta" },
+    { name = "jxl", text = "", fg = "magenta" },
+    { name = "png", text = "", fg = "magenta" },
+    { name = "webp", text = "", fg = "magenta" },
+    { name = "avif", text = "", fg = "magenta" },
+    { name = "bmp", text = "", fg = "magenta" },
+    { name = "jpeg", text = "", fg = "magenta" },
+    { name = "gif", text = "", fg = "magenta" },
+    { name = "jpg", text = "", fg = "magenta" },
 
-  { name = "3gp", text = "", fg = "lightyellow" },
-  { name = "cast", text = "", fg = "lightyellow" },
-  { name = "m4v", text = "", fg = "lightyellow" },
-  { name = "mkv", text = "", fg = "lightyellow" },
-  { name = "mov", text = "", fg = "lightyellow" },
-  { name = "mp4", text = "", fg = "lightyellow" },
-  { name = "ogv", text = "", fg = "lightyellow" },
-  { name = "ogx", text = "", fg = "lightyellow" },
-  { name = "webm", text = "", fg = "lightyellow" },
-  { name = "wmv", text = "", fg = "lightyellow" },
+    { name = "3gp", text = "", fg = "lightyellow" },
+    { name = "cast", text = "", fg = "lightyellow" },
+    { name = "m4v", text = "", fg = "lightyellow" },
+    { name = "mkv", text = "", fg = "lightyellow" },
+    { name = "mov", text = "", fg = "lightyellow" },
+    { name = "mp4", text = "", fg = "lightyellow" },
+    { name = "ogv", text = "", fg = "lightyellow" },
+    { name = "ogx", text = "", fg = "lightyellow" },
+    { name = "webm", text = "", fg = "lightyellow" },
+    { name = "wmv", text = "", fg = "lightyellow" },
 
-  { name = "bak", text = "󰁯", fg = "darkgray" },
-  { name = "cfg", text = "", fg = "darkgray" },
-  { name = "conf", text = "", fg = "darkgray" },
-  { name = "gd", text = "", fg = "darkgray" },
-  { name = "gnumakefile", text = "", fg = "darkgray" },
-  { name = "godot", text = "", fg = "darkgray" },
-  { name = "gpr", text = "", fg = "darkgray" },
-  { name = "ini", text = "", fg = "darkgray" },
-  { name = "makefile", text = "", fg = "darkgray" },
-  { name = "mk", text = "", fg = "darkgray" },
-  { name = "pck", text = "", fg = "darkgray" },
-  { name = "tscn", text = "", fg = "darkgray" },
-  { name = "tres", text = "", fg = "darkgray" },
-  { name = "yaml", text = "", fg = "darkgray" },
-  { name = "yml", text = "", fg = "darkgray" },
+    { name = "bak", text = "󰁯", fg = "darkgray" },
+    { name = "cfg", text = "", fg = "darkgray" },
+    { name = "conf", text = "", fg = "darkgray" },
+    { name = "gd", text = "", fg = "darkgray" },
+    { name = "gnumakefile", text = "", fg = "darkgray" },
+    { name = "godot", text = "", fg = "darkgray" },
+    { name = "gpr", text = "", fg = "darkgray" },
+    { name = "ini", text = "", fg = "darkgray" },
+    { name = "makefile", text = "", fg = "darkgray" },
+    { name = "mk", text = "", fg = "darkgray" },
+    { name = "pck", text = "", fg = "darkgray" },
+    { name = "tscn", text = "", fg = "darkgray" },
+    { name = "tres", text = "", fg = "darkgray" },
+    { name = "yaml", text = "", fg = "darkgray" },
+    { name = "yml", text = "", fg = "darkgray" },
 ]
