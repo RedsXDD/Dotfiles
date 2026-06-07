@@ -9,16 +9,6 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function() vim.o.formatoptions = vim.o.formatoptions:gsub("cro", "") end,
 })
 
--- Properly set vim.o.foldmethod in LazyVim.
-vim.api.nvim_create_autocmd("FileType", {
-    desc = "Fix vim.o.foldmethod in LazyVim",
-    group = augroup("proper_foldmethod_opt"),
-    pattern = "*",
-    callback = function()
-        vim.defer_fn(function() vim.o.foldmethod = "marker" end, 1000)
-    end,
-})
-
 -- Properly highlight .kvconfig files.
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     desc = "Properly highlight.",

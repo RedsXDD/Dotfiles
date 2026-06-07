@@ -130,9 +130,10 @@ o.expandtab = true -- Expand tabs to individual space characters.
 
 -- Folds.
 -- o.foldtext = ""
+o.foldenable = true
+o.foldcolumn = "0" -- When and how to draw the foldcolumn.
 o.foldlevel = 99 -- The higher the more folded regions are open. 0 -> all folds are closed, positive -> some folds are closed, very high -> all folds are open.
-o.foldcolumn = "2" -- When and how to draw the foldcolumn.
-o.foldmethod = "marker" -- The kind of folding used for the current window.
+o.foldlevelstart = 99 -- Sets `foldlevel` when starting to edit another buffer in a window.
+-- o.foldmethod = "marker" -- The kind of folding used for the current window.
 -- o.foldminlines = 1 -- Sets the number of screen lines above which a fold can be displayed closed.
 -- o.foldnestmax = 3 -- Sets the maximum nesting of folds for the "indent" and "syntax" methods.
--- o.foldlevelstart = 99 -- Sets `foldlevel` when starting to edit another buffer in a window.
