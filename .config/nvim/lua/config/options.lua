@@ -7,7 +7,7 @@ vim.g.autoformat = true -- LazyVim auto format.
 vim.g.snacks_animate = true
 vim.g.lazyvim_picker = "auto" -- Can be one of: auto, telescope, fzf. Enabled with `:LazyExtras`
 vim.g.lazyvim_cmp = "auto" -- Can be one of: auto, nvim-cmp, blink.cmp. Enabled with `:LazyExtras`
-vim.g.ai_cmp = true -- If the completion engine supports the AI source, use that instead of inline suggestions
+vim.g.ai_cmp = false -- If the completion engine supports the AI source, use that instead of inline suggestions
 vim.g.root_lsp_ignore = { "copilot" } -- Set LSP servers to be ignored when used with `util.root.detectors.lsp` for detecting the LSP root
 vim.g.deprecation_warnings = false -- Hide deprecation warnings.
 
@@ -30,39 +30,7 @@ vim.g.trouble_lualine = true
 
 local o = vim.opt
 local has_icons, icons = pcall(require, "config.icons")
-icons = icons.get({ "listchars", "fillchars" })
-
--- File history.
-o.backup = true -- Creates a backup file.
-o.undofile = true -- Creates a undo file.
-o.swapfile = true -- Creates a swap file.
-o.writebackup = true -- Creates a backup file before overwritting a file.
-o.updatetime = 200 -- Save swap file and trigger CursorHold>
-o.history = 10000 -- Set the amount of commands to be saved in history.
-o.undolevels = 10000 -- Maximum number of changes that can be undone.
-o.backupdir = vim.fn.stdpath("cache") .. "/backup//" -- Directory to store backup files.
-o.undodir = vim.fn.stdpath("cache") .. "/undo//" -- Directory to store undo files.
-o.directory = vim.fn.stdpath("cache") .. "/swap//" -- Directory to store swap files.
-
--- Complete menu.
-o.wildmenu = true -- When on, pressing <Tab> on the command-line will open a completion menu.
-o.wildmode = "longest,list,full" -- Make wildmenu behave like similar to bash completion.
-o.pumblend = 0 -- Pop up menu transparency.
-o.pumheight = 15 -- Maximum number of entries in a popup.
-o.completeopt = "menuone,noinsert,preview,fuzzy" -- options for completion menu.
-o.complete:append(",kspell") -- Enable auto complete with spell checking.
-
--- Indentation.
-o.autoindent = true -- Copy indent from current line when starting a new line.
-o.breakindent = true -- Every wrapped line will continue visually indented (same amount of space as the beginning of that line).
-o.cindent = true -- Get the amount of indent for line {lnum} according the C indenting rules, as with 'cindent'.
-o.shiftround = true -- Round indent to a multiple of 'shiftwidth'.
-o.softtabstop = -1 -- Number of spaces that a <Tab> counts for while performing editing operations, like inserting a <Tab> or using <BS> (if negative, shiftwidth value is used).
-o.shiftwidth = 0 -- Width for auto indents (if set to 0, tabstop value is used).
-o.tabstop = 4 -- Number of columns occupied by a tab.
-o.smartindent = true -- Do smart autoindenting when starting a new line.
-o.smarttab = true -- When on, a <Tab> in front of a line inserts blanks according to 'shiftwidth'.
-o.expandtab = true -- Expand tabs to individual space characters.
+if has_icons then icons = icons.get({ "misc", "listchars", "fillchars" }) end
 
 -- UI.
 o.guifont = "JetBrainsMono Nerd Font,Noto_Color_Emoji:h14" -- The font used in graphical Neovim applications.
@@ -89,29 +57,16 @@ o.sidescrolloff = 8 -- Minimal number of screen columns to keep on either side o
 o.signcolumn = "yes" -- Always show the signcolumn, otherwise it would shift the text each time.
 o.wrap = true -- Enable/disable text wrapping.
 o.linebreak = true -- Warp lines at the end of words.
-
-if has_icons then
-    o.listchars = icons.listchars -- Characters used for certain whitespace characters.
-    o.fillchars = icons.fillchars -- Characters to fill the statuslines, vertical separators and special lines in the window.
-end
-
--- Search/substitution.
 o.hlsearch = true -- Highlight all matches on previous search pattern.
+o.inccommand = "split" -- Preview substitutions live, as you type!
+if has_icons then o.listchars = icons.listchars end -- Characters used for certain whitespace characters.
+if has_icons then o.fillchars = icons.fillchars end -- Characters to fill the statuslines, vertical separators and special lines in the window.
+-- if has_icons then o.winborder = icons.misc.float_border end
+
+-- Editor.
 o.ignorecase = true -- Ignore case in search patterns.
 o.smartcase = true -- When used together with `ignorecase` only does case sensitive search when it's specified on pattern.
 o.incsearch = true -- While typing a search command, show where the pattern, as it was typed so far, matches.
-o.inccommand = "split" -- Preview substitutions live, as you type!
-
--- Fold.
--- o.foldtext = ""
-o.foldlevel = 99 -- The higher the more folded regions are open. 0 -> all folds are closed, positive -> some folds are closed, very high -> all folds are open.
-o.foldcolumn = "2" -- When and how to draw the foldcolumn.
-o.foldmethod = "marker" -- The kind of folding used for the current window.
--- o.foldminlines = 1 -- Sets the number of screen lines above which a fold can be displayed closed.
--- o.foldnestmax = 3 -- Sets the maximum nesting of folds for the "indent" and "syntax" methods.
--- o.foldlevelstart = 99 -- Sets `foldlevel` when starting to edit another buffer in a window.
-
--- Editor.
 o.confirm = true -- Confirm to save changes before exiting modified buffer.
 o.autowrite = true -- Write the contents of the file, if it has been modified, on each `:next`, `:rewind`, `:last`, `:first`, `:previous`, `:stop`, `:suspend`, `:tag`, `:!`, `:make`, CTRL-] and CTRL-^ command.
 o.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus" -- Sync with system clipboard (Only set clipboard if not in ssh, to make sure the OSC 52, integration works automatically).
@@ -137,9 +92,47 @@ o.textwidth = 300 -- Maximum width of text that is being inserted. A longer line
 o.updatetime = 250 -- If this many milliseconds nothing is typed the swap file will be written to disk.
 o.virtualedit = "block" -- Allow cursor to move where there is no text in visual block mode.
 o.whichwrap = "bs<>[]hl" -- Which "horizontal" keys are allowed to travel to prev/next line.
-
--- Time in milliseconds to wait for a mapped sequence to complete.
--- Lower than default (1000) to quickly trigger which-key.
-o.timeoutlen = vim.g.vscode and 1000 or 0
+o.timeoutlen = vim.g.vscode and 1000 or 0 -- Time in milliseconds to wait for a mapped sequence to complete.
 o.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
 if vim.fn.has("nvim-0.10") == 1 then o.smoothscroll = true end
+
+-- File history.
+o.backup = true -- Creates a backup file.
+o.undofile = true -- Creates a undo file.
+o.swapfile = true -- Creates a swap file.
+o.writebackup = true -- Creates a backup file before overwritting a file.
+o.updatetime = 200 -- Save swap file and trigger CursorHold>
+o.history = 10000 -- Set the amount of commands to be saved in history.
+o.undolevels = 10000 -- Maximum number of changes that can be undone.
+o.backupdir = vim.fn.stdpath("cache") .. "/backup//" -- Directory to store backup files.
+o.undodir = vim.fn.stdpath("cache") .. "/undo//" -- Directory to store undo files.
+o.directory = vim.fn.stdpath("cache") .. "/swap//" -- Directory to store swap files.
+
+-- Completion menu.
+o.wildmenu = true -- When on, pressing <Tab> on the command-line will open a completion menu.
+o.wildmode = "longest,list,full" -- Make wildmenu behave like similar to bash completion.
+o.pumblend = 0 -- Pop up menu transparency.
+o.pumheight = 15 -- Maximum number of entries in a popup.
+o.completeopt = "menuone,noinsert,preview,fuzzy" -- options for completion menu.
+o.complete:append(",kspell") -- Enable auto complete with spell checking.
+
+-- Indentation.
+o.autoindent = true -- Copy indent from current line when starting a new line.
+o.breakindent = true -- Every wrapped line will continue visually indented (same amount of space as the beginning of that line).
+o.cindent = true -- Get the amount of indent for line {lnum} according the C indenting rules, as with 'cindent'.
+o.shiftround = true -- Round indent to a multiple of 'shiftwidth'.
+o.softtabstop = -1 -- Number of spaces that a <Tab> counts for while performing editing operations, like inserting a <Tab> or using <BS> (if negative, shiftwidth value is used).
+o.shiftwidth = 0 -- Width for auto indents (if set to 0, tabstop value is used).
+o.tabstop = 4 -- Number of columns occupied by a tab.
+o.smartindent = true -- Do smart autoindenting when starting a new line.
+o.smarttab = true -- When on, a <Tab> in front of a line inserts blanks according to 'shiftwidth'.
+o.expandtab = true -- Expand tabs to individual space characters.
+
+-- Folds.
+-- o.foldtext = ""
+o.foldlevel = 99 -- The higher the more folded regions are open. 0 -> all folds are closed, positive -> some folds are closed, very high -> all folds are open.
+o.foldcolumn = "2" -- When and how to draw the foldcolumn.
+o.foldmethod = "marker" -- The kind of folding used for the current window.
+-- o.foldminlines = 1 -- Sets the number of screen lines above which a fold can be displayed closed.
+-- o.foldnestmax = 3 -- Sets the maximum nesting of folds for the "indent" and "syntax" methods.
+-- o.foldlevelstart = 99 -- Sets `foldlevel` when starting to edit another buffer in a window.
