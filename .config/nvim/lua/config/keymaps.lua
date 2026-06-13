@@ -1,7 +1,5 @@
--- vim:fileencoding=utf-8:foldmethod=marker
-
 --[[
-	-- Modes:
+	-- mode:
 	"n" = normal mode.
 	"v" = visual mode.
 	"x" = visual block mode.
@@ -10,14 +8,14 @@
 	"t" = terminal mode.
 ]]
 
-local has_utils, utils = pcall(require, "config.utils")
-if not has_utils then return end
+local mappings = {}
 
-local map = utils.map
-local delmap = utils.delmap
-local center_map = utils.center_map
+---@param mapping wk.Spec
+local function map(mapping) table.insert(mappings, mapping) end
+local delmap = vim.api.nvim_del_keymap
 
 -- Remove some LazyVim default keymaps:
+map({ mode = "i", "<C-u>", "<Nop>", desc = "Disable <C-u> on insert mode." })
 delmap("n", "<Leader><Leader>")
 delmap("n", "<Leader>:")
 delmap("n", "<Leader>`")
@@ -27,48 +25,159 @@ delmap("n", "<Leader>cm")
 delmap("n", "<Leader>|")
 delmap("n", "<Leader>ft")
 delmap("n", "<Leader>fT")
-delmap({ "i", "x", "n", "s" }, "<C-s>")
 
-map({ modes = "i", keys = "<C-u>", func = "<Nop>", desc = "Disable <C-u> on insert mode." })
-
--- Window split.
--- stylua: ignore start
-map({ icon = { icon = "", color = "blue" }, keys = "<Leader>-", func = "<CMD>vsplit | enew<CR>", desc = "Create vertical split." })
-map({ icon = { icon = "", color = "blue" }, keys = "<Leader>_", func = "<CMD>split | enew<CR>", desc = "Create horizontal split." })
--- stylua: ignore end
+-- Window splitting.
+map({
+    "<Leader>-",
+    "<CMD>vsplit | enew<CR>",
+    mode = { "n" },
+    noremap = true,
+    desc = "Create vertical split.",
+    icon = { icon = "", color = "blue" },
+})
+map({
+    "<Leader>_",
+    "<CMD>split | enew<CR>",
+    mode = { "n" },
+    noremap = true,
+    desc = "Create horizontal split.",
+    icon = { icon = "", color = "blue" },
+})
 
 -- Clipboard management.
--- stylua: ignore start
-map({ modes = "nx", icon = { icon = "", color = "yellow" }, keys = "<Leader>y", func = '"+y', desc = "Copy to primary clipboard." })
-map({ modes = "nx", icon = { icon = "󰆒", color = "yellow" }, keys = "<Leader>p", func = '"+p', desc = "Paste from primary clipboard." })
-map({ modes = "nx", icon = { icon = "󰆒", color = "yellow" }, keys = "<Leader>P", func = '"+P', desc = "Force-Paste from primary clipboard." })
--- stylua: ignore end
+map({
+    "<Leader>y",
+    '"+y',
+    mode = { "n", "x" },
+    desc = "Copy to primary clipboard.",
+    icon = { icon = "", color = "yellow" },
+})
+map({
+    "<Leader>p",
+    '"+p',
+    mode = { "n", "x" },
+    desc = "Paste from primary clipboard.",
+    icon = { icon = "󰆒", color = "yellow" },
+})
+map({
+    "<Leader>P",
+    '"+P',
+    mode = { "n", "x" },
+    desc = "Force-Paste from primary clipboard.",
+    icon = { icon = "󰆒", color = "yellow" },
+})
 
 -- Move currently actively selected split to the left/bottom/top/right.
-map({ modes = "n", keys = "<C-S-Left>", func = "<CMD>wincmd H<CR>", desc = "Move split window to the left." })
-map({ modes = "n", keys = "<C-S-Down>", func = "<CMD>wincmd J<CR>", desc = "Move split window to the bottom." })
-map({ modes = "n", keys = "<C-S-Up>", func = "<CMD>wincmd K<CR>", desc = "Move split window to the top." })
-map({ modes = "n", keys = "<C-S-Right>", func = "<CMD>wincmd L<CR>", desc = "Move split window to the right." })
+map({
+    "<C-S-Left>",
+    "<CMD>wincmd H<CR>",
+    mode = "n",
+    desc = "Move split window to the left.",
+})
+map({
+    "<C-S-Down>",
+    "<CMD>wincmd J<CR>",
+    mode = "n",
+    desc = "Move split window to the bottom.",
+})
+map({
+    "<C-S-Up>",
+    "<CMD>wincmd K<CR>",
+    mode = "n",
+    desc = "Move split window to the top.",
+})
+map({
+    "<C-S-Right>",
+    "<CMD>wincmd L<CR>",
+    mode = "n",
+    desc = "Move split window to the right.",
+})
 
--- Substitute commands:
--- stylua: ignore start
-map({ modes = "v", icon = { icon = "󱈅", color = "purple" }, keys = "<Leader>o-", func = ":s///gc" .. string.rep("<Left>", 4), desc = "Choose string to substitute on selection." })
-map({ modes = "v", icon = { icon = "󰒉", color = "purple" }, keys = "<Leader>o_", func = ":s///gc" .. string.rep("<Left>", 3), desc = "Substitute on selection." })
-map({ modes = "n", icon = { icon = "", color = "yellow" }, keys = "<Leader>o-", func = ":s///gc" .. string.rep("<Left>", 4), desc = "Substitute string." })
-map({ modes = "n", icon = { icon = "", color = "cyan" }, keys = "<Leader>o_", func = ":%s///gc" .. string.rep("<Left>", 4), desc = "Substitute string on the whole file." })
-map({ modes = "n", icon = { icon = "", color = "yellow" }, keys = "<Leader>ow", func = ":s/\\<<C-r><C-w>\\>//gc" .. string.rep("<Left>", 3), desc = "Substitute word under cursor." })
-map({ modes = "n", icon = { icon = "󰈬", color = "yellow" }, keys = "<Leader>oW", func = ":%s/\\<<C-r><C-w>\\>//gc" .. string.rep("<Left>", 3), desc = "Substitute word under cursor on the whole file." })
-map({ modes = "n", icon = { icon = "󰙅", color = "red" }, keys = "<Leader>oq", func = ":cdo %s///gc" .. string.rep("<Left>", 4), desc = "Substitute string on the quickfix list." })
--- stylua: ignore end
+map({
+    "<Leader>p",
+    mode = "n",
+    icon = { icon = "", color = "purple" },
+    group = "packages",
+    desc = "packages",
+})
+map({
+    "<Leader>pm",
+    "<CMD>Mason<CR>",
+    mode = "n",
+    icon = { icon = "", color = "purple" },
+    desc = "Mason",
+})
+map({
+    "<Leader>pl",
+    "<CMD>Lazy<CR>",
+    mode = "n",
+    desc = "Lazy",
+    icon = { icon = "󰒲", color = "blue" },
+})
+map({
+    "<Leader>pc",
+    "<CMD>Lazy check<CR>",
+    mode = "n",
+    desc = "Lazy check",
+    icon = { icon = "", color = "red" },
+})
+map({
+    "<Leader>ps",
+    "<CMD>Lazy sync<CR>",
+    mode = "n",
+    desc = "Lazy sync",
+    icon = { icon = "", color = "yellow" },
+})
+map({
+    "<Leader>pi",
+    "<CMD>Lazy install<CR>",
+    mode = "n",
+    desc = "Lazy install",
+    icon = { icon = "󰇚", color = "green" },
+})
+map({
+    "<Leader>pu",
+    "<CMD>Lazy update<CR>",
+    mode = "n",
+    desc = "Lazy update",
+    icon = { icon = "󰚰", color = "cyan" },
+})
+map({
+    "<Leader>pU",
+    "<CMD>MasonUpdate<CR>",
+    mode = "n",
+    desc = "Mason update",
+    icon = { icon = "󰚰", color = "cyan" },
+})
+map({
+    "<Leader>px",
+    "<CMD>LazyExtras<CR>",
+    mode = "n",
+    desc = "LazyVim Extras",
+    icon = { icon = "", color = "yellow" },
+})
 
--- stylua: ignore start
-map({ modes = "n", keys = "<Leader>p",  icon = { icon = "", color = "purple" }, group = "packages", desc = "packages" })
-map({ modes = "n", keys = "<Leader>pm", icon = { icon = "", color = "purple" }, func = "<CMD>Mason<CR>", desc = "Mason" })
-map({ modes = "n", keys = "<Leader>pl", icon = { icon = "󰒲", color = "purple" }, func = "<CMD>Lazy<CR>", desc = "Lazy.nvim" })
-map({ modes = "n", keys = "<Leader>pc", icon = { icon = "", color = "purple" }, func = "<CMD>Lazy check<CR>", desc = "Lazy.nvim check" })
-map({ modes = "n", keys = "<Leader>ps", icon = { icon = "", color = "purple" }, func = "<CMD>Lazy sync<CR>", desc = "Lazy.nvim sync" })
-map({ modes = "n", keys = "<Leader>pi", icon = { icon = "󰇚", color = "purple" }, func = "<CMD>Lazy install<CR>", desc = "Lazy.nvim install" })
-map({ modes = "n", keys = "<Leader>pu", icon = { icon = "󰚰", color = "purple" }, func = "<CMD>Lazy update<CR>", desc = "Lazy.nvim update" })
-map({ modes = "n", keys = "<Leader>pU", icon = { icon = "󰚰", color = "purple" }, func = "<CMD>MasonUpdate<CR>", desc = "Mason update" })
-map({ modes = "n", keys = "<Leader>pe", icon = { icon = "", color = "purple" }, func = "<CMD>LazyExtras<CR>", desc = "LazyVim Extras" })
--- stylua: ignore end
+Snacks.toggle({
+    name = "Statusline",
+    get = function() return vim.o.laststatus > 0 end,
+    set = function(state) vim.o.laststatus = state and 3 or 0 end,
+}):map("<Leader>uu")
+
+LazyVim.on_load("nvim-biscuits", function()
+    Snacks.toggle({
+        name = "Biscuits",
+        get = function() return require("nvim-biscuits").should_render_biscuits end,
+        set = function() require("nvim-biscuits").toggle_biscuits() end,
+    }):map("<Leader>uB")
+end)
+
+-- Lazy load keymaps onto which-key.
+LazyVim.on_load("which-key.nvim", function()
+    local has_which_key, which_key = pcall(require, "which-key")
+    if not has_which_key then return end
+    mappings = vim.tbl_filter(
+        function(m) return m[1] and #m[1] > 0 end,
+        mappings
+    )
+    which_key.add(mappings)
+end)

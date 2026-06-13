@@ -1,16 +1,23 @@
-local has_icons, icons = pcall(require, "config.icons")
-if not has_icons then return {} end
-icons = icons.get({ "misc", "lazy" })
 return {
-    install = { colorscheme = {} },
+    install = {
+        colorscheme = {
+            ConfigUtils.colorscheme.main,
+            not ConfigUtils.is_tty and ConfigUtils.colorscheme.normal
+                or ConfigUtils.colorscheme.tty,
+        },
+    },
     defaults = {
         lazy = true,
         version = false, -- Always use the latest git commit.
         -- version = "*", -- Try installing the latest stable version for plugins that support semver.
+        concurrency = vim.uv.available_parallelism(),
+    },
+    rocks = {
+        enabled = false,
     },
     checker = {
         enabled = true, -- Automatically check for plugin updates.
-        notify = false, -- Turn on/off notifications whenever plugin updates are avaliable.
+        notify = true, -- Turn on/off notifications whenever plugin updates are avaliable.
     },
     change_detection = {
         enabled = false, -- Automatically check for config file changes and reload the ui.
@@ -19,7 +26,7 @@ return {
     ui = {
         backdrop = 50,
         border = "none",
-        icons = icons.lazy,
+        icons = ConfigUtils.icons.lazy,
         title = " Lazy.nvim ",
     },
     profiling = {

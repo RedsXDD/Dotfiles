@@ -1,10 +1,11 @@
+local o = vim.opt
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
 vim.g.markdown_recommended_style = 0 -- Fix markdown indentation settings.
 vim.g.autoformat = true -- LazyVim auto format.
 -- vim.g.snacks_animate = not vim.g.neovide and true or false -- Set to `false` to globally disable all snacks animations.
-vim.g.snacks_animate = true
+vim.g.snacks_animate = false
 vim.g.lazyvim_picker = "auto" -- Can be one of: auto, telescope, fzf. Enabled with `:LazyExtras`
 vim.g.lazyvim_cmp = "auto" -- Can be one of: auto, nvim-cmp, blink.cmp. Enabled with `:LazyExtras`
 vim.g.ai_cmp = false -- If the completion engine supports the AI source, use that instead of inline suggestions
@@ -26,15 +27,11 @@ vim.g.root_spec = { "lsp", { ".git", "lua" }, "cwd" }
 
 -- Show the current document symbols location from Trouble in lualine.
 -- You can disable this for a buffer by setting `vim.b.trouble_lualine = false`
-vim.g.trouble_lualine = true
-
-local o = vim.opt
-local has_icons, icons = pcall(require, "config.icons")
-if has_icons then icons = icons.get({ "misc", "listchars", "fillchars" }) end
+vim.g.trouble_lualine = false
 
 -- UI.
 o.guifont = "JetBrainsMono Nerd Font,Noto_Color_Emoji:h14" -- The font used in graphical Neovim applications.
-o.termguicolors = true -- True color support.
+-- o.termguicolors = true -- True color support.
 o.statusline = "%<" -- Empty statusline (Useful for cleaning starter pages from plugins).
 -- o.winbar = "%=%m %f" -- Similar to statusline but displayed right below tabline.
 o.laststatus = 3 -- Display one global statusline for all windows.
@@ -43,7 +40,7 @@ o.statuscolumn = [[%!v:lua.LazyVim.statuscolumn()]]
 o.cursorline = true -- Highlight current line.
 -- o.cursorcolumn = true -- Highlight current column.
 -- o.colorcolumn = "80" -- Highlight column at `x` characters.
-o.cmdheight = 2 -- More space in the Neovim command line for displaying messages.
+-- o.cmdheight = 2 -- More space in the Neovim command line for displaying messages.
 o.conceallevel = 2 -- Hide * markup for bold and italic, but not markers with substitutions.
 -- o.showcmd = false -- Do not show (partial) command in the last line of the screen.
 o.showmode = false -- Do not show the current mode in the last line of the screen.
@@ -59,9 +56,9 @@ o.wrap = true -- Enable/disable text wrapping.
 o.linebreak = true -- Warp lines at the end of words.
 o.hlsearch = true -- Highlight all matches on previous search pattern.
 o.inccommand = "split" -- Preview substitutions live, as you type!
-if has_icons then o.listchars = icons.listchars end -- Characters used for certain whitespace characters.
-if has_icons then o.fillchars = icons.fillchars end -- Characters to fill the statuslines, vertical separators and special lines in the window.
--- if has_icons then o.winborder = icons.misc.float_border end
+o.listchars = ConfigUtils.icons.listchars -- Characters used for certain whitespace characters.
+o.fillchars = ConfigUtils.icons.fillchars -- Characters to fill the statuslines, vertical separators and special lines in the window.
+-- o.winborder = ConfigUtils.icons.misc.float_border
 
 -- Editor.
 o.ignorecase = true -- Ignore case in search patterns.
@@ -93,7 +90,16 @@ o.updatetime = 250 -- If this many milliseconds nothing is typed the swap file w
 o.virtualedit = "block" -- Allow cursor to move where there is no text in visual block mode.
 o.whichwrap = "bs<>[]hl" -- Which "horizontal" keys are allowed to travel to prev/next line.
 o.timeoutlen = vim.g.vscode and 1000 or 0 -- Time in milliseconds to wait for a mapped sequence to complete.
-o.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
+o.sessionoptions = {
+    "buffers",
+    "curdir",
+    "tabpages",
+    "winsize",
+    "help",
+    "globals",
+    "skiprtp",
+    "folds",
+}
 if vim.fn.has("nvim-0.10") == 1 then o.smoothscroll = true end
 
 -- File history.

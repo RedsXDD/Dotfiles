@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
 
+if [ -n "${NVIM}" ]; then exit 0; fi
 if ! which crabfetch >/dev/null 2>&1; then
     exit 1
 fi

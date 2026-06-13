@@ -1,9 +1,22 @@
 return {
     "nvim-mini/mini.splitjoin",
+    opts = {
+        detect = { separator = "[,;]" },
+        mappings = {
+            toggle = "<Leader>oo",
+            split = "<Leader>ot",
+            join = "<Leader>oj",
+        },
+    },
     keys = function(_, keys)
         local opts = LazyVim.opts("mini.splitjoin")
         local mappings = {
-            { "<Leader>o", icon = { icon = "", color = "orange" }, group = "operators", mode = { "n", "x" } },
+            {
+                "<Leader>o",
+                icon = { icon = "", color = "orange" },
+                group = "operators",
+                mode = { "n", "x" },
+            },
             {
                 opts.mappings.join,
                 icon = { icon = "", color = "blue" },
@@ -22,7 +35,10 @@ return {
                 desc = "Toggle arguments",
             },
         }
-        mappings = vim.tbl_filter(function(m) return m[1] and #m[1] > 0 end, mappings)
+        mappings = vim.tbl_filter(
+            function(m) return m[1] and #m[1] > 0 end,
+            mappings
+        )
 
         -- Lazy load keymaps onto which-key.
         LazyVim.on_load("which-key.nvim", function()
@@ -33,12 +49,4 @@ return {
 
         return vim.list_extend(mappings, keys)
     end,
-    opts = {
-        detect = { separator = "[,;]" },
-        mappings = {
-            toggle = "<Leader>oo",
-            split = "<Leader>ot",
-            join = "<Leader>oj",
-        },
-    },
 }

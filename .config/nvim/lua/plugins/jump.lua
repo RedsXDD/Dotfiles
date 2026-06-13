@@ -1,6 +1,13 @@
+local use_flash = false
 return {
     {
+        "folke/flash.nvim",
+        enabled = use_flash,
+        opts = { label = { uppercase = false } },
+    },
+    {
         "nvim-mini/mini.jump",
+        enabled = not use_flash,
         keys = {
             { "F", mode = { "n", "x" } },
             { "f", mode = { "n", "x" } },
@@ -8,11 +15,12 @@ return {
             { "t", mode = { "n", "x" } },
         },
         opts = {
-            delay = { highlight = 0 },
+            delay = { highlight = 1 },
         },
     },
     {
         "nvim-mini/mini.jump2d",
+        enabled = not use_flash,
         keys = {
             { "s", mode = { "n", "x" } },
         },

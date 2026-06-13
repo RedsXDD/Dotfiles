@@ -1,3 +1,5 @@
+vim.opt_local.colorcolumn = "80"
+
 local has_splitjoin, splitjoin = pcall(require, "mini.splitjoin")
 if not has_splitjoin then return end
 

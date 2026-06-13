@@ -4,7 +4,6 @@ return {
         "MunifTanjim/nui.nvim",
         "folke/snacks.nvim",
     },
-    event = "VeryLazy",
     opts = {
         presets = {
             command_palette = false, -- Centers cmdline.
