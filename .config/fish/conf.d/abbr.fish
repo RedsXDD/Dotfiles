@@ -33,7 +33,7 @@ abbr yazi yazicd
 abbr y yazicd
 abbr yi 'cdi && yazicd'
 abbr pacman 'pacman --color=always'
-abbr --add objdump --position command --set-cursor='%' 'objdump --show-all-symbols --unicode=highlight --disassembler-color=on --disassembler-options=intel --disassemble % | less'
+abbr --add objdump --position command --set-cursor='%' 'objdump --show-all-symbols --unicode=highlight --disassembler-color=on --disassembler-options=intel --disassemble --reloc % | less'
 
 for command in locale-gen mount passwd mandb umount updatedb useradd userdel usermod smartctl
     abbr "$command" "sudo $command"
