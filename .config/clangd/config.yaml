@@ -4,8 +4,6 @@ If:
 CompileFlags:
   Add:
     [
-      -xc,
-      -std=c99,
       -Wall,
       -Wextra,
       -Wpedantic,
@@ -30,7 +28,6 @@ CompileFlags:
       -Wswitch-enum,
       -Wundef,
       -Wunused-macros,
-      -Wc99-c11-compat,
       -Wconversion,
       -Walloc-zero,
       -Wbad-function-cast,
