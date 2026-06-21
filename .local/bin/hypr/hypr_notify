@@ -1,7 +1,0 @@
-#!/usr/bin/env sh
-
-NOTIFICATION_CONTENTS="${1}"
-notify-send \
-    --expire-time=2000 \
-    --app-name='Hyprland' \
-    --icon='custom_hyprland' 'Hyprland' -- "${NOTIFICATION_CONTENTS}"
