@@ -47,12 +47,12 @@ config.window_frame.font = config.font
 config.window_frame.font_size = config.font_size
 
 tabbar.setup({
-	leader_icon = " ",
+	leader_icon = "󰮊 Wezterm",
 	tab_style = "plain",
 	prefix_style = "plain",
 	add_left_prefix_padding = true,
 	add_right_prefix_padding = true,
-	prefix_bg_color = theme.palette.color4,
+	prefix_bg_color = theme.palette.color1,
 	use_fancy_tab_bar = config.use_fancy_tab_bar,
 	index_from_zero = config.tab_and_split_indices_are_zero_based,
 })
