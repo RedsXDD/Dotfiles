@@ -1,29 +1,7 @@
-local M = {}
-M.smart_gaps = false
-
 local U = require("hyconfig.utils.color")
 local C = U.palette
-
-M.envvars = {
-    XCURSOR_SIZE = 24,
-    HYPRCURSOR_SIZE = 24,
-    XCURSOR_THEME = "Bibata-Modern-Classic",
-    HYPRCURSOR_THEME = "bibata_modern_classic",
-}
-for var, value in pairs(M.envvars) do
-    hl.env(var, value)
-end
-
-M.autostart = {
-    "startup",
-    "waybg restore",
-    "hyprpm reload",
-}
-hl.on("hyprland.start", function()
-    for _, cmd in ipairs(M.autostart) do
-        hl.exec_cmd(cmd)
-    end
-end)
+local M = {}
+M.smart_gaps = false
 
 ---@class HL.ConfigValueTypes
 M.config = {
@@ -47,8 +25,8 @@ M.config = {
     general = {
         gaps_in = 10,
         gaps_out = 40,
-        border_size = 0,
         layout = "master",
+        border_size = 1,
         resize_on_border = true,
         extend_border_grab_area = 15,
         col = {
@@ -142,6 +120,26 @@ M.config = {
 }
 
 hl.config(M.config)
+M.envvars = {
+    XCURSOR_SIZE = 24,
+    HYPRCURSOR_SIZE = 24,
+    XCURSOR_THEME = "Bibata-Modern-Classic",
+    HYPRCURSOR_THEME = "bibata_modern_classic",
+}
+for var, value in pairs(M.envvars) do
+    hl.env(var, value)
+end
+
+M.autostart = {
+    "startup",
+    "waybg restore",
+    "hyprpm reload",
+}
+hl.on("hyprland.start", function()
+    for _, cmd in ipairs(M.autostart) do
+        hl.exec_cmd(cmd)
+    end
+end)
 
 -- "Smart gaps" / "No gaps when only"
 if not M.smart_gaps then return end
