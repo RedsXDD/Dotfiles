@@ -11,6 +11,20 @@ local mod = {
     alt = "ALT",
 }
 
+---@param pin? boolean
+local function toggle_floating(pin)
+    hl.dispatch(hl.dsp.window.float())
+    hl.dispatch(hl.dsp.window.center())
+
+    local is_floating = hl.get_active_window().floating
+    if not is_floating then return end
+    hl.dispatch(hl.dsp.window.resize({ x = 1500, y = 1000 }))
+
+    if pin then hl.dispatch(hl.dsp.window.pin()) end
+end
+
+local function toggle_pin() toggle_floating(true) end
+
 M.keybinds = {
     -- stylua: ignore start
     -- FIX: not for `master` layout.
@@ -22,24 +36,8 @@ M.keybinds = {
     { { mod.alt, "F4" }, hl.dsp.window.close() },
     { { mod.alt, "F11" }, hl.dsp.window.fullscreen({ mode = "fullscreen" }) },
     { { mod.modkey, "Space" }, hl.dsp.layout("swapwithmaster") },
-    {
-        { mod.modkey, "P" },
-        function()
-            hl.dispatch(hl.dsp.window.float({ action = "enable" }))
-            hl.dispatch(hl.dsp.window.pin())
-        end,
-    },
-    {
-        { mod.modkey, "Z" },
-        function()
-            hl.dispatch(hl.dsp.window.float())
-            hl.dispatch(hl.dsp.window.center())
-
-            local is_floating = hl.get_active_window().floating
-            if not is_floating then return end
-            hl.dispatch(hl.dsp.window.resize({ x = 1500, y = 1000 }))
-        end,
-    },
+    { { mod.modkey, "P" }, toggle_pin },
+    { { mod.modkey, "Z" }, toggle_floating },
     { { mod.modkey, "M" }, hl.dsp.window.fullscreen({ mode = "maximized" }) },
     {
         { mod.modkey, mod.shift, "R" },
