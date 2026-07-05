@@ -30,6 +30,12 @@ hl.window_rule({
     ["hyprbars:title_color"] = C.color8,
 })
 
+hl.window_rule({
+    name = "Disable hyprbar for Picture-in-Picture",
+    match = { initial_title = "^([Pp]icture-in-[Pp]icture)$" },
+    ["hyprbars:no_bar"] = true,
+})
+
 M.buttons = {
     {
         bg_color = C.color1,
