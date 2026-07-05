@@ -1,7 +1,12 @@
 local U = require("hyconfig.utils.color")
 local C = U.palette
-local M = {}
-M.smart_gaps = false
+local M = {
+    border = true,
+    smart_gaps = false,
+    round_windows = false,
+    rainbow_border = true,
+    normal_border_color = C.color4,
+}
 
 ---@class HL.ConfigValueTypes
 M.config = {
@@ -26,21 +31,22 @@ M.config = {
         gaps_in = 10,
         gaps_out = 40,
         layout = "master",
-        border_size = 1,
+        border_size = M.border and 1 or 0,
         resize_on_border = true,
         extend_border_grab_area = 15,
         col = {
             inactive_border = nil,
             active_border = {
-                colors = {
-                    C.color1,
-                    U.blend(C.color1, C.color3, 0.5),
-                    C.color3,
-                    C.color2,
-                    C.color6,
-                    C.color4,
-                    C.color5,
-                },
+                colors = not M.rainbow_border and { M.normal_border_color }
+                    or {
+                        C.color1,
+                        U.blend(C.color1, C.color3, 0.5),
+                        C.color3,
+                        C.color2,
+                        C.color6,
+                        C.color4,
+                        C.color5,
+                    },
             },
         },
 
@@ -54,7 +60,7 @@ M.config = {
     },
 
     decoration = {
-        rounding = 0,
+        rounding = M.round_windows and 20 or 0,
         active_opacity = 1,
         inactive_opacity = 1,
         fullscreen_opacity = 1,
