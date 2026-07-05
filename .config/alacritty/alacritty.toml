@@ -83,6 +83,6 @@ y = 0
 
 [keyboard]
 bindings = [
-  { action = "Paste", mods = "Alt", key = "p" }, # Copy selection.
-  { action = "Copy", mods = "Alt", key = "y" },  # Paste.
+    { action = "Paste", mods = "Alt", key = "p" }, # Copy selection.
+    { action = "Copy", mods = "Alt", key = "y" },  # Paste.
 ]
