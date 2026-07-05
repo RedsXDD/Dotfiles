@@ -216,6 +216,19 @@ M.keybinds.notify = {
         { "C", "swaync-client --close-all" },
         { "B", "batterymng peek" },
         {
+            "W",
+            function()
+                Notify.send({
+                    icon = "custom_tmux",
+                    msg = string.format(
+                        "Current workspace: %s",
+                        hl.get_active_workspace().name
+                    ),
+                })
+                hl.dispatch(hl.dsp.submap("reset"))
+            end,
+        },
+        {
             "D",
             function()
                 local date = tostring(os.date("%A, %d %B %Y"))
