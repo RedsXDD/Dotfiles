@@ -55,3 +55,13 @@
 ---@field title? string
 ---@field use_hlnotify? boolean
 ---@field urgency? Hyconfig.utils.notify.notify_send_urgencies|Hyconfig.hyprctl_urgencies
+
+---@class Hyconfig.winrules
+---@field terminals string[]
+---@field workspaces table<string, string[]>
+---@field opacity Hyconfig.winrules.opacity
+---@field tbl_to_winclass fun(tbl: string[]): string
+
+---@class Hyconfig.winrules.opacity
+---@field level number
+---@field windows string[]

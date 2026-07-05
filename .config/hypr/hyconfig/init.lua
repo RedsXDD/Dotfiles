@@ -1,3 +1,4 @@
+local W = require("hyconfig.winrules")
 local U = require("hyconfig.utils.color")
 local C = U.palette
 local M = {
@@ -21,7 +22,7 @@ M.config = {
         disable_hyprland_logo = true,
         animate_manual_resizes = true,
         enable_swallow = true,
-        swallow_regex = "^([Aa]lacritty|[Kk]itty|.*[Ww]ezterm|[Zz]ellij)$",
+        swallow_regex = W.tbl_to_winclass(W.terminals),
         layers_hog_keyboard_focus = true,
         font_family = "JetBrainsMonoNerdFont",
         vrr = 2,

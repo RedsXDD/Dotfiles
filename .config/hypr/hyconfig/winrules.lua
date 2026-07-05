@@ -1,47 +1,64 @@
-local M = {}
-M.opacity = 0.9
-M.transparent_windows = {
-    "[Nn]eovide",
-    "[Pp]cmanfm",
-    "[Pp]cmanfm-qt",
+---@class Hyconfig.winrules
+local M = {
+    terminals = {
+        "[Aa]lacritty",
+        "[Kk]itty",
+        "[Zz]ellij",
+        "org.wezfurlong.[Ww]ezterm",
+    },
+    opacity = {
+        level = 1,
+        windows = {
+            "[Nn]eovide",
+            "[Pp]cmanfm",
+            "[Pp]cmanfm-qt",
+        },
+    },
+    workspaces = {
+        ["1"] = {
+            "[Zz]ellij",
+        },
+        ["2"] = {
+            "org.keepassxc.KeePassXC",
+            "[Ii]nlyne.*",
+            "[Pp]cmanfm",
+            "[Pp]cmanfm-qt",
+        },
+        ["3"] = {
+            "[Bb]rave-browser",
+            "[Ll]ibrewolf",
+        },
+        ["4"] = {
+            "[Gg]imp-[0-9].[0-9][0-9]",
+        },
+        ["5"] = {
+            "rmpc",
+        },
+    },
 }
+
+---@return string
+---@param tbl string[]
+function M.tbl_to_winclass(tbl)
+    assert(type(tbl) == "table", "Expected table, got " .. type(tbl))
+    return string.format("^(%s)$", table.concat(tbl, "|"))
+end
+
+for _, v in ipairs(M.terminals) do
+    table.insert(M.opacity.windows, v)
+end
 
 hl.window_rule({
-    opacity = M.opacity,
+    opacity = M.opacity.level,
     match = {
-        class = string.format(
-            "^(%s)$",
-            table.concat(M.transparent_windows, "|")
-        ),
+        class = M.tbl_to_winclass(M.opacity.windows),
     },
 })
-
-M.workspaces = {
-    ["1"] = {
-        "[Zz]ellij",
-    },
-    ["2"] = {
-        "org.keepassxc.KeePassXC",
-        "[Ii]nlyne.*",
-        "[Pp]cmanfm",
-        "[Pp]cmanfm-qt",
-    },
-    ["3"] = {
-        "[Bb]rave-browser",
-        "[Ll]ibrewolf",
-    },
-    ["4"] = {
-        "[Gg]imp-[0-9].[0-9][0-9]",
-    },
-    ["5"] = {
-        "rmpc",
-    },
-}
 
 for workspace_num, class in pairs(M.workspaces) do
     hl.window_rule({
         workspace = "" .. workspace_num,
-        match = { class = string.format("^(%s)$", table.concat(class, "|")) },
+        match = { class = M.tbl_to_winclass(class) },
     })
 end
 
@@ -57,3 +74,5 @@ hl.window_rule({
     size = { 500, 500 },
     match = { initial_title = "^([Pp]icture-in-[Pp]icture)$" },
 })
+
+return M
