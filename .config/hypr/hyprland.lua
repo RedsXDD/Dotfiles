@@ -10,10 +10,10 @@
 -- ---------------------------------------------------------------- --
 
 --[[
---  HACK:
+--  NOTE:
 --  At the very minimum we should configure the monitor before anything else.
---  That's because, if we update the config, and we break something, we at the
---  very least will have a working monitor to properly see what's going on.
+--  That's because, if we update the config and break something, at the
+--  very least we will have a working monitor to properly see what's going on.
 --]]
 hl.monitor({
     output = "",
