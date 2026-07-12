@@ -1,0 +1,47 @@
+---@alias WallustPalette.valid_colors
+---| "background"
+---| "foreground"
+---| "dim_bg"
+---| "visual"
+---| "cursor"
+---| "color0"
+---| "color1"
+---| "color2"
+---| "color3"
+---| "color4"
+---| "color5"
+---| "color6"
+---| "color7"
+---| "color8"
+---| "color9"
+---| "color10"
+---| "color11"
+---| "color12"
+---| "color13"
+---| "color14"
+---| "color15"
+---| "color16"
+
+---@class WallustPalette
+---@field background string
+---@field foreground string
+---@field dim_bg string
+---@field visual string
+---@field cursor string
+---@field color0 string
+---@field color1 string
+---@field color2 string
+---@field color3 string
+---@field color4 string
+---@field color5 string
+---@field color6 string
+---@field color7 string
+---@field color8 string
+---@field color9 string
+---@field color10 string
+---@field color11 string
+---@field color12 string
+---@field color13 string
+---@field color14 string
+---@field color15 string
+---@field color16 string
