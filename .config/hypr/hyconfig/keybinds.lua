@@ -32,25 +32,15 @@ M.keybinds = {
     { { mod.modkey, "mouse:272" }, hl.dsp.window.drag(), opts = { mouse = true } },
     { { mod.modkey, "mouse:272" }, hl.dsp.window.float(), opts = { mouse = true, click = true } },
     { { mod.modkey, mod.shift, "mouse:272" }, hl.dsp.window.resize(), opts = { mouse = true } },
-    -- stylua: ignore end
     { { mod.alt, "F4" }, hl.dsp.window.close() },
     { { mod.alt, "F11" }, hl.dsp.window.fullscreen({ mode = "fullscreen" }) },
     { { mod.modkey, "Space" }, hl.dsp.layout("swapwithmaster") },
     { { mod.modkey, "P" }, toggle_pin },
     { { mod.modkey, "Z" }, toggle_floating },
     { { mod.modkey, "M" }, hl.dsp.window.fullscreen({ mode = "maximized" }) },
-    {
-        { mod.modkey, mod.shift, "R" },
-        function()
-            Notify.send({ msg = "Sucessfully reloaded config." })
-            hl.dispatch(hl.dsp.exec_cmd("hyprctl reload; hyprpm reload"))
-        end,
-    },
+    { { mod.modkey, mod.shift, "R" }, function() Notify.send({ msg = "Sucessfully reloaded config." }) hl.dispatch(hl.dsp.exec_cmd("hyprctl reload; hyprpm reload")) end },
     { { mod.modkey, "Return" }, terminal },
-    {
-        { mod.modkey, mod.shift, "Return" },
-        "alacritty --class 'zellij' -e sh -l -c 'tv --hide-status-bar --no-remote --ansi zellij'",
-    },
+    { { mod.modkey, mod.shift, "Return" }, "alacritty --class 'zellij' -e sh -l -c 'tv --hide-status-bar --no-remote --ansi zellij'" },
     { { mod.alt, "Tab" }, "rofi_launch window" },
     { { mod.modkey, "D" }, "rofi_launch drun" },
     { { mod.modkey, "F" }, "rofi_launch filebrowser" },
@@ -66,45 +56,17 @@ M.keybinds = {
     { { mod.modkey, "F10" }, "rofi_nerdfont" },
     { { mod.modkey, "F11" }, "rofi_kaomojis" },
     { { mod.modkey, "F12" }, "powermenu" },
-    {
-        { mod.modkey, mod.shift, "Equal" },
-        "brightnessmng up",
-        opts = { repeating = true },
-    },
-    {
-        { mod.modkey, mod.shift, "Minus" },
-        "brightnessmng down",
-        opts = { repeating = true },
-    },
-    {
-        { mod.modkey, mod.shift, "0" },
-        "brightnessmng toggle",
-        opts = { repeating = true },
-    },
+    { { mod.modkey, mod.shift, "Equal" }, "brightnessmng up", opts = { repeating = true } },
+    { { mod.modkey, mod.shift, "Minus" }, "brightnessmng down", opts = { repeating = true } },
+    { { mod.modkey, mod.shift, "0" }, "brightnessmng toggle", opts = { repeating = true } },
     { { mod.modkey, "0" }, "volmng mute", opts = { repeating = true } },
     { { mod.modkey, "Equal" }, "volmng up", opts = { repeating = true } },
     { { mod.modkey, "Minus" }, "volmng down", opts = { repeating = true } },
-    {
-        { mod.modkey, mod.alt, "0" },
-        "rmpcmng volume mute",
-        opts = { repeating = true },
-    },
-    {
-        { mod.modkey, mod.alt, "Equal" },
-        "rmpcmng volume up",
-        opts = { repeating = true },
-    },
-    {
-        { mod.modkey, mod.alt, "Minus" },
-        "rmpcmng volume down",
-        opts = { repeating = true },
-    },
+    { { mod.modkey, mod.alt, "0" }, "rmpcmng volume mute", opts = { repeating = true } },
+    { { mod.modkey, mod.alt, "Equal" }, "rmpcmng volume up", opts = { repeating = true } },
+    { { mod.modkey, mod.alt, "Minus" }, "rmpcmng volume down", opts = { repeating = true } },
     { "XF86MonBrightnessUp", "brightnessmng up", opts = { repeating = true } },
-    {
-        "XF86MonBrightnessDown",
-        "brightnessmng down",
-        opts = { repeating = true },
-    },
+    { "XF86MonBrightnessDown", "brightnessmng down", opts = { repeating = true } },
     { "XF86AudioRaiseVolume", "volmng up", opts = { repeating = true } },
     { "XF86AudioLowerVolume", "volmng down", opts = { repeating = true } },
     -- stylua: ignore end
@@ -164,7 +126,7 @@ M.keybinds.resize = {
     end)(),
 }
 
-M.keybinds.gaps = {
+M.keybinds["resize gaps"] = {
     { mod.modkey, "G" },
     submaps = (function()
         ---@return Hyconfig.keybinds.resize_submaps.ret
@@ -271,13 +233,11 @@ M.keybinds.open = {
         end
 
         return {
+            -- stylua: ignore
+            { "L", gotowk_and_exec("Librewolf", browser_workspace, librewolf_cmd) },
             { "B", gotowk_and_exec("Brave", browser_workspace, "brave") },
             { "E", gotowk_and_exec("Pcmanfm", misc_workspace, "pcmanfm") },
             { "K", gotowk_and_exec("Keepassxc", misc_workspace, "keepassxc") },
-            {
-                "L",
-                gotowk_and_exec("Librewolf", browser_workspace, librewolf_cmd),
-            },
             { "M", gotowk_and_exec("RMPC", rmpc_workspace, rmpc_cmd) },
         }
     end)(),
