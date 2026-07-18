@@ -223,10 +223,24 @@ local function tabline_config(config, mode_color)
                     "process",
                     icons_only = true,
                     padding = 0,
+                    cond = function(tab) return tab.tab_title == "" end,
                 },
-                { "parent", padding = 0 },
-                "/",
-                { "cwd", padding = { left = 0, right = 1 } },
+                {
+                    "parent",
+                    padding = 0,
+                    cond = function(tab) return tab.tab_title == "" end,
+                    fmt = function(str) return str .. "/" end,
+                },
+                {
+                    "cwd",
+                    cond = function(tab) return tab.tab_title == "" end,
+                    padding = { left = 0, right = 1 },
+                },
+                {
+                    "tab",
+                    cond = function(tab) return tab.tab_title ~= "" end,
+                    padding = { left = 0, right = 1 },
+                },
                 {
                     "zoomed",
                     padding = { left = 0, right = 1 },

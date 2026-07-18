@@ -16,6 +16,16 @@ function M.setup(config)
             mods = "LEADER|SHIFT",
             action = act.CloseCurrentTab({ confirm = true }),
         },
+        {
+            key = "i",
+            mods = "LEADER",
+            action = act.PromptInputLine({
+                description = "Enter new name for tab",
+                action = wezterm.action_callback(function(window, _, line)
+                    if line then window:active_tab():set_title(line) end
+                end),
+            }),
+        },
     }
 
     -- LEADER + number to activate tab at index i.
