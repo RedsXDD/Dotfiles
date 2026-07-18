@@ -1,6 +1,7 @@
 return {
     "swaits/zellij-nav.nvim",
     cond = vim.env.ZELLIJ and true or false,
+    opts = {},
     keys = {
         {
             "<C-H>",
@@ -23,5 +24,4 @@ return {
             { silent = true, desc = "navigate right or tab" },
         },
     },
-    opts = {},
 }

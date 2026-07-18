@@ -1,6 +1,8 @@
 local M = {}
 local wezterm = require("wezterm")
 local act = wezterm.action
+local smart_splits =
+    wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
 
 function M.setup(config)
     config.key_tables = config.key_tables or {}
@@ -42,18 +44,18 @@ function M.setup(config)
         L = "Right",
     }) do
         local key = string.lower(vimkey)
-        table.insert(ret, {
-            mods = "CTRL",
-            key = key,
-            action = act.ActivatePaneDirection(direction),
-        })
-
         table.insert(config.key_tables.resize_pane, {
             key = key,
             action = act.AdjustPaneSize({ direction, 1 }),
         })
     end
 
+    smart_splits.apply_to_config(config, {
+        direction_keys = {
+            move = { "h", "j", "k", "l" },
+            resize = {},
+        },
+    })
     return ret
 end
 
