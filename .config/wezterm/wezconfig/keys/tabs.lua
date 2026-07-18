@@ -25,11 +25,13 @@ function M.setup(config)
             index = index - 1
         end
 
+        if index < 0 then goto continue end
         table.insert(ret, {
             key = tostring(i),
             mods = "LEADER",
             action = wezterm.action.ActivateTab(index),
         })
+        ::continue::
     end
 
     return ret
