@@ -45,3 +45,12 @@
 ---@field color14 string
 ---@field color15 string
 ---@field color16 string
+
+---@class Wezconfig.utils.notify.config
+---@field hint? string
+---@field icon? string
+---@field msg? string
+---@field replace_id? number
+---@field timeout? number
+---@field title? string
+---@field urgency? "low" | "normal" | "critical"
