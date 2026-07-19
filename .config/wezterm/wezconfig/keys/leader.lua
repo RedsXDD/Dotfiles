@@ -14,7 +14,9 @@ M.events = {
                 and { key = "_", mods = "CTRL|SHIFT|ALT|SUPER" }
             or nil
 
-        notify({ msg = (state and "Enabled" or "Disabled") .. " leader key." })
+        notify({
+            msg = (not state and "Enabled" or "Disabled") .. " leader key.",
+        })
         window:set_config_overrides(overrides)
     end,
 }
