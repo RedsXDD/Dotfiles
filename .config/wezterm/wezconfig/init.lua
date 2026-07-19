@@ -3,7 +3,7 @@ local C = require("wezconfig.utils.palette").get()
 local M = {
     bg_image = false,
     transparent_bg = false,
-    transparency = 0.90,
+    transparency = 0.95,
 }
 
 ---@param config Config

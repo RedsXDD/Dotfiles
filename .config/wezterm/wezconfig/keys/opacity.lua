@@ -31,7 +31,8 @@ M.events = {
         local overrides = window:get_config_overrides() or {}
 
         if not overrides.window_background_opacity then
-            overrides.window_background_opacity = 0.5
+            overrides.window_background_opacity =
+                require("wezconfig").transparency
         else
             overrides.window_background_opacity = nil
         end
