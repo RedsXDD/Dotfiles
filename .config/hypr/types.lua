@@ -18,6 +18,7 @@
 ---@field color13 string
 ---@field color14 string
 ---@field color15 string
+---@field color16 string
 ---@field dim_bg string
 ---@field visual string
 
