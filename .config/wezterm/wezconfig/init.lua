@@ -26,7 +26,7 @@ function M.setup(config)
 
     require("wezconfig.utils.tabline").setup(config)
     config.enable_tab_bar = true
-    config.hide_tab_bar_if_only_one_tab = false
+    config.hide_tab_bar_if_only_one_tab = true
     config.show_new_tab_button_in_tab_bar = true
     config.tab_and_split_indices_are_zero_based = false
     config.tab_bar_at_bottom = false
