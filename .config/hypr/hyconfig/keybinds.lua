@@ -39,7 +39,13 @@ M.keybinds = {
     { { mod.modkey, "Z" }, toggle_floating },
     { { mod.modkey, "M" }, hl.dsp.window.fullscreen({ mode = "maximized" }) },
     { { mod.modkey, mod.shift, "R" }, function() Notify.send({ msg = "Sucessfully reloaded config." }) hl.dispatch(hl.dsp.exec_cmd("hyprctl reload; hyprpm reload")) end },
-    { { mod.modkey, "Return" }, terminal },
+    { { mod.modkey, "Return" }, (function() 
+        if terminal == "wezterm" then
+            return terminal .. " start --always-new-process"
+        else
+            return terminal
+        end
+    end)() },
     { { mod.modkey, mod.shift, "Return" }, "alacritty --class 'zellij' -e sh -l -c 'tv --hide-status-bar --no-remote --ansi zellij'" },
     { { mod.alt, "Tab" }, "rofi_launch window" },
     { { mod.modkey, "D" }, "rofi_launch drun" },
