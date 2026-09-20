@@ -1,9 +1,25 @@
 if hl.plugin.hyprbars == nil then return end
+local C = require("hyconfig.utils.color").palette
 
 local M = {}
 M.button_size = 20
-local Color = require("hyconfig.utils.color")
-local C = Color.palette
+M.buttons = {
+    {
+        bg_color = C.color1,
+        fg_color = C.background,
+        action = "hyprctl dispatch 'hl.dsp.window.close()'",
+    },
+    {
+        bg_color = C.color3,
+        fg_color = C.background,
+        action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']],
+    },
+    {
+        bg_color = C.color2,
+        fg_color = C.background,
+        action = [[hyprctl dispatch 'hl.dsp.exec_cmd("hypr_minimize")']],
+    },
+}
 
 hl.config({
     plugin = {
@@ -36,23 +52,6 @@ hl.window_rule({
     ["hyprbars:no_bar"] = true,
 })
 
-M.buttons = {
-    {
-        bg_color = C.color1,
-        fg_color = C.background,
-        action = "hyprctl dispatch 'hl.dsp.window.close()'",
-    },
-    {
-        bg_color = C.color3,
-        fg_color = C.background,
-        action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']],
-    },
-    {
-        bg_color = C.color2,
-        fg_color = C.background,
-        action = [[hyprctl dispatch 'hl.dsp.exec_cmd("hypr_minimize")']],
-    },
-}
 
 for _, button in ipairs(M.buttons) do
     button.size = M.button_size
