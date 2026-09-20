@@ -52,10 +52,18 @@ function M.setup(config)
         }),
     })
 
-    resurrect.setup(config, {
-        status_bar = false,
-        keybindings = false,
+    resurrect.state_manager.periodic_save({
+        interval_seconds = 300,
+        save_workspaces = true,
+        save_windows = true,
+        save_tabs = true,
     })
+
+    -- -- Enable auto restoration.
+    -- resurrect.setup(config, {
+    --     status_bar = false,
+    --     keybindings = false,
+    -- })
 end
 
 return M
