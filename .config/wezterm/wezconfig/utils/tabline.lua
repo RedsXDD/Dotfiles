@@ -22,6 +22,7 @@ local M = {
         search_mode = { I.oct_search, C.color2 },
         copy_mode = { I.md_content_copy, C.color3 },
         resize_pane = { I.md_arrow_expand_all, C.color5 },
+        ressurect = { I.md_backup_restore, C.color16 },
     },
     colors = {
         zoom = C.color2,
