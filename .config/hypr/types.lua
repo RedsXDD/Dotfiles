@@ -22,7 +22,7 @@
 ---@field dim_bg string
 ---@field visual string
 
----@class Hyconfig.utils.keybind.set_keymap.config
+---@class Hyconfig.utils.keybind.set_keybind.config
 ---@field bind string
 ---@field dispatch string|HL.Dispatcher
 ---@field opts table|nil

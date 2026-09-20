@@ -1,0 +1,17 @@
+return {
+    { { Modkeys.alt, "Tab" }, "rofi_launch window" },
+    { { Modkeys.super, "D" }, "rofi_launch drun" },
+    { { Modkeys.super, "F" }, "rofi_launch filebrowser" },
+    { { Modkeys.super, Modkeys.shift, "D" }, "rofi_launch run" },
+    { { Modkeys.super, "C" }, "rofi_calc" },
+    { { Modkeys.super, "Print" }, "rofi_grimblast" },
+    { { Modkeys.super, "F1" }, "rofi_bookmarks" },
+    { { Modkeys.super, "F2" }, "rofi_archwiki" },
+    { { Modkeys.super, "F3" }, "rofi_wallpaper" },
+    { { Modkeys.super, "F4" }, "rofi_wallhaven" },
+    { { Modkeys.super, "F5" }, "rofi_mpd" },
+    { { Modkeys.super, "F9" }, "rofi_emojis" },
+    { { Modkeys.super, "F10" }, "rofi_nerdfont" },
+    { { Modkeys.super, "F11" }, "rofi_kaomojis" },
+    { { Modkeys.super, "F12" }, "powermenu" },
+}

@@ -7,12 +7,12 @@ function M.format_keybind(keys)
     if type(keys) == "string" then return keys end
     if type(keys) == "function" then keys = keys() end
 
-    assert(type(keys) == "table", "Expected table for keymap argument.")
+    assert(type(keys) == "table", "Expected table for keybind argument.")
     return table.concat(keys, " + ")
 end
 
----@param config Hyconfig.utils.keybind.set_keymap.config
-function M.set_keymap(config)
+---@param config Hyconfig.utils.keybind.set_keybind.config
+function M.set_keybind(config)
     local opts = config.opts or {}
     if type(config.dispatch) == "string" then
         hl.bind(config.bind, hl.dsp.exec_cmd(config.dispatch), opts)
