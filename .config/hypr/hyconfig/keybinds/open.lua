@@ -5,7 +5,14 @@ local misc_workspace = 2
 local browser_workspace = 3
 local rmpc_workspace = 5
 
-local rmpc_cmd = terminal .. " -e --class 'rmpc' -- sh -l -c 'rmpc'"
+local rmpc_cmd = (function()
+    if terminal == "wezterm" then
+        return terminal .. " start --always-new-process --no-auto-connect"
+    else
+        return terminal
+    end
+end)() .. " --class 'rmpc' -e sh -l -c 'rmpc'"
+
 local librewolf_cmd = "librewolf file:///"
     .. os.getenv("HOME")
     .. "/Projects/Bento/index.html"
