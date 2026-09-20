@@ -58,7 +58,7 @@ x = 0
 y = 0
 
 [font]
-size = 14.5
+size = 14
 builtin_box_drawing = true
 
 [font.normal]
