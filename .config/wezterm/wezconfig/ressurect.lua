@@ -34,7 +34,7 @@ function M.setup(config)
             action = callback(resurrect.tab_state.save_tab_action()),
         },
         {
-            key = "f",
+            key = "r",
             action = callback(resurrect.fuzzy_loader.restore_action()),
         },
         {
