@@ -32,12 +32,12 @@ function M.setup(config)
     config.tab_bar_at_bottom = false
     config.use_fancy_tab_bar = false
     config.window_decorations = "NONE"
-    -- config.window_padding = {
-    --     left = 10,
-    --     bottom = 10,
-    --     top = 10,
-    --     right = 10,
-    -- }
+    config.window_padding = {
+        left = 10,
+        bottom = 10,
+        top = 10,
+        right = 10,
+    }
 
     if not M.bg_image then return end
     config.background = {
