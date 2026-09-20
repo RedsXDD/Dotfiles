@@ -23,6 +23,7 @@ local M = {
             "[Ii]nlyne.*",
             "[Pp]cmanfm",
             "[Pp]cmanfm-qt",
+            "[Ll]mms",
         },
         ["3"] = {
             "[Bb]rave-browser",
@@ -73,6 +74,25 @@ hl.window_rule({
     pin = true,
     size = { 500, 500 },
     match = { initial_title = "^([Pp]icture-in-[Pp]icture)$" },
+})
+
+hl.window_rule({
+    name = "Configure LMMS ZynAddSubFX windows",
+    float = true,
+    no_blur = true,
+    no_dim = true,
+    no_initial_focus = false,
+    match = { class = "^([Zz]ynaddsubfx)$" },
+})
+
+hl.window_rule({
+    name = "Configure LMMS ZynAddSubFX popups",
+    float = true,
+    no_blur = true,
+    no_dim = true,
+    no_initial_focus = true,
+    -- size = { 100, 50 },
+    match = { class = "^()$" },
 })
 
 return M
