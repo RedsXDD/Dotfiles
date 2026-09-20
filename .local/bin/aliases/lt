@@ -15,5 +15,5 @@ main_cmd() { eza --group-directories-first --color=always --tree -a "$@"; }
 if [ -z "$DISPLAY" ]; then
     main_cmd "$@"
 else
-    main_cmd --icons "$@"
+    main_cmd --icons auto "$@"
 fi

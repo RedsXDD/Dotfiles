@@ -13,5 +13,5 @@ if [ -z "$DISPLAY" ]; then
     main_cmd -- "$@"/.* | awk -F '/' '{print $NF}'
 else
     [ -z "$1" ] && main_cmd --icons .* && return 0
-    main_cmd --icons -- "$@"/.* | awk -F '/' '{print $NF}'
+    main_cmd --icons auto -- "$@"/.* | awk -F '/' '{print $NF}'
 fi

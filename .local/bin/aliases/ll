@@ -9,5 +9,5 @@ main_cmd() { eza --group-directories-first --color=always --git -lah "$@"; }
 if [ -z "$DISPLAY" ]; then
     main_cmd "$@"
 else
-    main_cmd --icons "$@"
+    main_cmd --icons auto "$@"
 fi
