@@ -9,7 +9,7 @@ local M = {
 ---@param config Config
 function M.setup(config)
     config.term = "wezterm"
-    config.default_domain = "unix"
+    -- config.default_domain = "unix"
     config.default_workspace = "default"
     config.check_for_updates = false
     config.automatically_reload_config = true
