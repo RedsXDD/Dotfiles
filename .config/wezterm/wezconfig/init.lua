@@ -15,7 +15,7 @@ function M.setup(config)
     config.automatically_reload_config = true
     config.enable_scroll_bar = false
     config.exit_behavior = "Close"
-    config.font = wezterm.font("JetBrainsMonoNerdFont", { weight = "Bold" })
+    config.font = wezterm.font("JetBrainsMonoNerdFont")
     config.font_size = 14
     config.scrollback_lines = 100000
     config.warn_about_missing_glyphs = false
