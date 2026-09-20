@@ -35,7 +35,7 @@ return {
         priority = 1000,
         opts = {
             use_palette = "wallust",
-            transparent_background = true,
+            transparent_background = false,
             dim_inactive = true,
             show_end_of_buffer = false,
             show_split_lines = false,
