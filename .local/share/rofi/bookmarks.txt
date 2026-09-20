@@ -84,3 +84,7 @@ https://www.lazyvim.org/
 https://rosmur.github.io/zellij-theme-configurator/
 https://lrclib.net/
 https://lucide.dev/icons/
+https://www.zanderjaz.com/downloads/soundfonts/
+https://freedrumkits.net/
+https://lmms.io/lsp/
+https://www.reddit.com/r/lmms/comments/pm4z0m/list_of_free_virtual_instruments_sfzsf2/
