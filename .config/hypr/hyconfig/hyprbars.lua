@@ -1,7 +1,16 @@
 if hl.plugin.hyprbars == nil then return end
 local C = require("hyconfig.utils.color").palette
 
-local M = {}
+local M = {
+    disabled = {
+        "[Aa]lacritty",
+        "[Kk]itty",
+        "[Zz]ellij",
+        "org.wezfurlong.[Ww]ezterm",
+        "", -- LMMS ZynAddSubFX Pop-ups ha
+    },
+}
+
 M.button_size = 20
 M.buttons = {
     {
@@ -52,6 +61,13 @@ hl.window_rule({
     ["hyprbars:no_bar"] = true,
 })
 
+for _, v in pairs(M.disabled) do
+    hl.window_rule({
+        name = string.format("Disable hyprbar for class: '%s'", v),
+        match = { class = string.format("^(%s)$", v) },
+        ["hyprbars:no_bar"] = true,
+    })
+end
 
 for _, button in ipairs(M.buttons) do
     button.size = M.button_size
