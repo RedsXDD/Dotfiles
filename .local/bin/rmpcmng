@@ -135,7 +135,7 @@ rmpc_notify() {
         'toggle')
             NOTIFICATION_CONTENTS="${2}"
             # shellcheck disable=2086
-            notify-send ${DEFAULT_NOTIFY_FLAGS} --icon='custom_music_note' 'RMPC Toggle' "${NOTIFICATION_CONTENTS}"
+            notify-send ${DEFAULT_NOTIFY_FLAGS} --icon='custom_music_note' 'RMPC' "${NOTIFICATION_CONTENTS}"
             ;;
 
         'volume')
@@ -155,7 +155,7 @@ rmpc_notify() {
             fi
 
             # shellcheck disable=2086
-            notify-send ${DEFAULT_NOTIFY_FLAGS} --icon="custom_volume_${ICON}" --hint=int:value:"${VOLUME}" 'RMPC Volume' "${NOTIFICATION_CONTENTS}"
+            notify-send ${DEFAULT_NOTIFY_FLAGS} --icon="custom_volume_${ICON}" --hint=int:value:"${VOLUME}" 'RMPC' "${NOTIFICATION_CONTENTS}"
             ;;
 
         'album' | 'seek')
@@ -178,7 +178,7 @@ rmpc_notify() {
                 NOTIFICATION_TITLE="${2}"
                 NOTIFICATION_CONTENTS="$(printf '%s\n' "👦🏻 ${ARTIST}" "🎺 ${TITLE}")"
             elif [ "${notification_type}" = 'seek' ]; then
-                NOTIFICATION_TITLE='RMPC Progress'
+                NOTIFICATION_TITLE='RMPC'
                 ELAPSED_TIME="$(rmpc_elapsed_time elapsed)"
                 NOTIFICATION_CONTENTS="$(printf '%s\n' "Current track is at ${ELAPSED_TIME} and it's ${ELAPSED_PERCENT}% completed.")"
             fi
@@ -196,7 +196,7 @@ case "${1}" in
     'unpause') rmpc unpause && rmpc_notify album 'Now Playing' ;;
     'clear')
         # shellcheck disable=2086
-        rmpc clear && notify-send ${DEFAULT_NOTIFY_FLAGS} --icon='custom_music_note' 'RMPC Clear' 'Cleared track queue.'
+        rmpc clear && notify-send ${DEFAULT_NOTIFY_FLAGS} --icon='custom_music_note' 'RMPC' 'Cleared track queue.'
         ;;
 
     'play')
