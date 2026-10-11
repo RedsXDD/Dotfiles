@@ -121,7 +121,7 @@
           direction: Horizontal,
           panes: [
             (
-              size: "8",
+              size: "10",
               pane: Pane(
                 Property(
                   align: Left,
@@ -149,8 +149,8 @@
                       kind: Property(
                         Status(
                           RandomV2(
-                            on_label: " ",
                             off_label: " ",
+                            on_label: " ",
                             on_style: (
                               fg: "{{color2}}",
                               modifiers: "Bold",
@@ -167,12 +167,34 @@
                       kind: Property(
                         Status(
                           SingleV2(
-                            on_label: " ",
-                            off_label: " ",
-                            oneshot_label: " ",
-                            off_oneshot_label: " ",
+                            off_label: " ",
+                            on_label: " ", // Stops player once song finishes and keeps single mode enabled.
+                            oneshot_label: " ", // Stops player once song finishes and disables single mode.
                             on_style: (
-                              fg: "{{color2}}",
+                              fg: "{{color1}}",
+                              modifiers: "Bold",
+                            ),
+                            oneshot_style: (
+                              fg: "{{color1}}",
+                              modifiers: "Bold",
+                            ),
+                            off_style: (
+                              fg: "{{foreground}}",
+                              modifiers: "Bold",
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    (
+                      kind: Property(
+                        Status(
+                          ConsumeV2(
+                            off_label: "󰮯 ",
+                            on_label: " ", // Deletes song once it finishes and keeps consume mode enabled.
+                            oneshot_label: "󰮯 ", // Deletes song once it finishes and disables consume mode.
+                            on_style: (
+                              fg: "{{color1}}",
                               modifiers: "Bold",
                             ),
                             oneshot_style: (
