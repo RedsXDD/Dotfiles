@@ -25,4 +25,8 @@ return {
         { Modkeys.super, "M" },
         hl.dsp.window.fullscreen({ mode = "maximized" }),
     },
+    {
+        { Modkeys.super, "X" },
+        hl.dsp.exec_cmd("hypr_minimize"),
+    },
 }
