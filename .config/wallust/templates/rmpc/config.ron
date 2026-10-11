@@ -21,6 +21,7 @@
     horizontal_align: Center,
   ),
     keybinds: (
+        clear: true,
         global: {
             "q":       Quit,
             "?":       ShowHelp,
@@ -48,22 +49,22 @@
 
             ">":       NextTrack,
             "<":       PreviousTrack,
-            "L":       SeekForward,
-            "H":       SeekBack,
+            "f":       SeekForward,
+            "b":       SeekBack,
 
-            "I":       ShowCurrentSongInfo,
+            "oi":      ShowCurrentSongInfo,
             "oo":      ShowOutputs,
-            "or":      ShowDecoders,
+            "oc":      ShowDecoders,
             "od":      ShowDownloads,
-            "m":       Partition(),
+            "op":      Partition(),
 
             "s":       Stop,
             "R":       AddRandom,
             "p":       TogglePause,
-            "y":       ToggleRepeat,
             "z":       ToggleRandom,
+            "y":       ToggleRepeat,
             "x":       ToggleSingle,
-            // "X":       ToggleConsume, // Never actually used.
+            "c":       ToggleConsume,
         },
         navigation: {
             "gg":      Top,
@@ -76,10 +77,12 @@
             "j":       Down,
             "k":       Up,
             "l":       Right,
+
             "<C-K>":   PaneUp,
             "<C-J>":   PaneDown,
             "<C-H>":   PaneLeft,
             "<C-L>":   PaneRight,
+
             "<C-u>":   UpHalf,
             "<C-d>":   DownHalf,
             "<C-b>":   PageUp,
@@ -103,15 +106,15 @@
             "<C-c>":   Close,
             "<Esc>":   Close,
             "<C-z>":   ContextMenu(),
-            "<C-w>s":  Save(kind: Modal(all: false, duplicates_strategy: Ask)),
-            "<C-w>a":  Save(kind: Modal(all: true, duplicates_strategy: Ask)),
+            "os":      Save(kind: Modal(all: false, duplicates_strategy: Ask)),
+            "oa":      Save(kind: Modal(all: true, duplicates_strategy: Ask)),
         },
         queue: {
             "d":    Delete,
             "D":    DeleteAll,
             "<CR>": Play,
             "~":    JumpToCurrent,
-            "X":    Shuffle,
+            "S":    Shuffle,
         },
     ),
   search: (
