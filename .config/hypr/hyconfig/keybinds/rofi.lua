@@ -9,7 +9,7 @@ return {
     { { Modkeys.super, "F2" }, "rofi_archwiki" },
     { { Modkeys.super, "F3" }, "rofi_wallpaper" },
     { { Modkeys.super, "F4" }, "rofi_wallhaven" },
-    { { Modkeys.super, "F5" }, "rofi_mpd" },
+    { { Modkeys.super, "F6" }, "rofi_mpd" },
     { { Modkeys.super, "F9" }, "rofi_emojis" },
     { { Modkeys.super, "F10" }, "rofi_nerdfont" },
     { { Modkeys.super, "F11" }, "rofi_kaomojis" },
