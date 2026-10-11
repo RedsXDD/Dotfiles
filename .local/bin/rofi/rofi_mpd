@@ -86,7 +86,7 @@ esac
 OPTION_STOP='󰓛 Stop'
 OPTION_PREVIOUS='󰒮 Previous'
 OPTION_NEXT='󰒭 Next'
-OPTION_REPEAT=' Repeat'
+OPTION_REPEAT='󰑙 Repeat'
 OPTION_RANDOM='󰒝 Random'
 
 if [ "$(grep 'USE_ICON' "${THEME}" | cut -d'=' -f2)" = 'YES' ]; then
