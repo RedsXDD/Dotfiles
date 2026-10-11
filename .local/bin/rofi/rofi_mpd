@@ -156,8 +156,8 @@ case "$(run_rofi)" in
     "${OPTION_REPEAT}")
         STATE="$(rmpc status | jq --raw-output '.single')"
         case "${STATE}" in
-            'On' | 'Oneshot') rmpcmng single off ;;
-            'Off') rmpcmng single on ;;
+            'Off') rmpcmng single on && rmpc repeat on ;;
+            'On' | 'Oneshot') rmpcmng single off && rmpc repeat off ;;
         esac
         ;;
     "${OPTION_RANDOM}") rmpcmng random ;;
