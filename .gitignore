@@ -101,3 +101,7 @@
 /.local/share/runit/sv/keepassxc/log/supervise
 /.local/share/runit/sv/keepassxc/supervise
 /.local/share/sddm/wayland-session.log
+/.config/yazi/plugins/preview-font.yazi
+/.config/yazi/plugins/preview-git.yazi
+/.config/yazi/plugins/preview-sqlite.yazi
+/.config/yazi/plugins/preview-torrent.yazi

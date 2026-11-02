@@ -5,58 +5,58 @@ hash = "5c587834c274dca9059092714ece1f18"
 
 [[plugin.deps]]
 use = "AnirudhG07/plugins-yazi:copy-file-contents"
-rev = "71545f4"
-hash = "f8530ee84fee95dbcc26bb1d8d8019c7"
+rev = "3f4f1a3"
+hash = "421263a8558fbd2fdb07a75f074cc6e3"
 
 [[plugin.deps]]
 use = "uhs-robert/recycle-bin"
-rev = "fa68711"
-hash = "8714306b5cac6359edbacbf545fbd691"
+rev = "fe48a02"
+hash = "edd449b02a169bd8fee052be96a31823"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:chmod"
-rev = "4ffa48f"
-hash = "f0c8c378184d5f8abd1b095a443d336d"
+rev = "25d992d"
+hash = "87472b05a8c420100f6a2b9cde1e7746"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "4ffa48f"
+rev = "25d992d"
 hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:toggle-pane"
-rev = "4ffa48f"
-hash = "9c7987da2d2a2120dac33abb64132004"
+rev = "25d992d"
+hash = "5b2fbef7d1513ce38ff72623a071a5e"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-filter"
-rev = "4ffa48f"
-hash = "c887903a63a2ff520081b6d90a4b3392"
+rev = "25d992d"
+hash = "d6f7351ea25a43c9b5f4315fa1e23935"
 
 [[plugin.deps]]
 use = "Rolv-Apneseth/starship"
-rev = "a837101"
-hash = "635b0feb9215772d22020eb0abf0bb34"
+rev = "ea92cf4"
+hash = "9776f378459072b6c2875eae5addc49d"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:types"
-rev = "4ffa48f"
-hash = "9105494e98299f392aee95340066da9f"
+rev = "25d992d"
+hash = "d368d5a6a72657e1c0e7ee7340dcea8c"
 
 [[plugin.deps]]
 use = "alberti42/faster-piper"
-rev = "8b794bf"
-hash = "fac71f8ce9447ad509b5aad9e0d8c694"
+rev = "bb90261"
+hash = "12b5e342d54db42b5b023faa1a11f28e"
 
 [[plugin.deps]]
 use = "ndtoan96/ouch"
-rev = "406ce6c"
-hash = "f5afc904d5106ee368c8aa2ded43bd74"
+rev = "596b666"
+hash = "c2f4f4aca257dcceafa9e3b828dbf1c9"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:preview-cbz"
-rev = "695c58b"
-hash = "aa9f29ace28b2aacfdde46f50df4d293"
+rev = "50d82a7"
+hash = "9d51c156d0207ec4bb00a92b31fa54ba"
 
 [[plugin.deps]]
 use = "Shallow-Seek/djvu-view"
@@ -64,14 +64,9 @@ rev = "f218aa6"
 hash = "522db0412d7839c8c343f9c733713d24"
 
 [[plugin.deps]]
-use = "AminurAlam/yazi-plugins:font-sample"
-rev = "695c58b"
-hash = "92458a50ecdd278bf36f95dec6aa52b1"
-
-[[plugin.deps]]
 use = "boydaihungst/mediainfo"
-rev = "49f5ab7"
-hash = "6e3b5e58f985cc2d625e0030dc35b1b2"
+rev = "f1cec0b"
+hash = "3dece6f30d75e80782c9851e5016dcf"
 
 [[plugin.deps]]
 use = "macydnah/office"
@@ -80,33 +75,33 @@ hash = "5805affd3ae8adcb3c72b6997d21c0a6"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot"
-rev = "695c58b"
-hash = "3f00d7ee38f3d5baccb13c26f9269cf1"
+rev = "9997d5b"
+hash = "5c045744914668f647e67bd4ea3fb9a2"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot-audio"
-rev = "695c58b"
-hash = "5f55cfa8993d3cb94ed217ffabda9366"
+rev = "9997d5b"
+hash = "4eb64572721410a8b05629de4c93dd38"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot-cbz"
-rev = "695c58b"
-hash = "58a1e2153b8aa9479052a0fa7696cfe5"
+rev = "9997d5b"
+hash = "9b672d1d504b8711473be02ce471df68"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot-image"
-rev = "695c58b"
-hash = "16bac225055838248ac978804cdec094"
+rev = "9997d5b"
+hash = "779bec9dc4f028ec148915cef1e4da44"
 
 [[plugin.deps]]
 use = "AminurAlam/yazi-plugins:spot-video"
-rev = "695c58b"
-hash = "3e437d65ebb31ac1ce2e1a20c93f3357"
+rev = "9997d5b"
+hash = "1e3ea3fe62450615ceca63910c9b629b"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "4ffa48f"
-hash = "eff8ff12fa4e5f035a10d8aeeb4c258d"
+rev = "f703392"
+hash = "f281261ff04ad7ec867c3f802a50835f"
 
 [[plugin.deps]]
 use = "Ape/reflink"
@@ -115,8 +110,28 @@ hash = "4a64788e4802ad27c75a9977c29f0e55"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:vcs-files"
-rev = "4ffa48f"
-hash = "6b141fbed3c74b45558fbc7088c805ee"
+rev = "f703392"
+hash = "4f2a05edce73aef2bceb2ee2c134c8f2"
+
+[[plugin.deps]]
+use = "AminurAlam/yazi-plugins:preview-font"
+rev = "50d82a7"
+hash = "de8349113f4ad20bee1796355469553a"
+
+[[plugin.deps]]
+use = "AminurAlam/yazi-plugins:preview-sqlite"
+rev = "50d82a7"
+hash = "66ae8cf6c12f50fe95b73d13e7d49fe6"
+
+[[plugin.deps]]
+use = "AminurAlam/yazi-plugins:preview-torrent"
+rev = "50d82a7"
+hash = "90be7f255404c9c5b1745e06e943c4a4"
+
+[[plugin.deps]]
+use = "AminurAlam/yazi-plugins:preview-git"
+rev = "50d82a7"
+hash = "ca181f8168078f5edaa36d9e6c1b7c64"
 
 [flavor]
 deps = []

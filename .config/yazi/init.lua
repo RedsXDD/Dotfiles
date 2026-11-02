@@ -21,20 +21,26 @@ end, 500, Status.RIGHT)
 ---@diagnostic disable-next-line: undefined-field
 require("full-border"):setup({ type = ui.Border.PLAIN })
 require("recycle-bin"):setup()
+require("preview-sqlite").setup()
+require("preview-torrent").setup()
+require("preview-git"):setup()
 require("starship"):setup({
 	config_file = "~/.config/yazi/starship.toml",
 	count_separator = " ",
 })
 
-require("font-sample"):setup({
+require("preview-font"):setup({
 	text = [[ABCÇDEFGHIJKLM\nabcçdefghijklm\n123456789oO0\niIlL 8%& .,;:\n@#$-_="^<([{}])>\n== <= >= != ffi\n âéùïøçÃĒÆœ\n및개요これ直楽糸]],
 	canvas_size = "1000x900",
 	font_size = 65,
 	bg = "#00000000",
 	fg = C.foreground,
+	mimes = { "font/*,application/ms-opentype" },
+	urls = { "*.{otf,ttf,woff,woff2}" },
 })
 
 require("spot"):setup({
+	plugins_section = { enable = true },
 	metadata_section = {
 		enable = true,
 		hash_cmd = "xxhsum", -- other hashing commands may be slower
@@ -42,9 +48,6 @@ require("spot"):setup({
 		relative_time = true, -- 2026-01-01 or n days ago
 		time_format = "%Y-%m-%d %H:%M", -- https://www.man7.org/linux/man-pages/man3/strftime.3.html
 		show_compression = "size", ---@type false|"size"|"percentage"
-	},
-	plugins_section = {
-		enable = true,
 	},
 	style = {
 		section = "green",
