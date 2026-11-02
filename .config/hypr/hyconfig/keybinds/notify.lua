@@ -28,6 +28,7 @@ return {
                     local time = tostring(os.date("%r UTC %Z"))
 
                     Notify.send({
+                        icon = "custom_schedule",
                         title = "Date & Time",
                         msg = string.format("%s\nAt %s", date, time),
                     })

@@ -64,6 +64,7 @@ brightness_zero = { template = "icons/brightness_zero.svg", target = "~/.local/s
 download = { template = "icons/download.svg", target = "~/.local/share/icons/custom_download.svg" }
 music_note = { template = "icons/music_note.svg", target = "~/.local/share/icons/custom_music_note.svg" }
 palette = { template = "icons/palette.svg", target = "~/.local/share/icons/custom_palette.svg" }
+schedule = { template = "icons/schedule.svg", target = "~/.local/share/icons/custom_schedule.svg" }
 timer = { template = "icons/timer.svg", target = "~/.local/share/icons/custom_timer.svg" }
 tmux = { template = "icons/tmux.svg", target = "~/.local/share/icons/custom_tmux.svg" }
 volume_high = { template = "icons/volume_high.svg", target = "~/.local/share/icons/custom_volume_high.svg" }
