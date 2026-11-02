@@ -1,16 +1,18 @@
-modules = [
-  "\u001b[0;1m+--------+",
-  "hostname",
-  "host",
-  "os",
-  "cpu",
-  "memory",
-  "packages",
-  "uptime",
+### LOGO: tty.txt
 
-  "\u001b[0m+--------+",
-  "\u001b[0;1m| \u001b[0;1mColors | \u001b[30m███\u001b[31m███\u001b[32m███\u001b[33m███\u001b[34m███\u001b[35m███\u001b[36m███\u001b[37m███",
-  "\u001b[0;1m+--------+",
+modules = [
+    "\u001b[0;1m+--------+",
+    "hostname",
+    "host",
+    "os",
+    "cpu",
+    "memory",
+    "packages",
+    "uptime",
+
+    "\u001b[0m+--------+",
+    "\u001b[0;1m| \u001b[0;1mColors | \u001b[30m███\u001b[31m███\u001b[32m███\u001b[33m███\u001b[34m███\u001b[35m███\u001b[36m███\u001b[37m███",
+    "\u001b[0;1m+--------+",
 ]
 
 unknown_as_text = true

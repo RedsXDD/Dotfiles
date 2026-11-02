@@ -32,7 +32,7 @@ modules = [
 
     "space",
     "colors",
-    "bright_colors"
+    "bright_colors",
 ]
 
 # Whether to treat unknown modules as a raw text output, allowing you to use custom strings n stuff.
@@ -64,7 +64,7 @@ inline_values = false
 underline_character = '―'
 
 # The character for each color in the colors module
-color_character = "   "  # circle: ""
+color_character = "   " # circle: ""
 # Margin between each character
 color_margin = 0
 # And if to set the color to the background instead of on the character
@@ -100,7 +100,7 @@ suppress_errors = true
 percentage_color_thresholds = [
     "75:brightgreen",
     "85:brightyellow",
-    "90:brightred"
+    "90:brightred",
 ]
 
 
@@ -132,9 +132,13 @@ solid_color = "bright_magenta"
 # This array can be as long as the actual ASCII. Each entry represents the color at a certain %
 # E.g ["red", "green"] would render the top half as red and the bottom half as green.
 # ["yellow", "blue", "magenta"] would render 33.33% as yellow, then blue, than magenta.
-band_colors = ["bright_magenta", "bright_cyan", "bright_white", "bright_cyan", "bright_magenta"]
-
-
+band_colors = [
+    "bright_magenta",
+    "bright_cyan",
+    "bright_white",
+    "bright_cyan",
+    "bright_magenta",
+]
 
 
 # Below here is the actual modules
@@ -281,6 +285,11 @@ format = "{count} ({manager})"
 
 # List of package managers to ignore, for whatever reason you choose to
 ignore = []
+
+# Whether to seperate flatpak system and user packages
+# If enabled will appear as "10 (flatpak-system), 10 (flatpak-user)"
+# Otherwise will simply appear as "10 (flatpak)"
+flatpak_seperate_user = true
 
 
 [desktop]

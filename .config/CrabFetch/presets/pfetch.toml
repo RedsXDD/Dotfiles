@@ -1,16 +1,18 @@
-modules = [
-  "\u001b[0;1m╭───────────╮",
-  "hostname",
-  "host",
-  "os",
-  "cpu",
-  "memory",
-  "packages",
-  "uptime",
+### LOGO: pfetch.txt
 
-  "\u001b[0m├───────────┤",
-  "\u001b[0;1m│   \u001b[0;1mColors │ \u001b[30m \u001b[31m \u001b[32m \u001b[33m \u001b[34m \u001b[35m \u001b[36m \u001b[37m ",
-  "\u001b[0;1m╰───────────╯",
+modules = [
+    "\u001b[0;1m╭───────────╮",
+    "hostname",
+    "host",
+    "os",
+    "cpu",
+    "memory",
+    "packages",
+    "uptime",
+
+    "\u001b[0m├───────────┤",
+    "\u001b[0;1m│   \u001b[0;1mColors │ \u001b[30m \u001b[31m \u001b[32m \u001b[33m \u001b[34m \u001b[35m \u001b[36m \u001b[37m ",
+    "\u001b[0;1m╰───────────╯",
 ]
 
 unknown_as_text = true
@@ -51,12 +53,12 @@ kernel_title = "\u001b[0;1m│ \u001b[36m  \u001b[0;1mKernel \u001b[0;1m│"
 kernel_format = "\u001b[0;1;36m{kernel}"
 
 [cpu]
-title = "\u001b[0;1m│ \u001b[34m  \u001b[0;1mCPU    \u001b[0;1m│"
+title = "\u001b[0;1m│ \u001b[34m  \u001b[0;1mCPU    \u001b[0;1m│"
 format = "\u001b[0;1;34m{name}"
 remove_trailing_processor = true
 
 [memory]
-title = "\u001b[0;1m│ \u001b[35m  \u001b[0;1mMemory \u001b[0;1m│"
+title = "\u001b[0;1m│ \u001b[35m  \u001b[0;1mMemory \u001b[0;1m│"
 format = "\u001b[0;1;35m{used} | {max}"
 
 [packages]

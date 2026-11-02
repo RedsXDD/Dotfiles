@@ -1,21 +1,29 @@
 #!/usr/bin/env sh
+# shellcheck disable=SC2086
 
-if [ -n "${NVIM}" ]; then exit 0; fi
-if ! which crabfetch >/dev/null 2>&1; then
-    exit 1
-fi
+THEME='bruh'
+TTY_THEME='tty'
+FALLBACK_LOGO='arch'
 
-CRABFETCH_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/CrabFetch"
-THEME_DIR="${CRABFETCH_DIR}/logos"
-TTY_ICON="${THEME_DIR}/arch_tty.txt"
-MAIN_ICON="${THEME_DIR}/arch_pfetch.txt"
+CRABFETCH_CONFIGDIR="${XDG_CONFIG_HOME:-${HOME}/.config}/CrabFetch"
+PRESETS_DIRECTORY="${CRABFETCH_CONFIGDIR}/presets"
+LOGO_DIRECTORY="${CRABFETCH_CONFIGDIR}/logos"
 
-[ ! -d "${THEME_DIR}" ] && echo "ERROR: theme dir ${THEME_DIR} could not be found."
+MAIN_ASCII_LOGO="$(sed "/^###\s\+LOGO:/!d; s|.*:\s*|${LOGO_DIRECTORY}/|g" "${PRESETS_DIRECTORY}/${1:-${THEME}}.toml" 2>/dev/null)"
+TTY_ASCII_LOGO="$(sed "/^###\s\+LOGO:/!d; s|.*:\s*|${LOGO_DIRECTORY}/|g" "${PRESETS_DIRECTORY}/${2:-${TTY_THEME}}.toml" 2>/dev/null)"
 
+! which crabfetch >/dev/null 2>&1 && echo 'ERROR: CrabFetch is not installed!' && exit 1
+[ ! -d "${LOGO_DIRECTORY}" ] && echo "ERROR: Theme directory '${LOGO_DIRECTORY}' could not be found!" && exit 1
+[ -n "${NVIM}" ] && exit 0
+
+rm -rf "${CRABFETCH_CONFIGDIR}/ascii" >/dev/null 2>&1
 if [ -z "$DISPLAY" ]; then
-    cp "${TTY_ICON}" "${CRABFETCH_DIR}/ascii"
-    crabfetch -c=preset:tty
+    [ -n "${TTY_ASCII_LOGO}" ] && cp "${TTY_ASCII_LOGO}" "${CRABFETCH_CONFIGDIR}/ascii" >/dev/null 2>&1
+    [ -f "${CRABFETCH_CONFIGDIR}/ascii" ] && preset_arg=-c=preset:"$(basename "${TTY_ASCII_LOGO}" .txt)"
 else
-    cp "${MAIN_ICON}" "${CRABFETCH_DIR}/ascii"
-    crabfetch -c=preset:pfetch
+    [ -n "${MAIN_ASCII_LOGO}" ] && cp "${MAIN_ASCII_LOGO}" "${CRABFETCH_CONFIGDIR}/ascii" >/dev/null 2>&1
+    [ -f "${CRABFETCH_CONFIGDIR}/ascii" ] && preset_arg=-c=preset:"$(basename "${MAIN_ASCII_LOGO}" .txt)"
 fi
+
+[ -z "${preset_arg}" ] && preset_arg="--distro-override ${FALLBACK_LOGO} -c=preset:${1}"
+crabfetch ${preset_arg}
