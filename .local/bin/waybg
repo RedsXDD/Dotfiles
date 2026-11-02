@@ -280,7 +280,7 @@ set_video_wallpaper() {
             '</svg>' >"${tmp_svg}"
 
         magick "${tmp_svg}" "${tmp_png}"
-        awww query | grep -q "${tmp_png}" || awww img "${tmp_png}" && sleep "${awww_TRANSITION_DURATION:-1}"
+        awww query | grep -q "${tmp_png}" || awww img "${tmp_png}" && sleep "${AWWW_TRANSITION_DURATION:-1}"
     fi >/dev/null 2>&1
 
     awww kill >/dev/null 2>&1 # kills awww-daemon.
