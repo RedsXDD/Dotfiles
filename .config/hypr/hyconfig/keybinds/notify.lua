@@ -13,6 +13,7 @@ return {
                 function()
                     Notify.send({
                         icon = "custom_tmux",
+                        title = "Current Workspace",
                         msg = string.format(
                             "Current workspace: %s",
                             hl.get_active_workspace().name
