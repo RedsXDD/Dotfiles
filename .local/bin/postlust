@@ -290,7 +290,7 @@ main() {
             '-b' | '--bat') [ "${did_theme_bat}" != true ] && gen_bat_theme ;;
             '-s' | '--sddm') [ "${did_theme_sddm}" != true ] && gen_sddm_theme ;;
             '-r' | '--reload')
-                hyprctl reload
+                hyprctl reload >/dev/null 2>&1
                 killall -SIGUSR2 waybar >/dev/null 2>&1
                 swaync-client -R -rs >/dev/null 2>&1
                 [ -n "${TMUX}" ] && [ -f "${XDG_CONFIG_HOME:-${HOME}/.config}/tmux/tmux.conf" ] && tmux source-file "${XDG_CONFIG_HOME:-${HOME}/.config}/tmux/tmux.conf" # Auto reload tmux config.
