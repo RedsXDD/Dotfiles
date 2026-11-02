@@ -2,23 +2,8 @@ local Notify = require("hyconfig.utils.notify")
 local terminal = os.getenv("TERMINAL") or "wezterm"
 
 return {
-    -- FIX: not for `master` layout.
-    -- { { modkey, "mouse:272" }, hl.dsp.layout("promote"), opts = { mouse = true, release = true } },
-    {
-        { Modkeys.super, "mouse:272" },
-        hl.dsp.window.drag(),
-        opts = { mouse = true },
-    },
-    {
-        { Modkeys.super, "mouse:272" },
-        hl.dsp.window.float(),
-        opts = { mouse = true, click = true },
-    },
-    {
-        { Modkeys.super, Modkeys.shift, "mouse:272" },
-        hl.dsp.window.resize(),
-        opts = { mouse = true },
-    },
+    { { Modkeys.super, "mouse:272" }, hl.dsp.window.drag() },
+    { { Modkeys.super, Modkeys.shift, "mouse:272" }, hl.dsp.window.resize() },
     {
         { Modkeys.super, Modkeys.shift, "R" },
         function()
