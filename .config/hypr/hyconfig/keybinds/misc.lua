@@ -1,5 +1,5 @@
 local Notify = require("hyconfig.utils.notify")
-local terminal = os.getenv("TERMINAL") or "wezterm start --always-new-process"
+local terminal = os.getenv("TERMINAL") or "wezterm"
 
 return {
     { { Modkeys.super, "mouse:272" }, hl.dsp.window.drag() },

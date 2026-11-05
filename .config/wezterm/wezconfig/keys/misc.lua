@@ -6,6 +6,7 @@ M.events = {
     ["reload_config"] = function() wezterm.reload_configuration() end,
     ["toggle_tab_bar"] = function(window)
         local overrides = window:get_config_overrides() or {}
+
         overrides.enable_tab_bar = not overrides.enable_tab_bar
         overrides.hide_tab_bar_if_only_one_tab = not overrides.enable_tab_bar
         window:set_config_overrides(overrides)
@@ -28,6 +29,11 @@ function M.setup()
             key = "b",
             mods = "LEADER",
             action = act.EmitEvent("toggle_tab_bar"),
+        },
+        {
+            key = "d",
+            mods = "LEADER",
+            action = act.DetachDomain({ DomainName = "unix" }),
         },
     }
 end
