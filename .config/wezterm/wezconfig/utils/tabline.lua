@@ -7,6 +7,7 @@ local C = palette.get()
 local I = wezterm.nerdfonts
 local U = require("wezconfig.utils.color")
 local M = {
+    icons_enabled = true,
     autohide_mode = false,
     modules = {
         battery = true,
@@ -16,26 +17,55 @@ local M = {
         workspace = true,
         domain = true,
     },
-    modes = {
+    icons = {
         normal_mode = { I.md_diamond, C.color4 },
         leader_mode = { I.dev_terminal, C.color1 },
         search_mode = { I.oct_search, C.color2 },
         copy_mode = { I.md_content_copy, C.color3 },
         resize_pane = { I.md_arrow_expand_all, C.color5 },
         ressurect = { I.md_backup_restore, C.color16 },
-    },
-    colors = {
-        zoom = C.color2,
-        datetime = C.color5,
-        cpu = U.blend(C.background, C.foreground, 0.5),
-        ram = C.foreground,
-        workspace = C.color6,
+        zoom = { I.oct_zoom_in, C.color2 },
+        cpu = { I.oct_cpu, U.blend(C.background, C.foreground, 0.5) },
+        ram = { I.cod_server, C.foreground },
+        workspace = { I.fa_window_maximize, C.color6 },
         battery = {
-            empty = C.color1,
-            quarter = C.color16,
-            half = C.color3,
-            three_quarters = C.color2,
-            full = C.color2,
+            empty = { I.fa_battery_empty, C.color1 },
+            quarter = { I.fa_battery_quarter, C.color16 },
+            half = { I.fa_battery_half, C.color3 },
+            three_quarters = { I.fa_battery_three_quarters, C.color6 },
+            full = { I.fa_battery_full, C.color2 },
+        },
+        domain = {
+            default = { I.md_monitor },
+            ssh = { I.md_ssh },
+            wsl = { I.md_microsoft_windows },
+            docker = { I.md_docker },
+            unix = { I.cod_terminal_linux },
+        },
+        datetime = {
+            ["00"] = { I.md_clock_time_twelve, C.color5 },
+            ["01"] = { I.md_clock_time_one, C.color5 },
+            ["02"] = { I.md_clock_time_two, C.color5 },
+            ["03"] = { I.md_clock_time_three, C.color5 },
+            ["04"] = { I.md_clock_time_four, C.color5 },
+            ["05"] = { I.md_clock_time_five, C.color5 },
+            ["07"] = { I.md_clock_time_seven, C.color5 },
+            ["08"] = { I.md_clock_time_eight, C.color5 },
+            ["09"] = { I.md_clock_time_nine, C.color5 },
+            ["10"] = { I.md_clock_time_ten, C.color5 },
+            ["11"] = { I.md_clock_time_eleven, C.color5 },
+            ["12"] = { I.md_clock_time_twelve, C.color5 },
+            ["13"] = { I.md_clock_time_one, C.color5 },
+            ["14"] = { I.md_clock_time_two, C.color5 },
+            ["15"] = { I.md_clock_time_three, C.color5 },
+            ["16"] = { I.md_clock_time_four, C.color5 },
+            ["17"] = { I.md_clock_time_five, C.color5 },
+            ["18"] = { I.md_clock_time_six, C.color5 },
+            ["19"] = { I.md_clock_time_seven, C.color5 },
+            ["20"] = { I.md_clock_time_eight, C.color5 },
+            ["21"] = { I.md_clock_time_nine, C.color5 },
+            ["22"] = { I.md_clock_time_ten, C.color5 },
+            ["23"] = { I.md_clock_time_eleven, C.color5 },
         },
     },
 }
@@ -47,13 +77,78 @@ local function enabled_on_leader(window)
         and (window:leader_is_active() or window:active_key_table() ~= nil)
 end
 
+local grab = {
+    ---@param mode string
+    _grab = function(mode)
+        local current = M.icons
+        for part in string.gmatch(mode, "[^%.]+") do
+            current = current[part] --[[@as table]]
+            if current == nil then return nil end
+        end
+        return current
+    end,
+}
+
+---@param mode string
+function grab:icon(mode) return M.icons_enabled and self._grab(mode)[1] or "" end
+---@param mode string
+function grab:color(mode) return self._grab(mode)[2] end
+
+local function battery_to_icon()
+    local ret = {}
+    for battery_lvl, _ in pairs(M.icons.battery) do
+        ret[battery_lvl] = {
+            grab:icon("battery." .. battery_lvl),
+            color = {
+                fg = grab:color("battery." .. battery_lvl),
+            },
+        }
+    end
+    return ret
+end
+
+---@param mode_color string
+local function domain_to_icon(mode_color)
+    local ret = {}
+    for domain_type, _ in pairs(M.icons.domain) do
+        ret[domain_type] =
+            { grab:icon("domain." .. domain_type), color = { fg = mode_color } }
+    end
+    return ret
+end
+
+local function hour_to_icon()
+    local ret = {}
+    for hour, _ in pairs(M.icons.datetime) do
+        ret[hour] = {
+            grab:icon("datetime." .. hour),
+            color = { fg = grab:color("datetime." .. hour) },
+        }
+    end
+    return ret
+end
+
+local function mode_to_icon(str, window)
+    if window:leader_is_active() then
+        return grab:icon("leader_mode") .. " " .. "LEADER"
+    end
+
+    local current_mode = window:active_key_table()
+    local icon = M.icons[current_mode] and grab:icon(current_mode)
+        or grab:icon("normal_mode")
+
+    if icon ~= "" then icon = icon .. " " end
+    return icon
+        .. (current_mode and current_mode:upper():gsub("_.*", "") or str)
+end
+
 ---@param config Config
 ---@param mode_color string
 local function tabline_config(config, mode_color)
     local zero_based = config.tab_and_split_indices_are_zero_based
     return {
         options = {
-            icons_enabled = true,
+            icons_enabled = M.icons_enabled,
             tabs_enabled = true,
             component_separators = "",
             tab_separators = "",
@@ -65,12 +160,12 @@ local function tabline_config(config, mode_color)
                     b = { bg = C.lualine_c, fg = mode_color },
                 },
                 copy_mode = {
-                    a = { bg = M.modes.copy_mode[2] },
-                    b = { bg = C.lualine_c, fg = M.modes.copy_mode[2] },
+                    a = { bg = grab:color("copy_mode") },
+                    b = { bg = C.lualine_c, fg = grab:color("copy_mode") },
                 },
                 search_mode = {
-                    a = { bg = M.modes.search_mode[2] },
-                    b = { bg = C.lualine_c, fg = M.modes.search_mode[2] },
+                    a = { bg = grab:color("search_mode") },
+                    b = { bg = C.lualine_c, fg = grab:color("search_mode") },
                 },
                 tab = {
                     active = { bg = C.lualine_c, fg = C.foreground },
@@ -84,138 +179,68 @@ local function tabline_config(config, mode_color)
             tabline_a = {},
             tabline_b = {},
             tabline_c = {},
+            tabline_y = {},
+            tabline_z = {
+                {
+                    "mode",
+                    cond = enabled_on_leader,
+                    fmt = mode_to_icon,
+                },
+            },
             tabline_x = {
                 {
                     "datetime",
                     cond = function() return M.modules.datetime end,
                     padding = { left = 0, right = 1 },
-                    hour_to_icon = (function()
-                        local ret = {}
-                        local datetime_icons = {
-                            ["00"] = I.md_clock_time_twelve_outline,
-                            ["01"] = I.md_clock_time_one_outline,
-                            ["02"] = I.md_clock_time_two_outline,
-                            ["03"] = I.md_clock_time_three_outline,
-                            ["04"] = I.md_clock_time_four_outline,
-                            ["05"] = I.md_clock_time_five_outline,
-                            ["06"] = I.md_clock_time_six_outline,
-                            ["07"] = I.md_clock_time_seven_outline,
-                            ["08"] = I.md_clock_time_eight_outline,
-                            ["09"] = I.md_clock_time_nine_outline,
-                            ["10"] = I.md_clock_time_ten_outline,
-                            ["11"] = I.md_clock_time_eleven_outline,
-                            ["12"] = I.md_clock_time_twelve,
-                            ["13"] = I.md_clock_time_one,
-                            ["14"] = I.md_clock_time_two,
-                            ["15"] = I.md_clock_time_three,
-                            ["16"] = I.md_clock_time_four,
-                            ["17"] = I.md_clock_time_five,
-                            ["18"] = I.md_clock_time_six,
-                            ["19"] = I.md_clock_time_seven,
-                            ["20"] = I.md_clock_time_eight,
-                            ["21"] = I.md_clock_time_nine,
-                            ["22"] = I.md_clock_time_ten,
-                            ["23"] = I.md_clock_time_eleven,
-                        }
-                        for hour, icon in pairs(datetime_icons) do
-                            ret[hour] =
-                                { icon, color = { fg = M.colors.datetime } }
-                        end
-                        return ret
-                    end)(),
+                    hour_to_icon = hour_to_icon(),
                 },
                 {
                     "battery",
                     padding = { left = 0, right = 1 },
                     cond = function() return M.modules.battery end,
-                    battery_to_icon = (function()
-                        local ret = {}
-                        local battery_icons = {
-                            empty = I.fa_battery_empty,
-                            quarter = I.fa_battery_quarter,
-                            half = I.fa_battery_half,
-                            three_quarters = I.fa_battery_three_quarters,
-                            full = I.fa_battery_full,
-                        }
-                        for battery_lvl, icon in pairs(battery_icons) do
-                            ret[battery_lvl] = {
-                                icon,
-                                color = {
-                                    fg = M.colors.battery[battery_lvl],
-                                },
-                            }
-                        end
-                        return ret
-                    end)(),
+                    battery_to_icon = battery_to_icon(),
                 },
                 {
                     "cpu",
                     cond = function() return M.modules.cpu end,
                     padding = { left = 0, right = 1 },
-                    icon = { I.oct_cpu, color = { fg = M.colors.cpu } },
+                    icon = {
+                        grab:icon("cpu"),
+                        color = { fg = grab:color("cpu") },
+                    },
                 },
                 {
                     "ram",
                     cond = function() return M.modules.ram end,
                     padding = { left = 0, right = 1 },
                     fmt = function(str) return str:gsub(" ", "") end,
-                    icon = { I.cod_server, color = { fg = M.colors.ram } },
+                    icon = {
+                        grab:icon("ram"),
+                        color = { fg = grab:color("ram") },
+                    },
                 },
                 {
                     "workspace",
                     cond = function() return M.modules.workspace end,
                     padding = { left = 0, right = 1 },
                     icon = {
-                        I.cod_browser,
-                        color = { fg = M.colors.workspace },
+                        grab:icon("workspace"),
+                        color = { fg = grab:color("workspace") },
                     },
                 },
                 {
                     "domain",
                     cond = function() return M.modules.domain end,
                     padding = { left = 0, right = 1 },
-                    domain_to_icon = (function()
-                        local ret = {}
-                        local domain_icons = {
-                            default = I.md_monitor,
-                            ssh = I.md_ssh,
-                            wsl = I.md_microsoft_windows,
-                            docker = I.md_docker,
-                            unix = I.cod_terminal_linux,
-                        }
-                        for domain_type, icon in pairs(domain_icons) do
-                            ret[domain_type] =
-                                { icon, color = { fg = mode_color } }
-                        end
-                        return ret
-                    end)(),
+                    domain_to_icon = domain_to_icon(mode_color),
                 },
             },
-            tabline_y = {},
-            tabline_z = {
+            tab_inactive = {
+                { "index", zero_indexed = zero_based },
                 {
-                    "mode",
-                    cond = enabled_on_leader,
-                    fmt = function(str, window)
-                        local icon = ""
-                        local current_mode = window:active_key_table()
-
-                        if window:leader_is_active() then
-                            current_mode = "LEADER"
-                            icon = M.modes.leader_mode[1]
-                        else
-                            icon = M.modes[current_mode]
-                                    and M.modes[current_mode][1]
-                                or M.modes.normal_mode[1]
-                        end
-
-                        str = current_mode
-                                and current_mode:upper():gsub("_.*", "")
-                            or str
-
-                        if icon ~= "" then icon = icon .. " " end
-                        return icon .. str
-                    end,
+                    "process",
+                    icons_only = true,
+                    padding = { left = 0, right = 1 },
                 },
             },
             tab_active = {
@@ -245,15 +270,10 @@ local function tabline_config(config, mode_color)
                 {
                     "zoomed",
                     padding = { left = 0, right = 1 },
-                    icon = { I.oct_zoom_in, color = { fg = M.colors.zoom } },
-                },
-            },
-            tab_inactive = {
-                { "index", zero_indexed = zero_based },
-                {
-                    "process",
-                    icons_only = true,
-                    padding = { left = 0, right = 1 },
+                    icon = {
+                        grab:icon("zoom"),
+                        color = { fg = grab:color("zoom") },
+                    },
                 },
             },
         },
@@ -266,17 +286,17 @@ function M.setup(config)
         require("wezconfig.theme").setup(config)
     end
 
-    tabline.setup(tabline_config(config, M.modes.normal_mode[2]))
+    tabline.setup(tabline_config(config, grab:color("normal_mode")))
     wezterm.on("update-status", function(window)
         local mode_color = ""
         local current_mode = window:active_key_table()
         if current_mode then
-            mode_color = M.modes[current_mode] and M.modes[current_mode][2]
-                or M.modes.normal_mode[2]
+            mode_color = M.icons[current_mode] and grab:color(current_mode)
+                or grab:color("normal_mode")
         elseif window:leader_is_active() then
-            mode_color = M.modes.leader_mode[2]
+            mode_color = grab:color("leader_mode")
         else
-            mode_color = M.modes.normal_mode[2]
+            mode_color = grab:color("normal_mode")
         end
         tabline.setup(tabline_config(config, mode_color))
     end)
