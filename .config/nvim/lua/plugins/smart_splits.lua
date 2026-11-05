@@ -1,7 +1,18 @@
 return {
     "mrjones2014/smart-splits.nvim",
+    lazy = false,
     cond = vim.env.TERM == "wezterm" and not vim.env.ZELLIJ,
-    opts = {},
+    dependencies = {
+        {
+            "smart-splits-nvim/backend-wezterm",
+            opts = {
+                cli_path = "wezterm",
+            },
+        },
+    },
+    opts = {
+        mux = { backend = "smart-splits-backend-wezterm" },
+    },
     keys = {
         {
             "<C-H>",

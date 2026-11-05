@@ -1,8 +1,9 @@
 local M = {}
 local wezterm = require("wezterm")
 local act = wezterm.action
-local smart_splits =
-    wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
+local smart_splits = wezterm.plugin.require(
+    "https://github.com/smart-splits-nvim/backend-wezterm"
+)
 
 function M.setup(config)
     config.key_tables = config.key_tables or {}
@@ -10,7 +11,32 @@ function M.setup(config)
         { key = "Escape", action = "PopKeyTable" },
     }
 
-    local ret = {
+    for vimkey, direction in pairs({
+        H = "Left",
+        J = "Down",
+        K = "Up",
+        L = "Right",
+    }) do
+        local key = string.lower(vimkey)
+        table.insert(config.key_tables.resize_pane, {
+            key = key,
+            action = act.AdjustPaneSize({ direction, 1 }),
+        })
+    end
+
+    smart_splits.apply_to_config(config, {
+        block_nav_on_zoom = true,
+        modifiers = {
+            move = "CTRL",
+            resize = "META",
+        },
+        direction_keys = {
+            move = { "h", "j", "k", "l" },
+            resize = { "LeftArrow", "DownArrow", "UpArrow", "RightArrow" },
+        },
+    })
+
+    return {
         { key = "z", mods = "LEADER", action = act.TogglePaneZoomState },
         {
             key = "-",
@@ -47,27 +73,6 @@ function M.setup(config)
             }),
         },
     }
-
-    for vimkey, direction in pairs({
-        H = "Left",
-        J = "Down",
-        K = "Up",
-        L = "Right",
-    }) do
-        local key = string.lower(vimkey)
-        table.insert(config.key_tables.resize_pane, {
-            key = key,
-            action = act.AdjustPaneSize({ direction, 1 }),
-        })
-    end
-
-    smart_splits.apply_to_config(config, {
-        direction_keys = {
-            move = { "h", "j", "k", "l" },
-            resize = {},
-        },
-    })
-    return ret
 end
 
 return M
