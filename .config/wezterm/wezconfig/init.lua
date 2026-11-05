@@ -25,21 +25,6 @@ function M.setup(config)
     config.window_frame.font_size = config.font_size
     config.window_background_opacity = M.transparent_bg and M.transparency or 1
 
-    require("wezconfig.utils.tabline").setup(config)
-    config.enable_tab_bar = true
-    config.hide_tab_bar_if_only_one_tab = false
-    config.show_new_tab_button_in_tab_bar = true
-    config.tab_and_split_indices_are_zero_based = false
-    config.tab_bar_at_bottom = false
-    config.use_fancy_tab_bar = false
-    config.window_decorations = "NONE"
-    config.window_padding = {
-        left = 10,
-        bottom = 10,
-        top = 0,
-        right = 10,
-    }
-
     if not M.bg_image then return end
     config.background = {
         {

@@ -302,6 +302,19 @@ function M.setup(config)
     end)
 
     tabline.apply_to_config(config)
+    config.enable_tab_bar = true
+    config.hide_tab_bar_if_only_one_tab = false
+    config.show_new_tab_button_in_tab_bar = true
+    config.tab_and_split_indices_are_zero_based = false
+    config.tab_bar_at_bottom = false
+    config.use_fancy_tab_bar = false
+    config.window_decorations = "NONE"
+    config.window_padding = {
+        left = 10,
+        bottom = 10,
+        top = 0,
+        right = 10,
+    }
 end
 
 return M
