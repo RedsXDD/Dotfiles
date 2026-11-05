@@ -1,0 +1,89 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.local/share/fastfetch/logos/pfetch.txt",
+    "color": { "4": "34" },
+    "padding": {
+      "top": 3,
+      "left": 1,
+      "bottom": 0,
+      "right": 2,
+    },
+  },
+  "display": {
+    "separator": " ",
+    "constants": ["───────────"],
+  },
+  "modules": [
+    { "type": "break" },
+    {
+      "type": "custom",
+      "key": "{#0;1}╭{$1}╮",
+    },
+    {
+      "type": "title",
+      "key": "{#0;1}│ {#bold_red}  {#0;1}User   │",
+      "color": {
+        "user": "bold_red",
+        "host": "bold_red",
+      },
+      "format": "{user-name-colored} {#0;1}at {host-name-colored}",
+    },
+    {
+      "type": "host",
+      "key": "{#0;1}│ {#bold_yellow}󰟀  {#0;1}Host   │",
+      "outputColor": "bold_yellow",
+      "format": "{vendor} {name}",
+    },
+    {
+      "type": "os",
+      "key": "{#0;1}│ {#bold_green}  {#0;1}Distro │",
+      "outputColor": "bold_green",
+      "format": "{pretty-name} {arch}",
+    },
+    {
+      "type": "kernel",
+      "key": "{#0;1}│ {#bold_cyan}  {#0;1}Kernel │",
+      "outputColor": "bold_cyan",
+      "format": "{release}",
+    },
+    {
+      "type": "wm",
+      "key": "{#0;1}│ {#bold_blue}  {#0;1}DE/WM  │",
+      "outputColor": "bold_blue",
+      "format": "{pretty-name} ({version:6})",
+    },
+    {
+      "type": "terminal",
+      "key": "{#0;1}│ {#bold_red}  {#0;1}Term   │",
+      "outputColor": "bold_red",
+      "format": "{pretty-name:11} ({version:6})",
+    },
+    {
+      "type": "shell",
+      "key": "{#0;1}│ {#bold_yellow}  {#0;1}Shell  │",
+      "outputColor": "bold_yellow",
+      "format": "{pretty-name} ({version:6})",
+    },
+    {
+      "type": "editor",
+      "key": "{#0;1}│ {#bold_green}  {#0;1}Editor │",
+      "outputColor": "bold_green",
+      "format": "{name} ({version:6})",
+    },
+    {
+      "type": "custom",
+      "key": "{#0;1}├{$1}┤",
+    },
+    {
+      "type": "custom",
+      "key": "{#0;1}│   Colors │",
+      "format": "{#bold_black} {#bold_white} {#bold_red} {#bold_yellow} {#bold_green} {#bold_cyan} {#bold_blue} {#bold_magenta}",
+    },
+    {
+      "type": "custom",
+      "key": "{#0;1}╰{$1}╯",
+    },
+  ],
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.local/share/fastfetch/logos/bruh.txt",
+    "color": { "7": "0" },
+    "padding": {
+      "top": 1,
+      "left": 1,
+      "bottom": 0,
+      "right": 3,
+    },
+  },
+  "display": {
+    "separator": " ",
+    "constants": ["────────────"],
+    "percent": { "type": ["num"] },
+    "size": {
+      "ndigits": 2,
+      "maxPrefix": "GB",
+    },
+  },
+  "modules": [
+    { "type": "break" },
+    {
+      "type": "custom",
+      "key": "{#0;1}╭{$1}╮",
+    },
+    {
+      "type": "title",
+      "key": "{#0;1}│ {#bold_red}  {#0;1}User    │",
+      "color": {
+        "user": "bold_red",
+        "host": "bold_red",
+      },
+      "format": "{user-name-colored} {#0;1}at {host-name-colored}",
+    },
+    {
+      "type": "host",
+      "key": "{#0;1}│ {#bold_yellow}󰟀  {#0;1}Host    │",
+      "outputColor": "bold_yellow",
+      "format": "{vendor} {name}",
+    },
+    {
+      "type": "os",
+      "key": "{#0;1}│ {#bold_green}  {#0;1}Distro  │",
+      "outputColor": "bold_green",
+      "format": "{pretty-name} {arch}",
+    },
+    {
+      "type": "kernel",
+      "key": "{#0;1}│ {#bold_cyan}  {#0;1}Kernel  │",
+      "outputColor": "bold_cyan",
+      "format": "{release}",
+    },
+    {
+      "type": "wm",
+      "key": "{#0;1}│ {#bold_blue}  {#0;1}DE/WM   │",
+      "outputColor": "bold_blue",
+      "format": "{pretty-name} ({version:6})",
+    },
+    {
+      "type": "terminal",
+      "key": "{#0;1}│ {#bold_red}  {#0;1}Term    │",
+      "outputColor": "bold_red",
+      "format": "{pretty-name:11} ({version:6})",
+    },
+    {
+      "type": "shell",
+      "key": "{#0;1}│ {#bold_yellow}  {#0;1}Shell   │{#0}",
+      "outputColor": "bold_yellow",
+      "format": "{pretty-name} ({version:6})",
+    },
+    {
+      "type": "editor",
+      "key": "{#0;1}│ {#bold_green}  {#0;1}Editor  │",
+      "outputColor": "bold_green",
+      "format": "{name} ({version:6})",
+    },
+    {
+      "type": "uptime",
+      "key": "{#0;1}│ {#bold_cyan}  {#0;1}Uptime  │",
+      "outputColor": "bold_cyan",
+    },
+    {
+      "type": "packages",
+      "key": "{#0;1}│ {#bold_blue}  {#0;1}Pkgs    │",
+      "outputColor": "bold_blue",
+      "format": "{pacman} (pacman)",
+    },
+    {
+      "type": "custom",
+      "key": "{#0;1}├{$1}┤",
+    },
+    {
+      "type": "memory",
+      "key": "{#0;1}│ {#bold_magenta}  {#0;1}Memory  │",
+      "outputColor": "bold_magenta",
+      "format": "({percentage}) {used}",
+    },
+    {
+      "type": "battery",
+      "key": "{#0;1}│ {#bold_green}  {#0;1}Battery │",
+      "outputColor": "bold_green",
+      "format": "({capacity}) {status:12}",
+    },
+    {
+      "type": "custom",
+      "key": "{#0;1}╰{$1}╯",
+    },
+  ],
+}
