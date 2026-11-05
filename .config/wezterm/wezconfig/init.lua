@@ -1,9 +1,9 @@
 local wezterm = require("wezterm")
 local C = require("wezconfig.utils.palette").get()
 local M = {
+    transparency = 0.95,
     bg_image = false,
-    transparent_bg = true,
-    transparency = 0.90,
+    transparent_bg = false,
 }
 
 ---@param config Config
@@ -55,7 +55,7 @@ function M.setup(config)
         {
             width = "100%",
             height = "100%",
-            opacity = 0.55,
+            opacity = M.transparency,
             source = {
                 Color = C.background,
             },
