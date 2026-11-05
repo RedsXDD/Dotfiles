@@ -15,12 +15,18 @@ function M.setup(config)
         {
             key = "-",
             mods = "LEADER",
-            action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
+            action = act.SplitPane({
+                direction = "Right",
+                size = { Percent = 50 },
+            }),
         },
         {
             key = "_",
             mods = "LEADER|SHIFT",
-            action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
+            action = act.SplitPane({
+                direction = "Down",
+                size = { Percent = 50 },
+            }),
         },
         {
             key = "x",
