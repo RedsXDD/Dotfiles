@@ -29,6 +29,11 @@ function M.setup(config)
             }),
         },
         {
+            key = "b",
+            mods = "LEADER",
+            action = act.PaneSelect({ mode = "MoveToNewTab" }),
+        },
+        {
             key = "x",
             mods = "LEADER",
             action = act.CloseCurrentPane({ confirm = true }),
