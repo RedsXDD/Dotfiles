@@ -17,7 +17,7 @@ function M.setup(config)
     config.enable_scroll_bar = false
     config.exit_behavior = "Close"
     config.font = wezterm.font("JetBrainsMonoNerdFont")
-    config.font_size = 14
+    config.font_size = 13
     config.scrollback_lines = 100000
     config.warn_about_missing_glyphs = false
     config.window_frame = config.window_frame or {}
