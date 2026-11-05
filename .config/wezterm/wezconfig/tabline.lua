@@ -70,13 +70,6 @@ local M = {
     },
 }
 
----@param window Window
-local function enabled_on_leader(window)
-    if not M.autohide_mode then return true end
-    return window
-        and (window:leader_is_active() or window:active_key_table() ~= nil)
-end
-
 local grab = {
     ---@param mode string
     _grab = function(mode)
@@ -93,6 +86,13 @@ local grab = {
 function grab:icon(mode) return M.icons_enabled and self._grab(mode)[1] or "" end
 ---@param mode string
 function grab:color(mode) return self._grab(mode)[2] end
+
+---@param window Window
+local function enabled_on_leader(window)
+    if not M.autohide_mode then return true end
+    return window
+        and (window:leader_is_active() or window:active_key_table() ~= nil)
+end
 
 local function battery_to_icon()
     local ret = {}
