@@ -34,7 +34,7 @@ function M.setup(config)
             action = callback(resurrect.tab_state.save_tab_action()),
         },
         {
-            key = "r",
+            key = "p",
             action = callback(resurrect.fuzzy_loader.restore_action()),
         },
         {
@@ -44,7 +44,7 @@ function M.setup(config)
     }
 
     table.insert(config.keys, {
-        key = "m",
+        key = "p",
         mods = "LEADER",
         action = act.ActivateKeyTable({
             one_shot = false,
