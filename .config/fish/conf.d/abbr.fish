@@ -26,6 +26,7 @@ abbr lynx 'lynx -vikeys'
 abbr glow 'glow -ap'
 abbr info 'info --vi-keys --init-file ~/.config/infokey'
 abbr q exit
+abbr cl fetch
 abbr sudo 'doas --'
 abbr doas 'doas --'
 abbr su 'su -lw DISPLAY'

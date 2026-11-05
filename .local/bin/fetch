@@ -26,4 +26,5 @@ else
 fi
 
 [ -z "${preset_arg}" ] && preset_arg="--distro-override ${FALLBACK_LOGO} -c=preset:${1}"
+clear
 crabfetch ${preset_arg}
