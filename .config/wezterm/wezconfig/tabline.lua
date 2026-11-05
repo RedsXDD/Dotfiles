@@ -3,10 +3,17 @@ local palette = require("wezconfig.utils.palette")
 local tabline =
     wezterm.plugin.require("https://github.com/michaelbrusegard/tabline.wez")
 
+local M = {}
 local C = palette.get()
 local I = wezterm.nerdfonts
 local U = require("wezconfig.utils.color")
-local M = {
+
+local grab = {}
+---@param mode string
+function grab.icon(mode) return M.icons_enabled and M:_grab(mode)[1] or "" end
+---@param mode string
+function grab.color(mode) return M:_grab(mode)[2] end
+M = {
     icons_enabled = true,
     autohide_mode = false,
     modules = {
@@ -70,23 +77,6 @@ local M = {
     },
 }
 
-local grab = {
-    ---@param mode string
-    _grab = function(mode)
-        local current = M.icons
-        for part in string.gmatch(mode, "[^%.]+") do
-            current = current[part] --[[@as table]]
-            if current == nil then return nil end
-        end
-        return current
-    end,
-}
-
----@param mode string
-function grab:icon(mode) return M.icons_enabled and self._grab(mode)[1] or "" end
----@param mode string
-function grab:color(mode) return self._grab(mode)[2] end
-
 ---@param window Window
 local function enabled_on_leader(window)
     if not M.autohide_mode then return true end
@@ -98,9 +88,9 @@ local function battery_to_icon()
     local ret = {}
     for battery_lvl, _ in pairs(M.icons.battery) do
         ret[battery_lvl] = {
-            grab:icon("battery." .. battery_lvl),
+            grab.icon("battery." .. battery_lvl),
             color = {
-                fg = grab:color("battery." .. battery_lvl),
+                fg = grab.color("battery." .. battery_lvl),
             },
         }
     end
@@ -112,7 +102,7 @@ local function domain_to_icon(mode_color)
     local ret = {}
     for domain_type, _ in pairs(M.icons.domain) do
         ret[domain_type] =
-            { grab:icon("domain." .. domain_type), color = { fg = mode_color } }
+            { grab.icon("domain." .. domain_type), color = { fg = mode_color } }
     end
     return ret
 end
@@ -121,8 +111,8 @@ local function hour_to_icon()
     local ret = {}
     for hour, _ in pairs(M.icons.datetime) do
         ret[hour] = {
-            grab:icon("datetime." .. hour),
-            color = { fg = grab:color("datetime." .. hour) },
+            grab.icon("datetime." .. hour),
+            color = { fg = grab.color("datetime." .. hour) },
         }
     end
     return ret
@@ -130,12 +120,12 @@ end
 
 local function mode_to_icon(str, window)
     if window:leader_is_active() then
-        return grab:icon("leader_mode") .. " " .. "LEADER"
+        return grab.icon("leader_mode") .. " " .. "LEADER"
     end
 
     local current_mode = window:active_key_table()
-    local icon = M.icons[current_mode] and grab:icon(current_mode)
-        or grab:icon("normal_mode")
+    local icon = M.icons[current_mode] and grab.icon(current_mode)
+        or grab.icon("normal_mode")
 
     if icon ~= "" then icon = icon .. " " end
     return icon
@@ -160,12 +150,12 @@ local function tabline_config(config, mode_color)
                     b = { bg = C.lualine_c, fg = mode_color },
                 },
                 copy_mode = {
-                    a = { bg = grab:color("copy_mode") },
-                    b = { bg = C.lualine_c, fg = grab:color("copy_mode") },
+                    a = { bg = grab.color("copy_mode") },
+                    b = { bg = C.lualine_c, fg = grab.color("copy_mode") },
                 },
                 search_mode = {
-                    a = { bg = grab:color("search_mode") },
-                    b = { bg = C.lualine_c, fg = grab:color("search_mode") },
+                    a = { bg = grab.color("search_mode") },
+                    b = { bg = C.lualine_c, fg = grab.color("search_mode") },
                 },
                 tab = {
                     active = { bg = C.lualine_c, fg = C.foreground },
@@ -205,8 +195,8 @@ local function tabline_config(config, mode_color)
                     cond = function() return M.modules.cpu end,
                     padding = { left = 0, right = 1 },
                     icon = {
-                        grab:icon("cpu"),
-                        color = { fg = grab:color("cpu") },
+                        grab.icon("cpu"),
+                        color = { fg = grab.color("cpu") },
                     },
                 },
                 {
@@ -215,8 +205,8 @@ local function tabline_config(config, mode_color)
                     padding = { left = 0, right = 1 },
                     fmt = function(str) return str:gsub(" ", "") end,
                     icon = {
-                        grab:icon("ram"),
-                        color = { fg = grab:color("ram") },
+                        grab.icon("ram"),
+                        color = { fg = grab.color("ram") },
                     },
                 },
                 {
@@ -224,8 +214,8 @@ local function tabline_config(config, mode_color)
                     cond = function() return M.modules.workspace end,
                     padding = { left = 0, right = 1 },
                     icon = {
-                        grab:icon("workspace"),
-                        color = { fg = grab:color("workspace") },
+                        grab.icon("workspace"),
+                        color = { fg = grab.color("workspace") },
                     },
                 },
                 {
@@ -271,8 +261,8 @@ local function tabline_config(config, mode_color)
                     "zoomed",
                     padding = { left = 0, right = 1 },
                     icon = {
-                        grab:icon("zoom"),
-                        color = { fg = grab:color("zoom") },
+                        grab.icon("zoom"),
+                        color = { fg = grab.color("zoom") },
                     },
                 },
             },
@@ -286,17 +276,17 @@ function M.setup(config)
         require("wezconfig.theme").setup(config)
     end
 
-    tabline.setup(tabline_config(config, grab:color("normal_mode")))
+    tabline.setup(tabline_config(config, grab.color("normal_mode")))
     wezterm.on("update-status", function(window)
         local mode_color = ""
         local current_mode = window:active_key_table()
         if current_mode then
-            mode_color = M.icons[current_mode] and grab:color(current_mode)
-                or grab:color("normal_mode")
+            mode_color = M.icons[current_mode] and grab.color(current_mode)
+                or grab.color("normal_mode")
         elseif window:leader_is_active() then
-            mode_color = grab:color("leader_mode")
+            mode_color = grab.color("leader_mode")
         else
-            mode_color = grab:color("normal_mode")
+            mode_color = grab.color("normal_mode")
         end
         tabline.setup(tabline_config(config, mode_color))
     end)
@@ -316,5 +306,20 @@ function M.setup(config)
         right = 10,
     }
 end
+
+setmetatable(M, {
+    __index = function(_, k)
+        if k == "_grab" then
+            return function(self, mode)
+                local current = self.icons
+                for part in string.gmatch(mode, "[^%.]+") do
+                    current = current[part] --[[@as table]]
+                    if current == nil then return nil end
+                end
+                return current
+            end
+        end
+    end,
+})
 
 return M
