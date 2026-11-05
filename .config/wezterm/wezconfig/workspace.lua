@@ -24,7 +24,7 @@ function M.setup(config)
         },
         keybinds = {
             show_picker = { mods = "LEADER", key = "o" },
-            rename_workspace = { mods = "LEADER", key = "O" },
+            rename_workspace = { mods = "LEADER", key = "I" },
             create_workspace = { mods = "LEADER", key = "C" },
         },
     })
