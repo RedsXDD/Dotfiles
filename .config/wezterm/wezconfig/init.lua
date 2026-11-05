@@ -13,7 +13,7 @@ function M.setup(config)
     config.default_workspace = "default"
     config.default_gui_startup_args = { "connect", "unix" }
     config.check_for_updates = false
-    config.automatically_reload_config = true
+    config.automatically_reload_config = false
     config.enable_scroll_bar = false
     config.exit_behavior = "Close"
     config.font = wezterm.font("JetBrainsMonoNerdFont")
