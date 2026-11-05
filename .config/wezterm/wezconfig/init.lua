@@ -36,7 +36,7 @@ function M.setup(config)
     config.window_padding = {
         left = 10,
         bottom = 10,
-        top = 10,
+        top = 0,
         right = 10,
     }
 
