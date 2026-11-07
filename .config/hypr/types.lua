@@ -22,10 +22,16 @@
 ---@field dim_bg string
 ---@field visual string
 
+---@class Hyconfig.utils.keybinds.layout_bind.bind_table
+---@field dwindle? function | HL.Dispatcher
+---@field master? function | HL.Dispatcher
+---@field monocle? function | HL.Dispatcher
+---@field scrolling? function | HL.Dispatcher
+
 ---@class Hyconfig.utils.keybind.set_keybind.config
 ---@field bind string
----@field dispatch string|HL.Dispatcher
----@field opts table|nil
+---@field dispatch string | HL.Dispatcher
+---@field opts table | nil
 
 ---@class Hyconfig.utils.keybind.set_submap.config
 ---@field name string

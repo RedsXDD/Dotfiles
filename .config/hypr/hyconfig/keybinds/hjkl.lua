@@ -1,20 +1,37 @@
-local ret = {}
+local M = {}
+local Keybind = require("hyconfig.utils.keybind")
+local layout_bind = Keybind.layout_bind
 
-for key, direction in pairs({
-    H = "left",
-    J = "down",
-    K = "up",
-    L = "right",
-}) do
-    table.insert(ret, {
+local LUT = {
+    H = { "left", false },
+    J = { "down", false },
+    K = { "up", true },
+    L = { "right", true },
+}
+
+for key, direction in pairs(LUT) do
+    table.insert(M, {
         { Modkeys.super, key },
-        hl.dsp.focus({ direction = direction }),
+        layout_bind({
+            dwindle = hl.dsp.focus({ direction = direction[1] }),
+            master = hl.dsp.focus({ direction = direction[1] }),
+            scrolling = hl.dsp.focus({ direction = direction[1] }),
+            monocle = function()
+                local window = hl.get_active_window()
+                if not window then return end
+                hl.dispatch(hl.dsp.window.cycle_next({
+                    next = direction[2],
+                    floating = window.floating,
+                    tiled = not window.floating,
+                }))
+            end,
+        }),
     })
 
-    table.insert(ret, {
+    table.insert(M, {
         { Modkeys.super, Modkeys.shift, key },
-        hl.dsp.window.move({ direction = direction }),
+        hl.dsp.window.move({ direction = direction[1] }),
     })
 end
 
-return ret
+return M

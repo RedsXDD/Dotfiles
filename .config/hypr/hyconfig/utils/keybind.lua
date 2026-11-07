@@ -1,6 +1,22 @@
 local M = {}
 local Notify = require("hyconfig.utils.notify")
 
+---@param bind_table Hyconfig.utils.keybinds.layout_bind.bind_table
+function M.layout_bind(bind_table)
+    return function()
+        local workspace = hl.get_active_special_workspace()
+            or hl.get_active_workspace()
+
+        if not workspace then return end
+        local layout = workspace.tiled_layout
+        if type(bind_table[layout]) == "function" then
+            bind_table[layout]()
+        else
+            hl.dispatch(bind_table[layout])
+        end
+    end
+end
+
 ---@param keys string|string[]
 ---@return string
 function M.format_keybind(keys)
@@ -15,7 +31,11 @@ end
 function M.set_keybind(config)
     local opts = config.opts or {}
     if type(config.dispatch) == "string" then
-        hl.bind(config.bind, hl.dsp.exec_cmd(config.dispatch), opts)
+        hl.bind(
+            config.bind,
+            hl.dsp.exec_cmd(config.dispatch --[[@as string]]),
+            opts
+        )
     else
         hl.bind(config.bind, config.dispatch --[[@as HL.Dispatcher]], opts)
     end
@@ -23,12 +43,11 @@ end
 
 ---@param config Hyconfig.utils.keybind.set_submap.config
 function M.set_submap(config)
+    assert(config.submaps ~= nil, "Missing submapping configuration.")
     assert(
         type(config.name) == "string",
         "Missing submapping name." .. config.name .. "."
     )
-
-    assert(config.submaps ~= nil, "Missing submapping configuration.")
 
     hl.bind(config.activation_bind, function()
         Notify.send({
