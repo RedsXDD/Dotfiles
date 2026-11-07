@@ -1,10 +1,10 @@
 return {
     "mrjones2014/smart-splits.nvim",
-    lazy = false,
     cond = vim.env.TERM == "wezterm" and not vim.env.ZELLIJ,
     dependencies = {
         {
             "smart-splits-nvim/backend-wezterm",
+            lazy = true,
             opts = {
                 cli_path = "wezterm",
             },
