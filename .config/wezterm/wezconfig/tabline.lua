@@ -301,7 +301,7 @@ function M.setup(config)
     config.window_decorations = "NONE"
     config.window_padding = {
         left = 10,
-        bottom = 10,
+        bottom = 0,
         top = 0,
         right = 10,
     }

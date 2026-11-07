@@ -47,7 +47,7 @@ lines = 0
 
 [window.padding]
 x = 10
-y = 10
+y = 0
 
 [window.position]
 x = 0
