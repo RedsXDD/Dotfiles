@@ -55,7 +55,7 @@ function M.setup(config)
             }),
         },
         {
-            key = "b",
+            key = "m",
             mods = "LEADER",
             action = act.PaneSelect({ mode = "MoveToNewTab" }),
         },
