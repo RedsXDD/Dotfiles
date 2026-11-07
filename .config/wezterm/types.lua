@@ -54,3 +54,6 @@
 ---@field timeout? number
 ---@field title? string
 ---@field urgency? "low" | "normal" | "critical"
+
+---@class Wezconfig.utils.palette.options
+---@field dim_bg? boolean

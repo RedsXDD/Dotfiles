@@ -1,10 +1,13 @@
 local wezterm = require("wezterm")
-local C = require("wezconfig.utils.palette").get()
 local M = {
     transparency = 0.95,
     bg_image = false,
     transparent_bg = false,
 }
+
+local palette = require("wezconfig.utils.palette")
+palette.setup({ dim_bg = not M.transparent_bg })
+local C = palette.get()
 
 ---@param config Config
 function M.setup(config)
