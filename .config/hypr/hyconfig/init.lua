@@ -17,22 +17,22 @@ M.config = {
     xwayland = { force_zero_scaling = true },
 
     debug = { vfr = true },
+    layers = { layers_hog_keyboard_focus = true },
     misc = {
         force_default_wallpaper = 0,
         disable_autoreload = true,
         disable_hyprland_logo = true,
         animate_manual_resizes = true,
-        enable_swallow = true,
         swallow_regex = W.tbl_to_winclass(W.terminals),
-        layers_hog_keyboard_focus = true,
+        enable_swallow = true,
         font_family = "JetBrainsMonoNerdFont",
         vrr = 2,
     },
 
     general = {
         gaps_in = 10,
-        gaps_out = 40,
-        layout = "master",
+        gaps_out = 20,
+        layout = "master", --[[ Possible values: "dwindle", "master", "monocle", "scrolling" ]]
         border_size = M.border and M.border_size or 0,
         resize_on_border = true,
         extend_border_grab_area = 15,
@@ -73,11 +73,13 @@ M.config = {
         dim_around = U.dim_strength,
 
         blur = {
+            ---@diagnostic disable-next-line: assign-type-mismatch
+            variant = "aurora",
             enabled = true,
             popups = true,
             special = true,
             size = 3,
-            passes = 3,
+            passes = 5,
             xray = true,
             ignore_opacity = true,
             new_optimizations = true,
@@ -106,7 +108,6 @@ M.config = {
         preserve_split = true,
         smart_resizing = false,
         smart_split = false,
-        special_scale_factor = 0.5,
         split_width_multiplier = 1.0,
         use_active_for_splits = true,
 
@@ -123,7 +124,6 @@ M.config = {
         new_status = "master",
         orientation = "left",
         slave_count_for_center_master = true,
-        special_scale_factor = 1,
     },
 }
 
