@@ -23,11 +23,22 @@ WALLPAPERS_DIRECTORIES="$(
 SEARCH_REGEX='.*\.(jpeg|jpg|png|gif|pnm|tga|tiff|webp|bmp|farbfelp|mp4|mov|wmv|flv|avi|webm|mkv)$'
 CURRENT_WALLPAPER="$(head -n1 -- "${XDG_CACHE_HOME:-${HOME}/.cache}/waybg/wall.txt")"
 
+find_cmd() {
+    which fd >/dev/null 2>&1 && use_fd=true
+    if [ "${use_fd}" = true ]; then
+        # shellcheck disable=2086
+        fd -L "${SEARCH_REGEX}" ${WALLPAPERS_DIRECTORIES} --color never --type f --maxdepth 1 --exec printf '{}\000icon\037{}\n' \;
+    else
+        # shellcheck disable=2086
+        find -L ${WALLPAPERS_DIRECTORIES} -maxdepth 1 -type f -not -path "${CURRENT_WALLPAPER}" -regextype posix-extended -regex "${SEARCH_REGEX}" -printf '%p\000icon\037%p\n'
+    fi
+}
+
 run_rofi() {
     [ "$(awk '/fullscreen:/ {print $2}' "${THEME}")" != 'true;' ] && border_setup='window { border: 0px solid; border-color: @border-colour; }'
 
     # shellcheck disable=2086
-    find ${WALLPAPERS_DIRECTORIES} -maxdepth 1 -type f -not -path "${CURRENT_WALLPAPER}" -regextype posix-extended -regex "${SEARCH_REGEX}" -printf '%p\000icon\037%p\n' | shuf |
+    find_cmd | shuf |
         rofi -i -dmenu \
             -mesg "󰸉 Current Wallpaper: ${CURRENT_WALLPAPER}" \
             -theme "${THEME}" \
