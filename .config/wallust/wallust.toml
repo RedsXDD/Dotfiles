@@ -1,9 +1,7 @@
 backend = "wal"
-color_space = "lchmixed"
-threshold = 11
-palette = "ansi"
+palette = "salience"
 check_contrast = true
-saturation = 10
+dynamic_threshold = true
 
 [templates]
 # ~/.cache templates:
