@@ -28,4 +28,4 @@ level = "debug"
 
 [daemon]
 enabled = true
-autostart = true
+autostart = false

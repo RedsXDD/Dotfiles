@@ -19,8 +19,11 @@ functions --erase ll la
 
 tv init fish | source
 zoxide init --cmd cd fish | source
+
+# Make sure the atuin daemon is properly running (and remove stupid ~/.atuin folder).
+pgrep -x atuin >/dev/null 2>&1 || atuin daemon restart >/dev/null 2>&1
+rm -rf ~/.atuin >/dev/null 2>&1
 atuin init fish --disable-up-arrow | source
-pgrep -x atuin >/dev/null 2>&1 || atuin daemon restart >/dev/null 2>&1 # Make sure the atuin daemon is properly running.
 source "$HOME/.config/fish/functions/zi.fish"
 
 if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" != /dev/pts/1 ]
