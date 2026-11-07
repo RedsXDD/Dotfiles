@@ -7,7 +7,7 @@ return {
     { { Modkeys.super, "Print" }, "rofi_grimblast" },
     { { Modkeys.super, "F1" }, "rofi_bookmarks" },
     { { Modkeys.super, "F2" }, "rofi_archwiki" },
-    { { Modkeys.super, "F3" }, "rofi_wallpaper" },
+    { { Modkeys.super, "F3" }, "rofibg" },
     { { Modkeys.super, "F4" }, "rofi_wallhaven" },
     { { Modkeys.super, "F6" }, "rofi_mpd" },
     { { Modkeys.super, "F9" }, "rofi_emojis" },
