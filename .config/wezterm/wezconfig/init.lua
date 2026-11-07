@@ -16,7 +16,6 @@ function M.setup(config)
     config.automatically_reload_config = false
     config.enable_scroll_bar = false
     config.exit_behavior = "Close"
-    config.font = wezterm.font("JetBrainsMonoNerdFont")
     config.font_size = 13
     config.scrollback_lines = 100000
     config.warn_about_missing_glyphs = false
@@ -24,6 +23,11 @@ function M.setup(config)
     config.window_frame.font = config.font
     config.window_frame.font_size = config.font_size
     config.window_background_opacity = M.transparent_bg and M.transparency or 1
+    config.font = wezterm.font_with_fallback({
+        { family = "JetBrainsMonoNerdFont", weight = "Regular" },
+        { family = "IosevkaTermNerdFont", weight = "Regular" },
+        { family = "CaskaydiaMonoNerdFont", weight = "Regular" },
+    })
 
     if not M.bg_image then return end
     config.background = {
