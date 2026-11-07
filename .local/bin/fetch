@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 # shellcheck disable=SC2086
 
-THEME='bruh'
+THEME='hydra'
 TTY_THEME='pfetch'
 ! which fastfetch >/dev/null 2>&1 && echo 'ERROR: FastFetch is not installed!' && exit 1
 [ -z "${DISPLAY}" ] && preset="tty/${TTY_THEME}" || preset="normal/${THEME}"

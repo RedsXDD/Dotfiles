@@ -1,0 +1,89 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.local/share/fastfetch/logos/hydra.txt",
+    "color": { "4": "34" },
+    "padding": {
+      "left": 2,
+      "top": 2,
+    },
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "width": 14,
+    },
+  },
+  "modules": [
+    "break",
+    {
+      "type": "title",
+      "color": {
+        "user": "bold_red",
+        "at": "bold_white",
+        "host": "bold_red",
+      },
+    },
+    "break",
+    {
+      "type": "os",
+      "key": " os",
+      "keyColor": "bold_blue",
+      "format": "{pretty-name}",
+    },
+    {
+      "type": "kernel",
+      "key": " kernel",
+      "keyColor": "bold_magenta",
+    },
+    {
+      "type": "wm",
+      "key": " wm",
+      "keyColor": "bold_red",
+      "format": "{pretty-name} ({version:6})",
+    },
+    {
+      "type": "shell",
+      "key": " shell",
+      "keyColor": "bold_green",
+      "format": "{pretty-name} ({version:6})",
+    },
+    {
+      "type": "terminal",
+      "key": " terminal",
+      "keyColor": "bold_yellow",
+      "format": "{pretty-name:11} ({version:6})",
+    },
+    {
+      "type": "cpu",
+      "key": " cpu",
+      "keyColor": "bold_cyan",
+      "format": "{name}",
+    },
+    {
+      "type": "gpu",
+      "key": " gpu",
+      "keyColor": "bold_magenta",
+      "format": "",
+    },
+    {
+      "type": "memory",
+      "key": " ram",
+      "keyColor": "bold_blue",
+      "format": "{used} / {total}",
+    },
+    {
+      "type": "uptime",
+      "key": " uptime",
+      "keyColor": "bold_yellow",
+    },
+    {
+      "type": "colors",
+      "key": " colors",
+      "keyColor": "bold_cyan",
+      "symbol": "circle",
+      "format": "{pretty-name}",
+    },
+  ],
+}
