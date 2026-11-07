@@ -1,8 +1,8 @@
-local wezterm = require("wezterm")
-local act = wezterm.action
-
 local M = {}
+
+local wezterm = require("wezterm")
 local notify = require("wezconfig.utils.notify")
+local act = wezterm.action
 
 M.events = {
     ---@param window Window

@@ -1,9 +1,15 @@
 local M = {}
+
 local wezterm = require("wezterm")
+local notify = require("wezconfig.utils.notify")
 local act = wezterm.action
 
 M.events = {
-    ["reload_config"] = function() wezterm.reload_configuration() end,
+    ["reload_config"] = function()
+        wezterm.reload_configuration()
+        notify({ msg = "Successfully reloaded config." })
+    end,
+
     ["toggle_tab_bar"] = function(window)
         local overrides = window:get_config_overrides() or {}
 
