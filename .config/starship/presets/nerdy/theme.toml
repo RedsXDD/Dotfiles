@@ -1,0 +1,201 @@
+add_newline = false
+format = """
+╭─\
+$os$username$hostname\
+$directory\
+$shell\
+${env_var.yazi_level}\
+$git_branch\
+$git_status\
+$all\
+$line_break\
+╰─\
+$cmd_duration$character
+"""
+
+[os]
+disabled = false
+style = "fg:blue"
+
+[os.symbols]
+Alpaquita = "󰂚 "
+Alpine = " "
+Amazon = " "
+Android = " "
+Arch = " "
+Artix = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = "󰛓 "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Illumos = "󰈸 "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+OpenBSD = "󰈺 "
+openSUSE = " "
+OracleLinux = "󰌷 "
+Pop = " "
+Raspbian = " "
+Redhat = " "
+RedHatEnterprise = " "
+Redox = "󰀘 "
+Solus = "󰠳 "
+SUSE = " "
+Ubuntu = " "
+Unknown = " "
+Windows = "󰍲 "
+
+[username]
+show_always = true
+style_user = "fg:blue bold"
+style_root = "fg:blue bold"
+format = '[$user]($style)'
+
+[hostname]
+ssh_only = false
+ssh_symbol = " "
+style = "fg:blue bold"
+format = ' at [$ssh_symbol$hostname]($style)'
+
+[directory]
+read_only = "󰌾 "
+truncation_length = 3
+truncation_symbol = "…/"
+style = "fg:cyan bold"
+format = " on [󰉋 $path ]($style)"
+
+[directory.substitutions]
+'Applications' = ' '
+'Documents' = '󰈙 '
+'Downloads' = ' '
+'Music' = '󰝚 '
+'Pictures' = ' '
+'Videos' = ' '
+
+[shell]
+disabled = false
+bash_indicator = 'bash'
+cmd_indicator = 'cmd'
+elvish_indicator = 'esh'
+fish_indicator = 'fish'
+ion_indicator = 'ion'
+nu_indicator = 'nu'
+powershell_indicator = 'psh'
+tcsh_indicator = 'tsh'
+xonsh_indicator = 'xsh'
+zsh_indicator = 'zsh'
+unknown_indicator = '?sh'
+style = "fg:green bold"
+format = "with [ $indicator ]($style)"
+
+[env_var.yazi_level]
+description = "Indicate the shell was launched by `yazi`"
+variable = "YAZI_LEVEL"
+symbol = "󰇥 yazi"
+style = "fg:yellow bold"
+format = 'inside [$symbol ]($style)'
+
+[git_branch]
+symbol = " "
+style = ""
+format = '[on [$symbol$branch ](fg:purple bold)]($style)'
+
+[aws]
+symbol = "  "
+[buf]
+symbol = " "
+[c]
+symbol = " "
+[conda]
+symbol = " "
+[crystal]
+symbol = " "
+[dart]
+symbol = " "
+[elixir]
+symbol = " "
+[elm]
+symbol = " "
+[fennel]
+symbol = " "
+[fossil_branch]
+symbol = " "
+[golang]
+symbol = " "
+[guix_shell]
+symbol = " "
+[haskell]
+symbol = " "
+[haxe]
+symbol = " "
+[hg_branch]
+symbol = " "
+[java]
+symbol = " "
+[julia]
+symbol = " "
+[kotlin]
+symbol = " "
+[lua]
+symbol = " "
+[memory_usage]
+symbol = "󰍛 "
+[meson]
+symbol = "󰔷 "
+[nim]
+symbol = "󰆥 "
+[nix_shell]
+symbol = " "
+[nodejs]
+symbol = " "
+[ocaml]
+symbol = " "
+[package]
+symbol = "󰏗 "
+[perl]
+symbol = " "
+[php]
+symbol = " "
+[pijul_channel]
+symbol = " "
+[python]
+symbol = " "
+[rlang]
+symbol = "󰟔 "
+[ruby]
+symbol = " "
+[rust]
+symbol = " "
+[scala]
+symbol = " "
+[swift]
+symbol = " "
+[zig]
+symbol = " "
+[docker_context]
+symbol = " "
+
+[cmd_duration]
+style = "fg:yellow bold"
+format = 'took [$duration]($style) '
+
+[character]
+success_symbol = '[❯](bold fg:green)'
+error_symbol = '[󰖭](bold fg:red)'
+vimcmd_symbol = '[❮](bold fg:yellow)'
+vimcmd_visual_symbol = '[❮](bold fg:purple)'
+vimcmd_replace_symbol = '[❮](bold fg:purple)'
+vimcmd_replace_one_symbol = '[❮](bold fg:purple)'

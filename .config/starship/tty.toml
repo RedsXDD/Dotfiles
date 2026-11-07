@@ -1,237 +1,54 @@
-format = """
-$os$username$hostname\
-$directory\
-$shell\
-${env_var.yazi_level}\
-$git_branch\
-$git_status\
-$all\
-$line_break\
-`-\
-$cmd_duration$character
-"""
+add_newline = false
+format = """$directory${env_var.yazi_level}$character"""
+right_format = """$status$cmd_duration$git_branch$git_status"""
 
-[os]
-disabled = false
-style = "fg:red bold"
-format = '[\[$symbol\] ]($style)'
-
-[os.symbols]
-Alpaquita = "Alpaquita"
-Alpine = "Alpine"
-Amazon = "Amazon"
-Android = "Android"
-Arch = "Arch"
-Artix = "Artix"
-CentOS = "CentOS"
-Debian = "Debian"
-DragonFly = "DragonFly"
-Emscripten = "Emscripten"
-EndeavourOS = "EndeavourOS"
-Fedora = "Fedora"
-FreeBSD = "FreeBSD"
-Garuda = "Garuda"
-Gentoo = "Gentoo"
-HardenedBSD = "HardenedBSD"
-Illumos = "Illumos"
-Linux = "Linux"
-Mabox = "Mabox"
-Macos = "Macos"
-Manjaro = "Manjaro"
-Mariner = "Mariner"
-MidnightBSD = "MidnightBSD"
-Mint = "Mint"
-NetBSD = "NetBSD"
-NixOS = "NixOS"
-OpenBSD = "OpenBSD"
-OpenCloudOS = "OpenCloudOS"
-openEuler = "openEuler"
-openSUSE = "openSUSE"
-OracleLinux = "OracleLinux"
-Pop = "Pop"
-Raspbian = "Raspbian"
-Redhat = "Redhat"
-RedHatEnterprise = "RedHatEnterprise"
-Redox = "Redox"
-Solus = "Solus"
-SUSE = "SUSE"
-Ubuntu = "Ubuntu"
-Unknown = "Unknown"
-Windows = "Windows"
-
-[username]
-disabled = false
-show_always = true
-style_user = "fg:blue bold"
-style_root = "fg:blue bold"
-format = '[$user]($style)'
-
-[hostname]
-disabled = false
-ssh_only = false
-ssh_symbol = "SSH:"
-style = "fg:blue bold"
-format = ' at [$ssh_symbol$hostname ]($style)'
+[line_break]
+disabled = true
 
 [directory]
-read_only = "RO"
-truncation_length = 3
-truncation_symbol = "../"
-style = "fg:cyan bold"
-format = 'on [$path ]($style)'
-
-[shell]
-disabled = false
-bash_indicator = 'bash'
-cmd_indicator = 'cmd'
-elvish_indicator = 'esh'
-fish_indicator = 'fish'
-ion_indicator = 'ion'
-nu_indicator = 'nu'
-powershell_indicator = 'psh'
-tcsh_indicator = 'tsh'
-xonsh_indicator = 'xsh'
-zsh_indicator = 'zsh'
-unknown_indicator = '?sh'
-style = "fg:green bold"
-format = 'using [$indicator ]($style)'
+read_only = "[RO] "
+style = "fg:blue bold"
+truncation_length = 1
+truncation_symbol = ""
+fish_style_pwd_dir_length = 1
+format = '[$path ]($style)'
 
 [env_var.yazi_level]
 description = "Indicate the shell was launched by `yazi`"
 variable = "YAZI_LEVEL"
-symbol = "yazi"
+symbol = "Y"
 style = "fg:yellow bold"
-format = 'inside [$symbol ]($style)'
-
-[git_commit]
-tag_symbol = "tag:"
-
-[git_status]
-ahead = ">"
-behind = "<"
-diverged = "<>"
-renamed = "r"
-deleted = "x"
-
-[cmd_duration]
-disabled = false
-style = "fg:yellow bold"
-format = 'took [$duration]($style) '
-
-[line_break]
-disabled = false
-
-[status]
-symbol = "[x](bold red) "
+format = '[$symbol ]($style)'
 
 [character]
-disabled = false
-success_symbol = "[>](bold green)"
-error_symbol = "[x](bold red)"
-vimcmd_symbol = "[<](bold yellow)"
-vimcmd_visual_symbol = '[<](bold purple)'
-vimcmd_replace_symbol = '[<](bold purple)'
-vimcmd_replace_one_symbol = '[<](bold purple)'
+success_symbol = '[>](bold fg:red)[>](bold fg:yellow)[>](bold fg:green)'
+error_symbol = '[>](bold fg:red)[>](bold fg:red)[>](bold fg:red)'
+vimcmd_symbol = '[<](bold fg:green)[<](bold fg:yellow)[<](bold fg:red)'
+vimcmd_visual_symbol = '[<](bold fg:purple)[<](bold fg:purple)[<](bold fg:purple)'
+vimcmd_replace_symbol = '[<](bold fg:yellow)[<](bold fg:yellow)[<](bold fg:yellow)'
+vimcmd_replace_one_symbol = '[<](bold fg:yellow)[<](bold fg:yellow)[<](bold fg:yellow)'
 
-[aws]
-symbol = "aws "
-[azure]
-symbol = "az "
-[bun]
-symbol = "bun "
-[c]
-symbol = "C "
-[cobol]
-symbol = "cobol "
-[conda]
-symbol = "conda "
-[crystal]
-symbol = "cr "
-[cmake]
-symbol = "cmake "
-[daml]
-symbol = "daml "
-[dart]
-symbol = "dart "
-[deno]
-symbol = "deno "
-[dotnet]
-symbol = ".NET "
-[docker_context]
-symbol = "docker "
-[elixir]
-symbol = "exs "
-[elm]
-symbol = "elm "
-[fennel]
-symbol = "fnl "
-[fossil_branch]
-symbol = "fossil "
-[gcloud]
-symbol = "gcp "
-[golang]
-symbol = "go "
-[gradle]
-symbol = "gradle "
-[guix_shell]
-symbol = "guix "
-[hg_branch]
-symbol = "hg "
-[java]
-symbol = "java "
-[julia]
-symbol = "jl "
-[kotlin]
-symbol = "kt "
-[lua]
-symbol = "lua "
-[nodejs]
-symbol = "nodejs "
-[memory_usage]
-symbol = "memory "
-[meson]
-symbol = "meson "
-[nim]
-symbol = "nim "
-[nix_shell]
-symbol = "nix "
-[ocaml]
-symbol = "ml "
-[opa]
-symbol = "opa "
-[package]
-symbol = "pkg "
-[perl]
-symbol = "pl "
-[php]
-symbol = "php "
-[pijul_channel]
-symbol = "pijul "
-[pulumi]
-symbol = "pulumi "
-[purescript]
-symbol = "purs "
-[python]
-symbol = "py "
-[raku]
-symbol = "raku "
-[ruby]
-symbol = "rb "
-[rust]
-symbol = "rs "
-[scala]
-symbol = "scala "
-[spack]
-symbol = "spack "
-[solidity]
-symbol = "solidity "
-[sudo]
-symbol = "sudo "
-[swift]
-symbol = "swift "
-[typst]
-symbol = "typst "
-[terraform]
-symbol = "terraform "
-[zig]
-symbol = "zig "
+[status]
+disabled = false
+symbol = 'x '
+
+[cmd_duration]
+format = '[$duration]($style) '
+
+[git_branch]
+style = 'bold green'
+format = '[$branch]($style) '
+
+[git_status]
+format = '$all_status$ahead_behind'
+ahead = '[^](bold purple) '
+behind = '[V](bold purple) '
+staged = '[+](green) '
+deleted = '[x](red) '
+renamed = '[>](purple) '
+stashed = '[*](cyan) '
+untracked = '[?](white) '
+modified = '[*](blue) '
+conflicted = '[!](yellow) '
+diverged = '% '
+up_to_date = ''
