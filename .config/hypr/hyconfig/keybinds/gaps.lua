@@ -33,7 +33,7 @@ end
 --[[ Resize outer gaps with <Mod + G> + { j, k }. ]]
 return {
     ["resize gaps"] = {
-        { Modkeys.super, "G" },
+        { Modkeys.super, Modkeys.shift, "G" },
         submaps = {
             setmap("H", "gaps_in", 5),
             setmap("J", "gaps_out", 5),

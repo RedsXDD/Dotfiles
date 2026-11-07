@@ -29,6 +29,57 @@ M.config = {
         vrr = 2,
     },
 
+    group = {
+        groupbar = {
+            enabled = true,
+            gradients = true,
+
+            indicator_height = 0,
+            height = 30,
+
+            gaps_in = 10,
+            gaps_out = 5,
+            indicator_gap = 0,
+            keep_upper_gap = false,
+
+            gradient_rounding_power = 4,
+            gradient_round_only_edges = false,
+            gradient_rounding = M.round_windows and 20 or 0,
+
+            text_offset = 2,
+            font_size = 15,
+            font_weight_active = "bold",
+
+            text_color = C.foreground,
+            text_color_inactive = C.background .. "00",
+            text_color_locked_active = C.background,
+            text_color_locked_inactive = C.background .. "00",
+            col = {
+                inactive = C.background,
+                active = C.background,
+                locked_active = C.color1,
+                locked_inactive = C.background,
+            },
+        },
+        col = {
+            border_inactive = C.background,
+            border_locked_active = C.color1,
+            border_locked_inactive = C.background,
+            border_active = {
+                colors = not M.rainbow_border and { M.normal_border_color }
+                    or {
+                        C.color1,
+                        U.blend(C.color1, C.color3, 0.5),
+                        C.color3,
+                        C.color2,
+                        C.color6,
+                        C.color4,
+                        C.color5,
+                    },
+            },
+        },
+    },
+
     general = {
         gaps_in = 10,
         gaps_out = 20,
@@ -151,17 +202,67 @@ end)
 
 -- "Smart gaps" / "No gaps when only"
 if not M.smart_gaps then return end
+
 hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
-hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
 hl.window_rule({
     name = "no-gaps-wtv1",
     match = { float = false, workspace = "w[tv1]" },
-    border_size = 0,
     rounding = 0,
+    border_size = 0,
+    tag = "smart_gapped_window",
 })
+
+hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
 hl.window_rule({
     name = "no-gaps-f1",
     match = { float = false, workspace = "f[1]" },
-    border_size = 0,
     rounding = 0,
+    border_size = 0,
+    tag = "smart_gapped_window",
 })
+
+local groupbar_specs = {
+    font_size = hl.get_config("group.groupbar.font_size"),
+    gaps_in = hl.get_config("group.groupbar.gaps_in"),
+    gaps_out = hl.get_config("group.groupbar.gaps_out"),
+    rounding = hl.get_config("group.groupbar.gradient_rounding"),
+}
+
+hl.on(
+    "window.update_rules",
+    ---@param win HL.Window
+    function(win)
+        if win == nil then return end
+        local smart_gapped = false
+        if
+            type(win.tags) == "string"
+            and string.find(win.tags --[[@as string]], "smart_gapped_window")
+        then
+            smart_gapped = true
+            goto continue
+        end
+
+        for _, tag in
+            ipairs(win.tags --[[@as table]])
+        do
+            if string.find(tag, "smart_gapped_window") then
+                smart_gapped = true
+                break
+            end
+        end
+
+        ::continue::
+        if not win.active then smart_gapped = false end
+        hl.config({
+            ["group.groupbar.gaps_in"] = smart_gapped and 0
+                or groupbar_specs.gaps_in,
+            ["group.groupbar.gaps_out"] = smart_gapped and 0
+                or groupbar_specs.gaps_out,
+            ["group.groupbar.gradient_rounding"] = smart_gapped and 0
+                or groupbar_specs.rounding,
+
+            ["group.groupbar.font_size"] = smart_gapped and 18
+                or groupbar_specs.font_size,
+        })
+    end
+)
