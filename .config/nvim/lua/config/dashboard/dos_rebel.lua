@@ -14,6 +14,34 @@ function M.get(header)
 
                 return logo
             end)(),
+            sections = {
+                { section = "header" },
+                {
+                    icon = I.snacks.keymaps,
+                    section = "keys",
+                    title = "Keymaps",
+                    indent = 2,
+                    padding = { 2, 0 },
+                },
+                {
+                    icon = I.snacks.recent_files,
+                    title = "Recent Files",
+                    section = "recent_files",
+                    indent = 2,
+                    padding = { 2, 0 },
+                },
+                {
+                    icon = I.snacks.projects,
+                    title = "Projects",
+                    section = "projects",
+                    indent = 2,
+                    padding = { 2, 0 },
+                },
+                {
+                    icon = I.snacks.footer,
+                    section = "startup",
+                },
+            },
             keys = {
                 Section(
                     I.snacks.new_file,
@@ -87,34 +115,6 @@ function M.get(header)
                     "Quit Neovim",
                     function() vim.cmd("qa!") end
                 ),
-            },
-        },
-        sections = {
-            { section = "header" },
-            {
-                icon = I.snacks.keymaps,
-                section = "keys",
-                title = "Keymaps",
-                indent = 2,
-                padding = { 2, 0 },
-            },
-            {
-                icon = I.snacks.recent_files,
-                title = "Recent Files",
-                section = "recent_files",
-                indent = 2,
-                padding = { 2, 0 },
-            },
-            {
-                icon = I.snacks.projects,
-                title = "Projects",
-                section = "projects",
-                indent = 2,
-                padding = { 2, 0 },
-            },
-            {
-                icon = I.snacks.footer,
-                section = "startup",
             },
         },
     }
