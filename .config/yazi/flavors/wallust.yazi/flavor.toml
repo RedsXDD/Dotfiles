@@ -18,7 +18,7 @@ symlink_target = { fg = "lightcyan", italic = true }
 
 marker_copied = { bg = "lightyellow", fg = "lightyellow" }
 marker_cut = { bg = "lightred", fg = "lightred" }
-marker_marked = { bg = "lightcyan", fg = "lightcyan" }
+marker_marked = { bg = "lightmagenta", fg = "lightmagenta" }
 marker_selected = { bg = "lightmagenta", fg = "lightmagenta" }
 
 count_copied = { fg = "yellow", reversed = true, bold = true }
@@ -39,11 +39,11 @@ sep_outer = { open = "", close = "" }
 # sep_outer = { open = "", close = "" }
 
 [mode]
-normal_main = { bg = "blue", fg = "darkgray", bold = true }
+normal_main = { fg = "blue", reversed = true, bold = true }
 normal_alt = { bg = "darkgray", fg = "reset", bold = true }
-select_main = { bg = "magenta", fg = "darkgray", bold = true }
+select_main = { fg = "magenta", reversed = true, bold = true }
 select_alt = { bg = "darkgray", fg = "reset", bold = true }
-unset_main = { bg = "red", fg = "darkgray", bold = true }
+unset_main = { fg = "red", reversed = true, bold = true }
 unset_alt = { bg = "darkgray", fg = "reset", bold = true }
 
 [indicator]
