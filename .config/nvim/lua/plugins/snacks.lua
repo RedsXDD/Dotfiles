@@ -1,4 +1,4 @@
-local dashboard = require("config.dashboard").get("dos_rebel")
+local dashboard = require("config.dashboard").get("anime_girl")
 
 -- local indent_hl = nil
 local indent_hl = {
