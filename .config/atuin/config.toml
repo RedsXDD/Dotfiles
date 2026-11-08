@@ -1,4 +1,4 @@
-style = "full"
+style = "compact"
 invert = true
 show_tabs = false
 show_help = true
@@ -6,19 +6,19 @@ enter_accept = false
 keymap_mode = "vim-insert"
 keymap_cursor = { emacs = "blink-underline", vim_insert = "blink-bar", vim_normal = "blink-block" }
 
-common_prefix = [ "sudo", "doas" ]
+common_prefix = ["sudo", "doas"]
 history_filter = [
-  "^reboot",
-  "^shutdown",
-  "^pwd",
-  "^exit",
-  "^q",
-  "^cl",
-  "^history",
-  "^ls|^la|^ll|^lt|^l.|^eza",
-  "^cd -",
-  "^cd ..",
-  "^echo.*"
+    "^reboot",
+    "^shutdown",
+    "^pwd",
+    "^exit",
+    "^q",
+    "^cl",
+    "^history",
+    "^ls|^la|^ll|^lt|^l.|^eza",
+    "^cd -",
+    "^cd ..",
+    "^echo.*",
 ]
 search_mode = "daemon-fuzzy"
 
