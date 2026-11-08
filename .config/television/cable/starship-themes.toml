@@ -1,0 +1,24 @@
+[metadata]
+name = "starship-themes"
+description = "List, preview and apply starship themes found in $XDG_CONFIG_HOME/starship/themes."
+requirements = ["starship"]
+
+[source]
+command = "find \"${XDG_CONFIG_HOME:-$HOME/.config}/starship/themes\" -not -path \"${XDG_CONFIG_HOME:-$HOME/.config}/starship/themes\" -maxdepth 1 -type d"
+display = "{split:/:6..}"
+
+[preview]
+command = """
+STARSHIP_CONFIG="{}/theme.toml" starship prompt --terminal-width "$(tput cols)" &&
+echo &&
+bat --theme ansi -n --color=always '{}/theme.toml'
+"""
+
+[keybindings]
+enter = "actions:apply"
+
+[actions.apply]
+description = "Apply the selected starship theme."
+shell = "bash"
+mode = "execute"
+command = "cp -rf {}/*.toml \"${XDG_CONFIG_HOME:-$HOME/.config}/starship\" && echo"
