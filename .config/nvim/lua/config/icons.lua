@@ -283,6 +283,7 @@ local M = {
     misc = not is_tty and {
         computer = "  ",
         gh = " ",
+        branch = "",
         dots = "󰇘",
         indent = "│",
         indent_left = "└",
@@ -292,6 +293,7 @@ local M = {
     } or {
         computer = "",
         gh = "[GH] ",
+        branch = "[BR]",
         dots = "...",
         indent = "|",
         indent_left = "`-",
