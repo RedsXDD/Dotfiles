@@ -7,8 +7,8 @@ function M.get(choosen_header)
         sections = {
             { section = "header" },
             {
-                section = "keys",
                 title = "Keymaps",
+                section = "keys",
                 pane = 2,
                 indent = 2,
                 padding = { 2, 0 },
@@ -17,8 +17,8 @@ function M.get(choosen_header)
             {
                 title = "Recent Files",
                 section = "recent_files",
-                height = 5,
                 pane = 2,
+                height = 5,
                 indent = 2,
                 padding = { 2, 0 },
                 icon = I.snacks.recent_files,
@@ -26,8 +26,8 @@ function M.get(choosen_header)
             {
                 title = "Projects",
                 section = "projects",
-                height = 5,
                 pane = 2,
+                height = 5,
                 indent = 2,
                 padding = { 2, 0 },
                 icon = I.snacks.projects,
@@ -39,9 +39,9 @@ function M.get(choosen_header)
                 enabled = function() return Snacks.git.get_root() ~= nil end,
                 pane = 2,
                 height = 5,
+                indent = 3,
                 padding = 1,
                 ttl = 5 * 60,
-                indent = 3,
                 icon = I.misc.branch,
             },
             {

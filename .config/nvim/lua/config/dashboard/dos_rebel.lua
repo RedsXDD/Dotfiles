@@ -9,29 +9,29 @@ function M.get(choosen_header)
             sections = {
                 { section = "header" },
                 {
-                    icon = I.snacks.keymaps,
-                    section = "keys",
                     title = "Keymaps",
+                    section = "keys",
                     indent = 2,
                     padding = { 2, 0 },
+                    icon = I.snacks.keymaps,
                 },
                 {
-                    icon = I.snacks.recent_files,
                     title = "Recent Files",
                     section = "recent_files",
                     indent = 2,
                     padding = { 2, 0 },
+                    icon = I.snacks.recent_files,
                 },
                 {
-                    icon = I.snacks.projects,
                     title = "Projects",
                     section = "projects",
                     indent = 2,
                     padding = { 2, 0 },
+                    icon = I.snacks.projects,
                 },
                 {
-                    icon = I.snacks.footer,
                     section = "startup",
+                    icon = I.snacks.footer,
                 },
             },
             keys = {
