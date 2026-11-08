@@ -17,6 +17,21 @@ M.events = {
         overrides.hide_tab_bar_if_only_one_tab = not overrides.enable_tab_bar
         window:set_config_overrides(overrides)
     end,
+
+    ---@param window Window
+    ["toggle-leader"] = function(window)
+        local overrides = window:get_config_overrides() or {}
+        local state = not overrides.leader
+
+        overrides.leader = state
+                and { key = "_", mods = "CTRL|SHIFT|ALT|SUPER" }
+            or nil
+
+        notify({
+            msg = (not state and "Enabled" or "Disabled") .. " leader key.",
+        })
+        window:set_config_overrides(overrides)
+    end,
 }
 
 function M.setup()
@@ -40,6 +55,11 @@ function M.setup()
             key = "d",
             mods = "LEADER",
             action = act.DetachDomain({ DomainName = "unix" }),
+        },
+        {
+            key = "F12",
+            mods = "NONE",
+            action = act.EmitEvent("toggle-leader"),
         },
     }
 end
