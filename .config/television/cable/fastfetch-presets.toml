@@ -1,0 +1,50 @@
+[metadata]
+name = "fastfetch-presets"
+description = "List, preview and fetch any fastfetch preset."
+requirements = ["fastfetch"]
+
+[ui]
+layout = "portrait"
+preview_panel = { size = 87 } # Only 5 lines of presets in the list.
+
+[source]
+command = """
+fastfetch --list-presets | awk '{
+  # 1. Replace "^\\s\\+|\\s\\+" with just "|".
+  sub(/^\\s+\\|\\s+/, "|")
+
+  # 2. If the line matches "^\\w\\+\\/$", store it and skip printing (remove it from output).
+  if ($0 ~ /^\\w+\\/$/) {
+    dir = $0
+    next
+  }
+
+  # 3. If the line starts with "|", replace the pipe with the stored directory section.
+  if ($0 ~ /^\\|/) { sub(/^\\|/, dir) }
+
+  # Result:
+  # Any lines that looked like
+  # directory_name/
+  #   | preset_name1.jsonc
+  #   | preset_name2.jsonc
+  #   | preset_name3.jsonc
+
+  # Should now look like:
+  # directory_name/preset_name1.jsonc
+  # directory_name/preset_name2.jsonc
+  # directory_name/preset_name3.jsonc
+
+  print
+}'
+"""
+
+[preview]
+command = "fastfetch --pipe false --config {}"
+
+[keybindings]
+enter = "actions:fetch"
+
+[actions.fetch]
+description = "Fetch the selected preset."
+mode = "execute"
+command = "clear; fastfetch --config {}"
