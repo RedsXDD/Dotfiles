@@ -29,46 +29,19 @@ dynamic_padding = true
 # opacity = 0.95
 opacity = 1
 startup_mode = "Maximized"
-
-[window.dimensions]
-columns = 0
-lines = 0
-
-[window.padding]
-x = 10
-y = 0
-
-[window.position]
-x = 0
-y = 0
-
-[font.glyph_offset]
-x = 0
-y = 0
+dimensions = { columns = 0, lines = 0 }
+padding = { x = 10, y = 0 }
+position = { x = 0, y = 0 }
 
 [font]
 size = 13
 builtin_box_drawing = true
-
-[font.normal]
-family = "JetBrainsMonoNerdFont"
-style = "Regular"
-
-[font.italic]
-family = "JetBrainsMonoNerdFont"
-style = "Italic"
-
-[font.bold]
-family = "JetBrainsMonoNerdFont"
-style = "Bold"
-
-[font.bold_italic]
-family = "JetBrainsMonoNerdFont"
-style = "Bold Italic"
-
-[font.offset]
-x = 0
-y = 0
+offset = { x = 0, y = 0 }
+glyph_offset = { x = 0, y = 0 }
+normal = { family = "JetBrainsMonoNerdFont", style = "Regular" }
+italic = { family = "JetBrainsMonoNerdFont", style = "Italic" }
+bold = { family = "JetBrainsMonoNerdFont", style = "Bold" }
+bold_italic = { family = "JetBrainsMonoNerdFont", style = "Bold Italic" }
 
 [keyboard]
 bindings = [
