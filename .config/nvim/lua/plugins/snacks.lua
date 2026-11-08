@@ -1,4 +1,3 @@
-local icons = ConfigUtils.icons
 local dashboard = require("config.dashboard").get("dos_rebel")
 
 -- local indent_hl = nil
@@ -29,20 +28,20 @@ return {
         },
         indent = {
             hl = indent_hl,
-            char = icons.misc.indent,
+            char = I.misc.indent,
             scope = {
                 enabled = true,
                 hl = indent_hl,
-                char = icons.misc.indent,
+                char = I.misc.indent,
             },
             chunk = {
                 enabled = false,
                 hl = indent_hl,
                 char = {
-                    corner_top = icons.snacks.corner_top,
-                    corner_bottom = icons.snacks.corner_bottom,
-                    horizontal = icons.snacks.indent_horizontal,
-                    vertical = icons.misc.indent,
+                    corner_top = I.snacks.corner_top,
+                    corner_bottom = I.snacks.corner_bottom,
+                    horizontal = I.snacks.indent_horizontal,
+                    vertical = I.misc.indent,
                     arrow = ">",
                 },
             },

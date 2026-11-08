@@ -23,7 +23,7 @@ return {
             })
 
             return {
-                show_icons = not ConfigUtils.is_tty,
+                show_icons = not U.is_tty,
                 set_vim_settings = true, -- Whether to set Vim's settings for tabline (make it always shown and allow hidden buffers).
                 tabpage_section = "right", -- Where to show tabpage section in case of multiple vim tabpages.
             }

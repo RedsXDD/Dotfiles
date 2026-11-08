@@ -13,8 +13,7 @@ end
 function M.get(choosen_dashboard)
     choosen_dashboard = choosen_dashboard or "dos_rebel"
 
-    local _I, _Section = I, Section -- Borrowing global variables (setfenv doesn't work with require)
-    I = require("config.utils").icons
+    local _Section = Section -- Borrowing global variables (setfenv doesn't work with require)
     Section = M.new_section
 
     local ok, dashboard =
@@ -28,7 +27,7 @@ function M.get(choosen_dashboard)
 
     local header = require("config.dashboard.headers"):get(choosen_dashboard)
     local ret = dashboard.get(header)
-    I, Section = _I, _Section -- Returning global variables
+    Section = _Section -- Returning global variables
 
     return ret
 end

@@ -3,12 +3,12 @@ return {
     keys = {
         {
             "<leader>fm",
-            function() ConfigUtils.toggle_mini_files(true) end,
+            function() U.toggle_mini_files(true) end,
             desc = "Toggle mini.files (Directory of Current File)",
         },
         {
             "<leader>fM",
-            function() ConfigUtils.toggle_mini_files() end,
+            function() U.toggle_mini_files() end,
             desc = "Toggle mini.files (cwd)",
         },
     },
@@ -18,7 +18,7 @@ return {
         },
         content = {
             prefix = function(fs_entry)
-                local directory_icon = ConfigUtils.icons.misc.directory_icon
+                local directory_icon = I.misc.directory_icon
                 if fs_entry.fs_type == "directory" then
                     return directory_icon, "MiniFilesDirectory"
                 end
@@ -32,7 +32,7 @@ return {
                     local win_id = args.data.win_id
                     -- vim.wo[win_id].winblend = 90 -- Window opacity.
                     vim.api.nvim_win_set_config(win_id, {
-                        border = ConfigUtils.icons.misc.float_border,
+                        border = I.misc.float_border,
                     })
                 end,
             })

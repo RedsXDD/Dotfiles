@@ -25,7 +25,7 @@ function M.get(header)
                     I.misc.file_explorer,
                     "e",
                     "Open File Explorer",
-                    ConfigUtils.toggle_mini_files
+                    U.toggle_mini_files
                 ),
                 Section(
                     I.snacks.recent_files,

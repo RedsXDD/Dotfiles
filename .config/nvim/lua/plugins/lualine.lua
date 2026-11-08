@@ -11,11 +11,11 @@ return {
         local lualine_x = opts.sections.lualine_x
         local lualine_y = opts.sections.lualine_y
         local lualine_z = opts.sections.lualine_z
-        local comp_separators = ConfigUtils.icons.lualine.comp_separators
-        local section_separators = ConfigUtils.icons.lualine.section_separators
+        local comp_separators = I.lualine.comp_separators
+        local section_separators = I.lualine.section_separators
 
         options.always_divide_middle = true
-        options.icons_enabled = not ConfigUtils.is_tty
+        options.icons_enabled = not U.is_tty
         options.component_separators = comp_separators
         options.section_separators = {
             -- For whatever duumb reason left goes to right and right goes to left.
@@ -36,8 +36,8 @@ return {
         table.insert(lualine_y, {
             "lsp_status",
             padding = { left = 0, right = 1 },
-            icon = ConfigUtils.is_tty and "" or nil,
-            symbols = ConfigUtils.is_tty and {
+            icon = U.is_tty and "" or nil,
+            symbols = U.is_tty and {
                 spinner = "",
                 done = "",
             } or nil,
@@ -45,10 +45,7 @@ return {
 
         lualine_z[1] = {
             separator = section_separators.xyz,
-            function()
-                return vim.uv.os_gethostname()
-                    .. ConfigUtils.icons.misc.computer
-            end,
+            function() return vim.uv.os_gethostname() .. I.misc.computer end,
         }
 
         -- HACK: move diagnostics to lualine_x, right beside "diff".
@@ -77,22 +74,18 @@ return {
         --]]
         for i, comp in ipairs(lualine_c) do
             if comp[1] == "filetype" then
-                lualine_c[i - 1] =
-                    LazyVim.lualine.root_dir(ConfigUtils.is_tty and {
-                        icon = ConfigUtils.icons.misc.directory_icon:gsub(
-                            " ",
-                            ""
-                        ),
-                    } or nil)
+                lualine_c[i - 1] = LazyVim.lualine.root_dir(U.is_tty and {
+                    icon = I.misc.directory_icon:gsub(" ", ""),
+                } or nil)
 
                 comp = {
                     "filetype",
                     icon_only = true,
-                    icons_enabled = not ConfigUtils.is_tty,
-                    separator = not ConfigUtils.is_tty and "" or "|",
+                    icons_enabled = not U.is_tty,
+                    separator = not U.is_tty and "" or "|",
                     padding = {
                         left = 1,
-                        right = ConfigUtils.is_tty and 1 or 0,
+                        right = U.is_tty and 1 or 0,
                     },
                 }
 
@@ -102,7 +95,7 @@ return {
                         filename_hl = "Normal",
                     }),
                     padding = {
-                        left = ConfigUtils.is_tty and 1 or 0,
+                        left = U.is_tty and 1 or 0,
                         right = 1,
                     },
                 }
@@ -135,7 +128,7 @@ return {
 
         -- HACK: Fix improper bg color for trouble.nvim statusline integration.
         if
-            not ConfigUtils.is_tty
+            not U.is_tty
             and vim.g.trouble_lualine
             and LazyVim.has("trouble.nvim")
         then

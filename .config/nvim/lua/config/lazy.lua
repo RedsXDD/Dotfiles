@@ -1,9 +1,8 @@
 return {
     install = {
         colorscheme = {
-            ConfigUtils.colorscheme.main,
-            not ConfigUtils.is_tty and ConfigUtils.colorscheme.normal
-                or ConfigUtils.colorscheme.tty,
+            U.colorscheme.main,
+            not U.is_tty and U.colorscheme.normal or U.colorscheme.tty,
         },
     },
     defaults = {
@@ -26,7 +25,7 @@ return {
     ui = {
         backdrop = 50,
         border = "none",
-        icons = ConfigUtils.icons.lazy,
+        icons = I.lazy,
         title = " Lazy.nvim ",
     },
     profiling = {

@@ -3,9 +3,9 @@ return {
     opts = {
         ui = {
             icons = {
-                package_installed = ConfigUtils.icons.mason.installed,
-                package_pending = ConfigUtils.icons.mason.pending,
-                package_uninstalled = ConfigUtils.icons.mason.uninstalled,
+                package_installed = I.mason.installed,
+                package_pending = I.mason.pending,
+                package_uninstalled = I.mason.uninstalled,
             },
         },
     },

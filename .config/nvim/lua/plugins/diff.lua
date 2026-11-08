@@ -3,9 +3,9 @@ return {
     opts = {
         view = {
             signs = {
-                add = ConfigUtils.icons.git.add,
-                change = ConfigUtils.icons.git.change,
-                delete = ConfigUtils.icons.git.delete,
+                add = I.git.add,
+                change = I.git.change,
+                delete = I.git.delete,
             },
         },
     },

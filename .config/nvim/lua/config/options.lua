@@ -56,9 +56,9 @@ o.wrap = true -- Enable/disable text wrapping.
 o.linebreak = true -- Warp lines at the end of words.
 o.hlsearch = true -- Highlight all matches on previous search pattern.
 o.inccommand = "split" -- Preview substitutions live, as you type!
-o.listchars = ConfigUtils.icons.listchars -- Characters used for certain whitespace characters.
-o.fillchars = ConfigUtils.icons.fillchars -- Characters to fill the statuslines, vertical separators and special lines in the window.
--- o.winborder = ConfigUtils.icons.misc.float_border
+o.listchars = I.listchars -- Characters used for certain whitespace characters.
+o.fillchars = I.fillchars -- Characters to fill the statuslines, vertical separators and special lines in the window.
+-- o.winborder = ConfigIcons.misc.float_border
 
 -- Editor.
 o.ignorecase = true -- Ignore case in search patterns.
