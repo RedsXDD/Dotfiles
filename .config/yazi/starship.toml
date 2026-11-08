@@ -8,7 +8,7 @@ $docker_context\
 
 [directory]
 style = "fg:cyan bold"
-format = " [$path ]($style)"
+format = " [  $path ]($style)"
 read_only = "󰌾 "
 truncation_length = 3
 truncation_symbol = "…/"
