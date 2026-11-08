@@ -1,7 +1,7 @@
 local M = {}
 
----@param header string[]
-function M.get(header)
+---@param choosen_header string
+function M.get(choosen_header)
     return {
         width = 30,
         sections = {
@@ -16,15 +16,7 @@ function M.get(header)
             },
         },
         preset = {
-            header = (function()
-                local logo = ""
-
-                for _, line in ipairs(header) do
-                    logo = logo .. "\n" .. line
-                end
-
-                return logo
-            end)(),
+            header = table.concat(Header:get(choosen_header), "\n"),
             keys = {
                 Section(
                     I.snacks.new_file,

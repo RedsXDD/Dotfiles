@@ -13,8 +13,9 @@ end
 function M.get(choosen_dashboard)
     choosen_dashboard = choosen_dashboard or "dos_rebel"
 
-    local _Section = Section -- Borrowing global variables (setfenv doesn't work with require)
+    local _Section, _Header = Section, Header -- Borrowing global variables (setfenv doesn't work with require)
     Section = M.new_section
+    Header = require("config.dashboard.headers")
 
     local ok, dashboard =
         pcall(require, "config.dashboard." .. tostring(choosen_dashboard))
@@ -25,9 +26,8 @@ function M.get(choosen_dashboard)
         dashboard = require("config.dashboard.dos_rebel")
     end
 
-    local header = require("config.dashboard.headers"):get(choosen_dashboard)
-    local ret = dashboard.get(header)
-    Section = _Section -- Returning global variables
+    local ret = dashboard.get(choosen_dashboard)
+    Section, Header = _Section, _Header -- Returning global variables
 
     return ret
 end
