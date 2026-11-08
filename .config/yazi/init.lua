@@ -19,7 +19,7 @@ Status:children_add(function()
 end, 500, Status.RIGHT)
 
 ---@diagnostic disable-next-line: undefined-field
-require("full-border"):setup({ type = ui.Border.PLAIN })
+-- require("full-border"):setup({ type = ui.Border.PLAIN })
 require("recycle-bin"):setup()
 require("preview-sqlite").setup()
 require("preview-torrent").setup()
