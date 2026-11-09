@@ -39,12 +39,14 @@ M = {
         },
     },
     icons = {
-        normal_mode = { I.md_diamond, C.color4 },
-        leader_mode = { I.dev_terminal, C.color1 },
-        search_mode = { I.oct_search, C.color2 },
-        copy_mode = { I.md_content_copy, C.color3 },
-        resize_mode = { I.md_arrow_expand_all, C.color5 },
-        ressurect_mode = { I.md_backup_restore, C.color16 },
+        modes = {
+            normal = { I.md_diamond, C.color4 },
+            leader = { I.dev_terminal, C.color1 },
+            search = { I.oct_search, C.color16 },
+            copy = { I.md_content_copy, C.color5 },
+            resize = { I.md_arrow_expand_all, C.color6 },
+            ressurect = { I.md_backup_restore, C.color2 },
+        },
         zoom = { I.oct_zoom_in, C.color2 },
         cpu = { I.oct_cpu, U.blend(C.background, C.foreground, 0.5) },
         ram = { I.cod_server, C.foreground },
@@ -149,17 +151,16 @@ end
 ---@param window Window
 local function mode_to_icon(str, window)
     if window:leader_is_active() then
-        return grab.icon("leader_mode") .. " " .. "LEADER"
+        return grab.icon("modes.leader") .. " " .. "LEADER"
     end
 
-    local current_mode = window:active_key_table()
-        or "normal_mode"
-        or grab.icon("normal_mode")
-    local icon = M.icons[current_mode] and grab.icon(current_mode)
+    local key_table = window:active_key_table()
+    if key_table then
+        local current_mode = key_table:gsub("_.*", "")
+        return grab.icon("modes." .. current_mode) .. " " .. string.upper(str)
+    end
 
-    if icon ~= "" then icon = icon .. " " end
-    return icon
-        .. (current_mode and current_mode:upper():gsub("_.*", "") or str)
+    return grab.icon("modes.normal") .. " " .. "NORMAL"
 end
 
 ---@param config Config
@@ -177,43 +178,6 @@ function M.setup(config)
             tab_separators = "",
             section_separators = "",
             theme = config.colors or {},
-            theme_overrides = {
-                normal_mode = {
-                    a = { bg = grab.color("normal_mode") },
-                    b = { bg = C.lualine_c, fg = grab.color("normal_mode") },
-                    c = { bg = C.background, fg = C.foreground },
-                },
-                copy_mode = {
-                    a = { bg = grab.color("copy_mode") },
-                    b = { bg = C.lualine_c, fg = grab.color("copy_mode") },
-                    c = { bg = C.background, fg = C.foreground },
-                },
-                search_mode = {
-                    a = { bg = grab.color("search_mode") },
-                    b = { bg = C.lualine_c, fg = grab.color("search_mode") },
-                    c = { bg = C.background, fg = C.foreground },
-                },
-                leader_mode = {
-                    a = { bg = grab.color("leader_mode"), fg = C.background },
-                    b = { bg = C.lualine_c, fg = grab.color("leader_mode") },
-                    c = { bg = C.background, fg = C.foreground },
-                },
-                resize_mode = {
-                    a = { bg = grab.color("resize_mode"), fg = C.background },
-                    b = { bg = C.lualine_c, fg = grab.color("resize_mode") },
-                    c = { bg = C.background, fg = C.foreground },
-                },
-                ressurect_mode = {
-                    a = { bg = grab.color("ressurect_mode"), fg = C.background },
-                    b = { bg = C.lualine_c, fg = grab.color("ressurect_mode") },
-                    c = { bg = C.background, fg = C.foreground },
-                },
-                tab = {
-                    active = { bg = C.lualine_c, fg = C.foreground },
-                    inactive = { fg = C.color8 },
-                    inactive_hover = { bg = C.dim_bg, fg = C.color5 },
-                },
-            },
         },
         sections = {
             extensions = {},
@@ -315,6 +279,24 @@ function M.setup(config)
             },
         },
     }
+
+    local theme_overrides = {}
+    theme_overrides.tab = {
+        active = { bg = C.lualine_c, fg = C.foreground },
+        inactive = { fg = C.color8 },
+        inactive_hover = { bg = C.dim_bg, fg = C.color5 },
+    }
+
+    for mode, _ in pairs(M.icons.modes) do
+        if not theme_overrides[mode .. "_mode"] then
+            theme_overrides[mode .. "_mode"] = {
+                a = { bg = grab.color("modes." .. mode), fg = C.background },
+                b = { bg = C.lualine_c, fg = grab.color("modes." .. mode) },
+                c = { bg = C.background, fg = C.foreground },
+            }
+        end
+    end
+    tabline_opts.options.theme_overrides = theme_overrides
 
     tabline.setup(tabline_opts)
     tabline.apply_to_config(config)
