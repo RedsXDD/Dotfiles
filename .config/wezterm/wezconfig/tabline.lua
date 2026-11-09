@@ -2,20 +2,6 @@ local wezterm = require("wezterm") ---@type Wezterm
 local tabline =
     wezterm.plugin.require("https://github.com/michaelbrusegard/tabline.wez") ---@type TablineWez
 
--- Ref: https://github.com/michaelbrusegard/tabline.wez/issues/102#issuecomment-4063462724
-local mode_module = require("tabline.components.window.mode")
-if not mode_module._leader_override_applied then --only init once
-    local original_get = mode_module.get
-    mode_module.get = function(window)
-        if window:leader_is_active() then
-            return "leader_mode"
-        else
-            return original_get(window)
-        end
-    end
-    mode_module._leader_override_applied = true
-end
-
 local M = {}
 local I = wezterm.nerdfonts
 local U = require("wezconfig.utils.color")
@@ -36,6 +22,21 @@ M = {
         datetime = true,
         workspace = true,
         domain = true,
+    },
+    config_overrides = {
+        enable_tab_bar = true,
+        hide_tab_bar_if_only_one_tab = true,
+        show_new_tab_button_in_tab_bar = true,
+        tab_and_split_indices_are_zero_based = false,
+        tab_bar_at_bottom = false,
+        use_fancy_tab_bar = false,
+        window_decorations = "NONE",
+        window_padding = {
+            left = 10,
+            bottom = 0,
+            top = 0,
+            right = 10,
+        },
     },
     icons = {
         normal_mode = { I.md_diamond, C.color4 },
@@ -89,6 +90,20 @@ M = {
         },
     },
 }
+
+-- Ref: https://github.com/michaelbrusegard/tabline.wez/issues/102#issuecomment-4063462724
+local mode_module = require("tabline.components.window.mode")
+if not mode_module._leader_override_applied then --only init once
+    local original_get = mode_module.get
+    mode_module.get = function(window)
+        if window:leader_is_active() then
+            return "leader_mode"
+        else
+            return original_get(window)
+        end
+    end
+    mode_module._leader_override_applied = true
+end
 
 ---@param window Window
 local function enabled_on_leader(window)
@@ -303,19 +318,9 @@ function M.setup(config)
 
     tabline.setup(tabline_opts)
     tabline.apply_to_config(config)
-    config.enable_tab_bar = true
-    config.hide_tab_bar_if_only_one_tab = true
-    config.show_new_tab_button_in_tab_bar = true
-    config.tab_and_split_indices_are_zero_based = false
-    config.tab_bar_at_bottom = false
-    config.use_fancy_tab_bar = false
-    config.window_decorations = "NONE"
-    config.window_padding = {
-        left = 10,
-        bottom = 0,
-        top = 0,
-        right = 10,
-    }
+    for override, value in pairs(M.config_overrides) do
+        config[override] = value
+    end
 end
 
 setmetatable(M, {
