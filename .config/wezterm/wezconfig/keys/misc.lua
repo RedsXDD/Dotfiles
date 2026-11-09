@@ -79,6 +79,11 @@ function M.setup()
             mods = "LEADER",
             action = wezterm.action.QuickSelect,
         },
+        {
+            key = "w",
+            mods = "LEADER",
+            action = act.ShowTabNavigator,
+        },
     }
 end
 
