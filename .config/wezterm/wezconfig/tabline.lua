@@ -1,12 +1,25 @@
-local wezterm = require("wezterm")
-local palette = require("wezconfig.utils.palette")
+local wezterm = require("wezterm") ---@type Wezterm
 local tabline =
-    wezterm.plugin.require("https://github.com/michaelbrusegard/tabline.wez")
+    wezterm.plugin.require("https://github.com/michaelbrusegard/tabline.wez") ---@type TablineWez
+
+-- Ref: https://github.com/michaelbrusegard/tabline.wez/issues/102#issuecomment-4063462724
+local mode_module = require("tabline.components.window.mode")
+if not mode_module._leader_override_applied then --only init once
+    local original_get = mode_module.get
+    mode_module.get = function(window)
+        if window:leader_is_active() then
+            return "leader_mode"
+        else
+            return original_get(window)
+        end
+    end
+    mode_module._leader_override_applied = true
+end
 
 local M = {}
-local C = palette.get()
 local I = wezterm.nerdfonts
 local U = require("wezconfig.utils.color")
+local C = require("wezconfig.utils.palette").get()
 
 local grab = {}
 ---@param mode string
@@ -29,8 +42,8 @@ M = {
         leader_mode = { I.dev_terminal, C.color1 },
         search_mode = { I.oct_search, C.color2 },
         copy_mode = { I.md_content_copy, C.color3 },
-        resize_pane = { I.md_arrow_expand_all, C.color5 },
-        ressurect = { I.md_backup_restore, C.color16 },
+        resize_mode = { I.md_arrow_expand_all, C.color5 },
+        ressurect_mode = { I.md_backup_restore, C.color16 },
         zoom = { I.oct_zoom_in, C.color2 },
         cpu = { I.oct_cpu, U.blend(C.background, C.foreground, 0.5) },
         ram = { I.cod_server, C.foreground },
@@ -43,11 +56,11 @@ M = {
             full = { I.fa_battery_full, C.color2 },
         },
         domain = {
-            default = { I.md_monitor },
-            ssh = { I.md_ssh },
-            wsl = { I.md_microsoft_windows },
-            docker = { I.md_docker },
-            unix = { I.cod_terminal_linux },
+            default = { I.md_monitor, C.foreground },
+            ssh = { I.md_ssh, C.color3 },
+            wsl = { I.md_microsoft_windows, C.color4 },
+            docker = { I.md_docker, C.color6 },
+            unix = { I.cod_terminal_linux, C.color2 },
         },
         datetime = {
             ["00"] = { I.md_clock_time_twelve, C.color5 },
@@ -84,29 +97,6 @@ local function enabled_on_leader(window)
         and (window:leader_is_active() or window:active_key_table() ~= nil)
 end
 
-local function battery_to_icon()
-    local ret = {}
-    for battery_lvl, _ in pairs(M.icons.battery) do
-        ret[battery_lvl] = {
-            grab.icon("battery." .. battery_lvl),
-            color = {
-                fg = grab.color("battery." .. battery_lvl),
-            },
-        }
-    end
-    return ret
-end
-
----@param mode_color string
-local function domain_to_icon(mode_color)
-    local ret = {}
-    for domain_type, _ in pairs(M.icons.domain) do
-        ret[domain_type] =
-            { grab.icon("domain." .. domain_type), color = { fg = mode_color } }
-    end
-    return ret
-end
-
 local function hour_to_icon()
     local ret = {}
     for hour, _ in pairs(M.icons.datetime) do
@@ -118,14 +108,39 @@ local function hour_to_icon()
     return ret
 end
 
+local function battery_to_icon()
+    local ret = {}
+    for battery_lvl, _ in pairs(M.icons.battery) do
+        ret[battery_lvl] = {
+            grab.icon("battery." .. battery_lvl),
+            color = { fg = grab.color("battery." .. battery_lvl) },
+        }
+    end
+    return ret
+end
+
+local function domain_to_icon()
+    local ret = {}
+    for domain_type, _ in pairs(M.icons.domain) do
+        ret[domain_type] = {
+            grab.icon("domain." .. domain_type),
+            color = { fg = grab.color("domain." .. domain_type) },
+        }
+    end
+    return ret
+end
+
+---@param str string
+---@param window Window
 local function mode_to_icon(str, window)
     if window:leader_is_active() then
         return grab.icon("leader_mode") .. " " .. "LEADER"
     end
 
     local current_mode = window:active_key_table()
-    local icon = M.icons[current_mode] and grab.icon(current_mode)
+        or "normal_mode"
         or grab.icon("normal_mode")
+    local icon = M.icons[current_mode] and grab.icon(current_mode)
 
     if icon ~= "" then icon = icon .. " " end
     return icon
@@ -133,10 +148,13 @@ local function mode_to_icon(str, window)
 end
 
 ---@param config Config
----@param mode_color string
-local function tabline_config(config, mode_color)
+function M.setup(config)
+    if not package.loaded["wezconfig.theme"] then
+        require("wezconfig.theme").setup(config)
+    end
+
     local zero_based = config.tab_and_split_indices_are_zero_based
-    return {
+    local tabline_opts = {
         options = {
             icons_enabled = M.icons_enabled,
             tabs_enabled = true,
@@ -146,16 +164,34 @@ local function tabline_config(config, mode_color)
             theme = config.colors or {},
             theme_overrides = {
                 normal_mode = {
-                    a = { bg = mode_color },
-                    b = { bg = C.lualine_c, fg = mode_color },
+                    a = { bg = grab.color("normal_mode") },
+                    b = { bg = C.lualine_c, fg = grab.color("normal_mode") },
+                    c = { bg = C.background, fg = C.foreground },
                 },
                 copy_mode = {
                     a = { bg = grab.color("copy_mode") },
                     b = { bg = C.lualine_c, fg = grab.color("copy_mode") },
+                    c = { bg = C.background, fg = C.foreground },
                 },
                 search_mode = {
                     a = { bg = grab.color("search_mode") },
                     b = { bg = C.lualine_c, fg = grab.color("search_mode") },
+                    c = { bg = C.background, fg = C.foreground },
+                },
+                leader_mode = {
+                    a = { bg = grab.color("leader_mode"), fg = C.background },
+                    b = { bg = C.lualine_c, fg = grab.color("leader_mode") },
+                    c = { bg = C.background, fg = C.foreground },
+                },
+                resize_mode = {
+                    a = { bg = grab.color("resize_mode"), fg = C.background },
+                    b = { bg = C.lualine_c, fg = grab.color("resize_mode") },
+                    c = { bg = C.background, fg = C.foreground },
+                },
+                ressurect_mode = {
+                    a = { bg = grab.color("ressurect_mode"), fg = C.background },
+                    b = { bg = C.lualine_c, fg = grab.color("ressurect_mode") },
+                    c = { bg = C.background, fg = C.foreground },
                 },
                 tab = {
                     active = { bg = C.lualine_c, fg = C.foreground },
@@ -171,11 +207,7 @@ local function tabline_config(config, mode_color)
             tabline_c = {},
             tabline_y = {},
             tabline_z = {
-                {
-                    "mode",
-                    cond = enabled_on_leader,
-                    fmt = mode_to_icon,
-                },
+                { "mode", cond = enabled_on_leader, fmt = mode_to_icon },
             },
             tabline_x = {
                 {
@@ -222,7 +254,7 @@ local function tabline_config(config, mode_color)
                     "domain",
                     cond = function() return M.modules.domain end,
                     padding = { left = 0, right = 1 },
-                    domain_to_icon = domain_to_icon(mode_color),
+                    domain_to_icon = domain_to_icon(),
                 },
             },
             tab_inactive = {
@@ -268,29 +300,8 @@ local function tabline_config(config, mode_color)
             },
         },
     }
-end
 
----@param config Config
-function M.setup(config)
-    if not package.loaded["wezconfig.theme"] then
-        require("wezconfig.theme").setup(config)
-    end
-
-    tabline.setup(tabline_config(config, grab.color("normal_mode")))
-    wezterm.on("update-status", function(window)
-        local mode_color = ""
-        local current_mode = window:active_key_table()
-        if current_mode then
-            mode_color = M.icons[current_mode] and grab.color(current_mode)
-                or grab.color("normal_mode")
-        elseif window:leader_is_active() then
-            mode_color = grab.color("leader_mode")
-        else
-            mode_color = grab.color("normal_mode")
-        end
-        tabline.setup(tabline_config(config, mode_color))
-    end)
-
+    tabline.setup(tabline_opts)
     tabline.apply_to_config(config)
     config.enable_tab_bar = true
     config.hide_tab_bar_if_only_one_tab = true

@@ -7,7 +7,7 @@ local smart_splits = wezterm.plugin.require(
 
 function M.setup(config)
     config.key_tables = config.key_tables or {}
-    config.key_tables.resize_pane = {
+    config.key_tables.resize_mode = {
         { key = "Escape", action = "PopKeyTable" },
     }
 
@@ -18,7 +18,7 @@ function M.setup(config)
         L = "Right",
     }) do
         local key = string.lower(vimkey)
-        table.insert(config.key_tables.resize_pane, {
+        table.insert(config.key_tables.resize_mode, {
             key = key,
             action = act.AdjustPaneSize({ direction, 1 }),
         })
@@ -69,7 +69,7 @@ function M.setup(config)
             mods = "LEADER",
             action = act.ActivateKeyTable({
                 one_shot = false,
-                name = "resize_pane",
+                name = "resize_mode",
             }),
         },
     }

@@ -17,7 +17,7 @@ function M.setup(config)
     local act = wezterm.action
     config.keys = config.keys or {}
     config.key_tables = config.key_tables or {}
-    config.key_tables.ressurect = {
+    config.key_tables.ressurect_mode = {
         { key = "Escape", action = "PopKeyTable" },
         {
             key = "w",
@@ -48,7 +48,7 @@ function M.setup(config)
         mods = "LEADER",
         action = act.ActivateKeyTable({
             one_shot = false,
-            name = "ressurect",
+            name = "ressurect_mode",
         }),
     })
 
