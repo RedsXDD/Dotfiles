@@ -66,6 +66,14 @@ function M.setup()
             mods = "LEADER|SHIFT",
             action = wezterm.action.ActivateCommandPalette,
         },
+        {
+            key = ".",
+            mods = "LEADER",
+            action = wezterm.action.CharSelect({
+                copy_on_select = true,
+                copy_to = "ClipboardAndPrimarySelection",
+            }),
+        },
     }
 end
 

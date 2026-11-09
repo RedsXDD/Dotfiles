@@ -6,6 +6,8 @@ local C = require("wezconfig.utils.palette").get()
 function M.setup(config)
     config.command_palette_bg_color = C.background
     config.command_palette_fg_color = C.foreground
+    config.char_select_bg_color = C.background
+    config.char_select_fg_color = C.foreground
     config.colors = {
         background = C.background,
         foreground = C.foreground,
