@@ -1,4 +1,5 @@
 local M = {}
+local U = require("wezconfig.utils.color")
 local C = require("wezconfig.utils.palette").get()
 
 ---@param config Config
@@ -19,9 +20,9 @@ function M.setup(config)
         scrollbar_thumb = C.color8,
 
         copy_mode_active_highlight_bg = { Color = C.dim_bg },
-        copy_mode_active_highlight_fg = { Color = C.foreground },
-        copy_mode_inactive_highlight_bg = { Color = C.color2 },
-        copy_mode_inactive_highlight_fg = { Color = C.background },
+        copy_mode_active_highlight_fg = { Color = C.color2 },
+        copy_mode_inactive_highlight_bg = { Color = C.dim_bg },
+        copy_mode_inactive_highlight_fg = { Color = C.color16 },
 
         quick_select_label_bg = { Color = C.color3 },
         quick_select_label_fg = { Color = C.background },
