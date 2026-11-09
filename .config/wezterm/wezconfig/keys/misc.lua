@@ -74,6 +74,11 @@ function M.setup()
                 copy_to = "ClipboardAndPrimarySelection",
             }),
         },
+        {
+            key = "q",
+            mods = "LEADER",
+            action = wezterm.action.QuickSelect,
+        },
     }
 end
 
