@@ -61,6 +61,11 @@ function M.setup()
             mods = "NONE",
             action = act.EmitEvent("toggle-leader"),
         },
+        {
+            key = "!",
+            mods = "LEADER|SHIFT",
+            action = wezterm.action.ActivateCommandPalette,
+        },
     }
 end
 
