@@ -14,7 +14,7 @@ function M.setup(config)
     config.term = "wezterm"
     config.default_domain = "unix"
     config.default_workspace = "default"
-    config.default_gui_startup_args = { "connect", "unix" }
+    -- config.default_gui_startup_args = { "connect", "unix" }
     config.check_for_updates = false
     config.automatically_reload_config = false
     config.enable_scroll_bar = false

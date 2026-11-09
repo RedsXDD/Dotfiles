@@ -1,5 +1,5 @@
 local Notify = require("hyconfig.utils.notify")
-local terminal = os.getenv("TERMINAL") or "wezterm"
+local terminal = os.getenv("TERMINAL")
 
 local max_zoom = 3
 local min_zoom = 1
@@ -27,7 +27,10 @@ return {
     { { Modkeys.super, "mouse_down" }, function() zoom(-0.5) end },
     { { Modkeys.super, "mouse:272" }, hl.dsp.window.drag() },
     { { Modkeys.super, Modkeys.shift, "mouse:272" }, hl.dsp.window.resize() },
-    { { Modkeys.super, "Return" }, terminal },
+    {
+        { Modkeys.super, "Return" },
+        terminal == "wezterm" and "wezterm connect unix" or terminal,
+    },
     -- {
     --     { Modkey.super, Modkey.shift, "Return" },
     --     "alacritty --class 'zellij' -e sh -l -c 'tv --hide-status-bar --no-remote --ansi zellij'",
