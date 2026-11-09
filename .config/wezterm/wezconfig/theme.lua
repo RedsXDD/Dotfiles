@@ -28,10 +28,12 @@ function M.setup(config)
         copy_mode_inactive_highlight_bg = { Color = C.dim_bg },
         copy_mode_inactive_highlight_fg = { Color = C.color16 },
 
-        quick_select_label_bg = { Color = C.color3 },
-        quick_select_label_fg = { Color = C.background },
-        quick_select_match_bg = { Color = C.color4 },
-        quick_select_match_fg = { Color = C.background },
+        quick_select_match_fg = { Color = C.color8 },
+        quick_select_match_bg = { Color = C.background },
+        quick_select_label_fg = { Color = C.color5 },
+        quick_select_label_bg = {
+            Color = U.blend(C.foreground, C.background, 0.2),
+        },
 
         indexed = { [16] = C.color16 },
         ansi = {
