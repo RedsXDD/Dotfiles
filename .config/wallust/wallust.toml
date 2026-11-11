@@ -51,7 +51,6 @@ rofi = { template = "rofi.rasi", target = "~/.config/rofi/colors.rasi" }
 sddm = { template = "sddm.conf", target = "~/.config/sddm/theme.conf" }
 tv = { template = "tv.toml", target = "~/.config/television/themes/wallust.toml" }
 zathurarc = { template = "zathurarc", target = "~/.config/zathura/colorsrc" }
-zellij = { template = "zellij.kdl", target = "~/.config/zellij/themes/wallust.kdl" }
 # xmake = { template = "xmake.lua", target = "~/.xmake/themes/wallust/xmake.lua" }
 
 # Icons:

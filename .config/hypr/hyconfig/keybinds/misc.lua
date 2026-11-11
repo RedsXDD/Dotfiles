@@ -31,10 +31,6 @@ return {
         { Modkeys.super, "Return" },
         terminal == "wezterm" and "wezterm connect unix" or terminal,
     },
-    -- {
-    --     { Modkey.super, Modkey.shift, "Return" },
-    --     "alacritty --class 'zellij' -e sh -l -c 'tv --hide-status-bar --no-remote --ansi zellij'",
-    -- },
     {
         { Modkeys.super, Modkeys.shift, "R" },
         function()
