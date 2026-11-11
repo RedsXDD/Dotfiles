@@ -104,6 +104,10 @@ keymap = [
     ], run = "plugin chmod", desc = "Change file(s) permissions" },
     { on = [
         "m",
+        "d",
+    ], run = 'shell --interactive --noconfirm --block "mkdir -pv "', desc = "Create directories." },
+    { on = [
+        "m",
         "f",
     ], run = 'shell --interactive --noconfirm --block "mkfile "', desc = "Create file(s) and/or directories using the 'mf' script (end name with '/' for directories or '.sh' for scripts)" },
 
