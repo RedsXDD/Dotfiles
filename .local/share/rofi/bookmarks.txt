@@ -89,3 +89,4 @@ https://freedrumkits.net/
 https://lmms.io/lsp/
 https://www.reddit.com/r/lmms/comments/pm4z0m/list_of_free_virtual_instruments_sfzsf2/
 https://github.com/m3tozz/NeoCat/tree/main
+https://github.com/PixelRifts/c-codebase/blob/master/source/base/ds.h
