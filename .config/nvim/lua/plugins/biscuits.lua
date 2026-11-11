@@ -11,4 +11,13 @@ return {
             markdown = { disabled = true },
         },
     },
+    config = function(_, opts)
+        local biscuits = require("nvim-biscuits")
+        Snacks.toggle({
+            name = "Biscuits",
+            get = function() return biscuits.should_render_biscuits end,
+            set = function() biscuits.toggle_biscuits() end,
+        }):map("<Leader>uB")
+        biscuits.setup(opts)
+    end,
 }

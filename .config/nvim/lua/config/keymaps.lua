@@ -163,14 +163,6 @@ Snacks.toggle({
     set = function(state) vim.o.laststatus = state and 3 or 0 end,
 }):map("<Leader>uu")
 
-LazyVim.on_load("nvim-biscuits", function()
-    Snacks.toggle({
-        name = "Biscuits",
-        get = function() return require("nvim-biscuits").should_render_biscuits end,
-        set = function() require("nvim-biscuits").toggle_biscuits() end,
-    }):map("<Leader>uB")
-end)
-
 -- Lazy load keymaps onto which-key.
 LazyVim.on_load("which-key.nvim", function()
     local has_which_key, which_key = pcall(require, "which-key")
