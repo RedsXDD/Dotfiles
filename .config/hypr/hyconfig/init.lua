@@ -1,6 +1,8 @@
 local W = require("hyconfig.winrules")
 local U = require("hyconfig.utils.color")
-local C = U.palette
+
+local palette = require("hyconfig.utils.palette")
+local C = palette.get()
 local M = {
     border = false,
     border_size = 1,

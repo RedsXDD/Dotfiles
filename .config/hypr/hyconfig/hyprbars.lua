@@ -1,5 +1,5 @@
 if hl.plugin.hyprbars == nil then return end
-local C = require("hyconfig.utils.color").palette
+local C = require("hyconfig.utils.palette").get()
 
 local M = {
     disabled = {
@@ -35,7 +35,7 @@ hl.config({
         hyprbars = {
             bar_blur = true,
             bar_buttons_alignment = "left",
-            bar_color = C.background,
+            bar_color = C.dim_bg_active,
             bar_height = 30,
             bar_part_of_window = true,
             bar_precedence_over_border = true,
@@ -51,8 +51,8 @@ hl.config({
 hl.window_rule({
     name = "Unfocused hyprbar dimming",
     match = { focus = false },
-    ["hyprbars:bar_color"] = C.dim_bg,
     ["hyprbars:title_color"] = C.color8,
+    ["hyprbars:bar_color"] = C.dim_bg_inactive,
 })
 
 hl.window_rule({

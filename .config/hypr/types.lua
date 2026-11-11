@@ -19,7 +19,7 @@
 ---@field color14 string
 ---@field color15 string
 ---@field color16 string
----@field dim_bg string
+---@field dim_bg_inactive string
 ---@field visual string
 
 ---@class Hyconfig.utils.keybinds.layout_bind.bind_table
@@ -63,7 +63,10 @@
 ---@field use_hlnotify? boolean
 ---@field urgency? Hyconfig.utils.notify.notify_send_urgencies|Hyconfig.hyprctl_urgencies
 
----@class Hyconfig.winrules
+---@class Hyconfig.utils.palette.options
+---@field dim_bg? boolean
+---@field dim_strength? number
+
 ---@field terminals string[]
 ---@field workspaces table<string, string[]>
 ---@field opacity Hyconfig.winrules.opacity

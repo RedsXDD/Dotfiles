@@ -171,23 +171,4 @@ function M.saturate(color, percentage)
         or desaturate(color, math.abs(percentage))
 end
 
--- Import wallust colorscheme from ~/.cache/wallust/colors.lua template.
-local xdg_cache_dir = "" .. os.getenv("XDG_CACHE_HOME")
-    or os.getenv("HOME") .. "/.cache"
-local has_C, --[[@type boolean]]
-    C --[[@class WallustPalette]] =
-    pcall(dofile, xdg_cache_dir .. "/wallust/colors.lua")
-assert(has_C, "Couldn't load wallust's colorscheme file.")
-
---[[
---  PERF: Setup C.dim_bg according to dim_strength.
---  HACK:
---  I have no idea why,
---  but apparently dividing by 3 makes the color match
---  hyprlands "dimmed bg color" almost perfectly.
---]]
-C.dim_bg = not M.dim_strength and C.background
-    or M.darken(C.background, (M.dim_strength * 100) / 3)
-M.palette = C
-
 return M
