@@ -71,13 +71,13 @@
     },
     {
       "type": "cpu",
-      "key": "{#0;1}│ {#bold_red}  {#0;1}CPU     │",
+      "key": "{#0;1}│ {#bold_red}  {#0;1}CPU     │",
       "outputColor": "bold_red",
       "format": "{name} ({cores-physical}c{cores-logical}t)",
     },
     {
       "type": "gpu",
-      "key": "{#0;1}│ {#bold_yellow}  {#0;1}GPU     │",
+      "key": "{#0;1}│ {#bold_yellow}󰢮  {#0;1}GPU     │",
       "outputColor": "bold_yellow",
       "format": "{vendor} {name} ({type})",
     },
@@ -118,13 +118,13 @@
     },
     {
       "type": "lm",
-      "key": "{#0;1}│ {#bold_cyan}  {#0;1}Login   │",
+      "key": "{#0;1}│ {#bold_cyan}  {#0;1}Login   │",
       "outputColor": "bold_cyan",
       "format": "{service} ({version:6})",
     },
     {
       "type": "packages",
-      "key": "{#0;1}│ {#bold_blue}  {#0;1}Pkgs    │",
+      "key": "{#0;1}│ {#bold_blue}󰮯  {#0;1}Pkgs    │",
       "outputColor": "bold_blue",
     },
     {
