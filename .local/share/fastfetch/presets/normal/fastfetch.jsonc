@@ -1,0 +1,223 @@
+// REF: https://github.com/fastfetch-cli/fastfetch/discussions/971#discussioncomment-18172129
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.local/share/fastfetch/logos/fastfetch.txt",
+    "position": "top",
+    "color": { "7": "0" },
+    "padding": {
+      "top": 1,
+      "bottom": 0,
+      "left": 1,
+      "right": 0,
+    },
+  },
+  "display": {
+    "separator": "  ",
+    "constants": [
+      "────────────────────────────────────────",
+      "                                    ",
+    ],
+    "key": { "width": 20 },
+    "percent": { "type": ["num"] },
+    "size": {
+      "ndigits": 1,
+      "binaryPrefix": "iec",
+    },
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "{#bright_black}┌{$1}─ {#bright_white} System {#bright_black} ─{$1}┐",
+    },
+    {
+      "type": "datetime",
+      "key": "  {#bold_blue}  Date",
+      "format": "{day-in-month}.{month-pretty}.{year}  {hour-pretty}:{minute-pretty}:{second-pretty}",
+    },
+    {
+      "type": "command",
+      "key": "  {#bold_blue}  Installed",
+      "text": "LC_ALL=C date -d \"@$(stat -c %W /)\" \"+%d.%m.%Y %H:%M:%S\" 2>/dev/null || echo N/A",
+    },
+    {
+      "type": "processes",
+      "key": "  {#bold_blue}󱓟  Processes",
+      "format": "{result} running",
+    },
+    {
+      "type": "localip",
+      "key": "  {#bold_blue}󰖩  LocalIP",
+      "format": "{ipv4} ({ifname})",
+      "showIpv6": false,
+      "showPrefixLen": false,
+    },
+    {
+      "type": "command",
+      "key": "  {#bold_blue}  OS Age",
+      "text": "echo \"$(( ($(date +%s) - $(stat -c %W /)) / 86400 )) days since install\"",
+    },
+    {
+      "type": "uptime",
+      "key": "  {#bold_blue}⏼  Uptime",
+    },
+    {
+      "type": "brightness",
+      "key": "  {#bold_blue}󰃟  Brightness",
+      "format": "({percentage}) - {name}",
+    },
+    {
+      "type": "battery",
+      "key": "  {#bold_blue}  Battery",
+      "format": "({capacity}) - {status}",
+    },
+    {
+      "type": "custom",
+      "format": "{#bright_black}└{$1}────────────{$1}┘",
+    },
+    {
+      "type": "custom",
+      "format": "{#bright_black}┌{$1} {#bright_white} Hardware {#bright_black} {$1}┐",
+    },
+    {
+      "type": "host",
+      "key": "  {#bold_cyan}  Host",
+      "format": "{name}",
+    },
+    {
+      "type": "cpu",
+      "key": "  {#bold_cyan}  CPU",
+      "format": "{name} ({cores-physical} cores, {cores-logical} threads) @ {freq-base}",
+    },
+    {
+      "type": "gpu",
+      "key": "  {#bold_cyan}󰢮  GPU",
+      "format": "{vendor} {name} ({type}, {driver})",
+    },
+    {
+      "type": "display",
+      "key": "  {#bold_cyan}󰍹  Resolution",
+      "format": "{width}x{height} @ {refresh-rate}Hz",
+    },
+    {
+      "type": "memory",
+      "key": "  {#bold_cyan}  Memory",
+      "format": "{used} / {total} ({percentage})",
+    },
+    {
+      "type": "swap",
+      "key": "  {#bold_cyan}  Swap",
+      "format": "{used} / {total} ({percentage})",
+    },
+    {
+      "type": "disk",
+      "key": "  {#bold_cyan}  Disk",
+      "format": "{size-used} / {size-total} - {filesystem} [{mountpoint}] ({size-percentage})",
+    },
+    {
+      "type": "custom",
+      "format": "{#bright_black}└{$1}────────────{$1}┘",
+    },
+    {
+      "type": "custom",
+      "format": "{#bright_black}┌{$1} {#bright_white} Software {#bright_black} {$1}┐",
+    },
+    {
+      "type": "title",
+      "key": "  {#bold_magenta}  User",
+      "color": {
+        "user": "0",
+        "host": "0",
+        "at": "0",
+      },
+    },
+    {
+      "type": "os",
+      "key": "  {#bold_magenta}  Distro",
+      "format": "{pretty-name} {arch}",
+    },
+    {
+      "type": "kernel",
+      "key": "  {#bold_magenta}  Kernel",
+      "format": "{sysname} {release}",
+    },
+    {
+      "type": "bootmgr",
+      "key": "  {#bold_magenta}  Boot",
+    },
+    {
+      /*
+       * HACK: Get "runit" initsys version with a command.
+       *       needed because fastfetch's own "initsys" module
+       *       doesn't seem to be able to fetch the version for
+       *       runit specifically.
+       */
+      "type": "command",
+      "key": "  {#bold_magenta}  Init",
+      "shell": "/bin/sh",
+      "text": "pacman --color=never -Qe \"$(cat /proc/1/comm)\" | sed \'s/\\(\\w\\+\\) \\(.*\\)/\\1 (\\2)/\'",
+    },
+    {
+      "type": "de",
+      "key": "  {#bold_magenta}  Desktop",
+      "format": "{pretty-name} {version}",
+    },
+    {
+      "type": "wm",
+      "key": "  {#bold_magenta}  WM",
+      "format": "{pretty-name} ({protocol-name})",
+    },
+    {
+      "type": "terminal",
+      "key": "  {#bold_magenta}  Terminal",
+      "format": "{pretty-name} {version}",
+    },
+    {
+      "type": "shell",
+      "key": "  {#bold_magenta}  Shell",
+      "format": "{pretty-name} {version}",
+    },
+    {
+      "type": "editor",
+      "key": "  {#bold_magenta}  Editor",
+      "format": "{name} {version}",
+    },
+    {
+      "type": "lm",
+      "key": "  {#bold_magenta}  Login",
+      "format": "{service} {version}",
+    },
+    {
+      "type": "locale",
+      "key": "  {#bold_magenta}  Locale",
+    },
+    {
+      "type": "font",
+      "key": "  {#bold_magenta}  Font",
+      "format": "{font1}",
+    },
+    {
+      "type": "theme",
+      "key": "  {#bold_magenta}  Theme",
+    },
+    {
+      "type": "icons",
+      "key": "  {#bold_magenta}  Icons",
+    },
+    {
+      "type": "packages",
+      "key": "  {#bold_magenta}󰮯  Packages",
+      "format": "{all} (all), {pacman} (pacman), {flatpak-all} (flatpak), {appimage} (appimage)",
+    },
+    {
+      "type": "custom",
+      "format": "{#bright_black}└{$1}────────────{$1}┘",
+    },
+    {
+      "type": "custom",
+      "format": "{$2}{#bold_red}  {#bold_green}  {#bold_yellow}  {#bold_blue}  {#bold_magenta}  {#bold_cyan}  {#bold_white}  {#bright_black}",
+    },
+    "break",
+  ],
+}
