@@ -1,7 +1,25 @@
 backend = "wal"
-palette = "salience"
+palette = "kmeans"
+style = "dark"
+use16cols = true
 check_contrast = true
-dynamic_threshold = true
+threshold = 10
+saturation = 30
+
+# ~ Salience options ~
+# Only applies when palette = "salience".
+#   sampling:  How colors are picked from the histogram
+#              balanced(default), distributed, high, low
+#   intensity: Shifts the palette toward softer or punchier colors
+#              normal(default), pastel, vibrant
+salience = { sampling = "balanced", intensity = "normal" }
+
+# ~ Kmeans options ~
+# Only applies when palette = "kmeans".
+#   k:         Number of color clusters (default: 16)
+#   min_dist:  Minimum perceptual distance (delta E) between kept colors (default: 10.0)
+#              raise to get more distinct colors, lower to keep more similar ones
+kmeans = { k = 255, min_dist = 10 }
 
 [templates]
 # ~/.cache templates:
