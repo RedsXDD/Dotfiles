@@ -105,3 +105,5 @@
 /.config/yazi/plugins/preview-git.yazi
 /.config/yazi/plugins/preview-sqlite.yazi
 /.config/yazi/plugins/preview-torrent.yazi
+/.config/git/delta.gitconfig
+/.config/bat/themes

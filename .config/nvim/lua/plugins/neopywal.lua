@@ -39,12 +39,14 @@ return {
             dim_inactive = true,
             show_end_of_buffer = false,
             show_split_lines = true,
+            default_plugins = false,
+            custom_colors = {
+                all = function(C) return { type = C.color14 } end,
+            },
             styles = {
-                types = { "bold", "italic" },
                 comments = { "bold", "italic" },
                 functions = { "italic" },
             },
-            default_plugins = false,
             plugins = {
                 dap = true,
                 dap_ui = true,

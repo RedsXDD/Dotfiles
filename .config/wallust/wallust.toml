@@ -43,6 +43,7 @@ yazi = { template = "colors/colors.tmTheme", target = "~/.config/yazi/flavors/wa
 # General programs:
 bento = { template = "bento.css", target = "~/Projects/Bento/assets/style/colors.css" }
 cava = { template = "cava", target = "~/.config/cava/config" }
+delta = { template = "delta.gitconfig", target = "~/.config/git/delta.gitconfig" }
 gnuplotrc = { template = "gnuplotrc", target = "~/.config/gnuplot/gnuplotrc" }
 inlyne = { template = "inlyne.toml", target = "~/.config/inlyne/inlyne.toml" }
 kdeglobals = { template = "kdeglobals", target = "~/.config/kdeglobals" }

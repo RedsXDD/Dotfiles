@@ -3,7 +3,7 @@
 <plist version="1.0">
   <dict>
     <key>name</key>
-    <string>Wallust tmTheme</string>
+    <string>Wallust TMTheme</string>
     <key>semanticClass</key>
     <string>theme.dark.wallust</string>
     <key>uuid</key>
@@ -41,16 +41,29 @@
         </dict>
       </dict>
       <!-- >>> -->
-      <!-- Basic text/strings <<< -->
+      <!-- Basic text <<< -->
       <dict>
         <key>name</key>
-        <string>Basic text/Strings</string>
+        <string>Basic text</string>
         <key>scope</key>
-        <string>text, source, string, punctuation.definition.string</string>
+        <string>text, source</string>
         <key>settings</key>
         <dict>
           <key>foreground</key>
           <string>{{foreground}}</string>
+        </dict>
+      </dict>
+      <!-- >>> -->
+      <!-- Basic strings <<< -->
+      <dict>
+        <key>name</key>
+        <string>Basic strings</string>
+        <key>scope</key>
+        <string>string, punctuation.definition.string</string>
+        <key>settings</key>
+        <dict>
+          <key>foreground</key>
+          <string>{{color3}}</string>
         </dict>
       </dict>
       <!-- >>> -->
@@ -93,7 +106,7 @@
           <key>foreground</key>
           <string>{{color8}}</string>
           <key>fontStyle</key>
-          <string>italic</string>
+          <string>bold italic</string>
         </dict>
       </dict>
       <!-- >>> -->
@@ -137,13 +150,13 @@
       <!-- Keywords <<< -->
       <dict>
         <key>scope</key>
-        <string>keyword, keyword.operator.word, keyword.operator.new, variable.language.super, support.type.primitive, storage.type, storage.modifier, punctuation.definition.keyword</string>
+        <string>keyword, keyword.operator.word, keyword.operator.new, variable.language.super, storage.modifier, punctuation.definition.keyword, support.type.primitive</string>
         <key>settings</key>
         <dict>
           <key>foreground</key>
           <string>{{color1}}</string>
           <key>fontStyle</key>
-          <string></string>
+          <string>italic</string>
         </dict>
       </dict>
       <!-- >>> -->
@@ -225,16 +238,16 @@
         </dict>
       </dict>
       <!-- >>> -->
-      <!-- Types (int, float, char, etc.) <<< -->
+      <!-- Types (size_t, int, float, char, etc.) <<< -->
       <dict>
         <key>name</key>
         <string>Types</string>
         <key>scope</key>
-        <string>meta.type, meta.type-alias, support.type, entity.name.type</string>
+        <string>meta.type, meta.type-alias, support.type, entity.name.type, storage.type</string>
         <key>settings</key>
         <dict>
           <key>foreground</key>
-          <string>{{color6}}</string>
+          <string>{{color14}}</string>
           <key>fontStyle</key>
           <string>italic</string>
         </dict>
@@ -256,11 +269,24 @@
       <!-- Function parameters <<< -->
       <dict>
         <key>scope</key>
-        <string>variable.parameter, meta.function.parameters</string>
+        <string>variable.parameter</string>
         <key>settings</key>
         <dict>
           <key>foreground</key>
           <string>{{color1 | blend(color3)}}</string>
+          <key>fontStyle</key>
+          <string>italic</string>
+        </dict>
+      </dict>
+      <!-- >>> -->
+      <!-- Meta function parameters <<< -->
+      <dict>
+        <key>scope</key>
+        <string>meta.function.parameters</string>
+        <key>settings</key>
+        <dict>
+          <key>foreground</key>
+          <string>{{color4}}</string>
           <key>fontStyle</key>
           <string>italic</string>
         </dict>
@@ -301,7 +327,7 @@
           <key>foreground</key>
           <string>{{color5}}</string>
           <key>fontStyle</key>
-          <string></string>
+          <string>italic</string>
         </dict>
       </dict>
       <!-- >>> -->
@@ -314,7 +340,9 @@
         <key>settings</key>
         <dict>
           <key>foreground</key>
-          <string>{{color6}}</string>
+          <string>{{color4}}</string>
+          <key>fontStyle</key>
+          <string>italic</string>
         </dict>
       </dict>
       <!-- >>> -->
@@ -539,19 +567,6 @@
         </dict>
       </dict>
       <!-- >>> -->
-      <!-- CSS vendored property names <<< -->
-      <dict>
-        <key>name</key>
-        <string>CSS vendored property names</string>
-        <key>scope</key>
-        <string>support.type.vendored.property-name</string>
-        <key>settings</key>
-        <dict>
-          <key>foreground</key>
-          <string>{{color6}}</string>
-        </dict>
-      </dict>
-      <!-- >>> -->
       <!-- Less/SCSS right-hand variables (@/$-prefixed) <<< -->
       <dict>
         <key>name</key>
@@ -562,6 +577,19 @@
         <dict>
           <key>foreground</key>
           <string>{{color1 | blend(color3)}}</string>
+        </dict>
+      </dict>
+      <!-- >>> -->
+      <!-- CSS vendored property names <<< -->
+      <dict>
+        <key>name</key>
+        <string>CSS vendored property names</string>
+        <key>scope</key>
+        <string>support.type.vendored.property-name</string>
+        <key>settings</key>
+        <dict>
+          <key>foreground</key>
+          <string>{{color6}}</string>
         </dict>
       </dict>
       <!-- >>> -->

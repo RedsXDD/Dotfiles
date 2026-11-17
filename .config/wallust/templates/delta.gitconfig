@@ -1,0 +1,47 @@
+; vim:fileencoding=utf-8:foldmethod=marker:filetype=gitconfig
+[delta "wallust"]
+	# Should match the name of the bat theme
+	syntax-theme = wallust
+
+	commit-decoration-style = bold box "{{color8}}"
+	commit-style = file-style
+	diff-stat-align-width = "{{color6}}"
+	file-decoration-style = "{{color8}}"
+	file-style = bold box "{{color3}}"
+	grep-file-style = bold "{{color5}}"
+	grep-line-number-style = "{{color2}}"
+	whitespace-error-style = bold reverse "{{color5}}"
+    zero-style = normal
+
+	hunk-header-decoration-style = bold box "{{color8}}"
+	hunk-header-line-number-style = bold "{{foreground}}"
+    hunk-header-file-style = bold
+    hunk-header-style = bold file line-number syntax
+
+	line-numbers-left-style = "{{color8}}"
+    line-numbers-right-style = "{{color8}}"
+    line-numbers-zero-style = "{{color8}}"
+	line-numbers-minus-style = bold "{{color1}}"
+	line-numbers-plus-style = bold "{{color2}}"
+
+    minus-style = bold syntax "{{background | blend(background | blend(color1)) | saturate(0.3)}}" # bg
+    minus-non-emph-style = minus-style
+    minus-emph-style = bold syntax "{{background | blend(color1) | saturate(0.3)}}" # highlighted bg
+    minus-empty-line-marker-style = minus-style
+
+    plus-style = bold syntax "{{background | blend(background | blend(color2)) | saturate(0.3)}}" # bg
+    plus-non-emph-style = plus-style
+    plus-emph-style = bold syntax "{{background | blend(color2) | saturate(0.3)}}" # highlighted bg
+    plus-empty-line-marker-style = plus-style
+
+	map-styles = \
+		bold purple => bold syntax "{{background | blend(background | blend(color5)) | saturate(0.3)}}", \
+		bold blue => bold syntax "{{background | blend(background | blend(color4)) | saturate(0.3)}}", \
+		bold cyan => bold syntax "{{background | blend(background | blend(color6)) | saturate(0.3)}}", \
+		bold yellow => bold syntax "{{background | blend(background | blend(color3) | saturate(0.3))}}"
+
+    blame-palette = "{{background}} \
+        {{background | blend(background | blend(background | blend(background | blend(background | blend(foreground)))))}} \
+        {{background | blend(background | blend(background | blend(background | blend(foreground))))}} \
+        {{background | blend(background | blend(background | blend(foreground)))}} \
+        {{background | blend(background | blend(foreground))}}"
