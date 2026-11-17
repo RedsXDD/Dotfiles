@@ -38,7 +38,7 @@ return {
             transparent_background = false,
             dim_inactive = true,
             show_end_of_buffer = false,
-            show_split_lines = false,
+            show_split_lines = true,
             styles = {
                 types = { "bold", "italic" },
                 comments = { "bold", "italic" },
