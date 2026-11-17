@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
-if ! which waybg >/dev/null 2>&1; then
-    echo 'ERROR: waybg script could not be found.'
+if ! which waypaper >/dev/null 2>&1; then
+    echo 'ERROR: waypaper is not installed!'
     exit 1
 fi
 
@@ -16,18 +16,18 @@ WALLPAPERS_DIRECTORIES="$(
     printf '%s ' \
         "${HOME}/Pictures/wallpapers/best" \
         "${HOME}/Pictures/wallpapers/anime" \
-        "${HOME}/Pictures/wallpapers/all"
+        "${HOME}/Pictures/wallpapers/colorschemes"
 )"
 
 # Limit the file searching to only one of the specified file extensions.
 SEARCH_REGEX='.*\.(jpeg|jpg|png|gif|pnm|tga|tiff|webp|bmp|farbfelp|mp4|mov|wmv|flv|avi|webm|mkv)$'
-CURRENT_WALLPAPER="$(head -n1 -- "${XDG_CACHE_HOME:-${HOME}/.cache}/waybg/wall.txt")"
+CURRENT_WALLPAPER="$(head -n1 -- "${XDG_CACHE_HOME:-${HOME}/.cache}/postbg/wall.txt")"
 
 find_cmd() {
     which fd >/dev/null 2>&1 && use_fd=true
     if [ "${use_fd}" = true ]; then
         # shellcheck disable=2086
-        fd -L "${SEARCH_REGEX}" ${WALLPAPERS_DIRECTORIES} --color never --type f --maxdepth 1 --exec printf '{}\000icon\037{}\n' \;
+        fd -L "${SEARCH_REGEX}" ${WALLPAPERS_DIRECTORIES} --color never --type f --exec printf '{}\000icon\037{}\n' \;
     else
         # shellcheck disable=2086
         find -L ${WALLPAPERS_DIRECTORIES} -maxdepth 1 -type f -not -path "${CURRENT_WALLPAPER}" -regextype posix-extended -regex "${SEARCH_REGEX}" -printf '%p\000icon\037%p\n'
@@ -55,4 +55,4 @@ run_rofi() {
 
 # Search for the wallpaper path within $ROFI_CONTENTS based on it's index.
 CHOOSEN_WALLPAPER="$(run_rofi)"
-[ -n "${CHOOSEN_WALLPAPER}" ] && waybg set -w "${CHOOSEN_WALLPAPER}"
+[ -n "${CHOOSEN_WALLPAPER}" ] && waypaper --wallpaper "${CHOOSEN_WALLPAPER}"

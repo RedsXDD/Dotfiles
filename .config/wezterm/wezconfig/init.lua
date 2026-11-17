@@ -38,7 +38,7 @@ function M.setup(config)
             width = "100%",
             height = "100%",
             source = {
-                File = os.getenv("HOME") .. "/.cache/waybg/wall.png",
+                File = os.getenv("HOME") .. "/.cache/postbg/wall.png",
             },
             hsb = {
                 saturation = 1.02,

@@ -1,0 +1,86 @@
+#!/usr/bin/env sh
+
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
+CACHE_DIR="${XDG_CACHE_HOME:-${HOME}/.cache}/${SCRIPT_NAME}"
+CACHE_THUMBS="${CACHE_DIR}/thumbs"
+CACHE_WALLTXT="${CACHE_DIR}/wall.txt"
+CACHE_WALLPNG="${CACHE_DIR}/wall.png"
+[ ! -d "${CACHE_THUMBS}" ] && mkdir -pv "${CACHE_THUMBS}"
+
+export_paths() {
+    cat <<-EOF
+$HOME/.config/rofi/images/
+$HOME/Projects/Bento/assets/
+$HOME/.config/sddm/assets/
+$HOME/.config/BraveSoftware/Brave-Browser/Default/sanitized_background_images
+EOF
+}
+
+print_exitcode() {
+    exit_code="${1}"
+    message="${2}"
+
+    case "${exit_code}" in
+        'sucess')
+            echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+            ;;
+        'error')
+            echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+            ;;
+        'SUCESS')
+            echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+            exit 0
+            ;;
+        'ERROR')
+            echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+            exit 1
+            ;;
+    esac
+
+}
+if ! which waypaper >/dev/null 2>&1; then
+    print_exitcode ERROR 'Waypaper is not installed!'
+    exit 1
+fi
+
+if ! [ -e "$HOME/.config/waypaper/config.ini" ]; then
+    print_exitcode ERROR 'Waypaper configuration file not found!'
+    exit 1
+fi
+
+WALLPAPER="$(sed "/^wallpaper\s\+=/!d; s/wallpaper\s\+=\s*//; s|^~|${HOME}|" ~/.config/waypaper/config.ini)"
+WALLPAPER="$(readlink -f -- "${WALLPAPER}")"
+if [ -z "${WALLPAPER}" ]; then
+    print_exitcode ERROR "Wallpaper hasn't been set from waypaper!"
+    exit 1
+fi
+
+if ! [ -e "${WALLPAPER}" ]; then
+    print_exitcode ERROR "Wallpaper file doesn't exist on disk!"
+    exit 1
+fi
+
+if file --mime-type -Lb "${WALLPAPER}" 2>/dev/null | grep -i -q '^video/*'; then
+    tmp_output_filename="$(mktemp)"
+    trap 'rm -rf "${tmp_output_filename}"' 0 1 15
+    WALLPAPER_HASH="$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f -- "${WALLPAPER}")" | sha256sum | cut -d' ' -f1)"
+    video_thumbnail="${CACHE_THUMBS}/thumb-${WALLPAPER_HASH}.png"
+    [ ! -f "${video_thumbnail}" ] && (ffmpeg -y -i "${WALLPAPER}" -frames:v 1 "${tmp_output_filename}-%03d.png" || print_exitcode ERROR "Unable to extract thumbnail from video wallpaper ${WALLPAPER}")
+    mv -vf "${tmp_output_filename}-001.png" "${video_thumbnail}" 2>/dev/null
+    WALLPAPER="${video_thumbnail}"
+fi
+
+printf '%s\n' "${WALLPAPER}" >"${CACHE_WALLTXT}"
+ln -sf "${WALLPAPER}" "${CACHE_WALLPNG}" || print_exitcode ERROR "Couldn't create symlink for cached wallpaper file"
+
+# shellcheck disable=2016
+export_paths | sort -u | xargs -rI {} sh -c '
+    input_wall="'"${CACHE_WALLPNG}"'"
+    path="{}"
+    if echo "${path}" | grep -q "/$"; then
+            [ ! -d "${path}" ] && mkdir -pv -- "${path}"
+            printf "%s\n" "$(tput setaf 6 bold)EXPORTED: $(tput sgr0)$(cp -vfL -- "${input_wall}" "${path%/}/wall.png")"
+            return
+    fi
+    printf "%s\n" "$(tput setaf 6 bold)EXPORTED: $(tput sgr0)$(cp -vfL -- "${input_wall}" "${path}")"
+'

@@ -90,9 +90,6 @@ set -Ux AWWW_TRANSITION_DURATION 1
 set -Ux AWWW_TRANSITION_FPS 60
 set -Ux AWWW_TRANSITION_STEP 90
 
-# Waybg.
-set -Ux WAYBG_EXPORT_PATHS "$HOME/.config/rofi/images/:$HOME/Projects/Bento/assets/:$HOME/.config/sddm/assets/:/home/Reds/.config/BraveSoftware/Brave-Browser/Default/sanitized_background_images"
-
 # Skim.
 set -Ux SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'
 

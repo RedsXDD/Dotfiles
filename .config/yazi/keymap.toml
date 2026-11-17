@@ -8,7 +8,7 @@ prepend_keymap = [
         "t",
         "g",
     ], run = "plugin vcs-files", desc = "Show Git file changes" },
-    { on = "<C-w>", run = "shell -- waybg set -w %h", desc = "Set hovered file as wallpaper" },
+    { on = "<C-w>", run = "shell -- waypaper --wallpaper %h", desc = "Set hovered file as wallpaper" },
     { on = "<C-g>", run = '''
       shell -- rofi \
         -show filebrowser \

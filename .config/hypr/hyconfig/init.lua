@@ -193,7 +193,7 @@ end
 
 M.autostart = {
     "startup",
-    "waybg restore",
+    "waypaper --restore",
     "hyprpm reload",
 }
 hl.on("hyprland.start", function()
