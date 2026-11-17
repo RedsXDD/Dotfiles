@@ -16,7 +16,7 @@ hl.monitor({
 hl.config({
     input = {
         kb_layout = "br",
-        kb_variant = "nodeadkeys",
+        kb_variant = "",
         kb_model = "pc105",
         kb_options = "grp:alt_space_toggle",
         kb_rules = "",
