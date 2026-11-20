@@ -40,11 +40,11 @@ sep_outer = { open = "", close = "" }
 
 [mode]
 normal_main = { fg = "blue", reversed = true, bold = true }
-normal_alt = { bg = "darkgray", fg = "reset", bold = true }
+normal_alt = { bold = true }
 select_main = { fg = "magenta", reversed = true, bold = true }
-select_alt = { bg = "darkgray", fg = "reset", bold = true }
+select_alt = { bold = true }
 unset_main = { fg = "red", reversed = true, bold = true }
-unset_alt = { bg = "darkgray", fg = "reset", bold = true }
+unset_alt = { bold = true }
 
 [indicator]
 parent = { reversed = true, bold = true }
@@ -54,7 +54,7 @@ padding = { open = "█", close = "" }
 # padding = { open = "", close = "" }
 
 [status]
-overall = {}
+overall = { bold = true }
 sep_left = { open = "", close = "" }
 sep_right = { open = "", close = "" }
 # sep_left  = { open = "", close = "" }
@@ -64,7 +64,7 @@ perm_sep = { fg = "darkgray", bold = true }
 perm_type = { fg = "blue", bold = true }
 perm_read = { fg = "yellow", bold = true }
 perm_write = { fg = "red", bold = true }
-perm_exec = { fg = "green", bold = true, underline = true }
+perm_exec = { fg = "green", bold = true }
 
 progress_label = { bold = true }
 progress_normal = { bg = "darkgray", fg = "green" }
