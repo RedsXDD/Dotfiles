@@ -38,6 +38,9 @@
 [include]
 	path = ~/.config/git/delta.gitconfig
 
+[diff]
+    tool = nvimdiff
+
 [delta]
     features = wallust
     tabs = 4
