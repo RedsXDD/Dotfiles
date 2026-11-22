@@ -36,7 +36,6 @@ fi
 mkdir -pv \
     "${XDG_CONFIG_HOME:-${HOME}/.config}/bat" \
     "${XDG_CONFIG_HOME:-${HOME}/.config}/mpd" \
-    "${XDG_CONFIG_HOME:-${HOME}/.config}/transmission" \
     "${XDG_DATA_HOME:-${HOME}/.local/share}/cargo" \
     "${HOME}/.librewolf"
 
