@@ -107,3 +107,5 @@
 /.config/yazi/plugins/preview-torrent.yazi
 /.config/git/delta.gitconfig
 /.config/bat/themes
+/.config/starship/theme.toml
+/.config/starship/tty.toml
