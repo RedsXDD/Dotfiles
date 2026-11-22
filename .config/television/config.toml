@@ -8,33 +8,12 @@ global_history = false
 ui_scale = 100
 orientation = "landscape"
 theme = "wallust"
-
-[ui.input_bar]
-position = "top"
-prompt = " 󰍉"
-border_type = "plain"
-
-[ui.status_bar]
-separator_open = ""
-separator_close = ""
-hidden = false
-
-[ui.results_panel]
-border_type = "plain"
-
-[ui.preview_panel]
-size = 50
-scrollbar = false
-border_type = "plain"
-hidden = false
-
-[ui.help_panel]
-show_categories = true
-hidden = true
-
-[ui.remote_control]
-show_channel_descriptions = true
-sort_alphabetically = true
+input_bar = { position = "top", prompt = " 󰍉", border_type = "plain" }
+status_bar = { separator_open = "", separator_close = "", hidden = false }
+results_panel = { border_type = "plain" }
+preview_panel = { size = 50, scrollbar = false, border_type = "plain", hidden = false }
+help_panel = { show_categories = true, hidden = true }
+remote_control = { show_channel_descriptions = true, sort_alphabetically = true }
 
 [keybindings]
 f12 = ""
