@@ -25,13 +25,13 @@ return {
             {
                 "D",
                 function()
-                    local date = tostring(os.date("%A, %d %B %Y"))
-                    local time = tostring(os.date("%r UTC %Z"))
+                    local date = tostring(os.date("%a, %d %b %Y"))
+                    local time = tostring(os.date("%T"))
 
                     Notify.send({
                         icon = "custom_schedule",
                         title = "Date & Time",
-                        msg = string.format("%s\nAt %s", date, time),
+                        msg = string.format("%s, %s", date, time),
                     })
                     hl.dispatch(hl.dsp.submap("reset"))
                 end,
