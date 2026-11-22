@@ -1,0 +1,6 @@
+reverse = true
+only-dir = true
+skip-total = true
+limit-filesystem = true
+output-format = "si"
+collapse = [".git"]

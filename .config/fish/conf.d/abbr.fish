@@ -18,8 +18,6 @@ abbr ln 'ln -svi'
 abbr rm 'rm -rvI'
 abbr mkdir 'mkdir -pv'
 abbr tree 'tree --dirsfirst --gitignore -aFL 2 '
-abbr df 'df -Th'
-abbr du 'du -sh'
 abbr ps 'ps -aux'
 abbr p 'paru --color=always'
 abbr lynx 'lynx -vikeys'
@@ -40,14 +38,16 @@ for command in locale-gen mount passwd mandb umount updatedb useradd userdel use
     abbr "$command" "sudo $command"
 end
 
+set -l dustcmd
+set -l dyskcmd
 if [ -n "$DISPLAY" ]
-    abbr duf 'duf -theme ansi'
     abbr lsblk 'lsblk -f'
     abbr eza 'eza --group-directories-first --color=always --icons'
     abbr cat bat
     alias ls 'eza --group-directories-first --color=always --icons -a'
+    set dustcmd dust
+    set dyskcmd 'dysk --bar-width 20 --cols label+mount+filesystem+disk+type+free+used+size+use'
 else
-    abbr duf 'duf -theme ansi -style ascii'
     abbr lsblk 'lsblk -if'
     abbr bat 'bat --decorations=never'
     abbr cat 'bat --decorations=never'
@@ -55,7 +55,12 @@ else
     abbr tv 'tv --input-prompt ">"'
     alias ls 'eza --group-directories-first --color=always --icons=never -a'
     alias rmpc='rmpc_tty'
+    set dustcmd 'dust --screen-reader'
+    set dyskcmd 'dysk --ascii --bar-width 20 --cols label+mount+filesystem+disk+type+free+used+size+use'
 end
+
+which dysk >/dev/null 2>&1 && abbr dysk "$dyskcmd" && abbr df "$dyskcmd" || abbr df 'df --print-type --human-readable'
+which dust >/dev/null 2>&1 && abbr dust "$dustcmd" && abbr du "$dustcmd" || abbr --add du --position command --set-cursor='%' 'sudo du --max-depth=1 --human-readable % | sort --human-numeric-sort --reverse'
 
 set -l choosen_editor "$EDITOR"
 [ -z "$EDITOR" ] && for editor in nvim vim vi nano
