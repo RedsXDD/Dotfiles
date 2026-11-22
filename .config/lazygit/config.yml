@@ -1,101 +1,250 @@
-git:
-  overrideGpg: true
-  diffRenderers:
-    - colorArg: always
-      command: "delta --dark --paging=never"
-  parseEmoji: true
-  truncateCopiedCommitHashesTo: 40
-os:
-  openLink: "${BROWSER} {{link}}"
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
 notARepository: skip
 gui:
-  scrollHeight: 1
-  scrollOffMargin: 2
-  sidePanelWidth: 0.3
-  mainPanelSplitMode: vertical
-  enlargedSideViewLocation: top
-  nerdFontsVersion: "3"
-  showFileIcons: false
-  showBranchCommitHash: true
-  showDivergenceFromBaseBranch: arrowAndNumber
-  # Theming:
+  skipRewordInEditorWarning: true
   theme:
     activeBorderColor:
-      - green
+      - "#A6E3A1"
       - bold
     inactiveBorderColor:
       - default
     searchingActiveBorderColor:
-      - yellow
+      - "#F9E2AF"
       - bold
     optionsTextColor:
-      - blue
+      - "#89B4FA"
+    selectedLineFgColor:
+      - bold
     selectedLineBgColor:
-      - black
+      - "#3B3D4F"
+    inactiveViewSelectedLineBgColor:
+      - default
     cherryPickedCommitFgColor:
-      - blue
+      - "#89B4FA"
     cherryPickedCommitBgColor:
       - default
     markedBaseCommitFgColor:
-      - blue
+      - "#89B4FA"
     markedBaseCommitBgColor:
       - default
     unstagedChangesColor:
-      - red
+      - "#F38BA8"
     defaultFgColor:
       - default
+    authorColors: {}
+    branchColorPatterns: {}
+  nerdFontsVersion: "3"
+  showFileIcons: false
+  commitGraphStyle: detailed
+  showBranchCommitHash: true
+  showDivergenceFromBaseBranch: arrowAndNumber
+  border: single
+  filterMode: fuzzy
+  spinner:
+    frames:
+      - 
+      - 
+      - 
+      - 
+      - 
+      - 
+    rate: 180
+
+git:
+  diffRenderers:
+    - colorArg: always
+      command: "delta --dark --paging=never"
+  merging:
+    squashMergeMessage: "chore: squash merge {{selectedRef}} into {{currentBranch}}"
+  overrideGpg: true
+  disableForcePushing: true
+  parseEmoji: true
+  truncateCopiedCommitHashesTo: 40
+  skipHookPrefix: "chore(WIP): "
+
+os:
+  openLink: "brave {{link}}"
+  edit: "nvim -- {{filename}}"
+  editInTerminal: true
+  editAtLine: "{{editor}} +{{line}} -- {{filename}}"
+  editAtLineAndWait: nvim +{{line}} -- {{filename}}
+
 keybinding:
   universal:
-    prevItem: k # <up>
-    nextItem: j # <down>
-    prevItem-alt: <disabled> # k
-    nextItem-alt: <disabled> # j
-    prevPage: <pgup> # ','
-    nextPage: <pgdown> # .
-    scrollLeft: <disabled> # H
-    scrollRight: <disabled> # L
-    gotoTop: g # <
-    gotoBottom: G # >
+    quit: q
+    suspendApp: <ctrl+z>
+    return: <esc>
+    quitWithoutChangingDirectory: Q
+    togglePanel: <tab>
+    prevItem: k
+    nextItem: j
+    prevPage: <ctrl+f>
+    nextPage: <ctrl+b>
+    scrollLeft: H
+    scrollRight: L
+    gotoTop: g
+    gotoBottom: G
     toggleRangeSelect: v
-    rangeSelectUp: K # <s-up>
-    rangeSelectDown: J # <s-down>
-    prevBlock: h # <left>
-    nextBlock: l # <right>
-    prevBlock-alt: <disabled> # h
-    nextBlock-alt: <disabled> # l
-    nextBlock-alt2: <disabled> # <tab>
-    prevBlock-alt2: <disabled> # <backtab>
-    scrollUpMain-alt1: <c-k> # K
-    scrollDownMain-alt1: <c-j> # J
-    scrollUpMain-alt2: <disabled> # <c-u>
-    scrollDownMain-alt2: <disabled> # <c-d>
-    nextScreenMode: "=" # +
-    prevScreenMode: "-" # _
-    undo: u # z
-    redo: <c-r> # <c-z>
-    diffingMenu-alt: <disabled> # <c-e>
-    copyToClipboard: <c-y> # <c-o>
-    openRecentRepos: <disabled> # <c-r>
-    toggleWhitespaceInDiffView: <c-t> # <c-w>
-    openDiffTool: <c-w> # <c-t>
+    rangeSelectDown: <disabled>
+    rangeSelectUp: <disabled>
+    prevBlock: h
+    nextBlock: l
+    jumpToBlock:
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+    focusMainView: <tab>
+    jumpToFile: <ctrl+g>
+    nextMatch: "n"
+    prevMatch: "N"
+    startSearch: /
+    moveWordLeft: <alt+b>
+    moveWordRight: <alt+f>
+    backspaceWord: <alt+e>
+    forwardDeleteWord: <alt+w>
+    optionMenu: "?"
+    select: <space>
+    goInto: <enter>
+    confirm: <enter>
+    confirmMenu: <enter>
+    confirmSuggestion: <enter>
+    confirmInEditor: [<ctrl+enter>, <ctrl+s>]
+    remove: d
+    new: n
+    newWorktree: w
+    edit: e
+    openFile: o
+    scrollUpMain: <alt+k>
+    scrollDownMain: <alt+j>
+    executeShellCommand: ":"
+    createRebaseOptionsMenu: m
+    pushFiles: P
+    pullFiles: p
+    refresh: R
+    createPatchOptionsMenu: <ctrl+p>
+    nextTab: "]"
+    prevTab: "["
+    nextScreenMode: ","
+    prevScreenMode: .
+    cycleDiffRenderers: ">"
+    cycleDiffRenderersReverse: "<"
+    undo: u
+    redo: <ctrl+r>
+    filteringMenu: <ctrl+s>
+    diffingMenu: <ctrl+e>
+    copyToClipboard: <ctrl+y>
+    openRecentRepos: <disabled> # conflict: <ctrl+r>
+    submitEditorText: <enter>
+    extrasMenu: "@"
+    toggleWhitespaceInDiffView: <disabled> # <ctrl+w>
+    increaseContextInDiffView: <disabled> # "}"
+    decreaseContextInDiffView: <disabled> # "{"
+    increaseRenameSimilarityThreshold: <disabled> # )
+    decreaseRenameSimilarityThreshold: <disabled> # (
+    openDiffTool: <ctrl+t>
+    editConfig: <disabled> # <alt+shift+c>
+
   status:
-    checkForUpdate: z # u
+    checkForUpdate: f
+    recentRepos: <enter>
+    allBranchesLogGraph: a
+    allBranchesLogGraphReverse: A
+
   files:
-    findBaseCommitForFixup: <c-b> # <c-f>
-    refreshFiles: <disabled> # r
-    toggleTreeView: <disabled> # '`'
-    openStatusFilter: <c-f> # <c-b>
+    commitChanges: c
+    commitChangesWithoutHook: w
+    amendLastCommit: A
+    commitChangesWithEditor: C
+    findBaseCommitForFixup: X
+    confirmDiscard: x
+    ignoreFile: i
+    refreshFiles: <f5>
+    stashAllChanges: <disabled>
+    viewStashOptions: s
+    toggleStagedAll: a
+    viewResetOptions: D
+    fetch: f
+    toggleTreeView: <disabled>
+    openMergeOptions: M
+    openStatusFilter: F
+    copyFileInfoToClipboard: "y"
+    collapseAll: "-"
+    expandAll: =
+
   branches:
-    copyPullRequestURL: <c-o> # <c-y>
-    setUpstream: <c-u> # u
+    createPullRequest: o
+    viewPullRequestOptions: O
+    openPullRequestInBrowser: <ctrl+o>
+    copyPullRequestURL: y
+    checkoutBranchByName: c
+    forceCheckoutBranch: F
+    checkoutPreviousBranch: "-"
+    rebaseBranch: r
+    renameBranch: R
+    mergeIntoCurrentBranch: M
+    moveCommitsToNewBranch: "N"
+    viewGitFlowOptions: i
+    fastForward: f
+    createTag: T
+    pushTag: P
+    setUpstream: t
+    fetchRemote: f
+    addForkRemote: F
+    sortOrder: s
+
   commits:
-    viewResetOptions: U # g
-    moveDownCommit: <c-d> # <c-j>
-    moveUpCommit: <c-u> # <c-k>
-    checkoutCommit: c # <space>
-    resetCherryPick: <disabled> # <c-R>
-    copyCommitAttributeToClipboard: y # <c-y>
+    squashDown: s
+    renameCommit: <disabled>
+    renameCommitWithEditor: r
+    viewResetOptions: U
+    markCommitAsFixup: f
+    setFixupMessage: c
+    createFixupCommit: F
+    squashAboveCommits: S
+    moveDownCommit: <ctrl+j>
+    moveUpCommit: <ctrl+k>
+    amendToCommit: A
+    resetCommitAuthor: a
+    pickCommit: p
+    revertCommit: t
+    cherryPickCopy: C
+    pasteCommits: V
+    markCommitAsBaseForRebase: B
+    tagCommit: T
+    checkoutCommit: <space>
+    resetCherryPick: <disabled> # conflict: <ctrl+r>, either way can just press <esc>
+    copyCommitAttributeToClipboard: y
+    openLogMenu: <ctrl+l>
+    openInBrowser: o
+    openPullRequestInBrowser: <ctrl-o>
+    viewBisectOptions: b
+    startInteractiveRebase: i
+    selectCommitsOfCurrentBranch: "*"
+  amendAttribute:
+    resetAuthor: a
+    setAuthor: A
+    addCoAuthor: c
+  commitFiles:
+    checkoutCommitFile: c
+  commitMessage:
+    commitMenu: <ctrl+o>
+
   stash:
     popStash: o
+    renameStash: r
+
+  main:
+    prevHunk: h
+    nextHunk: l
+    prevFile: N
+    nextFile: n
+    toggleSelectHunk: a
+    pickBothHunks: b
+    editSelectHunk: E
+
   submodules:
-    update: z # u
+    init: i
+    update: U
+    bulkMenu: b

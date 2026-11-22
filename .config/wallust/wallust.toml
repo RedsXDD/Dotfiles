@@ -24,6 +24,7 @@ kmeans = { k = 255, min_dist = 10 }
 [templates]
 # ~/.cache templates:
 alacritty = { template = "alacritty.toml", target = "~/.cache/wallust/alacritty.toml" }
+lazygit = { template = "lazygit.yml", target = "~/.config/lazygit/config.yml" }
 colloid = { template = "colloid.scss", target = "~/.cache/wallust/colloid.scss" }
 fish = { template = "colors/colors.fish", target = "~/.cache/wallust/colors.fish" }
 glow = { template = "glow.json", target = "~/.cache/wallust/glow.json" }
