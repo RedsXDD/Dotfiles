@@ -7,13 +7,12 @@
 # shellcheck disable=2086
 
 paccmd() { pacman "$@"; }
-if which yay >/dev/null 2>&1; then
-    has_yay=true
-    paccmd() { yay "$@"; }
-fi
 if which paru >/dev/null 2>&1; then
     has_paru=true
     paccmd() { paru "$@"; }
+elif which yay >/dev/null 2>&1; then
+    has_yay=true
+    paccmd() { yay "$@"; }
 fi
 
 SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
