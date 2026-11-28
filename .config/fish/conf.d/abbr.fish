@@ -33,9 +33,15 @@ abbr yi 'cdi && yazicd'
 abbr pacman 'pacman --color=always'
 abbr --add objdump --position command --set-cursor='%' 'objdump --show-all-symbols --unicode=highlight --disassembler-color=on --disassembler-options=intel --disassemble --reloc % | less'
 
-which rip >/dev/null 2>&1 && alias rm rip || alias rm 'rm -rvI'
 for command in locale-gen mount passwd mandb umount updatedb useradd userdel usermod smartctl
     abbr "$command" "sudo $command"
+end
+
+if ! which rip >/dev/null 2>&1
+    then
+    alias rm 'rm -rvI'
+else
+    alias rm rip
 end
 
 set -l dustcmd
