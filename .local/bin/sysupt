@@ -1,0 +1,44 @@
+#!/usr/bin/env sh
+
+print_exitcode() {
+    exit_code="${1}"
+    message="${2}"
+
+    case "${exit_code}" in
+        'sucess')
+            echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+            ;;
+        'error')
+            echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+            ;;
+        'SUCESS')
+            echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+            exit 0
+            ;;
+        'ERROR')
+            echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+            exit 1
+            ;;
+    esac
+
+}
+
+if ! which mirror >/dev/null 2>&1; then
+    print_exitcode ERROR "couldn't locate 'mirror' shell script."
+    exit 1
+fi
+
+if which paru >/dev/null 2>&1; then
+    has_paru=true
+    aurcmd() { paru "$@"; }
+elif which yay >/dev/null 2>&1; then
+    aurcmd() { yay "$@"; }
+fi
+
+mirror -f || print_exitcode ERROR 'failed to update pacman mirrors.'
+if [ -n "${has_paru}" ]; then aurcmd -Syyu; else pacman -Syyu && aurcmd -Syyu; fi ||
+    print_exitcode ERROR 'failed to update pacman packages.'
+
+if which rustup >/dev/null 2>&1; then rustup update; fi
+if which hyprpm >/dev/null 2>&1; then hyprpm update; fi
+if which cargo >/dev/null 2>&1; then cargo install --list | sed '/v[0-9]\+\(\.[0-9]\+\)*/!d; s/v[0-9]\+\(\.[0-9]\+\)*:\?//; s/\s\+//g' | xargs -I {} cargo install --locked {}; fi
