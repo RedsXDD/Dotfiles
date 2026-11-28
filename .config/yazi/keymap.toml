@@ -117,10 +117,6 @@ keymap = [
     ], run = "remove", desc = "Trash selected files" },
     { on = [
         "d",
-        "D",
-    ], run = "remove --permanently", desc = "Permanently delete selected files" },
-    { on = [
-        "d",
         "b",
     ], run = "plugin recycle-bin", desc = "Open Recycle Bin menu" },
 
