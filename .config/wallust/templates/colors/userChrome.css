@@ -1,0 +1,45 @@
+:root {
+  --background: {{background}};
+  --foreground: {{foreground}};
+  --cursor:  {{cursor}};
+  --color0:  {{color0}};
+  --color1:  {{color1}};
+  --color2:  {{color2}};
+  --color3:  {{color3}};
+  --color4:  {{color4}};
+  --color5:  {{color5}};
+  --color6:  {{color6}};
+  --color7:  {{color7}};
+  --color8:  {{color8}};
+  --color9:  {{color9}};
+  --color10: {{color10}};
+  --color11: {{color11}};
+  --color12: {{color12}};
+  --color13: {{color13}};
+  --color14: {{color14}};
+  --color15: {{color15}};
+  --color16: {{color1 | blend(color3)}};
+
+  /* Copied from colloid.scss wallust template */
+  --grey-000: {{ foreground }}; /* Target: 100.00% fg | Actual: 100.00% fg */
+  --grey-050: {{ foreground | blend(foreground | blend(foreground | blend(background | blend(foreground | blend(foreground | blend(background | blend(foreground))))))) }}; /* Target: 92.86% fg | Actual: 92.97% fg */
+  --grey-100: {{ foreground | blend(foreground | blend(background | blend(foreground | blend(foreground | blend(background | blend(foreground)))))) }}; /* Target: 85.71% fg | Actual: 85.94% fg */
+  --grey-150: {{ foreground | blend(foreground | blend(background | blend(background | blend(foreground | blend(background | blend(background | blend(foreground))))))) }}; /* Target: 78.57% fg | Actual: 78.91% fg */
+  --grey-200: {{ foreground | blend(background | blend(foreground | blend(foreground | blend(background | blend(foreground | blend(background | blend(foreground))))))) }}; /* Target: 71.43% fg | Actual: 71.09% fg */
+  --grey-250: {{ foreground | blend(background | blend(foreground | blend(background | blend(background | blend(background | blend(foreground)))))) }}; /* Target: 64.29% fg | Actual: 64.06% fg */
+  --grey-300: {{ foreground | blend(background | blend(background | blend(foreground | blend(background | blend(background | blend(background | blend(foreground))))))) }}; /* Target: 57.14% fg | Actual: 57.03% fg */
+  --grey-350: {{ background | blend(foreground) }}; /* Target: 50.00% fg | Actual: 50.00% fg */
+  --grey-400: {{ background | blend(foreground | blend(foreground | blend(background | blend(foreground | blend(foreground | blend(background | blend(foreground))))))) }}; /* Target: 42.86% fg | Actual: 42.97% fg */
+  --grey-450: {{ background | blend(foreground | blend(background | blend(foreground | blend(foreground | blend(background | blend(foreground)))))) }}; /* Target: 35.71% fg | Actual: 35.94% fg */
+  --grey-500: {{ background | blend(foreground | blend(background | blend(background | blend(foreground | blend(background | blend(background | blend(foreground))))))) }}; /* Target: 28.57% fg | Actual: 28.91% fg */
+  --grey-550: {{ background | blend(background | blend(foreground | blend(foreground | blend(background | blend(foreground | blend(background | blend(foreground))))))) }}; /* Target: 21.43% fg | Actual: 21.09% fg */
+  --grey-600: {{ background | blend(background | blend(foreground | blend(background | blend(background | blend(background | blend(foreground)))))) }}; /* Target: 14.29% fg | Actual: 14.06% fg */
+  --grey-650: {{ background | blend(background | blend(background | blend(foreground | blend(background | blend(background | blend(background | blend(foreground))))))) }}; /* Target: 7.14% fg | Actual: 7.03% fg */
+  --grey-700: {{ background }}; /* Target: 0.00% fg | Actual: 0.00% fg (Used as "bg" on colloid) */
+  --grey-750: {{ background | blend(background | darken(0.3)) }}; /* Colloid's headers (must be dim_bg). */
+  --grey-800: {{ background | blend(background | darken(0.35)) }};
+  --grey-850: {{ background | blend(background | darken(0.4)) }};
+  --grey-900: {{ background | blend(background | darken(0.45)) }};
+  --grey-950: {{ background | blend(background | darken(0.5)) }}
+}
+

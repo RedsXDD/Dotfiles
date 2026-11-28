@@ -54,6 +54,7 @@ rmpc_theme = { template = "rmpc/theme.ron", target = "~/.config/rmpc/theme.ron" 
 # Colors.css
 css = { template = "colors/colors.css", target = "~/.cache/wallust/colors.css" }
 swaync = { template = "colors/colors.css", target = "~/.config/swaync/colors.css" }
+userChrome = { template = "colors/userChrome.css", target = "~/.librewolf/default/chrome/wallust.css" }
 
 # Colors.tmTheme:
 bat = { template = "colors/colors.tmTheme", target = "~/.config/bat/themes/wallust.tmTheme" }

@@ -1,0 +1,77 @@
+/* REF: https://github.com/zachvlat/firefox-monet/blob/main/chrome/userContent.css */
+@import url("wallust.css");
+:root {
+  --accent: AccentColor;
+  --accent-faint: color-mix(in srgb, AccentColor 20%, transparent);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--foreground);
+  --border-color: color-mix(in srgb, AccentColor 25%, black);
+  --bg-primary: var(--grey-700);
+  --bg-secondary: var(--grey-650);
+  --bg-tertiary: var(--grey-600);
+  --bg-darker: var(--grey-750);
+}
+
+* {
+  scrollbar-color: var(--accent-faint) transparent !important;
+}
+
+/* :focus-visible{
+  outline: 2px solid AccentColor !important;
+  outline-offset: 2px !important;
+} */
+
+@-moz-document url("about:home"), url("about:newtab"), url("about:blank"), url("about:preferences"), url("about:privatebrowsing") {
+  body {
+    background-color: var(--bg-primary) !important;
+  }
+
+  .main-content,
+  .search-container,
+  .topic {
+    background-color: var(--bg-darker) !important;
+  }
+
+  .search-handoff-button,
+  .search-handoff-input,
+  .search-input,
+  .fake-textbox,
+  .fake-editable {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+  }
+
+  .search-handoff-button {
+    background-color: var(--bg-tertiary) !important;
+    border-color: var(--border-color) !important;
+  }
+
+  .search-handoff-button .fake-textbox {
+    color: var(--text-secondary) !important;
+  }
+
+  .top-sites .top-site-inner,
+  .top-site-outer {
+    background-color: var(--bg-secondary) !important;
+  }
+
+  .top-sites-list .top-site-title {
+    color: var(--text-primary) !important;
+  }
+
+  .card-outer,
+  .section-card {
+    background-color: var(--bg-secondary) !important;
+  }
+
+  .section-header,
+  .topic-header,
+  .arrangement-section-header {
+    color: var(--text-primary) !important;
+  }
+
+  .footer {
+    background-color: var(--bg-darker) !important;
+  }
+}
