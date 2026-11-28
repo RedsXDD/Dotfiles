@@ -81,8 +81,8 @@ keymap = [
     # Seeking.
     { on = "K", run = "plugin parent-arrow -1" },
     { on = "J", run = "plugin parent-arrow 1" },
-    { on = "<C-k>", run = "seek -5", desc = "Seek up 5 units in the preview" },
-    { on = "<C-j>", run = "seek 5", desc = "Seek down 5 units in the preview" },
+    { on = "<A-k>", run = "seek -5", desc = "Seek up 5 units in the preview" },
+    { on = "<A-j>", run = "seek 5", desc = "Seek down 5 units in the preview" },
 
     # Selection.
     { on = "<Space>", run = [
