@@ -35,10 +35,10 @@ fi
 
 # Prevent stow from symlinking whole dirs.
 mkdir -pv \
+    "${HOME}/.librewolf/default/chrome" \
     "${XDG_CONFIG_HOME:-${HOME}/.config}/bat" \
     "${XDG_CONFIG_HOME:-${HOME}/.config}/mpd" \
-    "${XDG_DATA_HOME:-${HOME}/.local/share}/cargo" \
-    "${HOME}/.librewolf"
+    "${XDG_DATA_HOME:-${HOME}/.local/share}/cargo"
 
 stow --adopt -d "${current_pwd}" -t "${HOME}" . # Symlink dotfiles with stow.
 
