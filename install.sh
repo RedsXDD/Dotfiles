@@ -29,6 +29,7 @@ if ! which stow >/dev/null 2>&1; then
     exit 1
 fi
 
+# cargo install --locked rip2 git-sumi git-delta
 # echo 'preload' | sudo tee -a /etc/rc.local >/dev/null
 # echo 'powertop --auto-tune' | sudo tee -a /etc/rc.local >/dev/null
 

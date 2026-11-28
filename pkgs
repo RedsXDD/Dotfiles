@@ -6,6 +6,7 @@ adobe-source-sans-fonts
 alacritty
 amd-ucode
 arch-wiki-docs
+aria2
 artix-archlinux-support
 atuin
 auto-cpufreq
@@ -32,7 +33,6 @@ cmake
 colord
 colord-runit
 cpio
-cryptomator
 dart-sass
 dash
 earlyoom
@@ -49,12 +49,9 @@ findpkg
 fish
 gammastep
 gdb
-gimp
 git
-git-delta
 git-interactive-rebase-tool
 github-cli
-gitui
 gnome-epub-thumbnailer
 go
 gpm
@@ -68,7 +65,6 @@ hyprland
 hyprlock
 hyprpicker
 hyprpm
-hyprshutdown
 inlyne-bin
 jmtpfs
 jq
@@ -126,7 +122,7 @@ rofi
 rofi-calc
 rofi-emoji
 runit
-rustup
+rustup-git
 sccache-bin
 sddm
 sddm-runit
@@ -143,7 +139,6 @@ terminus-font-ttf
 themix-full-git
 thermald
 thermald-runit
-tor-browser-bin
 trash-cli
 tree-sitter-cli
 ttf-cascadia-mono-nerd
@@ -156,8 +151,6 @@ ttf-ubuntu-nerd
 ufw
 unicode-character-database
 vim
-vis
-vis-lexers
 wallust-git
 waypaper-git
 wev
