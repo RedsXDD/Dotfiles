@@ -26,7 +26,7 @@ M.config = {
         disable_hyprland_logo = true,
         animate_manual_resizes = true,
         swallow_regex = W.tbl_to_winclass(W.terminals),
-        enable_swallow = true,
+        enable_swallow = false,
         font_family = "JetBrainsMonoNerdFont",
         vrr = 2,
     },
