@@ -43,5 +43,7 @@ if which rustup >/dev/null 2>&1; then rustup update; fi
 if which cargo >/dev/null 2>&1; then cargo install --list | sed '/v[0-9]\+\(\.[0-9]\+\)*/!d; s/v[0-9]\+\(\.[0-9]\+\)*:\?//; s/\s\+//g' | xargs -I {} cargo install --locked {}; fi
 
 # Update plugins.
+if which mandb >/dev/null 2>&1; then sudo mandb; fi
+if which tldr >/dev/null 2>&1; then tldr --update; fi
 if which hyprpm >/dev/null 2>&1; then hyprpm update; fi
 if which yazi && which ya; then ya pkg upgrade; fi >/dev/null 2>&1
