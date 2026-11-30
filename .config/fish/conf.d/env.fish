@@ -93,7 +93,7 @@ set -Ux AWWW_TRANSITION_STEP 90
 set -Ux SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'
 
 # Rip.
-set -Ux RIP_GRAVEYARD "$XDG_DATA_HOME/Trash"
+set -Ux RIP_GRAVEYARD "$XDG_CACHE_HOME/rip"
 
 # Less (tput information can be found at man terminfo).
 set -Ux LESS '--exit-follow-on-close --mouse --wheel-lines=5 --wordwrap --ignore-case --quit-if-one-screen --LONG-PROMPT --RAW-CONTROL-CHARS'
