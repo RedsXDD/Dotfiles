@@ -41,7 +41,7 @@ if ! which rip >/dev/null 2>&1
     then
     alias rm 'rm -rvI'
 else
-    alias rm rip
+    alias rm 'rip '
 end
 
 set -l dustcmd
