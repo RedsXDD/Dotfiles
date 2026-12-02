@@ -19,6 +19,7 @@
 
 [rerere]
 	enabled = true
+    autoupdate = true
 
 [pull]
 	rebase = true
