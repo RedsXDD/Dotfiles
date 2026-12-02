@@ -34,7 +34,7 @@ return {
             menu = {
                 scrolloff = 1,
                 auto_show = true,
-                auto_show_delay_ms = vim.o.timeoutlen,
+                auto_show_delay_ms = 1000,
                 draw = {
                     columns = {
                         { "kind_icon" },
@@ -44,7 +44,7 @@ return {
             },
             documentation = {
                 auto_show = true,
-                auto_show_delay_ms = 500,
+                auto_show_delay_ms = 0,
                 window = { scrollbar = true },
             },
         },
