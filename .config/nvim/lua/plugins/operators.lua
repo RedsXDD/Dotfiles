@@ -4,7 +4,7 @@ return {
         evaluate = { prefix = "<Leader>o=" },
         exchange = { prefix = "<Leader>ox", reindent_linewise = true },
         multiply = { prefix = "<Leader>om" },
-        replace = { prefix = "<Leader>or", reindent_linewise = true },
+        replace = { prefix = "<Leader>oz", reindent_linewise = true },
         sort = { prefix = "<Leader>os" },
     },
     keys = function(_, keys)
