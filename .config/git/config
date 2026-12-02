@@ -36,6 +36,7 @@
 	defaultBranch = master
 
 [diff]
+    algorithm = histogram
     tool = nvimdiff
 
 [include]
