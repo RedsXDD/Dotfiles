@@ -101,6 +101,38 @@ return {
                 all = function(C)
                     local U = require("neopywal.utils.color")
                     return {
+                        NormalMode = {
+                            bg = C.cursorline,
+                            fg = C.color4,
+                            styles = { "bold", "italic" },
+                        },
+                        VisualMode = {
+                            bg = C.cursorline,
+                            fg = C.color5,
+                            styles = { "bold", "italic" },
+                        },
+                        InsertMode = {
+                            bg = C.cursorline,
+                            fg = C.color6,
+                            styles = { "bold", "italic" },
+                        },
+                        CommandMode = {
+                            bg = C.cursorline,
+                            fg = C.color2,
+                            styles = { "bold", "italic" },
+                        },
+                        ReplaceMode = {
+                            bg = C.cursorline,
+                            fg = C.color3,
+                            styles = { "bold", "italic" },
+                        },
+                        TerminalMode = {
+                            bg = C.cursorline,
+                            fg = C.color1,
+                            styles = { "bold", "italic" },
+                        },
+                        SelectMode = { link = "VisualMode" },
+                        TerminalNormalMode = { link = "NormalMode" },
                         BiscuitColor = { link = "LspInlayHint" },
                         Comment = { fg = U.brighten(C.color8, 0.2) },
                         SnacksPickerInput = { bg = C.background },
