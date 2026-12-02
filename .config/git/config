@@ -14,9 +14,6 @@
 [merge]
 	conflictstyle = zdiff3
 
-[diff]
-	colorMoved = default
-
 [rerere]
 	enabled = true
     autoupdate = true
@@ -38,6 +35,7 @@
 
 [diff]
     algorithm = histogram
+    colorMoved = default
     tool = nvimdiff
 
 [include]
