@@ -36,6 +36,7 @@
 [diff]
     algorithm = histogram
     colorMoved = default
+    mnemoicPrefix = true
     tool = nvimdiff
 
 [include]
