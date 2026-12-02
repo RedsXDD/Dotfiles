@@ -8,7 +8,7 @@ return {
             find = "<Leader>of", -- Find surrounding (to the right)
             find_left = "<Leader>oF", -- Find surrounding (to the left)
             highlight = "<Leader>oh", -- Highlight surrounding
-            replace = "<Leader>op", -- Replace surrounding
+            replace = "<Leader>or", -- Replace surrounding
             update_n_lines = "<Leader>on", -- Update `n_lines`
         },
     },
