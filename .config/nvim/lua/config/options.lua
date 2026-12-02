@@ -1,4 +1,5 @@
-local o = vim.opt
+local o = vim.o
+local opt = vim.opt
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
@@ -73,11 +74,11 @@ o.formatoptions = "jcroqlnt" -- tcqj
 o.grepformat = "%f:%l:%c:%m" -- Format to recognize for the ":grep" command output.
 o.grepprg = "rg --vimgrep" -- Program to use for the |:grep| command.
 o.hidden = true -- Does not close file when opening a new one.
-o.iskeyword:append({ "_" }) -- Add "_" characters as part of keywords.
+opt.iskeyword:append("_") -- Add or remove characters as part of keywords.
 o.jumpoptions = "view" -- Preserve view while jumping.
 o.mouse = "a" -- Enable mouse support.
-o.runtimepath:remove("/usr/share/vim/vimfiles") -- Separate vim plugins from Neovim in case vim still in use.
-o.shortmess:append({ W = true, I = true, c = true, C = true })
+opt.runtimepath:remove("/usr/share/vim/vimfiles") -- Separate vim plugins from Neovim in case vim still in use.
+opt.shortmess:append("WIcC")
 o.showmatch = true -- When a bracket is inserted, briefly jump to the matching one.
 o.spelllang = { "en" } -- Main language for spell checking.
 -- o.spell = true -- Enable spell checking by default.
@@ -120,7 +121,7 @@ o.wildmode = "longest,list,full" -- Make wildmenu behave like similar to bash co
 o.pumblend = 0 -- Pop up menu transparency.
 o.pumheight = 15 -- Maximum number of entries in a popup.
 o.completeopt = "menuone,noinsert,preview,fuzzy" -- options for completion menu.
-o.complete:append(",kspell") -- Enable auto complete with spell checking.
+opt.complete:append(",kspell") -- Enable auto complete with spell checking.
 
 -- Indentation.
 o.autoindent = true -- Copy indent from current line when starting a new line.
