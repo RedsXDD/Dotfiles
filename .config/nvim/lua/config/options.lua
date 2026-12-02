@@ -74,7 +74,7 @@ o.formatoptions = "jcroqlnt" -- tcqj
 o.grepformat = "%f:%l:%c:%m" -- Format to recognize for the ":grep" command output.
 o.grepprg = "rg --vimgrep" -- Program to use for the |:grep| command.
 o.hidden = true -- Does not close file when opening a new one.
-opt.iskeyword:append("_") -- Add or remove characters as part of keywords.
+opt.iskeyword:remove("-") -- Add or remove characters as part of keywords.
 o.jumpoptions = "view" -- Preserve view while jumping.
 o.mouse = "a" -- Enable mouse support.
 opt.runtimepath:remove("/usr/share/vim/vimfiles") -- Separate vim plugins from Neovim in case vim still in use.
