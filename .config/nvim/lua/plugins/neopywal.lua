@@ -263,6 +263,10 @@ return {
                             bg = C.variable,
                             fg = C.background,
                         },
+                        BlinkCmpKindRipgrepRipgrep = {
+                            bg = U.blend(C.color1, C.color3, 0.5),
+                            fg = C.background,
+                        },
                     }
                 end,
             },

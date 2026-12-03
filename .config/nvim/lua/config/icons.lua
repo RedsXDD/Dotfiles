@@ -113,6 +113,7 @@ local M = {
         Unit = " 󰑭 ",
         Value = "  ",
         Variable = " 󰀫 ",
+        Ripgrep = " 󰈞 ",
     } or {
         Array = " [] ",
         Boolean = " 0/1 ",
@@ -153,6 +154,7 @@ local M = {
         Unit = " 1-9 ",
         Value = " Abc ",
         Variable = " Var ",
+        Ripgrep = " rg ",
     },
 
     lazy = not is_tty and {

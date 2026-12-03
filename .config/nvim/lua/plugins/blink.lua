@@ -1,7 +1,29 @@
 return {
     "saghen/blink.cmp",
+    dependencies = {
+        { "mikavilpas/blink-ripgrep.nvim", version = "*" },
+    },
     opts = {
         signature = { enabled = true },
+        sources = {
+            compat = {},
+            default = { "lsp", "path", "snippets", "buffer", "ripgrep" },
+            providers = {
+                ripgrep = {
+                    module = "blink-ripgrep",
+                    name = "Ripgrep",
+                    opts = {
+                        backend = { customize_icon_highlight = true },
+                    },
+                    transform_items = function(_, items)
+                        for _, item in ipairs(items) do
+                            item.kind_icon = I.kinds.Ripgrep
+                        end
+                        return items
+                    end,
+                },
+            },
+        },
         keymap = {
             preset = "default",
             ["<C-p>"] = { "snippet_backward", "select_prev", "fallback" },
