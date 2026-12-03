@@ -4,7 +4,7 @@ function yazicd
     set -l cwd
 
     set -l exited_path "$(mktemp -t "yazi_cwd.XXXXXXXXXX")"
-    trap 'rm -rf "$exited_path"' EXIT HUP INT TERM
+    trap 'command rm -rf "$exited_path"' EXIT HUP INT TERM
 
     [ -n "$argv" ] &&
         if [ -d "$argv" ]
@@ -22,5 +22,5 @@ function yazicd
         builtin cd -- "$cwd" || exit 1
     end
 
-    rm -rf "$exited_path" >/dev/null 2>&1
+    command rm -rf "$exited_path" >/dev/null 2>&1
 end
