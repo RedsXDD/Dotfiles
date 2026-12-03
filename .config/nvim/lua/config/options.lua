@@ -120,7 +120,7 @@ o.wildmenu = true -- When on, pressing <Tab> on the command-line will open a com
 o.wildmode = "longest,list,full" -- Make wildmenu behave like similar to bash completion.
 o.pumblend = 0 -- Pop up menu transparency.
 o.pumheight = 15 -- Maximum number of entries in a popup.
-o.completeopt = "menuone,noinsert,noselect,preview,fuzzy" -- options for completion menu.
+o.completeopt = "menuone,noinsert,noselect,preview,fuzzy,popup" -- options for completion menu.
 opt.complete:append(",kspell") -- Enable auto complete with spell checking.
 
 -- Indentation.
