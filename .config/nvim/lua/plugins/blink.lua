@@ -4,7 +4,6 @@ return {
         { "mikavilpas/blink-ripgrep.nvim", version = "*" },
     },
     opts = {
-        signature = { enabled = true },
         sources = {
             compat = {},
             default = { "lsp", "path", "snippets", "buffer", "ripgrep" },
@@ -52,8 +51,13 @@ return {
                 },
             },
         },
+        signature = {
+            enabled = true,
+            window = { border = "none" },
+        },
         completion = {
             menu = {
+                border = "none",
                 scrolloff = 1,
                 auto_show = true,
                 auto_show_delay_ms = 1000,
@@ -67,7 +71,7 @@ return {
             documentation = {
                 auto_show = true,
                 auto_show_delay_ms = 0,
-                window = { scrollbar = true },
+                window = { border = "none", scrollbar = true },
             },
         },
     },

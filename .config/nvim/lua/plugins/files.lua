@@ -25,26 +25,13 @@ return {
                 return require("mini.files").default_prefix(fs_entry)
             end,
         },
-        windows = (function()
-            vim.api.nvim_create_autocmd("User", {
-                pattern = "MiniFilesWindowOpen",
-                callback = function(args)
-                    local win_id = args.data.win_id
-                    -- vim.wo[win_id].winblend = 90 -- Window opacity.
-                    vim.api.nvim_win_set_config(win_id, {
-                        border = I.misc.float_border,
-                    })
-                end,
-            })
-
-            return {
-                preview = true, -- Whether to show preview of file/directory under cursor.
-                max_number = math.huge, -- Maximum number of windows to show side by side.
-                width_focus = 25, -- Width of focused window.
-                width_nofocus = 15, -- Width of non-focused window.
-                width_preview = 120, -- Width of preview window.
-            }
-        end)(),
+        windows = {
+            preview = true, -- Whether to show preview of file/directory under cursor.
+            max_number = math.huge, -- Maximum number of windows to show side by side.
+            width_focus = 25, -- Width of focused window.
+            width_nofocus = 15, -- Width of non-focused window.
+            width_preview = 120, -- Width of preview window.
+        },
         mappings = {
             close = "q",
             go_in = "l",

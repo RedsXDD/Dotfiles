@@ -59,7 +59,7 @@ o.hlsearch = true -- Highlight all matches on previous search pattern.
 o.inccommand = "split" -- Preview substitutions live, as you type!
 o.listchars = I.listchars -- Characters used for certain whitespace characters.
 o.fillchars = I.fillchars -- Characters to fill the statuslines, vertical separators and special lines in the window.
--- o.winborder = ConfigIcons.misc.float_border
+o.winborder = I.misc.float_border
 
 -- Editor.
 o.ignorecase = true -- Ignore case in search patterns.

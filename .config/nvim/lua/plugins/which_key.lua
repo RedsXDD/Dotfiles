@@ -1,3 +1,4 @@
+---@type false | "classic" | "modern" | "helix"
 local preset = "classic"
 return {
     "folke/which-key.nvim",
@@ -19,7 +20,7 @@ return {
             scroll_down = "<C-j>",
         },
         win = {
-            border = preset ~= "classic" and I.misc.float_border,
+            border = preset ~= "classic" and vim.o.winborder,
             height = { min = 10, max = 25 },
         },
     },
