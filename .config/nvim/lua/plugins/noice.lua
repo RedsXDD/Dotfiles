@@ -9,6 +9,7 @@ return {
             command_palette = false, -- Centers cmdline.
             long_message_to_split = true,
             inc_rename = true,
+            bottom_search = false,
         },
     },
 }
