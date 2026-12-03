@@ -38,7 +38,7 @@ return {
             transparent_background = false,
             dim_inactive = true,
             show_end_of_buffer = false,
-            show_split_lines = true,
+            show_split_lines = false,
             default_plugins = false,
             custom_colors = {
                 all = function(C) return { type = C.color14 } end,
