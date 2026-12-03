@@ -20,7 +20,7 @@ WALLPAPERS_DIRECTORIES="$(
 )"
 
 # Limit the file searching to only one of the specified file extensions.
-SEARCH_REGEX='.*\.(jpeg|jpg|png|gif|pnm|tga|tiff|webp|bmp|farbfelp|mp4|mov|wmv|flv|avi|webm|mkv)$'
+SEARCH_REGEX='.*\.(jpeg|jpg|png|gif|pnm|tga|tiff|webp|avif|bmp|farbfelp|mp4|mov|wmv|flv|avi|webm|mkv)$'
 CURRENT_WALLPAPER="$(head -n1 -- "${XDG_CACHE_HOME:-${HOME}/.cache}/postbg/wall.txt")"
 
 find_cmd() {
