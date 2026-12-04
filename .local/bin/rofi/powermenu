@@ -89,6 +89,6 @@ case "$(run_rofi)" in
         rmpc pause
         hyprlock
         ;;
-    "${OPTION_LOGOUT}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && hyprctl dispatch exit ;;
+    "${OPTION_LOGOUT}") [ "$(confirm_exit)" = "${OPTION_YES}" ] && hyprctl dispatch 'hl.dsp.exit()' ;;
     *) exit 1 ;;
 esac
