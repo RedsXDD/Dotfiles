@@ -60,16 +60,39 @@ if ! [ -e "${WALLPAPER}" ]; then
     exit 1
 fi
 
-if file --mime-type -Lb "${WALLPAPER}" 2>/dev/null | grep -i -q '^video/*'; then
-    tmp_output_filename="$(mktemp)"
-    trap 'rm -rf "${tmp_output_filename}"' 0 1 15
-    WALLPAPER_HASH="$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f -- "${WALLPAPER}")" | sha256sum | cut -d' ' -f1)"
-    video_thumbnail="${CACHE_THUMBS}/thumb-${WALLPAPER_HASH}.png"
-    [ ! -f "${video_thumbnail}" ] && (ffmpeg -y -i "${WALLPAPER}" -frames:v 1 "${tmp_output_filename}-%03d.png" || print_exitcode ERROR "Unable to extract thumbnail from video wallpaper ${WALLPAPER}")
-    mv -vf "${tmp_output_filename}-001.png" "${video_thumbnail}" 2>/dev/null
-    WALLPAPER="${video_thumbnail}"
+if ! [ -f "${WALLPAPER}" ]; then
+    print_exitcode ERROR "Wallpaper isn't a regular file!"
+    exit 1
 fi
 
+WALLPAPER_HASH="$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f -- "${WALLPAPER}")" | sha256sum | cut -d' ' -f1)"
+WALLPAPER_MIMETYPE="$(file --mime-type -Lb "${WALLPAPER}" 2>/dev/null)"
+PNG_THUMBNAIL="${CACHE_THUMBS}/thumb-${WALLPAPER_HASH}.png"
+
+if echo "${WALLPAPER_MIMETYPE}" | grep -i -q '^image/*'; then
+    [ ! -f "${PNG_THUMBNAIL}" ] && (
+        ffmpeg -y -i "${WALLPAPER}" "${PNG_THUMBNAIL}" ||
+            print_exitcode ERROR "Unable to extract thumbnail from video wallpaper ${WALLPAPER}"
+    )
+
+elif echo "${WALLPAPER_MIMETYPE}" | grep -i -q '^video/*'; then
+    tmp_output_filename="$(mktemp)"
+    trap 'rm -rf "${tmp_output_filename}"' 0 1 15
+
+    [ ! -f "${PNG_THUMBNAIL}" ] && (
+        ffmpeg -y -i "${WALLPAPER}" -frames:v 1 "${tmp_output_filename}-%03d.png" ||
+            print_exitcode ERROR "Unable to extract thumbnail from video wallpaper ${WALLPAPER}"
+    )
+
+    mv -vf "${tmp_output_filename}-001.png" "${PNG_THUMBNAIL}" 2>/dev/null
+fi
+
+if [ -s "${PNG_THUMBNAIL}" ] && [ ! -f "${PNG_THUMBNAIL}" ]; then
+    print_exitcode ERROR "Failed to properly generate thumbnail for wallpaper!"
+    exit 1
+fi
+
+WALLPAPER="${PNG_THUMBNAIL}"
 printf '%s\n' "${WALLPAPER}" >"${CACHE_WALLTXT}"
 ln -sf "${WALLPAPER}" "${CACHE_WALLPNG}" || print_exitcode ERROR "Couldn't create symlink for cached wallpaper file"
 
