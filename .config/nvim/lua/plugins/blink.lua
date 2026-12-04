@@ -63,6 +63,17 @@ return {
                 auto_show = true,
                 auto_show_delay_ms = 1000,
                 draw = {
+                    padding = { 0, 1 }, -- padding only on right side
+                    components = {
+                        kind_icon = {
+                            text = function(ctx)
+                                return " "
+                                    .. ctx.kind_icon
+                                    .. ctx.icon_gap
+                                    .. " "
+                            end,
+                        },
+                    },
                     columns = {
                         { "kind_icon" },
                         { "label", "label_description" },
