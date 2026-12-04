@@ -1,6 +1,7 @@
 return {
     "saghen/blink.cmp",
     dependencies = {
+        { "saghen/blink.lib" },
         { "mikavilpas/blink-ripgrep.nvim", version = "*" },
     },
     opts = {
