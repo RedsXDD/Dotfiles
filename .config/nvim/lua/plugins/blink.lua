@@ -67,10 +67,7 @@ return {
                     components = {
                         kind_icon = {
                             text = function(ctx)
-                                return " "
-                                    .. ctx.kind_icon
-                                    .. ctx.icon_gap
-                                    .. " "
+                                return " " .. ctx.kind_icon .. ctx.icon_gap
                             end,
                         },
                     },

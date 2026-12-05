@@ -159,8 +159,8 @@ return {
 
         -- HACK: Fix nvim-navic improper padding.
         if lualine_c[table.maxn(lualine_c)][1] == "navic" then
-            lualine_c[table.maxn(lualine_c)].padding = 0
-            lualine_c[table.maxn(lualine_c)].navic_opts = { separator = "" }
+            lualine_c[table.maxn(lualine_c)].padding = { left = 1, right = 0 }
+            lualine_c[table.maxn(lualine_c)].navic_opts = { separator = " " }
 
             -- stylua: ignore start
             local prev_component = lualine_c[table.maxn(lualine_c) - 1]
