@@ -8,6 +8,28 @@
 	"t" = terminal mode.
 ]]
 
+--[[
+    Available UI mappings for "Snacks.toggle()"
+    - <leader>uH
+    - <leader>uk
+    - <leader>uK
+    - <leader>uM
+    - <leader>uo
+    - <leader>uO
+    - <leader>uP
+    - <leader>uq
+    - <leader>uQ
+    - <leader>ur
+    - <leader>uR
+    - <leader>uU
+    - <leader>uv
+    - <leader>uV
+    - <leader>uW
+    - <leader>uX
+    - <leader>uy
+    - <leader>uY
+]]
+
 local mappings = {}
 
 ---@param mapping wk.Spec
@@ -156,6 +178,11 @@ map({
     desc = "LazyVim Extras",
     icon = { icon = "", color = "yellow" },
 })
+
+Snacks.toggle.option("cursorline", { name = "Cursorline" }):map("<Leader>uJ")
+Snacks.toggle
+    .option("cursorcolumn", { name = "CursorColumn" })
+    :map("<Leader>uj")
 
 Snacks.toggle({
     name = "Statusline",
