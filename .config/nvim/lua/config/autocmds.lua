@@ -48,3 +48,26 @@ vim.api.nvim_create_autocmd("VimLeave", {
     pattern = "*",
     command = "silent !zellij action switch-mode normal",
 })
+vim.api.nvim_create_autocmd("FileType", {
+    callback = function() vim.opt_local.winbar = "" end,
+    pattern = {
+        "alpha",
+        "bash",
+        "checkhealth",
+        "dashboard",
+        "fish",
+        "fzf",
+        "lazy",
+        "lspinfo",
+        "mason",
+        "minifiles",
+        "neo-tree",
+        "NvimTree",
+        "snacks_dashboard",
+        "snacks_picker_list",
+        "snacks_terminal",
+        "TelescopePrompt",
+        "Trouble",
+        "zsh",
+    },
+})
