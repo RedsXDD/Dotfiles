@@ -2,7 +2,6 @@
 local preset = "classic"
 return {
     "folke/which-key.nvim",
-    event = "VeryLazy",
     opts = {
         preset = preset,
         icons = {

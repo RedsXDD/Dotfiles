@@ -1,6 +1,7 @@
 return {
     "m4xshen/smartcolumn.nvim",
-    event = "VeryLazy",
+    event = "LazyFile",
+    cond = tonumber(vim.o.colorcolumn ~= nil and vim.o.colorcolumn or "0") > 0,
     opts = {
         disabled_filetypes = {
             "alpha",

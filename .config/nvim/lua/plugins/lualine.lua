@@ -1,6 +1,5 @@
 return {
     "nvim-lualine/lualine.nvim",
-    event = "VeryLazy",
     opts = function(_, opts)
         vim.uv = vim.uv or vim.loop -- luv binding in 0.9 and 0.10 onwards.
 

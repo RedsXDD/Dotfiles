@@ -6,7 +6,7 @@ return {
     {
         "rachartier/tiny-inline-diagnostic.nvim",
         priority = 1000,
-        event = "VeryLazy",
+        event = "LazyFile",
         opts = {
             preset = "simple",
             blend = {
