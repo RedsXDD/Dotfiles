@@ -50,7 +50,7 @@ $grey-750: {{ background | blend(background | darken(0.3)) }}; /* Colloid's head
 $grey-800: {{ background | blend(background | darken(0.35)) }};
 $grey-850: {{ background | blend(background | darken(0.4)) }};
 $grey-900: {{ background | blend(background | darken(0.45)) }};
-$grey-950: {{ background | blend(background | darken(0.5)) }}
+$grey-950: {{ background | blend(background | darken(0.5)) }};
 
 // White
 $white: {{foreground}};
