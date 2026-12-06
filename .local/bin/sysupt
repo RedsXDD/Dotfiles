@@ -1,9 +1,10 @@
 #!/usr/bin/env sh
 
+PACMAN_MIRROR_LIST='/etc/pacman.d/mirrorlist'
+DEFAULT_REFACTOR_FLAGS='--verbose --latest 50 --number 20'
 print_exitcode() {
     exit_code="${1}"
     message="${2}"
-
     case "${exit_code}" in
         'sucess')
             echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
@@ -20,14 +21,9 @@ print_exitcode() {
             exit 1
             ;;
     esac
-
 }
 
-if ! which mirror >/dev/null 2>&1; then
-    print_exitcode ERROR "couldn't locate 'mirror' shell script."
-    exit 1
-fi
-
+if ! which reflector >/dev/null 2>&1; then print_exitcode ERROR "reflector is not installed."; fi
 if which paru >/dev/null 2>&1; then
     has_paru=true
     aurcmd() { paru "$@"; }
@@ -36,7 +32,7 @@ elif which yay >/dev/null 2>&1; then
 fi
 
 # Update software.
-mirror -f || print_exitcode ERROR 'failed to update pacman mirrors.'
+eval "sudo reflector ${DEFAULT_REFACTOR_FLAGS} --fastest 30 --save ${PACMAN_MIRROR_LIST}" || print_exitcode ERROR 'failed to update pacman mirrors.'
 if [ -n "${has_paru}" ]; then aurcmd -Syyu; else pacman -Syyu && aurcmd -Syyu; fi ||
     print_exitcode ERROR 'failed to update pacman packages.'
 if which rustup >/dev/null 2>&1; then rustup update; fi
