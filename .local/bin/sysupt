@@ -1,7 +1,18 @@
 #!/usr/bin/env sh
 
+CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
+DOTFILES_HOME="${XDG_PROJECTS_HOME:-${HOME}/Projects}/dotfiles"
+
 PACMAN_MIRROR_LIST='/etc/pacman.d/mirrorlist'
 DEFAULT_REFACTOR_FLAGS='--verbose --latest 50 --number 20'
+
+MPV_SCRIPTS_DIR="${CONFIG_HOME}/mpv/scripts"
+MVI_SCRIPTS_DIR="${CONFIG_HOME}/mvi/scripts"
+MPV_TO_MVI_PLUGURL="https://api.github.com/repos/occivink/mpv-image-viewer/contents/scripts"
+GALLERYVIEW_PLUGURL="https://api.github.com/repos/occivink/mpv-gallery-view/contents/scripts"
+THUMBFAST_PLUGURL="https://raw.githubusercontent.com/po5/thumbfast/master"
+MODERNZ_PLUGURL="https://raw.githubusercontent.com/Samillion/ModernZ/master"
+
 print_exitcode() {
     exit_code="${1}"
     message="${2}"
@@ -23,6 +34,126 @@ print_exitcode() {
     esac
 }
 
+mpvmvi_download_plugin() {
+    prefix="${1}"
+    file="${2}"
+    url="${3}/${file}"
+    output="${4}"
+
+    if [ "${prefix}" = "mpv" ]; then
+        scripts_dir="${MPV_SCRIPTS_DIR}"
+        updated_files="${mpv_updated_files}"
+    elif [ "${prefix}" = "mvi" ]; then
+        scripts_dir="${MVI_SCRIPTS_DIR}"
+        updated_files="${mvi_updated_files}"
+    fi
+
+    if [ -n "${output}" ]; then
+        [ -f "${output}" ] &&
+            realpath="$(readlink -f -- "${output}" 2>/dev/null)" ||
+            realpath="$(readlink -f -- "$(dirname "${output}")")/$(basename "${output}")"
+    else
+        realpath="$(readlink -f -- "${scripts_dir}/${file}" 2>/dev/null)"
+    fi
+
+    dirname="$(dirname "${realpath}")"
+    [ ! -d "${dirname}" ] && mkdir -pv "${dirname}"
+    [ -f "${realpath}" ] && mv -vf "${realpath}" "${realpath}.bak"
+    if ! curl -fsSL "${url}" -o "${realpath}"; then
+        [ -f "${realpath}.bak" ] && mv -vf "${realpath}.bak" "${realpath}"
+        print_exitcode error "failed to download ${file} into ${realpath}."
+        return 1
+    else
+        [ -f "${realpath}.bak" ] && rm -vf "${realpath}.bak"
+        print_exitcode sucess "successfully downloaded ${file} into ${realpath}."
+
+        if [ "${prefix}" = "mpv" ]; then
+            mpv_updated_files="${updated_files} ${realpath}"
+        elif [ "${prefix}" = "mvi" ]; then
+            mvi_updated_files="${updated_files} ${realpath}"
+        fi
+    fi
+}
+
+mpvmvi_download_all_from_dir() {
+    prefix="$1"
+    api_url="$2"
+
+    if [ "${prefix}" = "mpv" ]; then
+        scripts_dir="${MPV_SCRIPTS_DIR}"
+        updated_files="${mpv_updated_files}"
+    elif [ "${prefix}" = "mvi" ]; then
+        scripts_dir="${MVI_SCRIPTS_DIR}"
+        updated_files="${mvi_updated_files}"
+    fi
+
+    download_urls=$(curl -sL "${api_url}" | grep '"download_url"' | sed 's/.*"download_url": *"\([^"]*\)".*/\1/')
+    [ -z "${download_urls}" ] && print_exitcode ERROR "no files found or failed to fetch from ${api_url}."
+
+    for url in ${download_urls}; do
+        file=$(echo "${url}" | sed 's|.*/||')
+        if [ -z "${file}" ]; then
+            print_exitcode error "failed to extract file path from url."
+            continue
+        fi
+        mpvmvi_download_plugin "${prefix}" "${file}" "${url%/*}"
+    done
+}
+
+# Optimizes thumbgen by creating N copies based on CPU threads.
+mpvmvi_optimize_thumbgen() {
+    prefix="$1"
+
+    if [ "${prefix}" = "mpv" ]; then
+        scripts_dir="${MPV_SCRIPTS_DIR}"
+        updated_files="${mpv_updated_files}"
+    elif [ "${prefix}" = "mvi" ]; then
+        scripts_dir="${MVI_SCRIPTS_DIR}"
+        updated_files="${mvi_updated_files}"
+    fi
+
+    base_path="${scripts_dir}/gallery-thumbgen"
+    base_realpath="$(readlink -f -- "${base_path}.lua")"
+
+    if [ -f "${base_realpath}" ]; then
+        find "${scripts_dir}" -maxdepth 1 -type f -name "gallery-thumbgen-*.lua" -exec rm -f {} \;
+        i=1
+        threads="$(nproc --ignore=1)"
+        while [ "${i}" -le "${threads}" ]; do
+            i="$((i + 1))"
+            target="${base_path}-${i}.lua"
+            if cp -vf "${base_realpath}" "${target}"; then
+                updated_files="${updated_files} ${target}"
+            fi
+        done
+
+        if [ "${prefix}" = "mpv" ]; then
+            mpv_updated_files="${updated_files}"
+        elif [ "${prefix}" = "mvi" ]; then
+            mvi_updated_files="${updated_files}"
+        fi
+    fi
+}
+
+mpvmvi_commit_updates() {
+    prefix="$1"
+
+    if [ "${prefix}" = "mpv" ]; then
+        updated_files="${mpv_updated_files}"
+    elif [ "${prefix}" = "mvi" ]; then
+        updated_files="${mvi_updated_files}"
+    fi
+
+    if [ -n "${updated_files}" ]; then
+        _OLD_PWD="$(pwd)"
+        cd "${DOTFILES_HOME}" || print_exitcode ERROR "Failed to cd to ${DOTFILES_HOME}"
+        eval "git add ${updated_files}"
+        ! eval "git diff --cached --quiet -- ${updated_files}" &&
+            eval "git commit -m 'chore(sysupt): auto-update ${prefix} plugins files' -- ${updated_files}"
+        cd "${_OLD_PWD}" || print_exitcode ERROR "Failed to cd to ${_OLD_PWD}"
+    fi
+}
+
 if ! which reflector >/dev/null 2>&1; then print_exitcode ERROR "reflector is not installed."; fi
 if which paru >/dev/null 2>&1; then
     has_paru=true
@@ -38,8 +169,38 @@ if [ -n "${has_paru}" ]; then aurcmd -Syyu; else pacman -Syyu && aurcmd -Syyu; f
 if which rustup >/dev/null 2>&1; then rustup update; fi
 if which cargo >/dev/null 2>&1; then cargo install --list | sed '/v[0-9]\+\(\.[0-9]\+\)*/!d; s/v[0-9]\+\(\.[0-9]\+\)*:\?//; s/\s\+//g' | xargs -I {} cargo install --locked {}; fi
 
-# Update plugins.
+# Update general plugins.
 if which mandb >/dev/null 2>&1; then sudo mandb; fi
 if which tldr >/dev/null 2>&1; then tldr --update; fi
 if which hyprpm >/dev/null 2>&1; then hyprpm update; fi
 if which yazi && which ya; then ya pkg upgrade; fi >/dev/null 2>&1
+
+# Update mpv/mvi plugin files.
+mpv_scripts_dir_realpath="$(readlink -f -- "${MPV_SCRIPTS_DIR}")"
+[ -z "${mpv_scripts_dir_realpath}" ] && print_exitcode ERROR "failed to retrieve realpath for mpv scripts directory."
+MPV_SCRIPTS_DIR="${mpv_scripts_dir_realpath}"
+unset mpv_scripts_dir_realpath
+
+mvi_scripts_dir_realpath="$(readlink -f -- "${MVI_SCRIPTS_DIR}")"
+[ -z "${mvi_scripts_dir_realpath}" ] && print_exitcode ERROR "failed to retrieve realpath for mvi scripts directory."
+MVI_SCRIPTS_DIR="${mvi_scripts_dir_realpath}"
+unset mvi_scripts_dir_realpath
+
+if which mpv >/dev/null 2>&1; then
+    mpv_updated_files=
+    mpvmvi_download_all_from_dir mpv "${GALLERYVIEW_PLUGURL}"
+    mpvmvi_download_plugin mpv "thumbfast.lua" "${THUMBFAST_PLUGURL}"
+    mpvmvi_download_plugin mpv "modernz.lua" "${MODERNZ_PLUGURL}"
+    mpvmvi_download_plugin mpv "modernz.lua" "${MODERNZ_PLUGURL}"
+    mpvmvi_download_plugin mpv "modernz-icons.ttf" "${MODERNZ_PLUGURL}" "${CONFIG_HOME}/mpv/fonts/modernz-icons.ttf"
+    mpvmvi_optimize_thumbgen mpv
+    mpvmvi_commit_updates mpv
+fi
+
+if which mvi >/dev/null 2>&1; then
+    mvi_updated_files=
+    mpvmvi_download_all_from_dir mvi "${MPV_TO_MVI_PLUGURL}"
+    mpvmvi_download_all_from_dir mvi "${GALLERYVIEW_PLUGURL}"
+    mpvmvi_optimize_thumbgen mvi
+    mpvmvi_commit_updates mvi
+fi
