@@ -109,3 +109,4 @@
 /.config/starship/theme.toml
 /.config/starship/tty.toml
 /.librewolf/default/chrome/wallust.css
+/.config/vis/plugins/vis-plug

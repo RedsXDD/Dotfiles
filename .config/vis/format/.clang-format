@@ -1,0 +1,9 @@
+BasedOnStyle: Google
+BreakStringLiterals: false
+PointerAlignment: Right
+IndentWidth: 4
+ObjCBlockIndentWidth: 4
+AllowShortBlocksOnASingleLine: Always
+AllowShortLoopsOnASingleLine: true
+AllowShortIfStatementsOnASingleLine: WithoutElse
+Cpp11BracedListStyle: false
