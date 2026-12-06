@@ -63,7 +63,9 @@ grimblast-git
 grub
 gtk3-demos
 hexyl
+hypridle
 hyprland
+hyprlock
 hyprpicker
 hyprpm
 inlyne-bin
@@ -79,6 +81,7 @@ linux-firmware
 linux-lts
 linux-zen
 lmms-git
+lua-language-server
 lua53
 lynx
 man-db
@@ -153,9 +156,8 @@ ttf-ubuntu-mono-nerd
 ttf-ubuntu-nerd
 ufw
 unicode-character-database
-vim
-vis
 vis-lexers
+vis-text-pos
 wallust-git
 waypaper-git
 wev
