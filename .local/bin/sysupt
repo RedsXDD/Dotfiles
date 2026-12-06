@@ -179,7 +179,7 @@ mpvmvi_commit_updates() {
 main() {
     while [ "${1}" ]; do
         case "${1}" in
-            '--all') main --pacman --cargo --mandb --hyprpm --tldr --yazi --mpv --mvi ;;
+            '--all') main --pacman --cargo --mandb --hyprpm --tldr --yazi --mpv --mvi --pkglist ;;
             '--mandb') which mandb >/dev/null 2>&1 && sudo mandb ;;
             '--hyprpm') which hyprpm >/dev/null 2>&1 && hyprpm update ;;
             '--tldr') which tldr >/dev/null 2>&1 && tldr --update ;;
