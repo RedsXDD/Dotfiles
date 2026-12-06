@@ -39,6 +39,7 @@ wal = { template = "neopywal.vim", target = "~/.cache/wal/colors-wal.vim" }
 # Mpv:
 mpv = { template = "mpv/mpv.conf", target = "~/.config/mpv/mpv.conf" }
 mvi = { template = "mpv/mvi.conf", target = "~/.config/mvi/mpv.conf" }
+mpv_modernz = { template = "mpv/modernz.conf", target = "~/.config/mpv/script-opts/modernz.conf" }
 mpv_contact_sheet = { template = "mpv/contact_sheet.conf", target = "~/.cache/wallust/mpv/contact_sheet.conf" }
 mpv_playlist_preview = { template = "mpv/playlist_view.conf", target = "~/.cache/wallust/mpv/playlist_view.conf" }
 mpv_stats = { template = "mpv/stats.conf", target = "~/.cache/wallust/mpv/stats.conf" }
