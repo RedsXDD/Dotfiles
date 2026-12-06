@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
 
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
 CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
 DOTFILES_HOME="${XDG_PROJECTS_HOME:-${HOME}/Projects}/dotfiles"
 
@@ -32,6 +33,26 @@ print_exitcode() {
             exit 1
             ;;
     esac
+}
+
+print_helppage() {
+    cat <<EOF_HELPPAGE
+Usage: ${SCRIPT_NAME} OPTION(s)...
+Update and/or reload system packages/databases/configurations based on [OPTION]
+All arguments have no short option and are all optional.
+  --all     same as running ${SCRIPT_NAME} with all long options set all at the same time.
+  --mandb   update the entire mandb database if present.
+  --hyprpm  update all hyprland plugins if at least one is in use.
+  --tldr    update the entire database for "$ tldr ..." commands.
+  --yazi    update all yazi plugins if at least one is installed.
+  --cargo   update all packages installed directly with "$ cargo install ...".
+  --mpv     updates all of mpv's plugins based on the ones used by the author of this script.
+  --mvi     updates all of mvi's plugins based on the ones used by the author of this script.
+  --pacman  update all of pacman's and aur system packages,
+            supports either "paru" or "yay" as valid aur helpers.
+  --help
+     display this help and exit
+EOF_HELPPAGE
 }
 
 mpvmvi_download_plugin() {
@@ -154,53 +175,76 @@ mpvmvi_commit_updates() {
     fi
 }
 
-if ! which reflector >/dev/null 2>&1; then print_exitcode ERROR "reflector is not installed."; fi
-if which paru >/dev/null 2>&1; then
-    has_paru=true
-    aurcmd() { paru "$@"; }
-elif which yay >/dev/null 2>&1; then
-    aurcmd() { yay "$@"; }
-fi
+main() {
+    while [ "${1}" ]; do
+        case "${1}" in
+            '--all') main --pacman --cargo --mandb --hyprpm --tldr --yazi --mpv --mvi ;;
+            '--mandb') which mandb >/dev/null 2>&1 && sudo mandb ;;
+            '--hyprpm') which hyprpm >/dev/null 2>&1 && hyprpm update ;;
+            '--tldr') which tldr >/dev/null 2>&1 && tldr --update ;;
+            '--yazi') which yazi >/dev/null 2>&1 && which ya >/dev/null 2>&1 && ya pkg upgrade ;;
+            '--cargo')
+                which rustup >/dev/null 2>&1 && rustup update
+                which cargo >/dev/null 2>&1 && cargo install --list |
+                    sed '/v[0-9]\+\(\.[0-9]\+\)*/!d; s/v[0-9]\+\(\.[0-9]\+\)*:\?//; s/\s\+//g' |
+                    xargs -I {} cargo install --locked {}
+                ;;
+            '--mpv')
+                mpv_scripts_dir_realpath="$(readlink -f -- "${MPV_SCRIPTS_DIR}")"
+                [ -z "${mpv_scripts_dir_realpath}" ] && print_exitcode ERROR "failed to retrieve realpath for mpv scripts directory."
+                MPV_SCRIPTS_DIR="${mpv_scripts_dir_realpath}"
+                unset mpv_scripts_dir_realpath
 
-# Update software.
-eval "sudo reflector ${DEFAULT_REFACTOR_FLAGS} --fastest 30 --save ${PACMAN_MIRROR_LIST}" || print_exitcode ERROR 'failed to update pacman mirrors.'
-if [ -n "${has_paru}" ]; then aurcmd -Syyu; else pacman -Syyu && aurcmd -Syyu; fi ||
-    print_exitcode ERROR 'failed to update pacman packages.'
-if which rustup >/dev/null 2>&1; then rustup update; fi
-if which cargo >/dev/null 2>&1; then cargo install --list | sed '/v[0-9]\+\(\.[0-9]\+\)*/!d; s/v[0-9]\+\(\.[0-9]\+\)*:\?//; s/\s\+//g' | xargs -I {} cargo install --locked {}; fi
+                if which mpv >/dev/null 2>&1; then
+                    mpv_updated_files=
+                    mpvmvi_download_all_from_dir mpv "${GALLERYVIEW_PLUGURL}"
+                    mpvmvi_download_plugin mpv "thumbfast.lua" "${THUMBFAST_PLUGURL}"
+                    mpvmvi_download_plugin mpv "modernz.lua" "${MODERNZ_PLUGURL}"
+                    mpvmvi_download_plugin mpv "modernz.lua" "${MODERNZ_PLUGURL}"
+                    mpvmvi_download_plugin mpv "modernz-icons.ttf" "${MODERNZ_PLUGURL}" "${CONFIG_HOME}/mpv/fonts/modernz-icons.ttf"
+                    mpvmvi_optimize_thumbgen mpv
+                    mpvmvi_commit_updates mpv
+                fi
+                ;;
+            '--mvi')
+                mvi_scripts_dir_realpath="$(readlink -f -- "${MVI_SCRIPTS_DIR}")"
+                [ -z "${mvi_scripts_dir_realpath}" ] && print_exitcode ERROR "failed to retrieve realpath for mvi scripts directory."
+                MVI_SCRIPTS_DIR="${mvi_scripts_dir_realpath}"
+                unset mvi_scripts_dir_realpath
 
-# Update general plugins.
-if which mandb >/dev/null 2>&1; then sudo mandb; fi
-if which tldr >/dev/null 2>&1; then tldr --update; fi
-if which hyprpm >/dev/null 2>&1; then hyprpm update; fi
-if which yazi && which ya; then ya pkg upgrade; fi >/dev/null 2>&1
+                if which mvi >/dev/null 2>&1; then
+                    mvi_updated_files=
+                    mpvmvi_download_all_from_dir mvi "${MPV_TO_MVI_PLUGURL}"
+                    mpvmvi_download_all_from_dir mvi "${GALLERYVIEW_PLUGURL}"
+                    mpvmvi_optimize_thumbgen mvi
+                    mpvmvi_commit_updates mvi
+                fi
+                ;;
+            '--pacman')
+                if ! which reflector >/dev/null 2>&1; then print_exitcode ERROR "reflector is not installed."; fi
+                eval "sudo reflector ${DEFAULT_REFACTOR_FLAGS} --fastest 30 --save ${PACMAN_MIRROR_LIST}" || print_exitcode ERROR 'failed to update pacman mirrors.'
+                if which paru >/dev/null 2>&1; then
+                    has_paru=true
+                    aurcmd() { paru "$@"; }
+                elif which yay >/dev/null 2>&1; then
+                    aurcmd() { yay "$@"; }
+                fi
 
-# Update mpv/mvi plugin files.
-mpv_scripts_dir_realpath="$(readlink -f -- "${MPV_SCRIPTS_DIR}")"
-[ -z "${mpv_scripts_dir_realpath}" ] && print_exitcode ERROR "failed to retrieve realpath for mpv scripts directory."
-MPV_SCRIPTS_DIR="${mpv_scripts_dir_realpath}"
-unset mpv_scripts_dir_realpath
+                if [ -n "${has_paru}" ]; then
+                    aurcmd -Syyu
+                else
+                    pacman -Syyu && aurcmd -Syyu
+                fi || print_exitcode ERROR 'failed to update pacman packages.'
+                ;;
+            '' | 'help' | '-h' | '--help') print_helppage ;;
+            *)
+                echo "ERROR: option '${1}' could not be found, please refer to '--help' for a list of all possible options."
+                exit 1
+                ;;
+        esac
+        shift
+    done
+}
 
-mvi_scripts_dir_realpath="$(readlink -f -- "${MVI_SCRIPTS_DIR}")"
-[ -z "${mvi_scripts_dir_realpath}" ] && print_exitcode ERROR "failed to retrieve realpath for mvi scripts directory."
-MVI_SCRIPTS_DIR="${mvi_scripts_dir_realpath}"
-unset mvi_scripts_dir_realpath
-
-if which mpv >/dev/null 2>&1; then
-    mpv_updated_files=
-    mpvmvi_download_all_from_dir mpv "${GALLERYVIEW_PLUGURL}"
-    mpvmvi_download_plugin mpv "thumbfast.lua" "${THUMBFAST_PLUGURL}"
-    mpvmvi_download_plugin mpv "modernz.lua" "${MODERNZ_PLUGURL}"
-    mpvmvi_download_plugin mpv "modernz.lua" "${MODERNZ_PLUGURL}"
-    mpvmvi_download_plugin mpv "modernz-icons.ttf" "${MODERNZ_PLUGURL}" "${CONFIG_HOME}/mpv/fonts/modernz-icons.ttf"
-    mpvmvi_optimize_thumbgen mpv
-    mpvmvi_commit_updates mpv
-fi
-
-if which mvi >/dev/null 2>&1; then
-    mvi_updated_files=
-    mpvmvi_download_all_from_dir mvi "${MPV_TO_MVI_PLUGURL}"
-    mpvmvi_download_all_from_dir mvi "${GALLERYVIEW_PLUGURL}"
-    mpvmvi_optimize_thumbgen mvi
-    mpvmvi_commit_updates mvi
-fi
+main "$@"
+exit 0
