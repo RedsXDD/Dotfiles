@@ -27,7 +27,7 @@ return {
         opts = {
             view = {
                 dim = true,
-                n_steps_ahead = 10000,
+                n_steps_ahead = 2,
             },
             allowed_windows = {
                 not_current = false,
