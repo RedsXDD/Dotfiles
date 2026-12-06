@@ -1,5 +1,4 @@
 require("vis")
-local cache_home = os.getenv("XDG_CACHE_HOME") or os.getenv("HOME") .. "/.cache"
 local config_home = os.getenv("XDG_CONFIG_HOME")
     or os.getenv("HOME") .. "/.config"
 
@@ -22,8 +21,8 @@ plug.init({
     { "milhnl/vis-format", alias = "format" },
     { "w0x7y/vis-smartindent", alias = "smartindent" },
     { "w0x7y/vis-cmp", alias = "cmp" },
-    { "w0x7y/vis-ts-highlight" },
     { "w0x7y/vis-semantic-tokens", alias = "st" },
+    { "w0x7y/vis-ts-highlight", alias = "treesitter" },
     { "w0x7y/vis-diredit", alias = "diredit" },
     { "w0x7y/vis-gitsigns", alias = "gitsigns" },
     { "w0x7y/vis-indent-guides", alias = "guides" },
@@ -49,6 +48,7 @@ require("config/format")
 require("config/paw")
 require("config/exchange")
 require("config/diredit")
+require("config/treesitter")
 require("plugins/vis-colorizer")
 require("plugins/vis-commentary")()
 
@@ -64,23 +64,10 @@ vis:command_register("wqa", function()
     return true
 end, "Alias 'wqa' to 'wq'")
 
-vis.events.subscribe(vis.events.INIT, function()
-    vis:command("set theme neopywal")
-
-    local ts_highlight_dir = cache_home .. "/vis-plug/plugins/vis-ts-highlight"
-    local file = io.popen(ts_highlight_dir .. "/ts.so", "r")
-    if not file then
-        vis:command("!make -C " .. ts_highlight_dir)
-        local file_post = io.popen(ts_highlight_dir .. "/ts.so", "r")
-        if not file_post then
-            vis:info("Failed to build ts.so file.")
-            return
-        end
-        file_post:close()
-    end
-
-    if file then file:close() end
-end)
+vis.events.subscribe(
+    vis.events.INIT,
+    function() vis:command("set theme neopywal") end
+)
 
 vis.events.subscribe(vis.events.WIN_OPEN, function()
     vis:command("set tabwidth 4")

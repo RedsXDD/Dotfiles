@@ -25,24 +25,24 @@ local colors = {
 lexers.colors = colors
 lexers.STYLE_DEFAULT = set({ back = C.background, fore = C.foreground })
 lexers.STYLE_NOTHING = set({ back = C.background })
-lexers.STYLE_ATTRIBUTE = set({ fore = C.color2 })
-lexers.STYLE_CLASS = set({ fore = C.color6, bold = true })
+lexers.STYLE_ATTRIBUTE = set({ fore = C.type })
+lexers.STYLE_CLASS = set({ fore = C.storageclass, bold = true })
 lexers.STYLE_COMMENT = set({ fore = C.comment, italics = true, bold = true })
-lexers.STYLE_CONSTANT = set({ fore = C.color3, bold = true })
-lexers.STYLE_DEFINITION = set({ fore = C.color5 })
-lexers.STYLE_ERROR = set({ fore = C.color1, italics = true })
-lexers.STYLE_FUNCTION = set({ fore = C.color2, italics = true })
-lexers.FUNCTION_BUILTIN = set({ fore = C.color5, italics = true })
-lexers.STYLE_KEYWORD = set({ fore = C.color1 })
-lexers.STYLE_LABEL = set({ fore = C.color1 })
-lexers.STYLE_NUMBER = set({ fore = C.color5 })
-lexers.STYLE_OPERATOR = set({ fore = C.color1 })
-lexers.STYLE_REGEX = set({ fore = C.color6 })
-lexers.STYLE_STRING = set({ fore = C.foreground })
-lexers.STYLE_PREPROCESSOR = set({ fore = C.color5, italics = true })
-lexers.STYLE_TAG = set({ fore = C.color16 })
-lexers.STYLE_TYPE = set({ fore = C.color14, italics = true })
-lexers.STYLE_VARIABLE = set({ fore = C.color4 })
+lexers.STYLE_CONSTANT = set({ fore = C.constant, bold = true })
+lexers.STYLE_DEFINITION = set({ fore = C.define })
+lexers.STYLE_ERROR = set({ fore = C.error, italics = true })
+lexers.STYLE_FUNCTION = set({ fore = C.func, italics = true })
+lexers.FUNCTION_BUILTIN = set({ fore = C.special, italics = true })
+lexers.STYLE_KEYWORD = set({ fore = C.keyword })
+lexers.STYLE_LABEL = set({ fore = C.statement })
+lexers.STYLE_NUMBER = set({ fore = C.number })
+lexers.STYLE_OPERATOR = set({ fore = C.operator })
+lexers.STYLE_REGEX = set({ fore = C.type })
+lexers.STYLE_STRING = set({ fore = C.string })
+lexers.STYLE_PREPROCESSOR = set({ fore = C.preproc, italics = true })
+lexers.STYLE_TAG = set({ fore = C.tag })
+lexers.STYLE_TYPE = set({ fore = C.type, italics = true })
+lexers.STYLE_VARIABLE = set({ fore = C.variable })
 lexers.STYLE_WHITESPACE = ""
 lexers.STYLE_EMBEDDED = set({ fore = C.color16 })
 lexers.STYLE_IDENTIFIER = lexers.STYLE_VARIABLE
@@ -75,9 +75,9 @@ lexers.STYLE_COLUMN = ""
 lexers.STYLE_MESSAGE = ""
 
 -- Diff
-lexers.STYLE_ADDITION = set({ fore = C.color2 })
-lexers.STYLE_DELETION = set({ fore = C.color1 })
-lexers.STYLE_CHANGE = set({ fore = C.color6 })
+lexers.STYLE_ADDITION = set({ fore = C.diff_added })
+lexers.STYLE_DELETION = set({ fore = C.diff_removed })
+lexers.STYLE_CHANGE = set({ fore = C.diff_changed })
 
 -- CSS
 lexers.STYLE_PROPERTY = lexers.STYLE_ATTRIBUTE
