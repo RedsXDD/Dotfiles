@@ -5,6 +5,13 @@ local notify = require("wezconfig.utils.notify")
 local act = wezterm.action
 
 M.events = {
+    ["update_plugins"] = function()
+        notify({ msg = "Updating plugins ..." })
+        wezterm.plugin.update_all()
+        wezterm.reload_configuration()
+        notify({ msg = "Successfully updated all plugins." })
+    end,
+
     ["reload_config"] = function()
         wezterm.reload_configuration()
         notify({ msg = "Successfully reloaded config." })
@@ -36,6 +43,11 @@ M.events = {
 
 function M.setup()
     return {
+        {
+            key = "p",
+            mods = "LEADER",
+            action = act.EmitEvent("update_plugins"),
+        },
         {
             key = "g",
             mods = "LEADER",
