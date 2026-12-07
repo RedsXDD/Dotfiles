@@ -55,7 +55,7 @@ function M.setup()
         },
         {
             key = "R",
-            mods = "CTRL|SHIFT",
+            mods = "LEADER|SHIFT",
             action = act.EmitEvent("reload_config"),
         },
         {

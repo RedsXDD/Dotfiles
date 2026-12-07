@@ -14,7 +14,6 @@ end
 
 ---@param config Config
 function M.setup(config)
-    local mainkey = "k"
     local act = wezterm.action
     config.keys = config.keys or {}
     config.key_tables = config.key_tables or {}
@@ -35,7 +34,7 @@ function M.setup(config)
             action = callback(resurrect.tab_state.save_tab_action()),
         },
         {
-            key = mainkey,
+            key = "p",
             action = callback(resurrect.fuzzy_loader.restore_action()),
         },
         {
@@ -45,7 +44,7 @@ function M.setup(config)
     }
 
     table.insert(config.keys, {
-        key = mainkey,
+        key = "p",
         mods = "LEADER",
         action = act.ActivateKeyTable({
             one_shot = false,
