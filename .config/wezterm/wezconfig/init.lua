@@ -12,9 +12,8 @@ local C = palette.get()
 ---@param config Config
 function M.setup(config)
     config.term = "wezterm"
-    config.default_domain = "unix"
+    config.default_domain = "local"
     config.default_workspace = "default"
-    -- config.default_gui_startup_args = { "connect", "unix" }
     config.check_for_updates = false
     config.automatically_reload_config = false
     config.enable_scroll_bar = false
@@ -31,6 +30,10 @@ function M.setup(config)
         { family = "IosevkaTermNerdFont", weight = "Regular" },
         { family = "CaskaydiaMonoNerdFont", weight = "Regular" },
     })
+
+    if config.default_domain == "unix" then
+        config.default_gui_startup_args = { "connect", "unix" }
+    end
 
     if not M.bg_image then return end
     config.background = {

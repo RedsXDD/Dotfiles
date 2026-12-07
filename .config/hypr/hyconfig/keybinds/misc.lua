@@ -29,7 +29,8 @@ return {
     { { Modkeys.super, Modkeys.shift, "mouse:272" }, hl.dsp.window.resize() },
     {
         { Modkeys.super, "Return" },
-        terminal == "wezterm" and "wezterm connect unix" or terminal,
+        terminal == "wezterm" and "wezterm start --always-new-process"
+            or terminal,
     },
     {
         { Modkeys.super, Modkeys.shift, "R" },
