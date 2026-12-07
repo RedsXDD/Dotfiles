@@ -32,10 +32,10 @@ M = {
         use_fancy_tab_bar = false,
         window_decorations = "NONE",
         window_padding = {
-            left = 10,
+            left = 0,
             bottom = 0,
             top = 0,
-            right = 10,
+            right = 0,
         },
     },
     icons = {
