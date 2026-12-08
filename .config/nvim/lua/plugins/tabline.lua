@@ -1,14 +1,15 @@
+vim.opt.showtabline = 0
 local use_tabline = false
 return {
     {
         "akinsho/bufferline.nvim",
-        enabled = not use_tabline,
+        enabled = vim.o.showtabline > 0 and not use_tabline,
     },
     {
         "nvim-mini/mini.tabline",
         dependencies = { "nvim-mini/mini.icons" },
         event = "LazyFile",
-        enabled = use_tabline,
+        enabled = vim.o.showtabline > 0 and use_tabline,
         opts = function()
             local disabled_filetypes =
                 { "snacks_dashboard", "dashboard", "alpha", "starter" }
