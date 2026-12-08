@@ -69,6 +69,20 @@ os:
   editAtLine: "{{ '{{' }}editor{{ '}}' }} +{{ '{{' }}line{{ '}}' }} -- {{ '{{' }}filename{{ '}}' }}"
   editAtLineAndWait: nvim +{{ '{{' }}line{{ '}}' }} -- {{ '{{' }}filename{{ '}}' }}
 
+customCommands:
+  - key: "t"
+    context: "commits"
+    loadingText: "Reverting ..."
+    description: "Revert with conventional commit compliant message"
+    command: >
+      sh -c '
+        SHA={{ '{{' }}.SelectedLocalCommit.Sha{{ '}}' }};
+        git diff --quiet && git diff --cached --quiet || git stash --quiet;
+        git revert --no-commit $SHA &&
+        git commit -m "revert($(git rev-parse --short=8 $SHA)): \"$(git log -1 --format=%s $SHA | sed \'s/"/\\"/g\')\"" -m "This reverts commit $SHA";
+        git stash pop --index --quiet 2>/dev/null || true
+      '
+
 keybinding:
   universal:
     quit: q
@@ -208,7 +222,7 @@ keybinding:
     amendToCommit: A
     resetCommitAuthor: a
     pickCommit: p
-    revertCommit: t
+    revertCommit: <disabled>
     cherryPickCopy: C
     pasteCommits: V
     markCommitAsBaseForRebase: B
