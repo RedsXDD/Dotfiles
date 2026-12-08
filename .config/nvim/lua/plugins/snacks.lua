@@ -50,42 +50,42 @@ return {
     keys = function(_, keys)
         local mappings = {
             {
-                "<Leader>t",
+                "<localleader>",
                 group = "terminal",
                 mode = { "n", "x" },
             },
             {
-                "<Leader>tT",
-                function() Snacks.terminal() end,
-                desc = "Terminal (cwd)",
-                mode = { "n", "x" },
-            },
-            {
-                "<Leader>tt",
+                "<localleader>\\",
                 function() Snacks.terminal(nil, { cwd = LazyVim.root() }) end,
                 desc = "Terminal (Root Dir)",
                 mode = { "n", "x" },
             },
             {
-                "<Leader>tl",
-                function() Snacks.terminal("lua") end,
-                desc = "Terminal (lua)",
+                "<localleader>c",
+                function() Snacks.terminal() end,
+                desc = "Terminal (cwd)",
                 mode = { "n", "x" },
             },
             {
-                "<Leader>tp",
+                "<localleader>l",
+                function() Snacks.terminal("lua") end,
+                desc = "Terminal (lua)",
+                mode = { "x" },
+            },
+            {
+                "<localleader>p",
                 function() Snacks.terminal("python") end,
                 desc = "Terminal (python)",
                 mode = { "n", "x" },
             },
             {
-                "<Leader>tn",
+                "<localleader>n",
                 function() Snacks.terminal("node") end,
                 desc = "Terminal (node)",
                 mode = { "n", "x" },
             },
             {
-                "<Leader>tb",
+                "<localleader>b",
                 function() Snacks.terminal("btm") end,
                 desc = "Terminal (btm)",
                 mode = { "n", "x" },
