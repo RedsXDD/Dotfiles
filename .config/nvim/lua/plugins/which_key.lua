@@ -19,7 +19,7 @@ return {
             scroll_down = "<C-j>",
         },
         win = {
-            border = preset ~= "classic" and vim.o.winborder,
+            border = preset ~= "classic" and I.misc.float_border,
             height = { min = 10, max = 25 },
         },
     },

@@ -23,7 +23,7 @@ return {
             provider_selector = function() return { "treesitter", "indent" } end,
             preview = {
                 win_config = {
-                    border = vim.o.winborder,
+                    border = I.misc.float_border,
                     maxheight = vim.o.pumheight,
                     winblend = vim.o.winblend,
                     winhighlight = "Normal:Pmenu,FloatBorder:Pmenu",
