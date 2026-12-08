@@ -1,5 +1,4 @@
 if vim.loader then vim.loader.enable() end
-package.loaded["lazyvim.config.options"] = true
 
 ---@param msg string
 ---@param err? any

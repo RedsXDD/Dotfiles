@@ -1,4 +1,3 @@
-vim.opt.showtabline = 0
 local use_tabline = false
 return {
     {
