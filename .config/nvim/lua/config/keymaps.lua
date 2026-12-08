@@ -38,19 +38,19 @@ local delmap = vim.api.nvim_del_keymap
 
 -- Remove some LazyVim default keymaps:
 map({ mode = "i", "<C-u>", "<Nop>", desc = "Disable <C-u> on insert mode." })
-delmap("n", "<Leader><Leader>")
-delmap("n", "<Leader>:")
-delmap("n", "<Leader>`")
-delmap("n", "<Leader>K")
-delmap("n", "<Leader>l")
-delmap("n", "<Leader>cm")
-delmap("n", "<Leader>|")
-delmap("n", "<Leader>ft")
-delmap("n", "<Leader>fT")
+delmap("n", "<leader><leader>")
+delmap("n", "<leader>:")
+delmap("n", "<leader>`")
+delmap("n", "<leader>K")
+delmap("n", "<leader>l")
+delmap("n", "<leader>cm")
+delmap("n", "<leader>|")
+delmap("n", "<leader>ft")
+delmap("n", "<leader>fT")
 
 -- Window splitting.
 map({
-    "<Leader>-",
+    "<leader>-",
     "<CMD>vsplit | enew<CR>",
     mode = { "n" },
     noremap = true,
@@ -58,7 +58,7 @@ map({
     icon = { icon = "", color = "blue" },
 })
 map({
-    "<Leader>_",
+    "<leader>_",
     "<CMD>split | enew<CR>",
     mode = { "n" },
     noremap = true,
@@ -68,21 +68,21 @@ map({
 
 -- Clipboard management.
 map({
-    "<Leader>y",
+    "<leader>y",
     '"+y',
     mode = { "n", "x" },
     desc = "Copy to primary clipboard.",
     icon = { icon = "", color = "yellow" },
 })
 map({
-    "<Leader>p",
+    "<leader>p",
     '"+p',
     mode = { "n", "x" },
     desc = "Paste from primary clipboard.",
     icon = { icon = "󰆒", color = "yellow" },
 })
 map({
-    "<Leader>P",
+    "<leader>P",
     '"+P',
     mode = { "n", "x" },
     desc = "Force-Paste from primary clipboard.",
@@ -116,79 +116,79 @@ map({
 })
 
 map({
-    "<Leader>p",
+    "<leader>p",
     mode = "n",
     icon = { icon = "", color = "purple" },
     group = "packages",
     desc = "packages",
 })
 map({
-    "<Leader>pm",
+    "<leader>pm",
     "<CMD>Mason<CR>",
     mode = "n",
     icon = { icon = "", color = "purple" },
     desc = "Mason",
 })
 map({
-    "<Leader>pl",
+    "<leader>pl",
     "<CMD>Lazy<CR>",
     mode = "n",
     desc = "Lazy",
     icon = { icon = "󰒲", color = "blue" },
 })
 map({
-    "<Leader>pc",
+    "<leader>pc",
     "<CMD>Lazy check<CR>",
     mode = "n",
     desc = "Lazy check",
     icon = { icon = "", color = "red" },
 })
 map({
-    "<Leader>ps",
+    "<leader>ps",
     "<CMD>Lazy sync<CR>",
     mode = "n",
     desc = "Lazy sync",
     icon = { icon = "", color = "yellow" },
 })
 map({
-    "<Leader>pi",
+    "<leader>pi",
     "<CMD>Lazy install<CR>",
     mode = "n",
     desc = "Lazy install",
     icon = { icon = "󰇚", color = "green" },
 })
 map({
-    "<Leader>pu",
+    "<leader>pu",
     "<CMD>Lazy update<CR>",
     mode = "n",
     desc = "Lazy update",
     icon = { icon = "󰚰", color = "cyan" },
 })
 map({
-    "<Leader>pU",
+    "<leader>pU",
     "<CMD>MasonUpdate<CR>",
     mode = "n",
     desc = "Mason update",
     icon = { icon = "󰚰", color = "cyan" },
 })
 map({
-    "<Leader>px",
+    "<leader>px",
     "<CMD>LazyExtras<CR>",
     mode = "n",
     desc = "LazyVim Extras",
     icon = { icon = "", color = "yellow" },
 })
 
-Snacks.toggle.option("cursorline", { name = "Cursorline" }):map("<Leader>uJ")
+Snacks.toggle.option("cursorline", { name = "Cursorline" }):map("<leader>uJ")
 Snacks.toggle
     .option("cursorcolumn", { name = "CursorColumn" })
-    :map("<Leader>uj")
+    :map("<leader>uj")
 
 Snacks.toggle({
     name = "Statusline",
     get = function() return vim.o.laststatus > 0 end,
     set = function(state) vim.o.laststatus = state and 3 or 0 end,
-}):map("<Leader>uu")
+}):map("<leader>uu")
 
 -- Lazy load keymaps onto which-key.
 LazyVim.on_load("which-key.nvim", function()

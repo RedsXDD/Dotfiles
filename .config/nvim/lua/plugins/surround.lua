@@ -3,19 +3,19 @@ return {
     opts = {
         respect_selection_type = true,
         mappings = {
-            add = "<Leader>oa", -- Add surrounding in Normal and Visual modes
-            delete = "<Leader>od", -- Delete surrounding
-            find = "<Leader>of", -- Find surrounding (to the right)
-            find_left = "<Leader>oF", -- Find surrounding (to the left)
-            highlight = "<Leader>oh", -- Highlight surrounding
-            replace = "<Leader>or", -- Replace surrounding
-            update_n_lines = "<Leader>on", -- Update `n_lines`
+            add = "<leader>oa", -- Add surrounding in Normal and Visual modes
+            delete = "<leader>od", -- Delete surrounding
+            find = "<leader>of", -- Find surrounding (to the right)
+            find_left = "<leader>oF", -- Find surrounding (to the left)
+            highlight = "<leader>oh", -- Highlight surrounding
+            replace = "<leader>or", -- Replace surrounding
+            update_n_lines = "<leader>on", -- Update `n_lines`
         },
     },
     keys = function(_, keys)
         local opts = LazyVim.opts("mini.surround")
         local mappings = {
-            { "<Leader>o", group = "surround", mode = { "n", "x" } },
+            { "<leader>o", group = "surround", mode = { "n", "x" } },
             {
                 opts.mappings.add,
                 desc = "Add Surrounding",

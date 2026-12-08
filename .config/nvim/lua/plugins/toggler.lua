@@ -7,7 +7,7 @@ return {
     keys = function()
         local mapping = {
             {
-                "<Leader>oi",
+                "<leader>oi",
                 function()
                     local has_toggler, toggler = pcall(require, "nvim-toggler")
                     if has_toggler then toggler.toggle() end

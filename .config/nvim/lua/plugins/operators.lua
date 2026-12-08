@@ -1,17 +1,17 @@
 return {
     "nvim-mini/mini.operators",
     opts = {
-        evaluate = { prefix = "<Leader>o=" },
-        exchange = { prefix = "<Leader>ox", reindent_linewise = true },
-        multiply = { prefix = "<Leader>om" },
-        replace = { prefix = "<Leader>oz", reindent_linewise = true },
-        sort = { prefix = "<Leader>os" },
+        evaluate = { prefix = "<leader>o=" },
+        exchange = { prefix = "<leader>ox", reindent_linewise = true },
+        multiply = { prefix = "<leader>om" },
+        replace = { prefix = "<leader>oz", reindent_linewise = true },
+        sort = { prefix = "<leader>os" },
     },
     keys = function(_, keys)
         local opts = LazyVim.opts("mini.operators")
         local mappings = {
             {
-                "<Leader>o",
+                "<leader>o",
                 icon = { icon = "", color = "orange" },
                 group = "operators",
                 mode = { "n", "x" },

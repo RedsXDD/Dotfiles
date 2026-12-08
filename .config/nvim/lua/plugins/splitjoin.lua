@@ -3,16 +3,16 @@ return {
     opts = {
         detect = { separator = "[,;]" },
         mappings = {
-            toggle = "<Leader>oo",
-            split = "<Leader>ot",
-            join = "<Leader>oj",
+            toggle = "<leader>oo",
+            split = "<leader>ot",
+            join = "<leader>oj",
         },
     },
     keys = function(_, keys)
         local opts = LazyVim.opts("mini.splitjoin")
         local mappings = {
             {
-                "<Leader>o",
+                "<leader>o",
                 icon = { icon = "", color = "orange" },
                 group = "operators",
                 mode = { "n", "x" },

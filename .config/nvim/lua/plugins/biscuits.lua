@@ -18,7 +18,7 @@ return {
             name = "Biscuits",
             get = function() return biscuits.should_render_biscuits end,
             set = function() biscuits.toggle_biscuits() end,
-        }):map("<Leader>uB")
+        }):map("<leader>uB")
         biscuits.setup(opts)
     end,
 }
