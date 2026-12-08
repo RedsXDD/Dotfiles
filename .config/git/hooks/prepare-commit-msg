@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+
+COMMIT_MSG_FILE="${1}"
+COMMIT_HEADER="$(head -n1 "${COMMIT_MSG_FILE}")"
+COMMIT_BODY="$(tail -n+2 "${COMMIT_MSG_FILE}" | sed '/^#/d')"
+
+# Only act on revert commits.
+if ! echo "${COMMIT_HEADER}" | grep -q '^Revert' || [ ! -f .git/REVERT_HEAD ]; then
+    exit 0
+fi
+
+SHA=$(cat .git/REVERT_HEAD)
+SHORT=$(git rev-parse --short=8 "${SHA}")
+SUBJECT=$(git log -1 --format=%s "${SHA}" | sed 's/"/\\"/g')
+
+# Rewrite the message file
+cat >"${COMMIT_MSG_FILE}" <<EOF
+revert(${SHORT}): "${SUBJECT}"
+
+${COMMIT_BODY}
+EOF
