@@ -44,8 +44,8 @@ M.events = {
 function M.setup()
     return {
         {
-            key = "p",
-            mods = "LEADER",
+            key = "P",
+            mods = "LEADER|SHIFT",
             action = act.EmitEvent("update_plugins"),
         },
         {
