@@ -1,6 +1,7 @@
 local function augroup(name)
     return vim.api.nvim_create_augroup("augroup_" .. name, { clear = true })
 end
+
 vim.api.nvim_create_user_command(
     "RR",
     function() vim.cmd("wa! | restart") end,
@@ -12,9 +13,7 @@ vim.api.nvim_create_autocmd("FileType", {
     desc = "Disable inserting comments when creating a newline below one.",
     group = augroup("disable_newline_comments"),
     pattern = "*",
-    callback = function()
-        vim.o.formatoptions = vim.o.formatoptions:gsub("cro", "")
-    end,
+    callback = function() vim.opt_local.formatoptions:remove("cro") end,
 })
 
 -- Properly highlight .kvconfig files.
@@ -48,6 +47,7 @@ vim.api.nvim_create_autocmd("VimLeave", {
     pattern = "*",
     command = "silent !zellij action switch-mode normal",
 })
+
 vim.api.nvim_create_autocmd("FileType", {
     callback = function() vim.opt_local.winbar = "" end,
     pattern = {

@@ -19,7 +19,6 @@
     - <leader>uP
     - <leader>uq
     - <leader>uQ
-    - <leader>ur
     - <leader>uR
     - <leader>uU
     - <leader>uv
@@ -189,6 +188,18 @@ Snacks.toggle({
     get = function() return vim.o.laststatus > 0 end,
     set = function(state) vim.o.laststatus = state and 3 or 0 end,
 }):map("<leader>uu")
+
+Snacks.toggle({
+    name = "Newline commenting",
+    get = function() return vim.o.formatoptions:match("cro") ~= nil end,
+    set = function(state)
+        if state then
+            vim.opt.formatoptions:append("cro")
+        else
+            vim.opt.formatoptions:remove("cro")
+        end
+    end,
+}):map("<leader>ur")
 
 -- Lazy load keymaps onto which-key.
 LazyVim.on_load("which-key.nvim", function()
