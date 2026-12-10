@@ -1,13 +1,13 @@
 local wezterm = require("wezterm")
+
+---@class Wezconfig
 local M = {
     transparency = 0.95,
     bg_image = false,
     transparent_bg = false,
 }
-
-local palette = require("wezconfig.utils.palette")
-palette.setup({ dim_bg = not M.transparent_bg })
-local C = palette.get()
+_G.Wezconfig = M
+local C = require("wezconfig.utils.palette").get()
 
 ---@param config Config
 function M.setup(config)
@@ -58,5 +58,11 @@ function M.setup(config)
         },
     }
 end
+
+setmetatable(M, {
+    __index = function(k)
+        if k == "dim_bg" then return not M.transparent_bg end
+    end,
+})
 
 return M

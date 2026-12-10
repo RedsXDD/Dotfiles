@@ -15,14 +15,22 @@ local files = io.popen(
 )
 assert(files, "Couldn't find wezterm's configuration files!")
 
+local did_init = false
 for path in files:lines() do
     local ok, module
-    if path == "init" then
+
+    -- init.lua should always be the first module to be loaded.
+    if not did_init then
         ok, module = pcall(require, "wezconfig")
-    else
+        did_init = true
+        goto check_module_loaded
+    end
+
+    if path ~= "init" then
         ok, module = pcall(require, "wezconfig." .. path)
     end
 
+    ::check_module_loaded::
     if not ok then
         wezterm.log_error(
             "Failed to load module " .. path .. "\n" .. tostring(module)

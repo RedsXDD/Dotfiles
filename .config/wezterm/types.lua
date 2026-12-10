@@ -46,6 +46,12 @@
 ---@field color15 string
 ---@field color16 string
 
+---@class Wezconfig
+---@field tranparency number
+---@field bg_image boolean
+---@field transparent_bg boolean
+---@field dim_bg boolean
+
 ---@class Wezconfig.utils.notify.config
 ---@field hint? string
 ---@field icon? string
@@ -54,6 +60,3 @@
 ---@field timeout? number
 ---@field title? string
 ---@field urgency? "low" | "normal" | "critical"
-
----@class Wezconfig.utils.palette.options
----@field dim_bg? boolean
