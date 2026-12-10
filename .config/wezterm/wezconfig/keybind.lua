@@ -1,6 +1,6 @@
 local wezterm = require("wezterm")
 local M = {}
-M.leader_key = "A"
+M.leader_key = "B"
 
 ---@param config Config
 function M.setup(config)
