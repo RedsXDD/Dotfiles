@@ -1,0 +1,142 @@
+#!/usr/bin/env sh
+# shellcheck disable=SC2016
+
+ACTION="${1}"
+SESSION_PATH_SEP='|'
+ZELLIJ_SWITCH_PATH="${XDG_CONFIG_HOME:-${HOME}/.config}/zellij/plugins/zellij-switch.wasm"
+
+# This script depends on the `zellij-switch` plugin to switch sessions while inside of a running zelllij session.
+[ ! -f "${ZELLIJ_SWITCH_PATH}" ] && curl -L https://github.com/mostafaqanbaryan/zellij-switch/releases/latest/download/zellij-switch.wasm -o "${ZELLIJ_SWITCH_PATH}"
+
+if [ -n "${DISPLAY}" ]; then
+    DIRECTORY_ICON=' '
+    SESSION_ICON='󰮊 '
+else
+    DIRECTORY_ICON='D '
+    SESSION_ICON='S '
+fi
+
+handle_dirs() {
+    session_path="$(readlink -f -- "${1}")"
+    cd -- "${session_path}" || exit 1
+    zoxide add "${session_path}"
+
+    PATH_BASENAME="$(basename "${session_path}")"
+
+    GIT_ROOT="$(git -C "${session_path}" rev-parse --show-toplevel 2>/dev/null)"
+    GIT_ROOT_BASENAME="$(basename "${GIT_ROOT}")"
+
+    GIT_WORKTREE_ROOT="$(git -C "${session_path}" rev-parse --git-common-dir 2>/dev/null)"
+    GIT_WORKTREE_ROOT_BASENAME="$(basename "${GIT_WORKTREE_ROOT}")"
+
+    if [ -n "${GIT_ROOT_BASENAME}" ]; then
+        session_name="${GIT_ROOT_BASENAME}${session_path#"${GIT_ROOT}"}"
+    elif [ -n "${GIT_WORKTREE_ROOT_BASENAME}" ]; then
+        session_name="${GIT_WORKTREE_ROOT_BASENAME}${session_path#"${GIT_WORKTREE_ROOT}"}"
+    else
+        session_name="${PATH_BASENAME}"
+    fi
+
+    session_name="$(echo "${session_name}" | sed "sI/I${SESSION_PATH_SEP}Ig")"
+    handle_sessions "${session_name}"
+}
+
+handle_sessions() {
+    session_name="${1}"
+
+    current_session="$(zellij ls --no-formatting 2>/dev/null | awk -F '[' '/\(current\)/ { gsub(/\s+/, ""); print $1 }' 2>/dev/null)"
+    [ "${session_name}" = "${current_session}" ] &&
+        echo 'ERROR: You cannot switch to the currently active session !!!' &&
+        exit 1
+
+    if [ -z "${ZELLIJ}" ]; then
+        zellij attach --create "${session_name}"
+    else
+        zellij attach --create-background "${session_name}" 2>/dev/null
+        zellij pipe --plugin "file:${ZELLIJ_SWITCH_PATH}" -- "--session ${session_name}"
+    fi
+
+    exit 0
+}
+
+case "${ACTION}" in
+    'list')
+        shift
+        [ "${1}" = '--no-colors' ] && STRIP_COLORS=true
+
+        # The `zellij ls` awk command formats the output so that:
+        # 1) It does NOT print the line listing the currently active zellij session `!/\(current\)/`
+        # 2) The session icon appears green just like the zellij session names `\033[0;32m`.
+        # 3) The text formatting is entirely reset at the end of the session icon `\033[0m`.
+        # 4) Zellij's session names appear right after the session icon.
+
+        # The `zoxide query` awk command formats the output so that
+        # 1) All the `$HOME` instances are replaced with `~`.
+        # 2) Directory icon appears blue `\033[0;34m`.
+        # 3) The text from the list is bold `\033[0;1m`.
+        # 4) The text formatting is entirely reset at the end of every list item `\033[0m`.
+        if [ "${STRIP_COLORS}" ]; then
+            zellij ls --no-formatting 2>/dev/null | awk '!/\(current\)/ { print "'"${SESSION_ICON}"'" $0 }'
+            zoxide query -l | awk '{ gsub("'"${HOME}"'", "~"); print "'"${DIRECTORY_ICON}"'" $0 }'
+        else
+            zellij ls 2>/dev/null | awk '!/\(current\)/ { print "'"\033[0;32m${SESSION_ICON}\033[0m"'" $0 }'
+            zoxide query -l | awk '{ gsub("'"${HOME}"'", "~"); print "'"\033[0;34m${DIRECTORY_ICON}\033[0;1m"'" $0 "\033[0m" }'
+        fi | sed 's/\s$//g'
+        ;;
+
+    'connect')
+        shift
+        user_input="${*:-$(cat </dev/stdin)}"
+        [ -z "${user_input}" ] && exit 1
+
+        # Strip icons and ansi color codes from `${session_name}` and expand the `~` home directory path.
+        session_name="$(echo "${user_input}" | sed '$!d; s/\x1b\[[0-9;]*[a-zA-Z]//g; s/'"${DIRECTORY_ICON}"'//; s/'"${SESSION_ICON}"'//; s|~|'"${HOME}"'|; s/\s\+\[.*//g')"
+
+        [ -d "${session_name}" ] && handle_dirs "${session_name}"
+        handle_sessions "${session_name}"
+        ;;
+
+    'preview')
+        shift
+        user_input="${*:-$(cat </dev/stdin)}"
+        [ -z "${user_input}" ] && exit 1
+
+        # Strip icons and ansi color codes from `${session_name}` and expand the `~` home directory path.
+        session_name="$(echo "${user_input}" | sed '$!d; s/\x1b\[[0-9;]*[a-zA-Z]//g; s/'"${DIRECTORY_ICON}"'//; s/'"${SESSION_ICON}"'//; s|~|'"${HOME}"'|; s/\s\+\[.*//g')"
+
+        # Directory previewing.
+        [ -d "${session_name}" ] && if ! which eza >/dev/null 2>&1; then
+            ls --group-directories-first --color=always -CA "${session_name}"
+            exit 0
+        else
+            [ -z "${DISPLAY}" ] && (
+                COLUMNS="$(tput cols)" eza --group-directories-first --color=always --git-ignore --icons=never -Ga "${session_name}"
+                exit 0
+            )
+
+            COLUMNS="$(tput cols)" eza --group-directories-first --color=always --git-ignore --icons=always -Ga "${session_name}"
+            exit 0
+        fi
+
+        # Session previewing.
+        if [ -z "${DISPLAY}" ]; then
+            printf '%s\n' \
+                ' _____    _ _ _  _' \
+                '|__  /___| | (_)(_)' \
+                '  / // _ \ | | || |' \
+                ' / /|  __/ | | || |' \
+                '/____\___|_|_|_|/ |' \
+                '              |__/' \
+                ''
+        else
+            printf '%s\n' \
+                '███████╗███████╗██╗     ██╗     ██╗     ██╗' \
+                '╚══███╔╝██╔════╝██║     ██║     ██║     ██║' \
+                '  ███╔╝ █████╗  ██║     ██║     ██║     ██║' \
+                ' ███╔╝  ██╔══╝  ██║     ██║     ██║██   ██║' \
+                '███████╗███████╗███████╗███████╗██║╚█████╔╝' \
+                '╚══════╝╚══════╝╚══════╝╚══════╝╚═╝ ╚════╝' \
+                ''
+        fi
+        ;;
+esac

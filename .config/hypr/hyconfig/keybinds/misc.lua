@@ -32,6 +32,10 @@ return {
         terminal == "wezterm" and "wezterm start --always-new-process"
             or terminal,
     },
+    -- {
+    --     { Modkeys.super, Modkeys.shift, "Return" },
+    --     "alacritty --class 'zellij' -e sh -l -c 'tv --hide-status-bar --no-remote --ansi zellij'",
+    -- },
     {
         { Modkeys.super, Modkeys.shift, "R" },
         function()
