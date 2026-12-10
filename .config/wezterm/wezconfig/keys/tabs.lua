@@ -4,8 +4,16 @@ local act = wezterm.action
 
 function M.setup(config)
     local ret = {
-        { key = "[", mods = "ALT", action = act.ActivateTabRelative(-1) },
-        { key = "]", mods = "ALT", action = act.ActivateTabRelative(1) },
+        {
+            key = "[",
+            mods = "ALT",
+            action = act.ActivateTabRelative(-1),
+        },
+        {
+            key = "]",
+            mods = "ALT",
+            action = act.ActivateTabRelative(1),
+        },
         {
             key = "c",
             mods = "LEADER",
