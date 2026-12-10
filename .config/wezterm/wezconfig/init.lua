@@ -11,6 +11,8 @@ local C = require("wezconfig.utils.palette").get()
 
 ---@param config Config
 function M.setup(config)
+    ---@class Config
+    config = config or {}
     config.term = "wezterm"
     config.default_domain = "local"
     config.default_workspace = "default"
