@@ -63,7 +63,6 @@ function M.map(syntax, tokens)
             ret[new_key] = set(style_opts)
         end
     end
-
     return ret
 end
 
