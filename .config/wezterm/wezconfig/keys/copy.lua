@@ -4,7 +4,7 @@ local act = wezterm.action
 
 function M.setup()
     return {
-        { key = "s", mods = "LEADER", action = act.ActivateCopyMode },
+        { key = "Space", mods = "CTRL|SHIFT", action = act.ActivateCopyMode },
         {
             key = "/",
             mods = "LEADER",
