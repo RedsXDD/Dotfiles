@@ -45,7 +45,7 @@ M = {
             search = { I.oct_search, C.color16 },
             copy = { I.md_content_copy, C.color5 },
             resize = { I.md_arrow_expand_all, C.color6 },
-            ressurect = { I.md_backup_restore, C.color2 },
+            session = { I.md_cog, C.color2 },
         },
         zoom = { I.oct_zoom_in, C.color2 },
         cpu = { I.oct_cpu, U.blend(C.background, C.foreground, 0.5) },
