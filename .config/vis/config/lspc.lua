@@ -14,6 +14,7 @@ lspc.ls_map.lua = {
 }
 
 vis.events.subscribe(vis.events.INIT, function()
+    vis:unmap(vis.modes.NORMAL, " D")
     vis:map(
         vis.modes.NORMAL,
         "gy",
@@ -21,6 +22,7 @@ vis.events.subscribe(vis.events.INIT, function()
         "lspc: jump to t[y]pe definition"
     )
 
+    vis:unmap(vis.modes.NORMAL, "<M-C-k>")
     vis:map(
         vis.modes.NORMAL,
         "gK",
@@ -29,6 +31,7 @@ vis.events.subscribe(vis.events.INIT, function()
     )
 
     -- Inspired by LazyVim.
+    vis:unmap(vis.modes.NORMAL, " n")
     vis:map(
         vis.modes.NORMAL,
         "]d",
@@ -36,6 +39,7 @@ vis.events.subscribe(vis.events.INIT, function()
         "lspc: jump to the next available diagnostic"
     )
 
+    vis:unmap(vis.modes.NORMAL, " N")
     vis:map(
         vis.modes.NORMAL,
         "[d",
