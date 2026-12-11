@@ -1,9 +1,6 @@
 local M = {}
 local wezterm = require("wezterm")
 local act = wezterm.action
-local smart_splits = wezterm.plugin.require(
-    "https://github.com/smart-splits-nvim/backend-wezterm"
-)
 
 function M.setup(config)
     config.key_tables = config.key_tables or {}
@@ -22,19 +19,13 @@ function M.setup(config)
             key = key,
             action = act.AdjustPaneSize({ direction, 1 }),
         })
-    end
 
-    smart_splits.apply_to_config(config, {
-        block_nav_on_zoom = true,
-        modifiers = {
-            move = "CTRL",
-            resize = "META",
-        },
-        direction_keys = {
-            move = { "h", "j", "k", "l" },
-            resize = { "LeftArrow", "DownArrow", "UpArrow", "RightArrow" },
-        },
-    })
+        table.insert(config.keys, {
+            key = key,
+            mods = "LEADER",
+            action = act.ActivatePaneDirection(direction),
+        })
+    end
 
     return {
         { key = "z", mods = "LEADER", action = act.TogglePaneZoomState },
