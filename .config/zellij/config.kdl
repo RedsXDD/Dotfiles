@@ -650,30 +650,6 @@ ui {
         hide_session_name true
     }
 }
-// Clipboard.
-copy_command "wl-copy"
-copy_clipboard "primary"
-copy_on_select false
-// Options.
-show_release_notes true
-on_force_close "detach"
-osc8_hyperlinks true
-default_shell "fish"
-stacked_pane_list_orientation "horizontal"
-pane_frames true
-pane_frame_style "titles"
-show_startup_tips true
-styled_underlines true
-session_serialization true
-serialize_pane_viewport true
-scrollback_lines_to_serialize 0
-default_layout "zjstatus"
-mouse_mode true
-scroll_buffer_size 100000
-focus_follows_mouse true
-web_server false
-web_sharing "off"
-enforce_https_for_localhost true
 web_client {
     font "monospace"
 }
@@ -683,4 +659,29 @@ terminal {
     font_weight 500
     cursor_style "bar"
 }
+// Options.
+attach_to_session true
+copy_clipboard "primary"
+copy_command "wl-copy"
+copy_on_select false
+default_layout "zjstatus"
+default_shell "fish"
+enforce_https_for_localhost true
+focus_follows_mouse true
+mouse_mode true
+on_force_close "detach"
+osc8_hyperlinks true
+pane_frame_style "titles"
+pane_frames true
+scroll_buffer_size 100000
+scrollback_lines_to_serialize 0
+serialize_pane_viewport true
+session_name "default"
+session_serialization true
+show_release_notes true
+show_startup_tips true
+stacked_pane_list_orientation "horizontal"
+styled_underlines true
+web_server false
+web_sharing "off"
 
