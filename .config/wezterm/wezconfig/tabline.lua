@@ -50,7 +50,7 @@ M = {
         zoom = { I.oct_zoom_in, C.color2 },
         cpu = { I.oct_cpu, U.blend(C.background, C.foreground, 0.5) },
         ram = { I.cod_server, C.foreground },
-        workspace = { I.fa_window_maximize, C.color6 },
+        workspace = { I.fa_window_maximize, C.color2 },
         battery = {
             empty = { I.fa_battery_empty, C.color1 },
             quarter = { I.fa_battery_quarter, C.color16 },
@@ -59,11 +59,11 @@ M = {
             full = { I.fa_battery_full, C.color2 },
         },
         domain = {
-            default = { I.md_monitor, C.foreground },
-            ssh = { I.md_ssh, C.color3 },
-            wsl = { I.md_microsoft_windows, C.color4 },
+            default = { I.md_monitor, C.color6 },
+            ssh = { I.md_ssh, C.color6 },
+            wsl = { I.md_microsoft_windows, C.color6 },
             docker = { I.md_docker, C.color6 },
-            unix = { I.cod_terminal_linux, C.color2 },
+            unix = { I.cod_terminal_linux, C.color6 },
         },
         datetime = {
             ["00"] = { I.md_clock_time_twelve, C.color5 },
