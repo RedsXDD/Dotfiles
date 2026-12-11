@@ -75,7 +75,7 @@ which dysk >/dev/null 2>&1 && abbr dysk "$dyskcmd" && abbr df "$dyskcmd" || abbr
 which dust >/dev/null 2>&1 && abbr dust "$dustcmd" && abbr du "$dustcmd" || abbr --add du --position command --set-cursor='%' 'sudo du --max-depth=1 --human-readable % | sort --human-numeric-sort --reverse'
 
 set -l choosen_editor "$EDITOR"
-[ -z "$EDITOR" ] && for editor in nvim vim vi nano
+[ -z "$EDITOR" ] && for editor in nvim vis vim vi nano
     [ -x "$(command -v "$editor")" ] && set choosen_editor "$editor" && continue
 end
 abbr v "$choosen_editor"
