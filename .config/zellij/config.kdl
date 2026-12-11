@@ -679,7 +679,7 @@ serialize_pane_viewport true
 session_name "default"
 session_serialization true
 show_release_notes true
-show_startup_tips true
+show_startup_tips false
 stacked_pane_list_orientation "horizontal"
 styled_underlines true
 web_server false
