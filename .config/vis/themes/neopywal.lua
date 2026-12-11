@@ -64,7 +64,7 @@ lexers.STYLE_SELECTION = set({
 lexers.STYLE_STATUS =
     set({ back = C.statusline, fore = C.foreground, bold = true })
 lexers.STYLE_STATUS_FOCUSED = lexers.STYLE_STATUS
-lexers.STYLE_SEPARATOR = lexers.STYLE_DEFAULT
+lexers.STYLE_SEPARATOR = set({ back = C.background, fore = C.comment })
 lexers.STYLE_INFO = lexers.STYLE_STATUS
 lexers.STYLE_EOF = lexers.STYLE_LINENUMBER
 
