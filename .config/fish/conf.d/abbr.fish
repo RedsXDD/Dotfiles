@@ -38,7 +38,6 @@ for command in locale-gen mount passwd mandb umount updatedb useradd userdel use
 end
 
 if ! which rip >/dev/null 2>&1
-    then
     alias rm 'rm -rvI'
 else
     alias rm 'rip '
