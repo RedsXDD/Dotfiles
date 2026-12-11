@@ -3,9 +3,10 @@ layout {
         pane size=1 borderless=true {
             plugin location="zellij:tab-bar"
         }
-        children // The position of this entry in the code defines the position of the status bar (top/bottom).
+        // The position of this entry in the code defines the
+        // position of the status bar (top/bottom).
+        children
     }
-
     swap_tiled_layout name="vertical" {
         tab max_panes=5 {
             pane {
@@ -54,7 +55,6 @@ layout {
             }
         }
     }
-
     swap_tiled_layout name="horizontal" {
         tab max_panes=4 {
             pane {
@@ -99,7 +99,6 @@ layout {
             }
         }
     }
-
     swap_tiled_layout name="stacked" {
         tab min_panes=5 {
             pane {
@@ -112,12 +111,11 @@ layout {
             }
         }
     }
-
     swap_floating_layout name="staggered" {
         floating_panes {
+
         }
     }
-
     swap_floating_layout name="enlarged" {
         floating_panes max_panes=10 {
             pane {
@@ -182,7 +180,6 @@ layout {
             }
         }
     }
-
     swap_floating_layout name="spread" {
         floating_panes max_panes=1 {
             pane {
@@ -246,68 +243,61 @@ layout {
             }
         }
     }
-
     default_tab_template {
         pane size=1 borderless=true {
             plugin location="file:$HOME/.config/zellij/plugins/zjstatus.wasm" {
                 hide_frame_for_single_pane "false"
-
                 // Zjstatus border options.
-                border_enabled  "false"
-                border_char     "─"
-                border_format   "#[fg=blue]{char}"
+                border_enabled "false"
+                border_char "─"
+                border_format "#[fg=blue]{char}"
                 border_position "bottom"
-
                 // Main status bar configuration.
-                format_left   "{mode} #[bold]{session} #[bold,fg=green]{swap_layout}"
+                format_left "{mode} #[bold]{session} #[bold,fg=green]{swap_layout}"
                 format_center "{tabs}"
-                format_right  "{command_battery} #[bold]{datetime} #[fg=cyan] "
-                format_space  ""
-
-                datetime          "{format}"
-                datetime_format   "%d-%b-%y %H:%M"
+                format_right "{command_battery} #[bold]{datetime} #[fg=cyan] "
+                format_space ""
+                datetime "{format}"
+                datetime_format "%d-%b-%y %H:%M"
                 datetime_timezone "Brazil/East"
-
-                command_battery_command    "sh -c \"acpi -b | sed '/Battery 0/ s/.*[^0-9]\\([0-9]\\+\\)%.*/\\1%/'\""
-                command_battery_format     "#[bold,fg=green]({stdout} 󰂄)"
-                command_battery_interval   "60"
+                command_battery_command "sh -c \"acpi -b | sed '/Battery 0/ s/.*[^0-9]\\([0-9]\\+\\)%.*/\\1%/'\""
+                command_battery_format "#[bold,fg=green]({stdout} 󰂄)"
+                command_battery_interval "60"
                 command_battery_rendermode "static"
-
                 // Mode configuration.
                 mode_enter_search "#[bold,fg=yellow] {name}"
-                mode_locked       "#[bold,fg=red] {name}"
-                mode_move         "#[bold,fg=green] {name}"
-                mode_normal       "#[bold,fg=blue]󰮊 {name}"
-                mode_pane         "#[bold,fg=magenta] {name}"
-                mode_prompt       "#[bold,fg=green] {name}"
-                mode_rename_pane  "#[bold,fg=cyan] {name}"
-                mode_rename_tab   "#[bold,fg=cyan] {name}"
-                mode_resize       "#[bold,fg=green] {name}"
-                mode_scroll       "#[bold,fg=yellow] {name}"
-                mode_search       "#[bold,fg=yellow] {name}"
-                mode_session      "#[bold,fg=magenta]󰍹 {name}"
-                mode_tab          "#[bold,fg=magenta] {name}"
-                mode_tmux         "#[bold,fg=red] {name}"
-
+                mode_locked "#[bold,fg=red] {name}"
+                mode_move "#[bold,fg=green] {name}"
+                mode_normal "#[bold,fg=blue]󰮊 {name}"
+                mode_pane "#[bold,fg=magenta] {name}"
+                mode_prompt "#[bold,fg=green] {name}"
+                mode_rename_pane "#[bold,fg=cyan] {name}"
+                mode_rename_tab "#[bold,fg=cyan] {name}"
+                mode_resize "#[bold,fg=green] {name}"
+                mode_scroll "#[bold,fg=yellow] {name}"
+                mode_search "#[bold,fg=yellow] {name}"
+                mode_session "#[bold,fg=magenta]󰍹 {name}"
+                mode_tab "#[bold,fg=magenta] {name}"
+                mode_tmux "#[bold,fg=red] {name}"
                 // General tab formatting options.
                 tab_separator "  "
                 tab_sync_indicator ""
                 tab_floating_indicator "⬚"
                 tab_fullscreen_indicator "󰍋"
-
                 // Formatting for inactive tabs.
-                tab_rename            "#[bold,fg=cyan]{index}{name}{floating_indicator}"
-                tab_normal            "#[bold]{index}"
-                tab_normal_sync       "#[bold]{index}{sync_indicator}"
+                tab_rename "#[bold,fg=cyan]{index}{name}{floating_indicator}"
+                tab_normal "#[bold]{index}"
+                tab_normal_sync "#[bold]{index}{sync_indicator}"
                 tab_normal_fullscreen "#[bold]{index}{fullscreen_indicator}"
-
                 // Formatting for active tabs.
-                tab_active            "#[bold,fg=green]{index}{name}{floating_indicator}"
-                tab_active_sync       "#[bold,fg=green]{index}{name}{sync_indicator}"
+                tab_active "#[bold,fg=green]{index}{name}{floating_indicator}"
+                tab_active_sync "#[bold,fg=green]{index}{name}{sync_indicator}"
                 tab_active_fullscreen "#[bold,fg=green]{index}{name}{fullscreen_indicator}"
             }
         }
-        children // The position of this entry in the code defines the position of the status bar (top/bottom).
+        // The position of this entry in the code defines the
+        // position of the status bar (top/bottom).
+        children
         pane size=1 borderless=true {
             plugin location="file:$HOME/.config/zellij/plugins/zjstatus.wasm" {
                 format_center "{pipe_zjstatus_hints}"
@@ -316,3 +306,4 @@ layout {
         }
     }
 }
+
