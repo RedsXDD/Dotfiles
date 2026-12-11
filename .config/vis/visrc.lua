@@ -58,12 +58,18 @@ vis:command_register("sh", function()
     return true
 end, "Spawn shell")
 
-vis:command_register("wqa", function()
+vis:command_register("wa", function()
     for _ in vis:files() do
-        vis:command("wq!")
+        vis:command("w!")
     end
     return true
-end, "Alias 'wqa' to 'wq'")
+end, "Save all files")
+
+vis:command_register("wqa", function()
+    vis:command("wa")
+    vis:command("qa!")
+    return true
+end, "Save all files with and quit afterwards")
 
 vis.events.subscribe(
     vis.events.INIT,
