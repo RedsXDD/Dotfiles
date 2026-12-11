@@ -51,6 +51,7 @@
 ---@field bg_image boolean
 ---@field transparent_bg boolean
 ---@field dim_bg boolean
+---@field enabled_auto_restoration boolean
 
 ---@class Wezconfig.utils.notify.config
 ---@field hint? string

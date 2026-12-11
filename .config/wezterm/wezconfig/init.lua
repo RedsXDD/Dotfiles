@@ -5,6 +5,7 @@ local M = {
     transparency = 0.95,
     bg_image = false,
     transparent_bg = false,
+    enabled_auto_restoration = false,
 }
 _G.Wezconfig = M
 local C = require("wezconfig.utils.palette").get()

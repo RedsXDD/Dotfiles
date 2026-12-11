@@ -66,11 +66,16 @@ function M.setup(config)
     }
 
     -- Enable auto restoration.
-    wezterm.on("gui-startup", resurrect.state_manager.resurrect_on_gui_startup)
-    resurrect.setup(config, {
-        status_bar = false,
-        keybindings = false,
-    })
+    if Wezconfig.enable_auto_restoration then
+        wezterm.on(
+            "gui-startup",
+            resurrect.state_manager.resurrect_on_gui_startup
+        )
+        resurrect.setup(config, {
+            status_bar = false,
+            keybindings = false,
+        })
+    end
 
     resurrect.state_manager.periodic_save({
         interval_seconds = 300,
