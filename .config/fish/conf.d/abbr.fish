@@ -7,7 +7,6 @@ abbr bc 'bc -lq'
 abbr cal 'cal --color=auto -sy'
 abbr chmod 'chmod --preserve-root -c'
 abbr chown 'sudo chown --preserve-root -c'
-abbr diff 'diff --color=auto -Ebsu'
 abbr fc-cache 'fc-cache -rv'
 abbr fd 'fd --color auto --hidden'
 abbr free 'free -hwtl'
@@ -35,6 +34,14 @@ abbr --add objdump --position command --set-cursor='%' 'objdump --show-all-symbo
 
 for command in locale-gen mount passwd mandb umount updatedb useradd userdel usermod smartctl
     abbr "$command" "sudo $command"
+end
+
+if ! which delta >/dev/null 2>&1
+    abbr diff 'diff --color=auto -Ebsu'
+else
+    set -l config_fpath "$HOME/.config/git/delta.gitconfig"
+    [ -f "$config_fpath" ] && set -l cmd "delta --config $config_fpath --features wallust" || set -l cmd delta
+    abbr diff "$cmd"
 end
 
 if ! which rip >/dev/null 2>&1
