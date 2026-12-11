@@ -249,24 +249,32 @@ keybinds clear-defaults=true {
 
 // Plugin startup.
 plugins {
-    compact-bar location="zellij:compact-bar"
+    about location="zellij:about"
+    strider location="zellij:strider"
+    prompt location="zellij:prompt"
+    context-menu location="zellij:context-menu"
     configuration location="zellij:configuration"
     plugin-manager location="zellij:plugin-manager"
     session-manager location="zellij:session-manager"
-    status-bar location="zellij:status-bar"
-    strider location="zellij:strider"
-    tab-bar location="zellij:tab-bar"
+    tab-bar location="zellij:bars" {
+        role "tab-bar"
+    }
+    status-bar location="zellij:bars" {
+        role "status-bar"
+    }
+    compact-bar location="zellij:bars" {
+        role "compact-bar"
+    }
     welcome-screen location="zellij:session-manager" {
         welcome_screen true
     }
     filepicker location="zellij:strider" {
         cwd "/"
     }
-    about location="zellij:about"
     autolock location="file:$HOME/.config/zellij/plugins/zellij-autolock.wasm" {
         is_enabled true
-        triggers "nvim|vim|git|gdb|fzf|sk|tv|zoxide|atuin"
-        watch_triggers "nvim|vim|git|gdb|fzf|sk|tv|zoxide|atuin"
+        triggers "nvim|vim|vis|git|gdb|fzf|sk|tv|zoxide|atuin"
+        watch_triggers "nvim|vim|vis|git|gdb|fzf|sk|tv|zoxide|atuin"
         reaction_seconds "0.3"
         print_to_log true
     }
@@ -278,9 +286,68 @@ plugins {
     }
 }
 load_plugins {
-    "zellij:link"
+    "zellij:bars" {
+        role "link"
+    }
     zjstatus-hints
     autolock
+}
+
+context_menu {
+    pane {
+        item "Paste" { PasteFromClipboardByPaneId; }
+        separator
+        item "New pane" { NewPane; }
+        item "New floating pane" { NewFloatingPane; }
+        separator
+        item "Rename pane…" { StartRenamePaneByPaneId; }
+        item "Fullscreen" toggled_label="Exit fullscreen" { ToggleFocusFullscreenByPaneId; }
+        item "Make floating" toggled_label="Make tiled" { TogglePaneEmbedOrFloatingByPaneId; }
+        item "Show titles in a row" toggled_label="Show titles in a column" { ToggleStackListOrientationByPaneId; }
+        separator
+        item "Watch pane" toggled_label="Stop watching" { WatchPaneByPaneId; }
+        item "Mute pane" toggled_label="Unmute pane" { MutePaneByPaneId; }
+        separator
+        item "Close pane" { CloseFocusByPaneId; }
+    }
+    tab {
+        item "New tab" { NewTab; }
+        item "Rename tab…" { StartRenameTabByTabId; }
+        item "Move left" { MoveTabByTabId "left"; }
+        item "Move right" { MoveTabByTabId "right"; }
+        item "Move to start" { MoveTabToPosition "start"; }
+        item "Move to end" { MoveTabToPosition "end"; }
+        item "Mute tab" toggled_label="Unmute tab" { MuteTabByTabId; }
+        separator
+        item "Close tab" { CloseTabById; }
+    }
+    bar {
+        item "New tab" { NewTab; }
+        separator
+        item "Rename session…" { SwitchToMode "RenameSession"; SessionNameInput 0; }
+        item "Back to {}" { ToggleSession; }
+        item "Session manager…" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+        }
+        item "Open in a Zellij terminal" { OpenSessionInTerminal; }
+        separator
+        item "Hide {}" { HideBarByPaneId; }
+        item "Hide all bars" { HideBars; }
+        separator
+        item "Detach" { Detach; }
+    }
+    common {
+        item "Show bars" { ShowBars; }
+        item "Settings…" {
+            LaunchOrFocusPlugin "configuration" {
+                floating true
+                move_to_focused_tab true
+            }
+        }
+    }
 }
 
 // Theming.
@@ -297,45 +364,38 @@ ui {
 }
 
 // Clipboard.
-// copy_command "xclip -selection clipboard" // x11
-copy_command "wl-copy"                    // wayland
-// copy_command "pbcopy"                     // osx
+copy_command "wl-copy"
 copy_clipboard "primary"
 copy_on_select false
 
 // Options.
 show_release_notes true
 on_force_close "detach"
-// osc8_hyperlinks false
-// simplified_ui true
-// default_shell "fish"
-// default_cwd ""
-pane_frames false
-// stacked_resize false
-show_startup_tips false
-// auto_layout false
+osc8_hyperlinks true
+default_shell "fish"
+stacked_pane_list_orientation "horizontal"
+pane_frames true
+pane_frame_style "titles"
+show_startup_tips true
 styled_underlines true
 session_serialization true
 serialize_pane_viewport true
 scrollback_lines_to_serialize 0
 default_layout "zjstatus"
-// default_mode "locked"
 mouse_mode true
-// advanced_mouse_actions false
-// mouse_hover_effects false
 scroll_buffer_size 100000
-// client_async_worker_tasks 4
-// scrollback_editor "/usr/bin/vim"
-// mirror_session true
+focus_follows_mouse true
 web_server false
 web_sharing "off"
-// web_server_ip "127.0.0.1"
-// web_server_cert "/path/to/my/cert.pem"
-// web_server_key "/path/to/my/key.pem"
 enforce_https_for_localhost true
-// web_server_port 8082
-// post_command_discovery_hook "echo $RESURRECT_COMMAND | sed <your_regex_here>"
 
 web_client {
     font "monospace"
+}
+
+terminal {
+    font "JetBrainsMono Nerd Font"
+    font_size 13
+    font_weight 500
+    cursor_style "bar"
 }
