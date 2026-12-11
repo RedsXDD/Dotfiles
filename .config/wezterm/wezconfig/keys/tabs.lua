@@ -5,13 +5,13 @@ local act = wezterm.action
 function M.setup(config)
     local ret = {
         {
-            key = "[",
-            mods = "ALT",
+            key = "n",
+            mods = "LEADER",
             action = act.ActivateTabRelative(-1),
         },
         {
-            key = "]",
-            mods = "ALT",
+            key = "p",
+            mods = "LEADER",
             action = act.ActivateTabRelative(1),
         },
         {
