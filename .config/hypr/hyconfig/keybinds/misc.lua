@@ -27,7 +27,10 @@ return {
     { { Modkeys.super, "mouse_down" }, function() zoom(-0.5) end },
     { { Modkeys.super, "mouse:272" }, hl.dsp.window.drag() },
     { { Modkeys.super, Modkeys.shift, "mouse:272" }, hl.dsp.window.resize() },
-    { { Modkeys.super, Modkeys.shift, "Return" }, "zellij terminal --index 0" },
+    {
+        { Modkeys.super, Modkeys.shift, "Return" },
+        "zellij terminal --create default",
+    },
     {
         { Modkeys.super, "Return" },
         terminal == "wezterm" and "wezterm start --always-new-process"
