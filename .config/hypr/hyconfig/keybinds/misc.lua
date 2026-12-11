@@ -27,15 +27,12 @@ return {
     { { Modkeys.super, "mouse_down" }, function() zoom(-0.5) end },
     { { Modkeys.super, "mouse:272" }, hl.dsp.window.drag() },
     { { Modkeys.super, Modkeys.shift, "mouse:272" }, hl.dsp.window.resize() },
+    { { Modkeys.super, Modkeys.shift, "Return" }, "zellij terminal" },
     {
         { Modkeys.super, "Return" },
         terminal == "wezterm" and "wezterm start --always-new-process"
             or terminal,
     },
-    -- {
-    --     { Modkeys.super, Modkeys.shift, "Return" },
-    --     "alacritty --class 'zellij' -e sh -l -c 'tv --hide-status-bar --no-remote --ansi zellij'",
-    -- },
     {
         { Modkeys.super, Modkeys.shift, "R" },
         function()
