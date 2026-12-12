@@ -13,7 +13,7 @@ bench-ci = "bench --no-run --message-format=json"
 
 [build]
 rustflags = [
-  "-C", "link-arg=-Wl,-fuse-ld=mold",
+  "-C", "link-arg=-fuse-ld=mold",
   "-C", "target-cpu=native",
   "-D", "warnings",
   "-D", "unsafe-op-in-unsafe-fn",
