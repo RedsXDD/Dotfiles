@@ -1,6 +1,5 @@
 local wezterm = require("wezterm")
 local M = {}
-M.leader_key = "B"
 
 ---@param config Config
 function M.setup(config)
@@ -8,16 +7,16 @@ function M.setup(config)
     config.keys = config.keys or {}
     config.key_tables = config.key_tables or {}
     config.leader = {
-        key = string.lower(M.leader_key),
+        key = string.lower(Wezconfig.leader_key),
         mods = "CTRL",
         timeout_milliseconds = 2000,
     }
 
     table.insert(config.keys, {
-        key = string.lower(M.leader_key),
+        key = string.lower(Wezconfig.leader_key),
         mods = "LEADER|CTRL",
         action = wezterm.action.SendKey({
-            key = string.lower(M.leader_key),
+            key = string.lower(Wezconfig.leader_key),
             mods = "CTRL",
         }),
     })

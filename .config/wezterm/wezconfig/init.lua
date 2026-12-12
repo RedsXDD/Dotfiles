@@ -2,6 +2,7 @@ local wezterm = require("wezterm")
 
 ---@class Wezconfig
 local M = {
+    leader_key = "B",
     transparency = 0.95,
     bg_image = false,
     transparent_bg = false,

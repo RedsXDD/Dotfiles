@@ -47,11 +47,12 @@
 ---@field color16 string
 
 ---@class Wezconfig
----@field tranparency number
 ---@field bg_image boolean
----@field transparent_bg boolean
 ---@field dim_bg boolean
 ---@field enabled_auto_restoration boolean
+---@field leader_key string
+---@field tranparency number
+---@field transparent_bg boolean
 
 ---@class Wezconfig.utils.notify.config
 ---@field hint? string
