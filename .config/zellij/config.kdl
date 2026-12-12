@@ -42,7 +42,6 @@ load_plugins {
     zellij:bars {
         role "link"
     }
-    zjstatus-hints
     autolock
 }
 context_menu {
