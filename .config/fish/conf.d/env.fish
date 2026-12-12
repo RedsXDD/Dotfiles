@@ -41,6 +41,7 @@ set -Ux XINITRC "$XDG_CONFIG_HOME/X11/xinitrc"
 set -Ux XSERVERRC "$XDG_CONFIG_HOME/X11/xserverrc"
 set -Ux _JAVA_OPTIONS "-Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java"
 # set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
+set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
 
 # PATH.
 eval "$(find "$HOME/.local/bin" \
