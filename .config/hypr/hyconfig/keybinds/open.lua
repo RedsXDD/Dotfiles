@@ -4,12 +4,21 @@ local misc_workspace = 2
 local browser_workspace = 3
 local rmpc_workspace = 5
 
--- HACK: Use alacritty instead of "$TERM"
---       because wezterm kinda breaks when having unix domain setup.
-local rmpc_cmd = "alacritty --class 'rmpc' -e sh -l -c 'rmpc'"
 local librewolf_cmd = "librewolf file:///"
     .. os.getenv("HOME")
     .. "/Projects/Bento/index.html"
+
+---@return string
+local function rmpccmd()
+    local cmd = {
+        terminal ~= "wezterm" and terminal
+            or "wezterm start --always-new-process --no-auto-connect --domain local",
+        "--class rmpc",
+        "--",
+        "sh -l -c 'rmpc'",
+    }
+    return table.concat(cmd, " ")
+end
 
 ---@param prog string
 ---@param workspace number
@@ -39,7 +48,7 @@ return {
                 "K",
                 gotowk_and_exec("Keepassxc", misc_workspace, "keepassxc"),
             },
-            { "M", gotowk_and_exec("RMPC", rmpc_workspace, rmpc_cmd) },
+            { "M", gotowk_and_exec("RMPC", rmpc_workspace, rmpccmd()) },
         },
     },
 }
