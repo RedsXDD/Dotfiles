@@ -4,6 +4,7 @@ local M = {
         "[Aa]lacritty",
         "[Kk]itty",
         "[Zz]ellij",
+        "dev.[Zz]ellij.[Zz]ellij",
         "org.wezfurlong.[Ww]ezterm",
     },
     opacity = {
@@ -48,6 +49,11 @@ end
 for _, v in ipairs(M.terminals) do
     table.insert(M.opacity.windows, v)
 end
+
+hl.window_rule({
+    fullscreen = true,
+    match = { class = "^([Zz]ellij|dev.[Zz]ellij.[Zz]ellij)$" },
+})
 
 hl.window_rule({
     opacity = M.opacity.level,
