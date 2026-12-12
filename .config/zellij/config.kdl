@@ -521,8 +521,7 @@ plugins {
         show_mode false
         mode_label_normal "NORMAL"
         label_mode_locked "LOCKED"
-        label_split_down "split ↓"
-        color_theme "wallust"
+        color_theme "zellij"
         format_theme "plain"
         alias_theme "nerd-font"
     }
