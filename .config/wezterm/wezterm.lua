@@ -2,6 +2,16 @@ local config --[[@class Config]] = {}
 local wezterm = require("wezterm")
 if wezterm.config_builder then config = wezterm.config_builder() end
 
+local function errmsg(path, module)
+    wezterm.log_error(
+        string.format(
+            "Failed to load lua configuration module: %s\n%s",
+            path,
+            module
+        )
+    )
+end
+
 -- PERF: Recursively load all configuration files.
 local xdg_config_dir = "" .. os.getenv("XDG_CONFIG_HOME")
     or os.getenv("HOME") .. "/.config"
@@ -32,9 +42,7 @@ for path in files:lines() do
 
     ::check_module_loaded::
     if not ok then
-        wezterm.log_error(
-            "Failed to load module " .. path .. "\n" .. tostring(module)
-        )
+        errmsg(path, module)
         goto continue
     end
 
@@ -46,5 +54,12 @@ for path in files:lines() do
     ::continue::
 end
 files:close()
+
+local ok, module = pcall(require, "wezconfig.keybinds")
+if not ok then
+    errmsg("keybinds", module)
+else
+    module.setup(config)
+end
 
 return config

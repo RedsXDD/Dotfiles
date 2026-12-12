@@ -24,22 +24,26 @@ function M.setup(config)
 
     local xdg_config_dir = "" .. os.getenv("XDG_CONFIG_HOME")
         or os.getenv("HOME") .. "/.config"
-    local keys_configdir = xdg_config_dir .. "/wezterm/wezconfig/keys"
+    local keybinds_configdir = xdg_config_dir .. "/wezterm/wezconfig/keybinds"
 
     local files = io.popen(
         string.format(
-            "find -L '%s' -maxdepth 1 -name '*.lua' -type f -exec basename {} .lua \\; | sort",
-            keys_configdir
+            "find -L '%s' -maxdepth 1 -name '*.lua' -type f -not -path '%s' -exec basename {} .lua \\; | sort",
+            keybinds_configdir,
+            keybinds_configdir .. "/init.lua"
         )
     )
     assert(files, "Couldn't find wezterm's keybind configuration files!")
 
     for path in files:lines() do
+        assert(
+            path ~= "init",
+            "Recalling keybinds module will cause a stack overflow!"
+        )
+
         local ok, module
-        if path == "init" then
-            ok, module = pcall(require, "wezconfig.keys")
-        else
-            ok, module = pcall(require, "wezconfig.keys." .. path)
+        if path ~= "init" then
+            ok, module = pcall(require, "wezconfig.keybinds." .. path)
         end
 
         if not ok then
