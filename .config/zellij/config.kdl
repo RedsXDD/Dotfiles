@@ -649,11 +649,6 @@ context_menu {
         }
     }
 }
-// Theming.
-// layout_dir ""
-// theme_dir ""
-theme "wallust"
-// UI configuration.
 ui {
     pane_frames {
         rounded_corners false
@@ -669,7 +664,6 @@ terminal {
     font_weight 500
     cursor_style "bar"
 }
-// Options.
 attach_to_session true
 copy_clipboard "primary"
 copy_command "wl-copy"
@@ -692,6 +686,7 @@ show_release_notes true
 show_startup_tips false
 stacked_pane_list_orientation "horizontal"
 styled_underlines true
+theme "wallust"
 web_server false
 web_sharing "off"
 
