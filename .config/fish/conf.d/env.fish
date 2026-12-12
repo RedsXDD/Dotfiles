@@ -3,45 +3,65 @@ not status is-login && return
 [ -n "$__FISH_HASSET_UVARS" ] && return
 set -Ux __FISH_HASSET_UVARS 1
 
+function setuvar
+    if test (count $argv) -ne 2
+        echo "Usage: setuvar <variable_name> <value>"
+        return 1
+    end
+
+    set -l var_name $argv[1]
+    set -l var_value $argv[2]
+
+    if ! set -qU $var_name
+        set -Ux $var_name $var_value
+    else
+        if test "$$var_name" = "$var_value"
+            return 0
+        else
+            set -eU $var_name
+            set -Ux $var_name $var_value
+        end
+    end
+end
+
 # Defaults.
-set -Ux BROWSER librewolf
-set -Ux COLORTERM truecolor
-set -Ux EDITOR nvim
-set -Ux VISUAL nvim
-set -Ux MANPAGER 'nvim +Man!'
-set -Ux PAGER less
-set -Ux IMAGE mvi
-set -Ux OPENER xdg-open
-set -Ux READER zathura
-set -Ux TERMINAL wezterm
-set -Ux VIDEO mpv
+setuvar BROWSER librewolf
+setuvar COLORTERM truecolor
+setuvar EDITOR nvim
+setuvar VISUAL nvim
+setuvar MANPAGER 'nvim +Man!'
+setuvar PAGER less
+setuvar IMAGE mvi
+setuvar OPENER xdg-open
+setuvar READER zathura
+setuvar TERMINAL wezterm
+setuvar VIDEO mpv
 
 # XDG directory specifications.
-set -Ux XDG_CONFIG_HOME "$HOME/.config"
-set -Ux XDG_CACHE_HOME "$HOME/.cache"
-set -Ux XDG_DATA_HOME "$HOME/.local/share"
-set -Ux XDG_STATE_HOME "$HOME/.local/state"
-set -Ux CARGO_HOME "$XDG_DATA_HOME/cargo"
-set -Ux GNUPGHOME "$XDG_DATA_HOME/gnupg"
-set -Ux GOMODCACHE "$XDG_CACHE_HOME/go/mod"
-set -Ux GOPATH "$XDG_DATA_HOME/go"
-set -Ux GTK2_RC_FILES "$XDG_CONFIG_HOME/gtk-2.0/gtkrc"
-set -Ux HISTFILE "$XDG_STATE_HOME/fish/history"
-set -Ux LYNX_CFG_PATH "$XDG_CONFIG_HOME/lynx.cfg"
-set -Ux NODE_REPL_HISTORY "$XDG_CACHE_HOME/node_repl_history"
-set -Ux NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
-set -Ux PYTHON_HISTORY "$XDG_CACHE_HOME/python_history"
-set -Ux RUSTUP_HOME "$XDG_DATA_HOME/rustup"
-set -Ux SQLITE_HISTORY "$XDG_DATA_HOME/sqlite_history"
-set -Ux TERMINFO "$XDG_DATA_HOME/terminfo"
-set -Ux TERMINFO_DIRS "$XDG_DATA_HOME/terminfo:/usr/share/terminfo"
-set -Ux TMUX_TMPDIR "$XDG_RUNTIME_DIR"
-set -Ux WGETRC "$XDG_CONFIG_HOME/wget/wgetrc"
-set -Ux XINITRC "$XDG_CONFIG_HOME/X11/xinitrc"
-set -Ux XSERVERRC "$XDG_CONFIG_HOME/X11/xserverrc"
-set -Ux _JAVA_OPTIONS "-Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java"
-# set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
-set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
+setuvar XDG_CONFIG_HOME "$HOME/.config"
+setuvar XDG_CACHE_HOME "$HOME/.cache"
+setuvar XDG_DATA_HOME "$HOME/.local/share"
+setuvar XDG_STATE_HOME "$HOME/.local/state"
+setuvar CARGO_HOME "$XDG_DATA_HOME/cargo"
+setuvar GNUPGHOME "$XDG_DATA_HOME/gnupg"
+setuvar GOMODCACHE "$XDG_CACHE_HOME/go/mod"
+setuvar GOPATH "$XDG_DATA_HOME/go"
+setuvar GTK2_RC_FILES "$XDG_CONFIG_HOME/gtk-2.0/gtkrc"
+setuvar HISTFILE "$XDG_STATE_HOME/fish/history"
+setuvar LYNX_CFG_PATH "$XDG_CONFIG_HOME/lynx.cfg"
+setuvar NODE_REPL_HISTORY "$XDG_CACHE_HOME/node_repl_history"
+setuvar NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
+setuvar PYTHON_HISTORY "$XDG_CACHE_HOME/python_history"
+setuvar RUSTUP_HOME "$XDG_DATA_HOME/rustup"
+setuvar SQLITE_HISTORY "$XDG_DATA_HOME/sqlite_history"
+setuvar TERMINFO "$XDG_DATA_HOME/terminfo"
+setuvar TERMINFO_DIRS "$XDG_DATA_HOME/terminfo:/usr/share/terminfo"
+setuvar TMUX_TMPDIR "$XDG_RUNTIME_DIR"
+setuvar WGETRC "$XDG_CONFIG_HOME/wget/wgetrc"
+setuvar XINITRC "$XDG_CONFIG_HOME/X11/xinitrc"
+setuvar XSERVERRC "$XDG_CONFIG_HOME/X11/xserverrc"
+setuvar _JAVA_OPTIONS "-Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java"
+setuvar RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
 
 # PATH.
 eval "$(find "$HOME/.local/bin" \
@@ -52,64 +72,64 @@ eval "$(find "$HOME/.local/bin" \
 fish_add_path --append "$HOME/Applications" "$CARGO_HOME/bin" "$GOPATH/bin"
 
 # Program configs.
-set -Ux RUSTC_WRAPPER sccache
-set -Ux ZELLIJ_AUTO_ATTACH true
-set -Ux ZELLIJ_AUTO_EXIT true
-set -Ux XMAKE_THEME wallust
+setuvar RUSTC_WRAPPER sccache
+setuvar ZELLIJ_AUTO_ATTACH true
+setuvar ZELLIJ_AUTO_EXIT true
+setuvar XMAKE_THEME wallust
 
 # Zoxide.
-set -Ux _ZO_EXCLUDE_DIRS "$XDG_CACHE_HOME:$XDG_CACHE_HOME/*"
-set -Ux _ZO_RESOLVE_SYMLINKS 1
-set -Ux _ZO_ECHO 1
+setuvar _ZO_EXCLUDE_DIRS "$XDG_CACHE_HOME:$XDG_CACHE_HOME/*"
+setuvar _ZO_RESOLVE_SYMLINKS 1
+setuvar _ZO_ECHO 1
 
 # Ls colors (perhaps not needed).
-dircolors | sed '/export/d; s/^/set -Ux /; s/;$//; s/LS_COLORS=/LS_COLORS /' | source
+dircolors | sed '/export/d; s/^/setuvar /; s/;$//; s/LS_COLORS=/LS_COLORS /' | source
 
 # QT.
-set -Ux QT_SCREEN_SCALE_FACTORS 1
-set -Ux QT_AUTO_SCREEN_SCALE_FACTOR 1
-set -Ux QT_ENABLE_HIGHDPI_SCALING 1
-set -Ux QT_SCALE_FACTOR 1.4
-set -Ux QT_QPA_PLATFORMTHEME qt6ct # Qt style.
-set -Ux OOMOX_QTSTYLEPLUGIN_THEME oomox_wallust # Qt oomox config.
+setuvar QT_SCREEN_SCALE_FACTORS 1
+setuvar QT_AUTO_SCREEN_SCALE_FACTOR 1
+setuvar QT_ENABLE_HIGHDPI_SCALING 1
+setuvar QT_SCALE_FACTOR 1.4
+setuvar QT_QPA_PLATFORMTHEME qt6ct # Qt style.
+setuvar OOMOX_QTSTYLEPLUGIN_THEME oomox_wallust # Qt oomox config.
 
 # Fcitx.
-# set -Ux GTK_IM_MODULE 'fcitx'
-set -Ux QT_IM_MODULE fcitx
-set -Ux XMODIFIERS '@im=fcitx'
-set -Ux SDL_IM_MODULE fcitx
-set -Ux GLFW_IM_MODULE ibus # IME support for kitty
+# setuvar GTK_IM_MODULE 'fcitx'
+setuvar QT_IM_MODULE fcitx
+setuvar XMODIFIERS '@im=fcitx'
+setuvar SDL_IM_MODULE fcitx
+setuvar GLFW_IM_MODULE ibus # IME support for kitty
 
 # Awww.
-# set -Ux AWWW_TRANSITION_POS 'center'
-# set -Ux AWWW_TRANSITION_WAVE '20,20'
-set -Ux AWWW_TRANSITION any
-set -Ux AWWW_TRANSITION_ANGLE 45
-set -Ux AWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
-set -Ux AWWW_TRANSITION_DURATION 1
-set -Ux AWWW_TRANSITION_FPS 60
-set -Ux AWWW_TRANSITION_STEP 90
+# setuvar AWWW_TRANSITION_POS 'center'
+# setuvar AWWW_TRANSITION_WAVE '20,20'
+setuvar AWWW_TRANSITION any
+setuvar AWWW_TRANSITION_ANGLE 45
+setuvar AWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
+setuvar AWWW_TRANSITION_DURATION 1
+setuvar AWWW_TRANSITION_FPS 60
+setuvar AWWW_TRANSITION_STEP 90
 
 # Skim.
-set -Ux SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'
+setuvar SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'
 
 # Rip.
-set -Ux RIP_GRAVEYARD "$XDG_CACHE_HOME/rip"
+setuvar RIP_GRAVEYARD "$XDG_CACHE_HOME/rip"
 
 # Less (tput information can be found at man terminfo).
-set -Ux LESS '--exit-follow-on-close --mouse --wheel-lines=5 --wordwrap --ignore-case --quit-if-one-screen --LONG-PROMPT --RAW-CONTROL-CHARS'
-set -Ux LESSHISTFILE "$XDG_CACHE_HOME/lesshst"
-set -Ux LESSHISTSIZE 10000
-set -Ux LESS_TERMCAP_mb "$(tput bold; tput setaf 2)" # Start blinking, green
-set -Ux LESS_TERMCAP_md "$(tput bold; tput setaf 4)" # Start bold, cyan
-set -Ux LESS_TERMCAP_me "$(tput sgr0)" # End bold, blinking, standout, underline
-set -Ux LESS_TERMCAP_so "$(tput bold; tput setaf 4; tput rev)" # Start stand out, cyan, reverse.
-set -Ux LESS_TERMCAP_se "$(tput rmso; tput sgr0)" # End standout, reset
-set -Ux LESS_TERMCAP_us "$(tput smul; tput bold; tput setaf 1)" # Start underline, bold, red
-set -Ux LESS_TERMCAP_ue "$(tput sgr0)" # End Underline
-set -Ux LESS_TERMCAP_mr "$(tput rev)" # Reverse background/foreground colors.
-set -Ux LESS_TERMCAP_mh "$(tput dim)" # Enter dim mode.
-set -Ux LESS_TERMCAP_ZN "$(tput ssubm)" # Enter subscript mode.
-set -Ux LESS_TERMCAP_ZV "$(tput rsubm)" # End subscript mode.
-set -Ux LESS_TERMCAP_ZO "$(tput ssupm)" # Enter superscript mode.
-set -Ux LESS_TERMCAP_ZW "$(tput rsupm)" # End superscript mode.
+setuvar LESS '--exit-follow-on-close --mouse --wheel-lines=5 --wordwrap --ignore-case --quit-if-one-screen --LONG-PROMPT --RAW-CONTROL-CHARS'
+setuvar LESSHISTFILE "$XDG_CACHE_HOME/lesshst"
+setuvar LESSHISTSIZE 10000
+setuvar LESS_TERMCAP_mb "$(tput bold; tput setaf 2)" # Start blinking, green
+setuvar LESS_TERMCAP_md "$(tput bold; tput setaf 4)" # Start bold, cyan
+setuvar LESS_TERMCAP_me "$(tput sgr0)" # End bold, blinking, standout, underline
+setuvar LESS_TERMCAP_so "$(tput bold; tput setaf 4; tput rev)" # Start stand out, cyan, reverse.
+setuvar LESS_TERMCAP_se "$(tput rmso; tput sgr0)" # End standout, reset
+setuvar LESS_TERMCAP_us "$(tput smul; tput bold; tput setaf 1)" # Start underline, bold, red
+setuvar LESS_TERMCAP_ue "$(tput sgr0)" # End Underline
+setuvar LESS_TERMCAP_mr "$(tput rev)" # Reverse background/foreground colors.
+setuvar LESS_TERMCAP_mh "$(tput dim)" # Enter dim mode.
+setuvar LESS_TERMCAP_ZN "$(tput ssubm)" # Enter subscript mode.
+setuvar LESS_TERMCAP_ZV "$(tput rsubm)" # End subscript mode.
+setuvar LESS_TERMCAP_ZO "$(tput ssupm)" # Enter superscript mode.
+setuvar LESS_TERMCAP_ZW "$(tput rsupm)" # End superscript mode.
