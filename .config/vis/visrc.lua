@@ -71,6 +71,15 @@ vis:command_register("wqa", function()
     return true
 end, "Save all files with and quit afterwards")
 
+vis:command_register("lua", function(arg)
+    local fn, err = load(table.concat(arg))
+    if not fn then
+        vis:message("Could not evaluate string: " .. err)
+        return
+    end
+    fn()
+end, "Evaluate a piece of Lua code")
+
 vis.events.subscribe(
     vis.events.INIT,
     function() vis:command("set theme neopywal") end
