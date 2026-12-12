@@ -511,8 +511,7 @@ plugins {
     }
     autolock location="file:$HOME/.config/zellij/plugins/zellij-autolock.wasm" {
         is_enabled true
-        triggers "nvim|vim|vis|git|gdb|fzf|sk|tv|zoxide|atuin"
-        watch_triggers "nvim|vim|vis|git|gdb|fzf|sk|tv|zoxide|atuin"
+        lock_regex "nvim.*|vim.*|vis.*|git.*|gdb.*|fzf.*|sk.*|tv.*|zoxide.*|atuin.*"
         reaction_seconds "0.3"
         print_to_log true
     }
