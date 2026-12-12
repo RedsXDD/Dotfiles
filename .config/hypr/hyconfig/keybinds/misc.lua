@@ -20,21 +20,6 @@ local function zoom(offset)
     hl.config({ cursor = { zoom_factor = current } })
 end
 
----@return string
-local function zel()
-    local tv = "tv --hide-status-bar --no-remote --ansi zellij"
-    local cmd = {
-        terminal ~= "wezterm" and terminal
-            or "wezterm start --always-new-process --no-auto-connect --domain local",
-        "--class zellij",
-        "--",
-        "sh -l -c",
-        string.format("'%s'", tv),
-    }
-
-    return table.concat(cmd, " ")
-end
-
 return {
     --[[ Click middle mouse button to toggle zoom, scroll up/down while holding SUPER to increase/decrease zoom. ]]
     { { Modkeys.super, "mouse:274" }, zoom },
@@ -43,7 +28,6 @@ return {
     { { Modkeys.super, "mouse:272" }, hl.dsp.window.drag() },
     { { Modkeys.super, Modkeys.shift, "mouse:272" }, hl.dsp.window.resize() },
     { { Modkeys.super, "Return" }, "zellij terminal --create default" },
-    { { Modkeys.super, Modkeys.shift, "Return" }, zel() },
     {
         { Modkeys.super, Modkeys.shift, "R" },
         function()
