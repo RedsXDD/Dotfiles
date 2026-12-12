@@ -40,6 +40,14 @@ local files = io.popen(
     )
 )
 
+local function errmsg(path, err)
+    hl.notification.create({
+        text = "Hyprland: " .. path .. "\n" .. tostring(err),
+        icon = "warning",
+        timeout = 8000,
+    })
+end
+
 assert(files, "Couldn't find hyprland's configuration files!")
 for path in files:lines() do
     local ok, err
@@ -48,14 +56,9 @@ for path in files:lines() do
     else
         ok, err = pcall(require, "hyconfig." .. path)
     end
-
-    if not ok then
-        hl.notification.create({
-            text = "Hyprland: " .. path .. "\n" .. tostring(err),
-            icon = "warning",
-            timeout = 8000,
-        })
-    end
+    if not ok then errmsg(path, err) end
 end
 
 files:close()
+local ok, err = pcall(require, "hyconfig.keybinds")
+if not ok then errmsg("keybinds", err) end

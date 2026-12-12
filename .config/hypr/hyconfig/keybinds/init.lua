@@ -16,17 +16,21 @@ local keybinds_configdir = xdg_config_dir .. "/hypr/hyconfig/keybinds"
 
 local files = io.popen(
     string.format(
-        "find -L '%s' -maxdepth 1 -name '*.lua' -type f -exec basename {} .lua \\; | sort",
-        keybinds_configdir
+        "find -L '%s' -maxdepth 1 -name '*.lua' -type f -not -path '%s' -exec basename {} .lua \\; | sort",
+        keybinds_configdir,
+        keybinds_configdir .. "/init.lua"
     )
 )
 
 assert(files, "Couldn't find hyprland's keybind configuration files!")
 for path in files:lines() do
+    assert(
+        path ~= "init",
+        "Recalling keybinds module will cause a stack overflow!"
+    )
+
     local ok, err
-    if path == "init" then
-        ok, err = pcall(require, "hyconfig.keybinds")
-    else
+    if path ~= "init" then
         ok, err = pcall(require, "hyconfig.keybinds." .. path)
     end
 
