@@ -516,11 +516,16 @@ plugins {
         reaction_seconds "0.3"
         print_to_log true
     }
-    zjstatus-hints location="file:$HOME/.config/zellij/plugins/zjstatus-hints.wasm" {
-        max_length 0
-        overflow_str "..."
-        pipe_name "zjstatus_hints"
-        hide_in_base_mode false
+    zjhints location="file:$HOME/.config/zellij/plugins/zjhints.wasm" {
+        hide_in_base_mode true
+        hidden false
+        show_mode false
+        mode_label_normal "NORMAL"
+        label_mode_locked "LOCKED"
+        label_split_down "split ↓"
+        color_theme "wallust"
+        format_theme "plain"
+        alias_theme "nerd-font"
     }
 }
 load_plugins {
@@ -595,6 +600,13 @@ context_menu {
         }
     }
     bar {
+        item "zjhints settings" {
+            LaunchOrFocusPlugin "zjhints" {
+                floating true
+                move_to_focused_tab true
+                settings true
+            }
+        }
         item "New tab" {
             NewTab
         }

@@ -299,9 +299,8 @@ layout {
         // position of the status bar (top/bottom).
         children
         pane size=1 borderless=true {
-            plugin location="file:$HOME/.config/zellij/plugins/zjstatus.wasm" {
-                format_center "{pipe_zjstatus_hints}"
-                pipe_zjstatus_hints_format "{output}"
+            plugin location="zjhints" {
+                show_mode false
             }
         }
     }
