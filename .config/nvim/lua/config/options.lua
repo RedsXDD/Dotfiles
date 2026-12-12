@@ -1,7 +1,7 @@
 local o = vim.o
 local opt = vim.opt
 
-local snacks_animate = false
+local snacks_animate = true
 if vim.g.neovide then snacks_animate = false end
 vim.g.snacks_animate = snacks_animate
 
