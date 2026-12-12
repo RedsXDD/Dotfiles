@@ -1,0 +1,13 @@
+# Static table lookup for hostnames.
+# See hosts(5) for details.
+127.0.0.1  localhost
+::1        localhost
+127.0.1.1  RedsArtix.localdomain  RedsArtix
+0.0.0.0    lichess.org
+0.0.0.0    www.chess.com
+0.0.0.0    chess.com
+0.0.0.0    endgame.ai
+0.0.0.0    play.chessclub.com
+0.0.0.0    chess.org
+0.0.0.0    worldchess.com
+0.0.0.0    www.mathsisfun.com
