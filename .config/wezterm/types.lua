@@ -46,7 +46,7 @@
 ---@field color15 string
 ---@field color16 string
 
----@class Wezconfig
+---@class Wezconfig.options
 ---@field bg_image boolean
 ---@field dim_bg boolean
 ---@field enabled_auto_restoration boolean

@@ -1,14 +1,16 @@
 local wezterm = require("wezterm")
 
----@class Wezconfig
+---@class Wezconfig.options
 local M = {
-    leader_key = "B",
-    transparency = 0.95,
-    bg_image = false,
-    transparent_bg = false,
-    enabled_auto_restoration = false,
+    options = {
+        leader_key = "B",
+        transparency = 0.95,
+        bg_image = false,
+        transparent_bg = false,
+        enabled_auto_restoration = false,
+    },
 }
-_G.Wezconfig = M
+_G.Wezconfig = M.options
 local C = require("wezconfig.utils.palette").get()
 
 ---@param config Config
@@ -28,7 +30,9 @@ function M.setup(config)
     config.window_frame = config.window_frame or {}
     config.window_frame.font = config.font
     config.window_frame.font_size = config.font_size
-    config.window_background_opacity = M.transparent_bg and M.transparency or 1
+    config.window_background_opacity = Wezconfig.transparent_bg
+            and Wezconfig.transparency
+        or 1
     config.font = wezterm.font_with_fallback({
         { family = "JetBrainsMonoNerdFont", weight = "Regular" },
         { family = "IosevkaTermNerdFont", weight = "Regular" },
@@ -39,7 +43,7 @@ function M.setup(config)
         config.default_gui_startup_args = { "connect", "unix" }
     end
 
-    if not M.bg_image then return end
+    if not Wezconfig.bg_image then return end
     config.background = {
         {
             width = "100%",
@@ -55,7 +59,7 @@ function M.setup(config)
         {
             width = "100%",
             height = "100%",
-            opacity = M.transparency,
+            opacity = Wezconfig.transparency,
             source = {
                 Color = C.background,
             },
@@ -63,9 +67,9 @@ function M.setup(config)
     }
 end
 
-setmetatable(M, {
+setmetatable(Wezconfig, {
     __index = function(k)
-        if k == "dim_bg" then return not M.transparent_bg end
+        if k == "dim_bg" then return not Wezconfig.transparent_bg end
     end,
 })
 
