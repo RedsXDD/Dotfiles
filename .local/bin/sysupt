@@ -37,22 +37,21 @@ print_exitcode() {
 
 print_helppage() {
     cat <<EOF_HELPPAGE
-Usage: ${SCRIPT_NAME} OPTION(s)...
+Usage: ${SCRIPT_NAME} [OPTION(s)...]
 Update and/or reload system packages/databases/configurations based on [OPTION]
-All arguments have no short option and are all optional.
-  --all      same as running ${SCRIPT_NAME} with all long options set all at the same time.
-  --mandb    update the entire mandb database if present.
-  --hyprpm   update all hyprland plugins if at least one is in use.
-  --tldr     update the entire database for "$ tldr ..." commands.
-  --yazi     update all yazi plugins if at least one is installed.
-  --cargo    update all packages installed directly with "$ cargo install ...".
-  --mpv      updates all of mpv's plugins based on the ones used by the author of this script.
-  --mvi      updates all of mvi's plugins based on the ones used by the author of this script.
-  --pkglist  update pacman's and cargo's pkg lists on the authors dotfiles repo.
-  --pacman   update all of pacman's and aur system packages,
-             supports either "paru" or "yay" as valid aur helpers.
-  --help
-     display this help and exit
+
+Arguments:
+  --all      - Same as running ${SCRIPT_NAME} with all options set all at the same time.
+  --mandb    - Update the entire mandb database if present.
+  --hyprpm   - Update all hyprland plugins if at least one is in use.
+  --tldr     - Update the entire database for "$ tldr ..." commands.
+  --yazi     - Update all yazi plugins if at least one is installed.
+  --cargo    - Update all packages installed directly with "$ cargo install ...".
+  --mpv      - Updates all of mpv's plugins based on the ones used by the author of this script.
+  --mvi      - Updates all of mvi's plugins based on the ones used by the author of this script.
+  --pkglist  - Update pacman's and cargo's pkg lists on the authors dotfiles repo.
+  --pacman   - Update all of pacman's and aur system packages, supports either "paru" or "yay" as valid aur helpers.
+  --help     - Display this help and exit
 EOF_HELPPAGE
 }
 
