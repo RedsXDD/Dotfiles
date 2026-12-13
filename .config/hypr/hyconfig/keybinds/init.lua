@@ -24,11 +24,6 @@ local files = io.popen(
 
 assert(files, "Couldn't find hyprland's keybind configuration files!")
 for path in files:lines() do
-    assert(
-        path ~= "init",
-        "Recalling keybinds module will cause a stack overflow!"
-    )
-
     local ok, err
     if path ~= "init" then
         ok, err = pcall(require, "hyconfig.keybinds." .. path)
