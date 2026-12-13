@@ -34,8 +34,16 @@ plugins {
         mode_label_normal "NORMAL"
         label_mode_locked "LOCKED"
         color_theme "zellij"
-        format_theme "plain"
-        alias_theme "nerd-font"
+        format_theme "flat"
+        alias_theme "ascii"
+        mod_alias_alt "~"
+        overflow_str "..."
+        key_format "#[bg=$surface,bold] {key} "
+        key_format_quit "#[fg=$bg,bg=$red,bold] {key} "
+        hide_shared_hints false
+        mod_alias_ctrl "^"
+        mod_alias_shift ""
+        desc_format "#[bg=$bg,bold] {desc}"
     }
 }
 load_plugins {
@@ -43,7 +51,7 @@ load_plugins {
         role "link"
     }
     "file:$HOME/.config/zellij/plugins/zjframes.wasm" {
-        hide_frame_for_single_pane "false"
+        hide_frame_for_single_pane "true"
         hide_frame_except_for_search "true"
         hide_frame_except_for_fullscreen "true"
     }
@@ -175,10 +183,15 @@ web_client {
     font "monospace"
 }
 terminal {
-    font "JetBrainsMono Nerd Font"
+    font "JetBrainsMono Nerd Font Mono"
     font_size 13
     font_weight 500
     cursor_style "bar"
+    padding 10
+    padding_balance true
+    bell "audible"
+    paste_keys "Alt p" "Ctrl Shift c"
+    copy_keys "Alt y" "Ctrl Shift v"
 }
 attach_to_session true
 copy_clipboard "primary"
@@ -206,4 +219,5 @@ styled_underlines true
 theme "wallust"
 web_server false
 web_sharing "off"
+simplified_ui false
 
