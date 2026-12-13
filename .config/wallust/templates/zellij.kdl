@@ -43,8 +43,9 @@ themes {
             emphasis_3 {{color4 | red}} {{color4 | green}} {{color4 | blue}}
         }
         text_selected {
+            /* Target: 14.29% fg | Actual: 14.06% fg */
+            background {{background | blend(background | blend(foreground | blend(background | blend(background | blend(background | blend(foreground))))))  | red}} {{background | blend(background | blend(foreground | blend(background | blend(background | blend(background | blend(foreground))))))  | green}} {{background | blend(background | blend(foreground | blend(background | blend(background | blend(background | blend(foreground))))))  | blue}}
             base {{foreground | red}} {{foreground | green}} {{foreground | blue}}
-            background {{color8 | red}} {{color8 | green}} {{color8 | blue}}
             emphasis_0 {{color1 | red}} {{color1 | green}} {{color1 | blue}}
             emphasis_1 {{color3 | red}} {{color3 | green}} {{color3 | blue}}
             emphasis_2 {{color6 | red}} {{color6 | green}} {{color6 | blue}}
