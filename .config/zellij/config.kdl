@@ -29,6 +29,7 @@ plugins {
     }
 }
 load_plugins {
+    autolock
     zellij:bars {
         role "link"
     }
@@ -37,7 +38,12 @@ load_plugins {
         hide_frame_except_for_search "true"
         hide_frame_except_for_fullscreen "true"
     }
-    autolock
+    "file:$HOME/.config/zellij/plugins/zellij-tabula.wasm" {
+        home_dir "/home/Reds"
+        respect_rename "false"
+        worktree_name_display "repo_and_worktree"
+        worktree_name_preview_length "10"
+    }
 }
 context_menu {
     pane {
