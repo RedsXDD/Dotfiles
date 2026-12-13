@@ -27,24 +27,6 @@ plugins {
         reaction_seconds "0.3"
         print_to_log true
     }
-    zjhints location="file:$HOME/.config/zellij/plugins/zjhints.wasm" {
-        hide_in_base_mode true
-        hidden false
-        show_mode false
-        mode_label_normal "NORMAL"
-        label_mode_locked "LOCKED"
-        color_theme "zellij"
-        format_theme "flat"
-        alias_theme "ascii"
-        mod_alias_alt "~"
-        overflow_str "..."
-        key_format "#[bg=$surface,bold] {key} "
-        key_format_quit "#[fg=$bg,bg=$red,bold] {key} "
-        hide_shared_hints false
-        mod_alias_ctrl "^"
-        mod_alias_shift ""
-        desc_format "#[bg=$bg,bold] {desc}"
-    }
 }
 load_plugins {
     zellij:bars {
@@ -122,13 +104,6 @@ context_menu {
         }
     }
     bar {
-        item "zjhints settings" {
-            LaunchOrFocusPlugin "zjhints" {
-                floating true
-                move_to_focused_tab true
-                settings true
-            }
-        }
         item "New tab" {
             NewTab
         }

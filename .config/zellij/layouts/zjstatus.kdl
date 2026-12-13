@@ -292,11 +292,6 @@ layout {
         // The position of this entry in the code defines the
         // position of the status bar (top/bottom).
         children
-        pane size=1 borderless=true {
-            plugin location="zjhints" {
-                show_mode false
-            }
-        }
     }
 }
 

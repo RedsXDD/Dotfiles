@@ -346,14 +346,6 @@ keybinds clear-defaults=true {
             }
             SwitchToMode "Normal"
         }
-        bind "z" {
-            LaunchOrFocusPlugin "zjhints" {
-                floating true
-                move_to_focused_tab true
-                settings true
-            }
-            SwitchToMode "Normal"
-        }
         bind "p" {
             LaunchOrFocusPlugin "plugin-manager" {
                 floating true

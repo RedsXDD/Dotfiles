@@ -14,13 +14,12 @@ $(DEFAULT_CFGFILES): defaults/%.kdl:
 	@mkdir -p $(@D)
 	zellij setup $(CMD) > "$@"
 
-PLUGIN_FILES := zjstatus zjframes zjhints zellij-switch zellij-autolock
+PLUGIN_FILES := zjstatus zjframes zellij-switch zellij-autolock
 PLUGIN_FILES := $(PLUGIN_FILES:%=plugins/%.wasm)
 PHONY += plugins $(PLUGIN_FILES)
 plugins: $(PLUGIN_FILES)
 plugins/zjstatus.wasm: REPO = dj95/zjstatus
 plugins/zjframes.wasm: REPO = dj95/zjstatus
-plugins/zjhints.wasm: REPO = myah-mitchell/zjhints
 plugins/zellij-switch.wasm: REPO = mostafaqanbaryan/zellij-switch
 plugins/zellij-autolock.wasm: REPO = fresh2dev/zellij-autolock
 $(PLUGIN_FILES): plugins/%.wasm:
