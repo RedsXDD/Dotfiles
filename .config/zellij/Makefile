@@ -2,6 +2,8 @@
 PHONY := all
 .DEFAULT_GOAL := all
 all: defconfig plugins
+clean:
+	${RM}r defaults/ plugins/
 
 DEFAULT_CFGFILES := config keybinds unlock_first
 DEFAULT_CFGFILES := $(DEFAULT_CFGFILES:%=defaults/%.kdl)
@@ -14,15 +16,23 @@ $(DEFAULT_CFGFILES): defaults/%.kdl:
 	@mkdir -p $(@D)
 	zellij setup $(CMD) > "$@"
 
-PLUGIN_FILES := zjstatus zjframes zellij-switch zellij-autolock zellij-tabula
-PLUGIN_FILES := $(PLUGIN_FILES:%=plugins/%.wasm)
+PLUGIN_REPOS := \
+	dj95/zjstatus \
+	dj95/zjframes \
+	mostafaqanbaryan/zellij-switch \
+	fresh2dev/zellij-autolock \
+	bezbac/zellij-tabula
+
+define make-plugin-rule
+plugins/$(notdir $(1)).wasm: REPO = $(1)
+endef
+
+PLUGIN_FILES := $(patsubst %,plugins/%.wasm,$(notdir $(PLUGIN_REPOS)))
 PHONY += plugins $(PLUGIN_FILES)
 plugins: $(PLUGIN_FILES)
-plugins/zjstatus.wasm: REPO = dj95/zjstatus
+
+$(foreach repo,$(PLUGIN_REPOS),$(eval $(call make-plugin-rule,$(repo))))
 plugins/zjframes.wasm: REPO = dj95/zjstatus
-plugins/zellij-switch.wasm: REPO = mostafaqanbaryan/zellij-switch
-plugins/zellij-autolock.wasm: REPO = fresh2dev/zellij-autolock
-plugins/zellij-tabula.wasm: REPO = bezbac/zellij-tabula
 $(PLUGIN_FILES): plugins/%.wasm:
 	@mkdir -p $(@D)
 	curl -fsSL https://github.com/$(REPO)/releases/latest/download/$*.wasm -o "$@"
