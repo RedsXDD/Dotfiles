@@ -95,48 +95,4 @@ case "${ACTION}" in
         [ -d "${session_name}" ] && handle_dirs "${session_name}"
         handle_sessions "${session_name}"
         ;;
-
-    'preview')
-        shift
-        user_input="${*:-$(cat </dev/stdin)}"
-        [ -z "${user_input}" ] && exit 1
-
-        # Strip icons and ansi color codes from `${session_name}` and expand the `~` home directory path.
-        session_name="$(echo "${user_input}" | sed '$!d; s/\x1b\[[0-9;]*[a-zA-Z]//g; s/'"${DIRECTORY_ICON}"'//; s/'"${SESSION_ICON}"'//; s|~|'"${HOME}"'|; s/\s\+\[.*//g')"
-
-        # Directory previewing.
-        [ -d "${session_name}" ] && if ! which eza >/dev/null 2>&1; then
-            ls --group-directories-first --color=always -CA "${session_name}"
-            exit 0
-        else
-            [ -z "${DISPLAY}" ] && (
-                COLUMNS="$(tput cols)" eza --group-directories-first --color=always --git-ignore --icons=never -Ga "${session_name}"
-                exit 0
-            )
-
-            COLUMNS="$(tput cols)" eza --group-directories-first --color=always --git-ignore --icons=always -Ga "${session_name}"
-            exit 0
-        fi
-
-        # Session previewing.
-        if [ -z "${DISPLAY}" ]; then
-            printf '%s\n' \
-                ' _____    _ _ _  _' \
-                '|__  /___| | (_)(_)' \
-                '  / // _ \ | | || |' \
-                ' / /|  __/ | | || |' \
-                '/____\___|_|_|_|/ |' \
-                '              |__/' \
-                ''
-        else
-            printf '%s\n' \
-                '███████╗███████╗██╗     ██╗     ██╗     ██╗' \
-                '╚══███╔╝██╔════╝██║     ██║     ██║     ██║' \
-                '  ███╔╝ █████╗  ██║     ██║     ██║     ██║' \
-                ' ███╔╝  ██╔══╝  ██║     ██║     ██║██   ██║' \
-                '███████╗███████╗███████╗███████╗██║╚█████╔╝' \
-                '╚══════╝╚══════╝╚══════╝╚══════╝╚═╝ ╚════╝' \
-                ''
-        fi
-        ;;
 esac
