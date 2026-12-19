@@ -38,21 +38,11 @@ print_exitcode() {
     esac
 
 }
-if ! which waypaper >/dev/null 2>&1; then
-    print_exitcode ERROR 'Waypaper is not installed!'
-    exit 1
-fi
 
-if ! [ -e "$HOME/.config/waypaper/config.ini" ]; then
-    print_exitcode ERROR 'Waypaper configuration file not found!'
-    exit 1
-fi
-
-WALLPAPER="$(sed "/^wallpaper\s\+=/!d; s/wallpaper\s\+=\s*//; s|^~|${HOME}|" ~/.config/waypaper/config.ini)"
-WALLPAPER="$(readlink -f -- "${WALLPAPER}")"
+WALLPAPER="${1}"
+WALLPAPER="$(readlink -f -- "${WALLPAPER}" 2>/dev/null)"
 if [ -z "${WALLPAPER}" ]; then
-    print_exitcode ERROR "Wallpaper hasn't been set from waypaper!"
-    exit 1
+    print_exitcode ERROR "Invalid wallpaper path: '${WALLPAPER}'"
 fi
 
 if ! [ -e "${WALLPAPER}" ]; then

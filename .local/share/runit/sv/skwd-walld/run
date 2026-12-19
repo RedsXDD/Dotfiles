@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+
+[ -r ./conf ] && . ./conf
+
+exec skwd-walld --wait-for-session ${OPTS:-} 3>&1

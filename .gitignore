@@ -114,3 +114,8 @@
 /.config/lazygit/config.yml
 /.config/zellij/config.kdl.bak
 /.config/git/git-rebase-tool.gitconfig
+/.config/skwd-wall-v2/matugen/templates
+/.config/skwd-wall-v2/app-themes/nvim.template
+/.local/share/runit/runsvdir/skwd-walld
+/.local/share/runit/sv/skwd-walld/log/supervise
+/.local/share/runit/sv/skwd-walld/supervise

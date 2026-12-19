@@ -34,6 +34,8 @@ sh = { template = "colors/colors.sh", target = "~/.cache/wallust/colors.sh" }
 tmTheme = { template = "colors/colors.tmTheme", target = "~/.cache/wallust/colors.tmTheme" }
 tty = { template = "tty.sh", target = "~/.cache/wallust/tty.sh" }
 wal = { template = "neopywal.vim", target = "~/.cache/wal/colors-wal.vim" }
+skwd = { template = "skwd.json", target = "~/.cache/skwd-wall-v2/colors.json" }
+skwd-colors = { template = "skwd.json", target = "~/.cache/skwd-wall-v2/skwd-colors.json" }
 
 # Mpv:
 mpv = { template = "mpv/mpv.conf", target = "~/.config/mpv/mpv.conf" }

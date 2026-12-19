@@ -1,0 +1,11 @@
+{
+  "background": "{{background}}",
+  "outline": "{{color8}}",
+  "primary": "{{color4}}",
+  "primaryText": "{{background}}",
+  "surface": "{{ background | blend(background | blend(background | blend(foreground | blend(background | blend(background | blend(background | blend(foreground))))))) }}",
+  "surfaceContainer": "{{ background | blend(background | blend(foreground | blend(background | blend(background | blend(background | blend(foreground)))))) }}",
+  "surfaceText": "{{foreground}}",
+  "surfaceVariant": "{{ background | blend(background | blend(foreground | blend(foreground | blend(background | blend(foreground | blend(background | blend(foreground))))))) }}",
+  "tertiary": "{{color5}}"
+}

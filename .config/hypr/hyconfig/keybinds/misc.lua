@@ -1,6 +1,4 @@
 local Notify = require("hyconfig.utils.notify")
-local terminal = os.getenv("TERMINAL")
-
 local max_zoom = 3
 local min_zoom = 1
 local zoom_toggle_factor = 1.5
@@ -27,6 +25,7 @@ return {
     { { Modkeys.super, "mouse_down" }, function() zoom(-0.5) end },
     { { Modkeys.super, "mouse:272" }, hl.dsp.window.drag() },
     { { Modkeys.super, Modkeys.shift, "mouse:272" }, hl.dsp.window.resize() },
+    { { Modkeys.super, "F3" }, "skwd-wall-v2" },
     { { Modkeys.super, "Return" }, "zellij terminal --create default" },
     {
         { Modkeys.super, Modkeys.shift, "R" },
