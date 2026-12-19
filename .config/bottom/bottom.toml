@@ -1,0 +1,50 @@
+[flags]
+basic = false
+battery = true
+
+[processes]
+regex = true
+default_memory_value = true
+default_tree = true
+
+[styles]
+theme_dark = "custom"
+theme_light = "custom"
+
+[styles.cpu]
+all_entry_color = "white"
+avg_entry_color = "white"
+cpu_core_colors = ["red", "yellow", "green", "cyan", "blue", "magenta"]
+
+[styles.memory]
+ram_color = "red"
+cache_color = "magenta"
+swap_color = "yellow"
+arc_color = "cyan"
+gpu_colors = ["green"]
+
+[styles.network]
+rx_color = "light magenta"
+tx_color = "light yellow"
+rx_total_color = "light cyan"
+tx_total_color = "light green"
+
+[styles.battery]
+high_battery_color = "green"
+medium_battery_color = "yellow"
+low_battery_color = "red"
+
+[styles.tables]
+headers = { color = "light blue", bold = true }
+
+[styles.graphs]
+graph_color = "gray"
+legend_text = { color = "white" }
+
+[styles.widgets]
+border_color = "black"
+selected_border_color = "blue"
+widget_title = { color = "white" }
+text = { color = "white" }
+selected_text = { color = "white", bg_color = "black" }
+disabled_text = { color = "dark gray" }
