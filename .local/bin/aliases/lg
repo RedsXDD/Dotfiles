@@ -1,8 +1,25 @@
 #!/usr/bin/env sh
 
-if ! which lazygit >/dev/null 2>&1; then
-    echo 'ERROR: lazygit not installed!'
-    exit 1
-fi
+GIT_WRAPPER=lazygit
+case "${GIT_WRAPPER}" in
+    'lazygit')
 
-lazygit
+        if ! which lazygit >/dev/null 2>&1; then
+            echo 'ERROR: lazygit not installed!'
+            exit 1
+        fi
+
+        lazygit
+        ;;
+    'gitui')
+        if ! which gitui >/dev/null 2>&1; then
+            echo 'ERROR: gitui not installed!'
+            exit 1
+        fi
+        eval "$(ssh-agent)" >/dev/null && ssh-add "$HOME/.ssh/id_ed25519" 2>/dev/null && gitui "$@"
+        ;;
+    *)
+        echo 'ERROR: ${GIT_WRAPPER} variable must either be set to "lazygit" or "gitui"'
+        exit 1
+        ;;
+esac
