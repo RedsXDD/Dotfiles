@@ -1,0 +1,75 @@
+; vim:fileencoding=utf-8:foldmethod=marker:filetype=gitconfig
+[interactive-rebase-tool]
+# Options.
+diffShowWhitespace = true
+diffSpaceSymbol = "·"
+diffTabSymbol = "»"
+
+# Colorscheme.
+breakColor = white
+diffWhitespace = black
+diffAddColor = green
+diffChangeColor = cyan
+diffContextColor = white
+diffRemoveColor = red
+dropColor = red
+editColor = blue
+execColor = blue
+fixupColor = magenta
+indicatorColor = cyan
+labelColor = dark yellow
+mergeColor = dark yellow
+pickColor = green
+resetColor = dark yellow
+rewordColor = yellow
+squashColor = cyan
+updateRefColor = dark magenta
+selectedBackgroundColor = {{background | blend(color8)|red}},{{background | blend(color8)|green}},{{background | blend(color8)|blue}}
+
+# Keybinds.
+inputAbort = "q"
+inputActionBreak = "b"
+inputActionDrop = "d"
+inputActionEdit = "e"
+inputActionFixup = "f"
+inputActionPick = "p"
+inputActionReword = "r"
+inputActionSquash = "s"
+inputConfirmNo = "n"
+inputConfirmYes = "y"
+inputEdit = "Shift+E"
+inputForceAbort = "Shift+Q"
+inputForceRebase = "Shift+W"
+inputHelp = "?"
+inputInsertLine = "Shift+I"
+inputDuplicateLine = "Control+p"
+inputRebase = "w"
+inputUndo = "u"
+inputRedo = "Control+r"
+inputToggleVisualMode = "v"
+inputRemoveLine = "Shift+D"
+inputOpenInExternalEditor = "!"
+
+# Movement.
+inputMoveLeft = "h"
+inputMoveDown = "j"
+inputMoveUp = "k"
+inputMoveRight = "l"
+inputMoveHome = "g"
+inputMoveEnd = "Shift+G"
+inputMoveStepDown = "Control+d"
+inputMoveStepUp = "Control+u"
+inputMoveSelectionUp = "Shift+K"
+inputMoveSelectionDown = "Shift+J"
+
+# Keybinds for "Show Commit".
+inputShowCommit = "c"
+inputShowDiff = "d"
+inputScrollLeft = "h"
+inputScrollDown = "j"
+inputScrollUp = "k"
+inputScrollRight = "l"
+inputScrollHome = "g"
+inputScrollEnd = "Shift+G"
+inputScrollStepDown = "Control+d"
+inputScrollStepUp = "Control+u"

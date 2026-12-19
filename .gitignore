@@ -113,3 +113,4 @@
 /.config/mpv/script-opts/modernz.conf
 /.config/lazygit/config.yml
 /.config/zellij/config.kdl.bak
+/.config/git/git-rebase-tool.gitconfig

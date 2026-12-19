@@ -41,6 +41,7 @@
 
 [include]
 	path = ~/.config/git/delta.gitconfig
+	path = ~/.config/git/git-rebase-tool.gitconfig
 
 [delta]
     features = wallust
