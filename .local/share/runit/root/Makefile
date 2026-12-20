@@ -13,6 +13,7 @@ $(RUN_DIR)/%: %
 	ln -svf $(TARGET_DIR)/$< $@
 
 uninstall:
-	@for folder in $(FOLDERS); do \
+	for folder in $(FOLDERS); do \
 		unlink $(RUN_DIR)/$$folder 2>/dev/null || true; \
+		rm -rf $(TARGET_DIR)/$$folder 2>/dev/null || true; \
 	done
