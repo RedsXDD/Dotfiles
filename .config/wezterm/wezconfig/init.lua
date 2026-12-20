@@ -33,6 +33,7 @@ function M.setup(config)
     config.window_background_opacity = Wezconfig.transparent_bg
             and Wezconfig.transparency
         or 1
+
     config.font = wezterm.font_with_fallback({
         { family = "JetBrainsMonoNerdFont", weight = "Regular" },
         { family = "IosevkaTermNerdFont", weight = "Regular" },
