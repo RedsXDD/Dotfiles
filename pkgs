@@ -22,6 +22,7 @@ bottom
 brave-bin
 breeze-gtk
 breeze5
+bridge-utils
 brillo
 catdoc
 cava
@@ -38,6 +39,7 @@ cronie-runit
 dart-sass
 dash
 debugedit
+dnsmasq
 doas-sudo-shim
 dust
 earlyoom
@@ -79,9 +81,11 @@ jq
 keepassxc
 kvantum
 lazygit
+libguestfs
 libnotify
 libreoffice-fresh
 librewolf
+libvirt-runit
 linux-firmware
 linux-lts
 linux-zen
@@ -110,6 +114,7 @@ ntp-runit
 nwg-look
 oomox-qt5-styleplugin-git
 oomox-qt6-styleplugin-git
+openbsd-netcat
 opendoas
 openssh
 openssh-runit
@@ -124,6 +129,7 @@ pkgconf
 polkit-gnome
 powertop
 preload
+qemu-full
 qt5ct
 qt6ct
 reflector
@@ -169,6 +175,9 @@ ttf-ubuntu-mono-nerd
 ttf-ubuntu-nerd
 ufw
 unicode-character-database
+vde2
+virt-manager
+virt-viewer
 vulkan-radeon
 wallust-git
 wev

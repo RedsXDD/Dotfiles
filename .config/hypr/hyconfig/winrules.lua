@@ -37,6 +37,9 @@ local M = {
         ["5"] = {
             "rmpc",
         },
+        ["6"] = {
+            "virt-manager",
+        },
     },
 }
 
