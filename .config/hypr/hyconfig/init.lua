@@ -192,8 +192,7 @@ for var, value in pairs(M.envvars) do
 end
 
 M.autostart = {
-    "startup",
-    "waypaper --restore",
+    'runsvdir "${XDG_DATA_HOME:-${HOME}/.local/share}/runit/runsvdir"',
     "hyprpm reload",
 }
 hl.on("hyprland.start", function()

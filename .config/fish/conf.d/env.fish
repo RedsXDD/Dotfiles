@@ -100,16 +100,6 @@ setuvar XMODIFIERS '@im=fcitx'
 setuvar SDL_IM_MODULE fcitx
 setuvar GLFW_IM_MODULE ibus # IME support for kitty
 
-# Awww.
-# setuvar AWWW_TRANSITION_POS 'center'
-# setuvar AWWW_TRANSITION_WAVE '20,20'
-setuvar AWWW_TRANSITION any
-setuvar AWWW_TRANSITION_ANGLE 45
-setuvar AWWW_TRANSITION_BEZIER '.43,1.19,1,.4'
-setuvar AWWW_TRANSITION_DURATION 1
-setuvar AWWW_TRANSITION_FPS 60
-setuvar AWWW_TRANSITION_STEP 90
-
 # Skim.
 setuvar SKIM_DEFAULT_COMMAND 'fd --type f --color always || find . --type f'
 
