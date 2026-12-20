@@ -166,12 +166,9 @@ mpvmvi_commit_updates() {
     fi
 
     if [ -n "${updated_files}" ]; then
-        _OLD_PWD="$(pwd)"
-        cd "${DOTFILES_HOME}" || print_exitcode ERROR "Failed to cd to ${DOTFILES_HOME}"
-        eval "git add ${updated_files}"
-        ! eval "git diff --cached --quiet -- ${updated_files}" &&
-            eval "git commit -m 'chore(sysupt): auto-update ${prefix} plugins files' -- ${updated_files}"
-        cd "${_OLD_PWD}" || print_exitcode ERROR "Failed to cd to ${_OLD_PWD}"
+        eval "git -C ${DOTFILES_HOME} add ${updated_files}"
+        ! eval "git -C ${DOTFILES_HOME} diff --cached --quiet -- ${updated_files}" &&
+            eval "git -C ${DOTFILES_HOME} commit -m 'chore(sysupt): auto-update ${prefix} plugins files' -- ${updated_files}"
     fi
 }
 
@@ -188,9 +185,9 @@ main() {
                 which cargo >/dev/null 2>&1 &&
                     cargo install --list | sed '/v[0-9]\+\(\.[0-9]\+\)*/!d; s/v[0-9]\+\(\.[0-9]\+\)*:\?//; s/\s\+//g' >"${DOTFILES_HOME}/cargopkgs"
 
-                git add "${DOTFILES_HOME}/pkgs" "${DOTFILES_HOME}/cargopkgs"
-                ! git diff --cached --quiet -- "${DOTFILES_HOME}/pkgs" "${DOTFILES_HOME}/cargopkgs" &&
-                    git commit -m 'chore(sysupt): auto-update pkg list' -- "${DOTFILES_HOME}/pkgs" "${DOTFILES_HOME}/cargopkgs"
+                git -C "${DOTFILES_HOME}" add "${DOTFILES_HOME}/pkgs" "${DOTFILES_HOME}/cargopkgs"
+                ! git -C "${DOTFILES_HOME}" diff --cached --quiet -- "${DOTFILES_HOME}/pkgs" "${DOTFILES_HOME}/cargopkgs" &&
+                    git -C "${DOTFILES_HOME}" commit -m 'chore(sysupt): auto-update pkg list' -- "${DOTFILES_HOME}/pkgs" "${DOTFILES_HOME}/cargopkgs"
                 ;;
             '--cargo')
                 which rustup >/dev/null 2>&1 && rustup update
