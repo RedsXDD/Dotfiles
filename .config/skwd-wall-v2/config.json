@@ -1,28 +1,121 @@
 {
   "components": {
     "wallpaperSelector": {
-      "activeLayout": "custom",
-      "flipEffect": "Ignite",
-      "sandySwapStyle": "vortex",
+      "activeLayout": "BottomSlices",
       "savedLayouts": [
         {
-          "name": "custom",
+          "name": "BottomCardDeck",
           "values": {
-            "components.wallpaperSelector.cornerStyle": "straight",
-            "components.wallpaperSelector.displayMode": "sandy",
+            "components.wallpaperSelector.depthCornerAll": 12.0,
+            "components.wallpaperSelector.depthCornerStyle": "chamfered",
+            "components.wallpaperSelector.depthCornersSame": true,
+            "components.wallpaperSelector.displayMode": "slices",
             "components.wallpaperSelector.flipEffect": "Ignite",
             "components.wallpaperSelector.frameEnabled": false,
-            "components.wallpaperSelector.sandySwapStyle": "vortex",
-            "components.wallpaperSelector.skewOffset": 35,
+            "components.wallpaperSelector.gridLayout": "uniform",
+            "components.wallpaperSelector.gridStageX": 0,
+            "components.wallpaperSelector.gridStageY": 0,
+            "components.wallpaperSelector.gridThumbWidth": 300,
+            "components.wallpaperSelector.handBackdrop": false,
+            "components.wallpaperSelector.handCardWidth": 500,
+            "components.wallpaperSelector.handCornerAll": 12.0,
+            "components.wallpaperSelector.handCornerStyle": "straight",
+            "components.wallpaperSelector.handCornersSame": true,
+            "components.wallpaperSelector.handCount": 7,
+            "components.wallpaperSelector.handCut": "slant",
+            "components.wallpaperSelector.handRibbonAxis": "columns",
+            "components.wallpaperSelector.handStageX": 0,
+            "components.wallpaperSelector.handStageY": 50,
+            "components.wallpaperSelector.hexCurve": "arc",
+            "components.wallpaperSelector.hexParallax": false,
+            "components.wallpaperSelector.hexShape": "hexagon",
+            "components.wallpaperSelector.loopAround": true,
+            "components.wallpaperSelector.sandyStrands": 10.0,
+            "components.wallpaperSelector.sandySwapStyle": "weave",
             "components.wallpaperSelector.sliceParallax": true,
-            "components.wallpaperSelector.sliceSpacing": 10,
-            "components.wallpaperSelector.sliceWidth": 135,
-            "components.wallpaperSelector.sliceWobble": false
+            "components.wallpaperSelector.sliceWobble": true,
+            "general.closeOnSelection": false,
+            "motion.filterSwapSpeed": "fast"
+          }
+        },
+        {
+          "name": "BottomSlices",
+          "values": {
+            "components.wallpaperSelector.cornerStyle": "straight",
+            "components.wallpaperSelector.displayMode": "slices",
+            "components.wallpaperSelector.expandedWidth": 924.0,
+            "components.wallpaperSelector.skewOffset": 35,
+            "components.wallpaperSelector.sliceEdgeTilt": 0,
+            "components.wallpaperSelector.sliceParallax": true,
+            "components.wallpaperSelector.sliceSpacing": 5,
+            "components.wallpaperSelector.sliceStageY": 55,
+            "components.wallpaperSelector.sliceWidth": 100,
+            "components.wallpaperSelector.sliceWobble": true,
+            "components.wallpaperSelector.visibleCount": 12.0,
+            "general.closeOnSelection": false
+          }
+        },
+        {
+          "name": "DepthV2",
+          "values": {
+            "components.wallpaperSelector.cornerStyle": "straight",
+            "components.wallpaperSelector.depthCornerAll": 12.0,
+            "components.wallpaperSelector.depthCornerStyle": "straight",
+            "components.wallpaperSelector.depthCornersSame": true,
+            "components.wallpaperSelector.depthCount": 7,
+            "components.wallpaperSelector.depthHeight": 800,
+            "components.wallpaperSelector.depthSelectionFrame": true,
+            "components.wallpaperSelector.depthShadows": true,
+            "components.wallpaperSelector.depthSpacingPx": 300,
+            "components.wallpaperSelector.depthWidthPx": 1000,
+            "components.wallpaperSelector.displayMode": "depth",
+            "components.wallpaperSelector.expandedWidth": 924.0,
+            "components.wallpaperSelector.skewOffset": 35,
+            "components.wallpaperSelector.sliceEdgeTilt": 35,
+            "components.wallpaperSelector.sliceParallax": true,
+            "components.wallpaperSelector.sliceSpacing": 5,
+            "components.wallpaperSelector.sliceStageY": 60,
+            "components.wallpaperSelector.sliceWidth": 100,
+            "components.wallpaperSelector.sliceWobble": true,
+            "components.wallpaperSelector.visibleCount": 12.0,
+            "filterBar.arrangePositionEnabled": true,
+            "filterBar.arrangePositionX": 0.3035481870174408,
+            "filterBar.arrangePositionY": 96.4652099609375,
+            "filterBar.positionEnabled": true,
+            "filterBar.positionX": 17.093751907348633,
+            "filterBar.positionY": 96.62818145751952,
+            "general.closeOnSelection": false
+          }
+        },
+        {
+          "name": "SandyV2",
+          "values": {
+            "components.wallpaperSelector.displayMode": "slices",
+            "components.wallpaperSelector.sandyGrain": 32,
+            "components.wallpaperSelector.sandyStrands": 10.0,
+            "components.wallpaperSelector.sandySwapLoop": true,
+            "components.wallpaperSelector.sandySwapStyle": "vortex",
+            "general.closeOnSelection": false
           }
         }
       ],
       "sliceParallax": true,
-      "sliceWobble": false
+      "sliceWobble": true
+    }
+  },
+  "display": {
+    "backgroundColors": {
+      "eDP-1": "#000000"
+    },
+    "backgroundModes": {
+      "eDP-1": "blur"
+    },
+    "fillMode": "fill",
+    "fillModes": {
+      "eDP-1": "fit"
+    },
+    "outputLocks": {
+      "eDP-1": false
     }
   },
   "drawing": {
@@ -44,6 +137,7 @@
     "resolutionPresets": []
   },
   "general": {
+    "closeOnSelection": false,
     "locale": "",
     "notifyOnWallpaperChange": false,
     "randomRotate": false,
@@ -53,13 +147,13 @@
   "keys": {
     "apply": "",
     "autocomplete": "none",
-    "colorNext": "]",
-    "colorPrev": "[",
+    "colorNext": "none",
+    "colorPrev": "none",
     "downloads": "shift+d",
     "favourite": "",
     "filterBar": "s",
-    "folderNext": "shift+l",
-    "folderPrev": "shift+h",
+    "folderNext": "]",
+    "folderPrev": "[",
     "folderToggle": "ctrl+a",
     "hiddenFolders": "",
     "jumpFirst": "g",
@@ -72,33 +166,67 @@
     "pageForward": "ctrl+d",
     "playlists": "",
     "randomApply": "r",
+    "searchMode": "tab",
     "settings": "",
     "sortNext": "alt+l",
     "sortPrev": "alt+h",
     "tagCloud": "/",
-    "typeNext": "n",
-    "typePrev": "shift+n"
+    "typeNext": "shift+l",
+    "typePrev": "shift+h"
   },
   "library": {
+    "excludedFolders": [],
     "folders": [
       "~/Pictures/wallpapers/anime",
       "~/Pictures/wallpapers/misc",
       "~/Pictures/wallpapers/best",
       "~/Videos/opt/wallpapers",
-      "~/Videos/opt/wallpapers/muted"
+      "~/Videos/opt/wallpapers/muted",
+      "~/Pictures/wallpapers/colorschemes"
+    ],
+    "profile": "new-profile",
+    "profiles": [
+      {
+        "exclude": [],
+        "hide": [
+          "/home/Reds/Pictures/wallpapers/colorschemes"
+        ],
+        "id": "new-profile",
+        "name": "NoColorSchemes",
+        "show": []
+      }
     ]
   },
+  "motion": {},
   "paper": {
     "engine": "skwd-paper",
     "wallpaperLayer": "background"
   },
   "performance": {
+    "gpuDevice": "uuid:00000000050000000000000000000000",
     "imageOptimizeResolution": "1080p"
   },
   "pickerLayouts": {
     "outputs": {
       "BOE 0x0A56 @ eDP-1": {
-        "positions": {},
+        "positions": {
+          "arrange": {
+            "alignment": "bottomLeft",
+            "offset": {
+              "x": 7.28515625,
+              "y": -12.11962890625
+            },
+            "reference": "screen"
+          },
+          "bar": {
+            "alignment": "bottom",
+            "offset": {
+              "x": 0.0,
+              "y": -14.319580078125
+            },
+            "reference": "screen"
+          }
+        },
         "values": {
           "components.wallpaperSelector.avoidAreas": null,
           "components.wallpaperSelector.collectionCorners": null,
@@ -117,10 +245,10 @@
           "components.wallpaperSelector.depthSkew": null,
           "components.wallpaperSelector.depthSpacingPx": null,
           "components.wallpaperSelector.depthWidthPx": null,
-          "components.wallpaperSelector.displayMode": "sandy",
+          "components.wallpaperSelector.displayMode": "slices",
           "components.wallpaperSelector.enabled": null,
-          "components.wallpaperSelector.expandedWidth": null,
-          "components.wallpaperSelector.frameEnabled": false,
+          "components.wallpaperSelector.expandedWidth": 924.0,
+          "components.wallpaperSelector.frameEnabled": null,
           "components.wallpaperSelector.frameHeight": null,
           "components.wallpaperSelector.frameWidth": null,
           "components.wallpaperSelector.frameX": null,
@@ -234,17 +362,17 @@
           "components.wallpaperSelector.sandyWaist": null,
           "components.wallpaperSelector.showTypeBadges": null,
           "components.wallpaperSelector.skewOffset": 35,
-          "components.wallpaperSelector.sliceEdgeTilt": null,
+          "components.wallpaperSelector.sliceEdgeTilt": 0,
           "components.wallpaperSelector.sliceFilterBarOffsetX": null,
           "components.wallpaperSelector.sliceFilterBarOffsetY": null,
           "components.wallpaperSelector.sliceHeight": null,
           "components.wallpaperSelector.sliceSearchPanelOffsetX": null,
           "components.wallpaperSelector.sliceSearchPanelOffsetY": null,
           "components.wallpaperSelector.sliceShadows": null,
-          "components.wallpaperSelector.sliceSpacing": 10,
+          "components.wallpaperSelector.sliceSpacing": 5,
           "components.wallpaperSelector.sliceStageX": null,
-          "components.wallpaperSelector.sliceStageY": null,
-          "components.wallpaperSelector.sliceWidth": 135,
+          "components.wallpaperSelector.sliceStageY": 55,
+          "components.wallpaperSelector.sliceWidth": 100,
           "components.wallpaperSelector.tagCloudHeight": null,
           "components.wallpaperSelector.tagCloudOffsetX": null,
           "components.wallpaperSelector.tagCloudOffsetY": null,
@@ -253,7 +381,7 @@
           "components.wallpaperSelector.tagCloudPositionY": null,
           "components.wallpaperSelector.tagCloudRows": null,
           "components.wallpaperSelector.tagCloudWidth": null,
-          "components.wallpaperSelector.visibleCount": null,
+          "components.wallpaperSelector.visibleCount": 12.0,
           "filterBar.buttonOrder": null,
           "filterBar.hiddenButtons": null,
           "filterBar.offsetX": null,
@@ -288,7 +416,7 @@
           "filterBar.show.type.we": null,
           "filterBar.show.widgets": false,
           "filterBar.sticky": false,
-          "filterBar.visualStyle": "match",
+          "filterBar.visualStyle": "wall",
           "general.filterBarVisibility": "hidden"
         },
         "viewport": {
@@ -316,7 +444,7 @@
           "components.wallpaperSelector.depthSkew": null,
           "components.wallpaperSelector.depthSpacingPx": null,
           "components.wallpaperSelector.depthWidthPx": null,
-          "components.wallpaperSelector.displayMode": "wall",
+          "components.wallpaperSelector.displayMode": "slices",
           "components.wallpaperSelector.enabled": null,
           "components.wallpaperSelector.expandedWidth": null,
           "components.wallpaperSelector.frameEnabled": null,
@@ -501,7 +629,7 @@
   "playback": {
     "fullscreen": true,
     "fullscreenScope": "display",
-    "muteOnOtherAudio": false
+    "muteOnOtherAudio": true
   },
   "postProcessing": [
     {
