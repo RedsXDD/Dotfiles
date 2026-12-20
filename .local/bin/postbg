@@ -65,14 +65,23 @@ if echo "${WALLPAPER_MIMETYPE}" | grep -i -q '^image/*'; then
             print_exitcode ERROR "Unable to extract thumbnail from video wallpaper ${WALLPAPER}"
     )
 elif echo "${WALLPAPER_MIMETYPE}" | grep -i -q '^video/*'; then
+    errmsg="Unable to extract thumbnail from video wallpaper ${WALLPAPER}"
     tmp_output_filename="$(mktemp)"
-    trap 'rm -rf "${tmp_output_filename}"' 0 1 15
+    trap 'rm -f "${tmp_output_filename}" "${tmp_output_filename}-"*.png' 0 1 15
 
     [ ! -f "${PNG_THUMBNAIL}" ] && (
-        ffmpeg -y -i "${WALLPAPER}" -frames:v 1 "${tmp_output_filename}-%03d.png" ||
-            print_exitcode ERROR "Unable to extract thumbnail from video wallpaper ${WALLPAPER}"
+        duration=$(LC_NUMERIC=C ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "${WALLPAPER}" 2>/dev/null)
+        if [ -n "${duration}" ] && [ "${duration}" != "N/A" ]; then
+            half_duration=$(LC_NUMERIC=C awk "BEGIN {print ${duration} / 2}")
+            ffmpeg -y -ss "${half_duration}" -i "${WALLPAPER}" -frames:v 1 "${tmp_output_filename}-%03d.png" ||
+                print_exitcode ERROR "${errmsg}"
+        else
+            ffmpeg -y -i "${WALLPAPER}" -frames:v 1 "${tmp_output_filename}-%03d.png" ||
+                print_exitcode ERROR "${errmsg}"
+        fi
     )
 
+    errmsg=
     mv -vf "${tmp_output_filename}-001.png" "${PNG_THUMBNAIL}" 2>/dev/null
 fi
 
