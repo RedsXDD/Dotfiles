@@ -64,7 +64,6 @@ if echo "${WALLPAPER_MIMETYPE}" | grep -i -q '^image/*'; then
         ffmpeg -y -i "${WALLPAPER}" "${PNG_THUMBNAIL}" ||
             print_exitcode ERROR "Unable to extract thumbnail from video wallpaper ${WALLPAPER}"
     )
-
 elif echo "${WALLPAPER_MIMETYPE}" | grep -i -q '^video/*'; then
     tmp_output_filename="$(mktemp)"
     trap 'rm -rf "${tmp_output_filename}"' 0 1 15
@@ -82,8 +81,8 @@ if [ -s "${PNG_THUMBNAIL}" ] && [ ! -f "${PNG_THUMBNAIL}" ]; then
     exit 1
 fi
 
-WALLPAPER="${PNG_THUMBNAIL}"
 printf '%s\n' "${WALLPAPER}" >"${CACHE_WALLTXT}"
+WALLPAPER="${PNG_THUMBNAIL}"
 ln -sf "${WALLPAPER}" "${CACHE_WALLPNG}" || print_exitcode ERROR "Couldn't create symlink for cached wallpaper file"
 
 # shellcheck disable=2016
