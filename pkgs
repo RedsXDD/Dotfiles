@@ -11,7 +11,6 @@ atuin
 auto-cpufreq
 autoconf
 automake
-awww
 base
 bat
 bc
@@ -98,7 +97,6 @@ mediainfo
 mold
 mpd
 mpv
-mpvpaper
 neovim-git
 networkmanager
 networkmanager-runit
@@ -120,6 +118,7 @@ pandoc-bin
 paru
 patch
 pcmanfm
+pipewire-alsa
 pipewire-pulse
 pkgconf
 polkit-gnome
@@ -141,6 +140,8 @@ sccache-bin
 sddm
 sddm-runit
 shellcheck-bin
+skwd-lens-bin
+skwd-wall-v2-bin
 socat
 starship
 stow
@@ -168,8 +169,8 @@ ttf-ubuntu-mono-nerd
 ttf-ubuntu-nerd
 ufw
 unicode-character-database
+vulkan-radeon
 wallust-git
-waypaper-git
 wev
 wezterm-git
 wget
