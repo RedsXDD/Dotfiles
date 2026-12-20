@@ -18,6 +18,7 @@ local M = {
     workspaces = {
         ["1"] = {
             "[Zz]ellij",
+            "dev.[Zz]ellij.[Zz]ellij",
         },
         ["2"] = {
             "org.keepassxc.KeePassXC",
