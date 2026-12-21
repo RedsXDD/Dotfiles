@@ -1,0 +1,74 @@
+#!/usr/bin/env sh
+
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
+print_exitcode() {
+    exit_code="${1}"
+    message="${2}"
+    case "${exit_code}" in
+        'sucess')
+            echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+            ;;
+        'error')
+            echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+            ;;
+        'SUCESS')
+            echo "$(tput setaf 2 bold)SUCESS: $(tput sgr0)${message}"
+            exit 0
+            ;;
+        'ERROR')
+            echo "$(tput setaf 1 bold)ERROR: $(tput sgr0)${message}"
+            exit 1
+            ;;
+    esac
+}
+
+print_helppage() {
+    cat <<EOF_HELPPAGE
+Usage: ${SCRIPT_NAME} [DIRECTORY(s)...]
+Recursively searches all valid directories inside the root dir(s) specified in [DIRECTORY(s)...] and adds each entry to the zoxide database.
+
+Arguments:
+  -d, --depth <DEPTH>  - Set the maximum depth for the recursive search.
+  -s, --score <SCORE>      - The rank to increment each entry if it exists on the 
+                             zoxide database or initialize it with if it doesn't.
+  -h, --help               - Display this help and exit
+EOF_HELPPAGE
+    exit 0
+}
+
+if ! which zoxide >/dev/null 2>&1; then
+    print_exitcode ERROR 'zoxide not installed!'
+    exit 1
+fi
+
+while [ "${1}" ]; do
+    case "${1}" in
+        '-d' | '--depth')
+            shift
+            MAXDEPTH="${1}"
+            ;;
+        '-s' | '--score')
+            shift
+            SCORE="${1}"
+            ;;
+        '--')
+            shift
+            break
+            ;;
+        '' | 'help' | '-h' | '--help') print_helppage ;;
+        '-'*)
+            print_exitcode ERROR "option '${1}' could not be found, please refer to '--help' for a list of all possible options."
+            exit 1
+            ;;
+    esac
+    PATHS="${1} ${PATHS}"
+    shift
+done
+
+MAXDEPTH="${MAXDEPTH:-3}"
+[ -z "${PATHS}" ] && print_exitcode ERROR 'Make sure to provide at least one directory path.'
+if [ -z "${SCORE}" ]; then
+    eval "find ${PATHS} -maxdepth ${MAXDEPTH} -type d -exec zoxide add -- '{}' \;"
+else
+    eval "find ${PATHS} -maxdepth ${MAXDEPTH} -type d -exec zoxide add --score ${SCORE} -- '{}' \;"
+fi
