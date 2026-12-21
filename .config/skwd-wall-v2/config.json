@@ -184,13 +184,13 @@
       "~/Videos/opt/wallpapers/muted",
       "~/Pictures/wallpapers/colorschemes"
     ],
-    "profile": "new-profile",
+    "profile": "everything",
     "profiles": [
       {
-        "exclude": [],
-        "hide": [
+        "exclude": [
           "/home/Reds/Pictures/wallpapers/colorschemes"
         ],
+        "hide": [],
         "id": "new-profile",
         "name": "NoColorSchemes",
         "show": []
@@ -666,6 +666,6 @@
       "sort": "favorites"
     }
   },
-  "wallpaperMute": false,
+  "wallpaperMute": true,
   "wallpaperVolume": 100
 }
