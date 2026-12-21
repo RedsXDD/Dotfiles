@@ -41,18 +41,19 @@ Usage: ${SCRIPT_NAME} [OPTION(s)...]
 Update and/or reload system packages/databases/configurations based on [OPTION]
 
 Arguments:
-  --all      - Same as running ${SCRIPT_NAME} with all options set all at the same time.
-  --mandb    - Update the entire mandb database if present.
-  --hyprpm   - Update all hyprland plugins if at least one is in use.
-  --tldr     - Update the entire database for "$ tldr ..." commands.
-  --yazi     - Update all yazi plugins if at least one is installed.
-  --cargo    - Update all packages installed directly with "$ cargo install ...".
-  --mpv      - Updates all of mpv's plugins based on the ones used by the author of this script.
-  --mvi      - Updates all of mvi's plugins based on the ones used by the author of this script.
-  --pkglist  - Update pacman's and cargo's pkg lists on the authors dotfiles repo.
-  --pacman   - Update all of pacman's and aur system packages, supports either "paru" or "yay" as valid aur helpers.
-  --help     - Display this help and exit
+  --all       - Same as running ${SCRIPT_NAME} with all options set all at the same time.
+  --mandb     - Update the entire mandb database if present.
+  --hyprpm    - Update all hyprland plugins if at least one is in use.
+  --tldr      - Update the entire database for "$ tldr ..." commands.
+  --yazi      - Update all yazi plugins if at least one is installed.
+  --cargo     - Update all packages installed directly with "$ cargo install ...".
+  --mpv       - Updates all of mpv's plugins based on the ones used by the author of this script.
+  --mvi       - Updates all of mvi's plugins based on the ones used by the author of this script.
+  --pkglist   - Update pacman's and cargo's pkg lists on the authors dotfiles repo.
+  --pacman    - Update all of pacman's and aur system packages, supports either "paru" or "yay" as valid aur helpers.
+  -h, --help  - Display this help and exit
 EOF_HELPPAGE
+    exit 0
 }
 
 mpvmvi_download_plugin() {
