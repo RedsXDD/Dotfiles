@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+
+SCRIPT_NAME="$(basename "$(readlink -f -- "${0}")")"
+INPUT="${1}"
+OUTPUT="${2}"
+OUTPUT_DIR="$(dirname "${INPUT}")"
+[ ! -d "${OUTPUT_DIR}" ] && mkdir -pv "${OUTPUT_DIR}"
+
+filename="$(basename "${INPUT}")"
+name="${filename%.*}"
+OUTPUT="${OUTPUT_DIR}/${OUTPUT:-${name}}"
+ffmpeg \
+    -i "${INPUT}" \
+    -y \
+    -loglevel datetime+level+verbose \
+    -threads 1 \
+    -map_metadata -1 \
+    -vf "scale='if(gt(iw,ih),min(iw,1920),-2)':'if(gt(iw,ih),-2,min(ih,1080))':flags=lanczos,format=yuv420p10le" \
+    -c:v libaom-av1 \
+    -still-picture 1 \
+    -crf 18 \
+    -cpu-used 2 \
+    "${OUTPUT}.${SCRIPT_NAME}.avif" </dev/null 2>&1 | tee -a "${SCRIPT_NAME}.log"
