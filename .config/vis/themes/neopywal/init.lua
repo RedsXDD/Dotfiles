@@ -20,22 +20,22 @@ local O = {
 }
 
 local base_16_colors = {
-    base00 = C.background,
-    base01 = C.foreground,
-    base02 = C.color1,
-    base03 = C.color4,
-    base04 = C.color2,
-    base05 = C.color6,
-    base06 = C.color5,
-    base07 = C.color3,
-    base08 = C.color8,
-    base09 = C.warn,
-    base0A = C.color5,
-    base0B = C.foreground,
-    base0C = C.color6,
-    base0D = C.color2,
-    base0E = C.color5,
-    base0F = C.color3,
+    base00 = C.background, -- background
+    base01 = U.blend(C.foreground, C.background, 0.073), -- bg_alt/colloid-wallust dark-650
+    base02 = U.blend(C.background, C.color8, 0.7), -- lualine_c/statusline
+    base03 = U.blend(C.background, C.color8, 0.5), -- lualine_b/cursorline
+    base04 = U.blend(C.background, C.foreground, 0.5), -- comment
+    base05 = C.foreground, -- foreground
+    base06 = C.color7, -- cursor/color7
+    base07 = C.color15, -- color15
+    base08 = C.color1, -- red
+    base09 = C.color5, -- pink
+    base0A = C.color3, -- yellow
+    base0B = C.color2, -- green
+    base0C = C.color6, -- cyan
+    base0D = C.color4, -- blue
+    base0E = U.blacken(U.blend(C.color5, C.color4, 0.5), 0.15), -- purple
+    base0F = C.color8, -- color8
 }
 
 -- A background that keeps the one under it: 'default' on later vis.
