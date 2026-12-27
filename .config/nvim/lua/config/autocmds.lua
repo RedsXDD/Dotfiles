@@ -42,6 +42,22 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     command = "set filetype=tmux",
 })
 
+-- Set bash filetype for PKGBUILD files.
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+    desc = "Set bash filetype for PKGBUILD files.",
+    group = augroup("set_pkgbuild_filetypes"),
+    pattern = "*.PKGBUILD",
+    command = "set filetype=bash",
+})
+
+-- Set bash filetype for SRCINFO files.
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+    desc = "Set bash filetype for SRCINFO files.",
+    group = augroup("set_srcinfo_filetypes"),
+    pattern = "*.SRCINFO",
+    command = "set filetype=dosini",
+})
+
 -- Ensures that when exiting NeoVim, Zellij returns to normal mode.
 vim.api.nvim_create_autocmd("VimLeave", {
     pattern = "*",
