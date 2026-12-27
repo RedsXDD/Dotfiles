@@ -285,8 +285,7 @@ if lspc ~= nil then
         hint = C.hint,
     }) do
         lspc.diagnostic_styles = lspc.diagnostic_styles or {}
-        lspc.diagnostic_styles[severity] =
-            fg(color, "underlcurl,back:" .. keep_bg)
+        lspc.diagnostic_styles[severity] = bg(keep_bg):fg(color, "underlcurl")
     end
 end
 
