@@ -10,7 +10,7 @@
     - 3. Translates 'bg', 'fg', and 'styles' tables into vis-compatible comma-separated
          strings (e.g., "back:#xxx,fore:#yyy,bold,italics"), automatically correcting
          "italic" to "italics" as required by vis.
-    - 4. Strips "@" and "@lsp." prefixes and lowercases all output keys for compatibility with both plugins from above.
+    - 4. Strips "@", "@lsp.", "@lsp.type." and "@lsp.typemod." prefixes and lowercases all output keys for compatibility with both plugins from above.
     - 5. Caches the resolved tables to prevent redundant parsing on subsequent calls.
 ]]
 
@@ -129,8 +129,10 @@ function M.get.st(C, U)
     for k in pairs(lsp) do
         local vis_str = resolve_style(k, combined_map, C)
         if vis_str then
-            -- Remove '@lsp.' prefix and lowercase the key
-            local vis_key = k:gsub("^@lsp%.", ""):lower()
+            local vis_key = k:lower()
+            vis_key = vis_key:gsub("^@lsp%.typemod%.", "")
+            vis_key = vis_key:gsub("^@lsp%.type%.", "")
+            vis_key = vis_key:gsub("^@lsp%.", "")
             resolved[vis_key] = vis_str
         else
             -- Delete the associated key-value pair where the link was originally present
