@@ -134,7 +134,6 @@ return {
                         SelectMode = { link = "VisualMode" },
                         TerminalNormalMode = { link = "NormalMode" },
                         BiscuitColor = { link = "LspInlayHint" },
-                        Comment = { fg = U.brighten(C.color8, 0.2) },
                         SnacksPickerInput = { bg = C.background },
                         BlinkCmpDoc = { link = "Pmenu" },
                         BlinkCmpDocBorder = { link = "Pmenu" },
