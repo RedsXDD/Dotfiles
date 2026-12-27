@@ -1,9 +1,20 @@
 local M = {}
 local U = require("utils.color")
 
+--[[
+    NOTE:
+    base01 = dt(0) returns = 0.9297
+    base02 = dt(1) returns = 0.78646666666667
+    base03 = dt(2) returns = 0.64323333333334
+    base04 = dt(3) returns = 0.50000000000001
+             dt(5) returns = 0.21353333333335
+             dt(6) returns = 0.07030000000002
+             dt(< 0 or 7 -> inf) returns = 0
+]]
 ---@return number
 ---@param factor number
 local function dt(factor)
+    if factor < 0 or factor >= 7 then return 0 end
     local x0 = 0.0703
     local delta = 0.14323333333333
     return (1 - (x0 + factor * delta))
@@ -43,22 +54,22 @@ function M.get()
     end
 
     C.base16 = {
-        base00 = C.background, -- bg
-        base01 = U.blend(C.background, C.foreground, dt(0)), -- statusline / ~ colloid_wallust grey-650
-        base02 = U.blend(C.background, C.foreground, dt(1)), -- selection bg / ~ colloid_wallust grey-550
-        base03 = U.blend(C.background, C.foreground, dt(2)), -- comment / ~ colloid_wallust grey-450
-        base04 = U.blend(C.background, C.foreground, dt(3)), -- dark fg / colloid_wallust grey-350
-        base05 = C.foreground, -- fg / colloid_wallust grey-000
-        base06 = U.blend(C.foreground, "#ffffff", dt(2)), -- cursor/color7 / light fg (generally unused as light fg)
-        base07 = U.blend(C.foreground, "#ffffff", dt(3)), -- color15 / light bg (generally unused as light bg)
-        base08 = C.color1, -- red
-        base09 = U.blend(C.color1, C.color3, 0.5), -- orange
-        base0A = C.color3, -- yellow
-        base0B = C.color2, -- green
-        base0C = C.color6, -- cyan
-        base0D = C.color4, -- blue
-        base0E = C.color5, -- pink
-        base0F = C.color8, -- "deprecated" / grey
+        base00 = C.background, -- bg.
+        base01 = U.blend(C.background, C.foreground, dt(0)), -- statusline.
+        base02 = U.blend(C.background, C.foreground, dt(1)), -- selection bg.
+        base03 = U.blend(C.background, C.foreground, dt(2)), -- comment.
+        base04 = U.blend(C.background, C.foreground, dt(3)), -- dark fg.
+        base05 = C.foreground, -- fg.
+        base06 = U.blend(C.foreground, "#ffffff", dt(2)), -- cursor / color7 / light fg (generally unused in base16 spec).
+        base07 = U.blend(C.foreground, "#ffffff", dt(3)), -- color15 / light bg (generally unused in base16 spec).
+        base08 = C.color1, -- red.
+        base09 = U.blend(C.color1, C.color3, 0.5), -- orange.
+        base0A = C.color3, -- yellow.
+        base0B = C.color2, -- green.
+        base0C = C.color6, -- cyan.
+        base0D = C.color4, -- blue.
+        base0E = C.color5, -- pink.
+        base0F = C.color8, -- "deprecated" / grey.
     }
 
     C.selection = U.blend(C.color5, C.background, 0.2)
