@@ -48,7 +48,9 @@ vis.events.subscribe(vis.events.WIN_OPEN, function()
 
     vis:map(vis.modes.VISUAL, " y", '"+y"')
     vis:map(vis.modes.VISUAL, " p", '"+p"')
-    vis:map(vis.modes.NORMAL, " p", '"+p"')
+    vis:map(vis.modes.NORMAL, " P", '"+P"')
+    vis:map(vis.modes.NORMAL, " -", ":vsplit ")
+    vis:map(vis.modes.NORMAL, " _", ":split ")
     vis:map(vis.modes.NORMAL, " n", function()
         local fpath = vis.win.file.path
         local handle = io.popen("pwd")
