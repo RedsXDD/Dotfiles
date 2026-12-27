@@ -373,18 +373,5 @@ local st = package.loaded["plugins/vis-semantic-tokens"]
 if not ts and not st then return end
 
 local mapper = require("themes/neopywal.mapper")
-if ts then
-    ts.styles = ts.styles or {}
-    local ts_styles = mapper.get.ts(C, U, O)
-    for k, v in pairs(ts_styles) do
-        ts.styles[k] = v
-    end
-end
-
-if st then
-    st.styles = st.styles or {}
-    local st_styles = mapper.get.st(C, U, O)
-    for k, v in pairs(st_styles) do
-        st.styles[k] = v
-    end
-end
+ts.styles = mapper.get.ts(C, U, O) or {}
+st.styles = mapper.get.st(C, U, O) or {}
