@@ -82,10 +82,12 @@ vis:command_register("lua", function(arg)
     fn()
 end, "Evaluate a piece of Lua code")
 
-vis.events.subscribe(
-    vis.events.INIT,
-    function() vis:command("set theme neopywal") end
-)
+vis.events.subscribe(vis.events.INIT, function()
+    vis.ui.layout = vis.ui.layouts.VERTICAL
+    vis:command("set theme neopywal")
+    vis:command("set ignorecase true")
+    vis:command("set shell /bin/sh")
+end)
 
 vis.events.subscribe(vis.events.WIN_OPEN, function()
     vis:command("set tabwidth 4")
@@ -96,7 +98,6 @@ vis.events.subscribe(vis.events.WIN_OPEN, function()
     vis:command("set relativenumbers true")
     vis:command("set autoindent true")
     vis:command("set escdelay 1")
-    vis:command("set ignorecase")
     vis:command("set showspaces false")
     vis:command("set showtabs false")
     vis:command("set expandtab on")
