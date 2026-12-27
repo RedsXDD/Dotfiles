@@ -1,7 +1,15 @@
 local M = {}
 local U = require("utils.color")
 
----@return WallustPalette
+---@return number
+---@param factor number
+local function dt(factor)
+    local x0 = 0.0703
+    local delta = 0.14323333333333
+    return (1 - (x0 + factor * delta))
+end
+
+---@return VisConfig.palette
 function M.get()
     -- Import wallust colorscheme from ~/.cache/wallust/colors.lua template.
     local C = nil
@@ -33,6 +41,25 @@ function M.get()
         C.dim_bg = "black"
         C.visual = "bright_magenta"
     end
+
+    C.base16 = {
+        base00 = C.background, -- bg
+        base01 = U.blend(C.background, C.foreground, dt(0)), -- statusline / ~ colloid_wallust grey-650
+        base02 = U.blend(C.background, C.foreground, dt(1)), -- selection bg / ~ colloid_wallust grey-550
+        base03 = U.blend(C.background, C.foreground, dt(2)), -- comment / ~ colloid_wallust grey-450
+        base04 = U.blend(C.background, C.foreground, dt(3)), -- dark fg / colloid_wallust grey-350
+        base05 = C.foreground, -- fg / colloid_wallust grey-000
+        base06 = U.blend(C.foreground, "#ffffff", dt(2)), -- cursor/color7 / light fg (generally unused as light fg)
+        base07 = U.blend(C.foreground, "#ffffff", dt(3)), -- color15 / light bg (generally unused as light bg)
+        base08 = C.color1, -- red
+        base09 = U.blend(C.color1, C.color3, 0.5), -- orange
+        base0A = C.color3, -- yellow
+        base0B = C.color2, -- green
+        base0C = C.color6, -- cyan
+        base0D = C.color4, -- blue
+        base0E = C.color5, -- pink
+        base0F = C.color8, -- "deprecated" / grey
+    }
 
     C.selection = U.blend(C.color5, C.background, 0.2)
     C.statusline = U.blend(C.color8, C.background, 0.3)
@@ -108,7 +135,7 @@ function M.get()
     C.rainbow5 = C.color6
     C.rainbow6 = C.color4
 
-    return C --[[@as WallustPalette]]
+    return C --[[@as VisConfig.palette]]
 end
 
 return M

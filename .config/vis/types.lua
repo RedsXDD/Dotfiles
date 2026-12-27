@@ -1,4 +1,23 @@
----@class WallustPalette
+---@class VisConfig.palette.base16
+---@field base00 string -- bg
+---@field base01 string -- statusline / ~ colloid_wallust grey-650
+---@field base02 string -- selection bg / ~ colloid_wallust grey-550
+---@field base03 string -- comment / ~ colloid_wallust grey-450
+---@field base04 string -- dark fg / colloid_wallust grey-350
+---@field base05 string -- fg / colloid_wallust grey-000
+---@field base06 string -- cursor/color7 / light fg (generally unused as light fg)
+---@field base07 string -- color15 / light bg (generally unused as light bg)
+---@field base08 string -- red
+---@field base09 string -- orange
+---@field base0A string -- yellow
+---@field base0B string -- green
+---@field base0C string -- cyan
+---@field base0D string -- blue
+---@field base0E string -- pink
+---@field base0F string -- "deprecated" / grey
+
+---@class VisConfig.palette
+---@field base16 VisConfig.palette.base16
 ---@field background string
 ---@field foreground string
 ---@field cursor string
