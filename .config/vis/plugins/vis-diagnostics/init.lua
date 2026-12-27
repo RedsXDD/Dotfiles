@@ -32,7 +32,7 @@ local M = {
     names = { "error", "warning", "info", "hint" },
     styles = {
         letters = { "[E]", "[W]", "[I]", "[H]" },
-        message = {
+        messages = {
             "fore:red",
             "fore:yellow",
             "fore:blue",
@@ -163,7 +163,7 @@ local function pill(diagnostic, room)
     if M.draw_letters then
         letters = M.styles.letters[severity(diagnostic)] .. " "
     end
-    local style = M.styles.message[severity(diagnostic)] --[[@as string]]
+    local style = M.styles.messages[severity(diagnostic)] --[[@as string]]
     local tint = style:match("back:(#%x+)") or style:match("back:(%a+)") -- the caps, where the theme gives the pill a background
     local caps = tint and 2 or 0
     local text = tostring(diagnostic.message):gsub("%s*\n%s*", " ")

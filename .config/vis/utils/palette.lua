@@ -1,9 +1,10 @@
 local M = {}
 local U = require("utils.color")
 
+---@return WallustPalette
 function M.get()
     -- Import wallust colorscheme from ~/.cache/wallust/colors.lua template.
-    local C = nil --[[@class WallustPalette]]
+    local C = nil
     local has_C = nil
     local xdg_cache_dir = "" .. os.getenv("XDG_CACHE_HOME")
         or os.getenv("HOME") .. "/.cache"
@@ -29,7 +30,6 @@ function M.get()
         C.color13 = "bright_magenta"
         C.color14 = "bright_cyan"
         C.color15 = "bright_white"
-        C.color16 = "yellow"
         C.dim_bg = "black"
         C.visual = "bright_magenta"
     end
@@ -108,7 +108,7 @@ function M.get()
     C.rainbow5 = C.color6
     C.rainbow6 = C.color4
 
-    return C
+    return C --[[@as WallustPalette]]
 end
 
 return M

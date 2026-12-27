@@ -1,4 +1,11 @@
 require("vis")
+vis.events.subscribe(vis.events.INIT, function()
+    vis.ui.layout = vis.ui.layouts.VERTICAL
+    vis:command("set theme neopywal")
+    vis:command("set ignorecase true")
+    vis:command("set shell /bin/sh")
+end)
+
 local config_home = os.getenv("XDG_CONFIG_HOME")
     or os.getenv("HOME") .. "/.config"
 
@@ -46,7 +53,6 @@ require("config/smartindent")
 require("config/statusbar")
 require("config/cmp")
 require("config/peek")
-require("config/yank")
 require("config/format")
 require("config/paw")
 require("config/exchange")
@@ -81,13 +87,6 @@ vis:command_register("lua", function(arg)
     end
     fn()
 end, "Evaluate a piece of Lua code")
-
-vis.events.subscribe(vis.events.INIT, function()
-    vis.ui.layout = vis.ui.layouts.VERTICAL
-    vis:command("set theme neopywal")
-    vis:command("set ignorecase true")
-    vis:command("set shell /bin/sh")
-end)
 
 vis.events.subscribe(vis.events.WIN_OPEN, function()
     vis:command("set tabwidth 4")

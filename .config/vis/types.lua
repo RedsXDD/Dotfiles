@@ -67,12 +67,72 @@
 ---@field variable string
 ---@field visual string
 ---@field warn string
+---@field rainbow1 string
+---@field rainbow2 string
+---@field rainbow3 string
+---@field rainbow4 string
+---@field rainbow5 string
+---@field rainbow6 string
 
----@class VisConfig.themes.neopywal.set_style.style_opts
----@field back? string
----@field fore? string
+---@class VisConfig.valid_highlights
+---@field altfont? boolean
+---@field background? integer|string
+---@field bg? integer|string
+---@field bg_indexed? boolean
+---@field blend? integer
+---@field blink? boolean
 ---@field bold? boolean
----@field italics? boolean
----@field underlined? boolean
+---@field conceal? boolean
+---@field ctermbg? integer|string
+---@field ctermfg? integer|string
+---@field default? boolean
+---@field dim? boolean
+---@field fallback? boolean
+---@field fg? integer|string
+---@field fg_indexed? boolean
+---@field font? string
+---@field force? boolean
+---@field foreground? integer|string
+---@field italic? boolean
+---@field link? integer|string
+---@field link_global? integer|string
+---@field nocombine? boolean
+---@field overline? boolean
 ---@field reverse? boolean
----@field keep_attribute? boolean
+---@field sp? integer|string
+---@field special? integer|string
+---@field standout? boolean
+---@field strikethrough? boolean
+---@field undercurl? boolean
+---@field underdashed? boolean
+---@field underdotted? boolean
+---@field underdouble? boolean
+---@field underline? boolean
+---@field update? boolean
+---@field url? string
+---@field gui? VisConfigAlias.highlight_styles[]
+---@field guibg? string
+---@field guifg? string
+---@field guisp? string
+---@field styles? VisConfigAlias.highlight_styles[]
+
+---@alias VisConfigAlias.highlight_styles
+---| "bold"
+---| "underline"
+---| "undercurl"
+---| "underdouble"
+---| "underdotted"
+---| "underdashed"
+---| "strikethrough"
+---| "reverse"
+---| "inverse"
+---| "italic"
+---| "standout"
+---| "altfont"
+---| "dim"
+---| "blink"
+---| "conceal"
+---| "overline"
+---| "nocombine"
+---| "NONE"
+---@alias VisConfigAlias.basic_module.get table<string, VisConfig.valid_highlights>
