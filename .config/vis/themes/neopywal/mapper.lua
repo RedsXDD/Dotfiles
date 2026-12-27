@@ -62,14 +62,15 @@ end
 --- Generates and caches the treesitter styles.
 --- @param C table The color palette.
 --- @param U table The utility module.
+--- @param O table The options table.
 --- @return table resolved_ts A table of vis-compatible style strings.
-function M.get.ts(C, U)
+function M.get.ts(C, U, O)
     if ts_cache ~= nil then
         return ts_cache --[[@as table]]
     end
 
-    local syntax = require("themes/neopywal.syntax").get(C, U)
-    local treesitter = require("themes/neopywal.treesitter").get(C, U)
+    local syntax = require("themes/neopywal.syntax").get(C, U, O)
+    local treesitter = require("themes/neopywal.treesitter").get(C, U, O)
 
     -- Combine syntax and treesitter maps so treesitter can link to syntax
     local combined_map = {}
@@ -100,18 +101,19 @@ end
 --- Generates and caches the LSP semantic token styles.
 --- @param C table The color palette.
 --- @param U table The utility module.
+--- @param O table The options table.
 --- @return table resolved_st A table of vis-compatible style strings.
-function M.get.st(C, U)
+function M.get.st(C, U, O)
     if st_cache ~= nil then
         return st_cache --[[@as table]]
     end
 
     -- Ensure ts_cache is built first (also builds combined_map dependencies)
-    M.get.ts(C, U)
+    M.get.ts(C, U, O)
 
-    local syntax = require("themes/neopywal.syntax").get(C, U)
-    local treesitter = require("themes/neopywal.treesitter").get(C, U)
-    local lsp = require("themes/neopywal.lsp").get(C, U)
+    local syntax = require("themes/neopywal.syntax").get(C, U, O)
+    local treesitter = require("themes/neopywal.treesitter").get(C, U, O)
+    local lsp = require("themes/neopywal.lsp").get(C, U, O)
 
     -- Combine all maps so lsp can link to treesitter or syntax if needed
     local combined_map = {}

@@ -2,6 +2,22 @@ local is_tty = os.getenv("DISPLAY") == nil
 local lexers = vis.lexers
 local U = require("utils.color")
 local C = require("utils.palette").get() --[[@as WallustPalette]]
+local O = {
+    styles = {
+        comments = { "italic" },
+        conditionals = { "italic" },
+        loops = {},
+        functions = {},
+        keywords = {},
+        includes = { "italic" },
+        strings = {},
+        variables = { "italic" },
+        numbers = {},
+        booleans = {},
+        types = { "italic" },
+        operators = {},
+    },
+}
 
 local base_16_colors = {
     base00 = C.background,
@@ -76,30 +92,55 @@ end
 
 local bg = make_style("back:")
 local fg = make_style("fore:")
+
+local cached_styles
+---@return string
+---@param st string
+local function retrieve_style(st)
+    if not cached_styles then
+        cached_styles = {}
+        for key, style_list in pairs(O.styles) do
+            local style_parts = {}
+            if type(style_list) == "table" then
+                for _, style in ipairs(style_list) do
+                    local s = tostring(style)
+                    -- vis uses "italics", not "italic"
+                    if s == "italic" then s = "italics" end
+                    table.insert(style_parts, s)
+                end
+            end
+            cached_styles[key] = #style_parts > 0
+                    and table.concat(style_parts, ",")
+                or ""
+        end
+    end
+    return cached_styles[st] or ""
+end
+
 lexers.colors = base_16_colors
 lexers.STYLE_DEFAULT = bg(C.background):fg(C.foreground)
 lexers.STYLE_NOTHING = bg(C.background)
 lexers.STYLE_ATTRIBUTE = fg(C.type)
-lexers.STYLE_CLASS = fg(C.storageclass, "bold")
-lexers.STYLE_COMMENT = fg(C.comment, "bold,italics")
-lexers.STYLE_CONSTANT = fg(C.constant, "bold")
-lexers.STYLE_DEFINITION = fg(C.define)
-lexers.STYLE_ERROR = fg(C.error, "italics")
-lexers.STYLE_FUNCTION = fg(C.func, "italics")
-lexers.FUNCTION_BUILTIN = fg(C.special, "italics")
+lexers.STYLE_CLASS = fg(C.storageclass, retrieve_style("types"))
+lexers.STYLE_COMMENT = fg(C.comment, retrieve_style("comments"))
+lexers.STYLE_CONSTANT = fg(C.constant, "italic")
+lexers.STYLE_DEFINITION = fg(C.define, retrieve_style("includes"))
+lexers.STYLE_ERROR = fg(C.error)
+lexers.STYLE_FUNCTION = fg(C.func, retrieve_style("functions"))
+lexers.FUNCTION_BUILTIN = fg(C.special)
 lexers.STYLE_KEYWORD = fg(C.keyword)
 lexers.STYLE_LABEL = fg(C.statement)
 lexers.STYLE_NUMBER = fg(C.number)
 lexers.STYLE_OPERATOR = fg(C.operator)
 lexers.STYLE_REGEX = fg(C.type)
 lexers.STYLE_STRING = fg(C.string)
-lexers.STYLE_PREPROCESSOR = fg(C.preproc, "italics")
+lexers.STYLE_PREPROCESSOR = fg(C.preproc)
 lexers.STYLE_TAG = fg(C.tag)
-lexers.STYLE_TYPE = fg(C.type, "italics")
-lexers.STYLE_VARIABLE = fg(C.variable)
+lexers.STYLE_TYPE = fg(C.type, retrieve_style("types"))
+lexers.STYLE_VARIABLE = fg(C.variable, retrieve_style("variables"))
 lexers.STYLE_WHITESPACE = ""
 lexers.STYLE_EMBEDDED = fg(C.identifier)
-lexers.STYLE_IDENTIFIER = lexers.STYLE_VARIABLE
+lexers.STYLE_IDENTIFIER = fg(C.identifier, retrieve_style("variables"))
 
 lexers.STYLE_HEADING = fg(C.color5)
 lexers.STYLE_LINENUMBER = fg(C.comment)
@@ -149,16 +190,16 @@ lexers.STYLE_ENVIRONMENT_MATH = lexers.STYLE_NUMBER
 lexers.STYLE_TARGET = ""
 
 -- Markdown
-lexers.STYLE_HR = ""
-for i = 1, 6 do
-    lexers["STYLE_HEADING_H" .. i] = lexers.STYLE_HEADING
-end
 lexers.STYLE_BOLD = "bold"
 lexers.STYLE_ITALIC = "italics"
 lexers.STYLE_LIST = lexers.STYLE_KEYWORD
 lexers.STYLE_LINK = lexers.STYLE_KEYWORD
 lexers.STYLE_REFERENCE = lexers.STYLE_KEYWORD
 lexers.STYLE_CODE = lexers.STYLE_EMBEDDED
+lexers.STYLE_HR = ""
+for i = 1, 6 do
+    lexers["STYLE_HEADING_H" .. i] = fg(C["rainbow" .. i])
+end
 
 -- Python
 lexers.STYLE_KEYWORD_SOFT = ""
@@ -166,15 +207,15 @@ lexers.STYLE_KEYWORD_SOFT = ""
 -- Taskpaper
 lexers.STYLE_NOTE = ""
 lexers.STYLE_TAG_EXTENDED = ""
-lexers.STYLE_TAG_DAY = "fore:yellow"
-lexers.STYLE_TAG_OVERDUE = "fore:red"
+lexers.STYLE_TAG_DAY = fg(C.identifier)
+lexers.STYLE_TAG_OVERDUE = fg(C.error)
 lexers.STYLE_TAG_PLAIN = ""
 
 -- XML
 lexers.STYLE_CDATA = ""
 
 -- YAML
-lexers.STYLE_ERROR_INDENT = "back:red"
+lexers.STYLE_ERROR_INDENT = bg(C.error)
 
 -- Antlr
 lexers.STYLE_ACTION = ""
@@ -222,15 +263,15 @@ lexers.STYLE_INTERPRETED = lexers.STYLE_STRING
 
 -- txt2tags
 lexers.STYLE_LINE = "bold"
-for i = 1, 5 do
-    lexers["STYLE_H" .. i] = lexers.STYLE_HEADING
-end
 lexers.STYLE_IMAGE = "fore:green"
 lexers.STYLE_STRIKE = "italics"
 lexers.STYLE_TAGGED = lexers.STYLE_EMBEDDED
 lexers.STYLE_TAGGED_AREA = lexers.STYLE_EMBEDDED
 lexers.STYLE_TABLE_SEP = "fore:green"
 lexers.STYLE_HEADER_CELL_CONTENT = "fore:green"
+for i = 1, 5 do
+    lexers["STYLE_H" .. i] = fg(C["rainbow" .. i])
+end
 
 local lspc = package.loaded["plugins/vis-lspc"]
 if lspc ~= nil then
@@ -336,7 +377,7 @@ if not ts and not st then return end
 local mapper = require("themes/neopywal.mapper")
 if ts then
     ts.styles = ts.styles or {}
-    local ts_styles = mapper.get.ts(C, U)
+    local ts_styles = mapper.get.ts(C, U, O)
     for k, v in pairs(ts_styles) do
         ts.styles[k] = v
     end
@@ -344,7 +385,7 @@ end
 
 if st then
     st.styles = st.styles or {}
-    local st_styles = mapper.get.st(C, U)
+    local st_styles = mapper.get.st(C, U, O)
     for k, v in pairs(st_styles) do
         st.styles[k] = v
     end

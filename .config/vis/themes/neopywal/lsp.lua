@@ -1,7 +1,7 @@
 local M = {}
 
 ---@return VisConfigAlias.basic_module.get
-function M.get(C, _U)
+function M.get(C, _U, _O)
     return {
         ["@lsp.type.boolean"] = { link = "@boolean" },
         ["@lsp.type.builtinType"] = { link = "@type.builtin" },

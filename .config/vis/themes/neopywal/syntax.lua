@@ -1,23 +1,7 @@
 local M = {}
-local O = {
-    styles = {
-        comments = { "italic" },
-        conditionals = { "italic" },
-        loops = {},
-        functions = {},
-        keywords = {},
-        includes = { "italic" },
-        strings = {},
-        variables = { "italic" },
-        numbers = {},
-        booleans = {},
-        types = { "italic" },
-        operators = {},
-    },
-}
 
 ---@return VisConfigAlias.basic_module.get
-function M.get(C, _U)
+function M.get(C, _U, O)
     -- These groups are not listed as default vim groups, but they are defacto standard group names for syntax highlighting.
     return {
         -- Variable types:

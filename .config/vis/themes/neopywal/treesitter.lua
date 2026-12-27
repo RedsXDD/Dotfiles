@@ -3,7 +3,7 @@
 local M = {}
 
 ---@return VisConfigAlias.basic_module.get
-function M.get(C, U)
+function M.get(C, U, _O)
     -- Reference: https://github.com/nvim-treesitter/nvim-treesitter/blob/master/CONTRIBUTING.md
     return {
         --: Misc {{{
