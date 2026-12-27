@@ -38,6 +38,7 @@ plug.init({
 }, true)
 
 require("config/lspc")
+require("config/diagnostics")
 require("config/gitsigns")
 require("config/surround")
 require("config/guides")

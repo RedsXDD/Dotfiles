@@ -1,0 +1,1 @@
+A Standalone copy of [w0x7y's](https://github.com/w0x7y) [diagnostics.lua](https://github.com/w0x7y/w0x7y.dots/blob/main/vis/config/diagnostics.lua) vis configuration module found on his [dotfiles](https://github.com/w0x7y/w0x7y.dots/blob/main/vis), designed to work on anyone's vis configuration setup.
