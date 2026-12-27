@@ -42,7 +42,14 @@ local M = {
 }
 
 local has_lspc, lspc = pcall(require, "plugins/vis-lspc")
-assert(has_lspc, "Failed to load vis-lspc!")
+assert(
+    has_lspc,
+    string.format(
+        "\n%s\n%s",
+        "Failed to load vis-lspc!",
+        [[Maybe consider opening vis with a file path ¯\_(ツ)_/¯]]
+    )
+)
 
 -- Styles on vis 0.9 (per window, fixed ids) and later (in vis.ui, free ids)
 local style_compat = {}
