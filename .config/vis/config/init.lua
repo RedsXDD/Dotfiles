@@ -1,0 +1,73 @@
+require("vis")
+vis.events.subscribe(vis.events.INIT, function()
+    vis.ui.layout = vis.ui.layouts.VERTICAL
+    vis:command("set theme neopywal")
+    vis:command("set ignorecase true")
+    vis:command("set shell /bin/sh")
+end)
+
+vis:command_register("sh", function()
+    vis:command("!" .. vis.options.shell)
+    return true
+end, "Spawn shell")
+
+vis:command_register("wa", function()
+    for _ in vis:files() do
+        vis:command("w!")
+    end
+    return true
+end, "Save all files")
+
+vis:command_register("wqa", function()
+    vis:command("wa")
+    vis:command("qa!")
+    return true
+end, "Save all files with and quit afterwards")
+
+vis:command_register("lua", function(arg)
+    local fn, err = load(table.concat(arg))
+    if not fn then
+        vis:message("Could not evaluate string: " .. err)
+        return
+    end
+    fn()
+end, "Evaluate a piece of Lua code")
+
+vis.events.subscribe(vis.events.WIN_OPEN, function()
+    vis:command("set tabwidth 4")
+    vis:command("set showeof true")
+    vis:command("set cursorline true")
+    vis:command("set colorcolumn 80")
+    vis:command("set numbers true")
+    vis:command("set relativenumbers true")
+    vis:command("set autoindent true")
+    vis:command("set escdelay 1")
+    vis:command("set showspaces false")
+    vis:command("set showtabs false")
+    vis:command("set expandtab on")
+
+    vis:map(vis.modes.VISUAL, " y", '"+y"')
+    vis:map(vis.modes.VISUAL, " p", '"+p"')
+    vis:map(vis.modes.NORMAL, " p", '"+p"')
+    vis:map(vis.modes.NORMAL, " n", function()
+        local fpath = vis.win.file.path
+        local handle = io.popen("pwd")
+        local cwd = handle and handle:read("*l") or os.getenv("PWD")
+
+        if handle then handle:close() end
+
+        if fpath then
+            fpath = fpath:match("(.*/)")
+        elseif cwd then
+            fpath = cwd
+        else
+            fpath = "."
+        end
+
+        assert(type(fpath) == "string")
+        fpath = fpath:gsub("/$", "")
+        vis:feedkeys(":e " .. fpath .. "/")
+    end)
+end)
+
+require("config/plug")
