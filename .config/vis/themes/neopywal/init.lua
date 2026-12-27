@@ -347,8 +347,3 @@ if st ~= nil then
         st.styles[k] = v
     end
 end
-
-_G.sss = {
-    ts = function() vis:message(require("utils.inspect").inspect(ts.styles)) end,
-    st = function() vis:message(require("utils.inspect").inspect(st.styles)) end,
-}
