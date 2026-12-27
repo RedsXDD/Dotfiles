@@ -65,29 +65,6 @@ map({
     icon = { icon = "", color = "blue" },
 })
 
--- Clipboard management.
-map({
-    "<leader>y",
-    '"+y',
-    mode = { "n", "x" },
-    desc = "Copy to primary clipboard.",
-    icon = { icon = "", color = "yellow" },
-})
-map({
-    "<leader>p",
-    '"+p',
-    mode = { "n", "x" },
-    desc = "Paste from primary clipboard.",
-    icon = { icon = "󰆒", color = "yellow" },
-})
-map({
-    "<leader>P",
-    '"+P',
-    mode = { "n", "x" },
-    desc = "Force-Paste from primary clipboard.",
-    icon = { icon = "󰆒", color = "yellow" },
-})
-
 -- Move currently actively selected split to the left/bottom/top/right.
 map({
     "<C-S-Left>",
