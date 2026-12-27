@@ -9,6 +9,9 @@ vim.g.snacks_animate = snacks_animate
 -- You can disable this for a buffer by setting `vim.b.trouble_lualine = false`
 vim.g.trouble_lualine = not LazyVim.has("nvim-navic")
 
+-- Lua LSP.
+vim.g.lazyvim_lua_lsp = "emmylua_ls"
+
 -- UI.
 o.guifont = "JetBrainsMono Nerd Font,Noto_Color_Emoji:h14" -- The font used in graphical Neovim applications.
 o.termguicolors = not U.is_tty -- True color support.
