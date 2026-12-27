@@ -46,9 +46,9 @@ o.swapfile = true -- Creates a swap file.
 o.writebackup = true -- Creates a backup file before overwritting a file.
 o.updatetime = 250 -- Save swap file and trigger CursorHold.
 o.history = 10000 -- Set the amount of commands to be saved in history.
-o.backupdir = vim.fn.stdpath("cache") .. "/backup//" -- Directory to store backup files.
-o.undodir = vim.fn.stdpath("cache") .. "/undo//" -- Directory to store undo files.
-o.directory = vim.fn.stdpath("cache") .. "/swap//" -- Directory to store swap files.
+o.backupdir = vim.fn.stdpath("state") .. "/backup//" -- Directory to store backup files.
+o.undodir = vim.fn.stdpath("state") .. "/undo//" -- Directory to store undo files.
+o.directory = vim.fn.stdpath("state") .. "/swap//" -- Directory to store swap files.
 
 -- Completion menu.
 o.wildmenu = true -- When on, pressing <Tab> on the command-line will open a completion menu.
