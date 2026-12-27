@@ -1,7 +1,9 @@
 {
   "components": {
     "wallpaperSelector": {
-      "activeLayout": "BottomSlices",
+      "activeLayout": "SandyV2",
+      "sandySwapLoop": true,
+      "sandySwapStyle": "vortex",
       "savedLayouts": [
         {
           "name": "BottomCardDeck",
@@ -90,7 +92,7 @@
         {
           "name": "SandyV2",
           "values": {
-            "components.wallpaperSelector.displayMode": "slices",
+            "components.wallpaperSelector.displayMode": "sandy",
             "components.wallpaperSelector.sandyGrain": 32,
             "components.wallpaperSelector.sandyStrands": 10.0,
             "components.wallpaperSelector.sandySwapLoop": true,
@@ -98,9 +100,7 @@
             "general.closeOnSelection": false
           }
         }
-      ],
-      "sliceParallax": true,
-      "sliceWobble": true
+      ]
     }
   },
   "display": {
@@ -110,7 +110,7 @@
     "backgroundModes": {
       "eDP-1": "blur"
     },
-    "fillMode": "fill",
+    "fillMode": "fit",
     "fillModes": {
       "eDP-1": "fit"
     },
@@ -139,6 +139,7 @@
   "general": {
     "closeOnSelection": false,
     "locale": "",
+    "maxFps": 60,
     "notifyOnWallpaperChange": false,
     "randomRotate": false,
     "uiScale": 1.3
@@ -182,9 +183,10 @@
       "~/Pictures/wallpapers/best",
       "~/Videos/opt/wallpapers",
       "~/Videos/opt/wallpapers/muted",
-      "~/Pictures/wallpapers/colorschemes"
+      "~/Pictures/wallpapers/colorschemes",
+      "~/Projects/papes/images"
     ],
-    "profile": "everything",
+    "profile": "new-profile",
     "profiles": [
       {
         "exclude": [
@@ -200,12 +202,19 @@
   "motion": {},
   "paper": {
     "engine": "skwd-paper",
+    "performanceMode": false,
     "wallpaperLayer": "background"
   },
   "performance": {
+    "batteryFps": 30,
+    "batterySaver": true,
+    "batteryVideoIdleSeconds": 0,
+    "batteryWallpaperPerformance": false,
     "gpuDevice": "uuid:00000000050000000000000000000000",
+    "gpuPreference": "auto",
     "imageOptimizeResolution": "1080p"
   },
+  "pickOnlyMode": false,
   "pickerLayouts": {
     "outputs": {
       "BOE 0x0A56 @ eDP-1": {
@@ -235,7 +244,6 @@
           "components.wallpaperSelector.collectionSpacing": null,
           "components.wallpaperSelector.collectionTilt": null,
           "components.wallpaperSelector.cornerRadius": null,
-          "components.wallpaperSelector.cornerStyle": "straight",
           "components.wallpaperSelector.depthCorners": null,
           "components.wallpaperSelector.depthCount": null,
           "components.wallpaperSelector.depthFalloffFactor": null,
@@ -245,9 +253,9 @@
           "components.wallpaperSelector.depthSkew": null,
           "components.wallpaperSelector.depthSpacingPx": null,
           "components.wallpaperSelector.depthWidthPx": null,
-          "components.wallpaperSelector.displayMode": "slices",
+          "components.wallpaperSelector.displayMode": "sandy",
           "components.wallpaperSelector.enabled": null,
-          "components.wallpaperSelector.expandedWidth": 924.0,
+          "components.wallpaperSelector.expandedWidth": null,
           "components.wallpaperSelector.frameEnabled": null,
           "components.wallpaperSelector.frameHeight": null,
           "components.wallpaperSelector.frameWidth": null,
@@ -341,7 +349,7 @@
           "components.wallpaperSelector.sandyFilterBarOffsetX": null,
           "components.wallpaperSelector.sandyFilterBarOffsetY": null,
           "components.wallpaperSelector.sandyFront": null,
-          "components.wallpaperSelector.sandyGrain": null,
+          "components.wallpaperSelector.sandyGrain": 32,
           "components.wallpaperSelector.sandyOrbit": null,
           "components.wallpaperSelector.sandyRingBlend": null,
           "components.wallpaperSelector.sandyRingSize": null,
@@ -355,24 +363,24 @@
           "components.wallpaperSelector.sandySpacing": null,
           "components.wallpaperSelector.sandyStageX": null,
           "components.wallpaperSelector.sandyStageY": null,
-          "components.wallpaperSelector.sandyStrands": null,
+          "components.wallpaperSelector.sandyStrands": 10.0,
           "components.wallpaperSelector.sandyTurbulence": null,
           "components.wallpaperSelector.sandyTwist": null,
           "components.wallpaperSelector.sandyVortex": null,
           "components.wallpaperSelector.sandyWaist": null,
           "components.wallpaperSelector.showTypeBadges": null,
-          "components.wallpaperSelector.skewOffset": 35,
-          "components.wallpaperSelector.sliceEdgeTilt": 0,
+          "components.wallpaperSelector.skewOffset": null,
+          "components.wallpaperSelector.sliceEdgeTilt": null,
           "components.wallpaperSelector.sliceFilterBarOffsetX": null,
           "components.wallpaperSelector.sliceFilterBarOffsetY": null,
           "components.wallpaperSelector.sliceHeight": null,
           "components.wallpaperSelector.sliceSearchPanelOffsetX": null,
           "components.wallpaperSelector.sliceSearchPanelOffsetY": null,
           "components.wallpaperSelector.sliceShadows": null,
-          "components.wallpaperSelector.sliceSpacing": 5,
+          "components.wallpaperSelector.sliceSpacing": null,
           "components.wallpaperSelector.sliceStageX": null,
-          "components.wallpaperSelector.sliceStageY": 55,
-          "components.wallpaperSelector.sliceWidth": 100,
+          "components.wallpaperSelector.sliceStageY": null,
+          "components.wallpaperSelector.sliceWidth": null,
           "components.wallpaperSelector.tagCloudHeight": null,
           "components.wallpaperSelector.tagCloudOffsetX": null,
           "components.wallpaperSelector.tagCloudOffsetY": null,
@@ -381,7 +389,7 @@
           "components.wallpaperSelector.tagCloudPositionY": null,
           "components.wallpaperSelector.tagCloudRows": null,
           "components.wallpaperSelector.tagCloudWidth": null,
-          "components.wallpaperSelector.visibleCount": 12.0,
+          "components.wallpaperSelector.visibleCount": null,
           "filterBar.buttonOrder": null,
           "filterBar.hiddenButtons": null,
           "filterBar.offsetX": null,
