@@ -19,25 +19,6 @@ local O = {
     },
 }
 
-local base_16_colors = {
-    base00 = C.background, -- background
-    base01 = U.blend(C.foreground, C.background, 0.073), -- bg_alt/colloid-wallust dark-650
-    base02 = U.blend(C.background, C.color8, 0.7), -- lualine_c/statusline
-    base03 = U.blend(C.background, C.color8, 0.5), -- lualine_b/cursorline
-    base04 = U.blend(C.background, C.foreground, 0.5), -- comment
-    base05 = C.foreground, -- foreground
-    base06 = C.color7, -- cursor/color7
-    base07 = C.color15, -- color15
-    base08 = C.color1, -- red
-    base09 = C.color5, -- pink
-    base0A = C.color3, -- yellow
-    base0B = C.color2, -- green
-    base0C = C.color6, -- cyan
-    base0D = C.color4, -- blue
-    base0E = U.blacken(U.blend(C.color5, C.color4, 0.5), 0.15), -- purple
-    base0F = C.color8, -- color8
-}
-
 -- A background that keeps the one under it: 'default' on later vis.
 -- vis 0.9 keeps only its default colors, black when it redefines the palette
 local keep_bg = "default"
@@ -117,7 +98,24 @@ local function retrieve_style(st)
     return cached_styles[st] or ""
 end
 
-lexers.colors = base_16_colors
+lexers.colors = {
+    base00 = C.background, -- background
+    base01 = U.blend(C.background, C.foreground, (1 - 0.0703)), -- bg_alt / colloid_wallust dark-650
+    base02 = U.blend(C.background, C.foreground, (1 - 0.2109)), -- lualine_b / statusline / colloid_wallust dark-550
+    base03 = U.blend(C.background, C.foreground, (1 - 0.3594)), -- lualine_c / cursorline / colloid_wallust dark-450
+    base04 = U.blend(C.background, C.foreground, 0.5), -- comment / colloid_wallust dark-350
+    base05 = C.foreground, -- foreground
+    base06 = C.color7, -- cursor/color7
+    base07 = C.color15, -- color15
+    base08 = C.color1, -- red
+    base09 = C.color5, -- pink
+    base0A = C.color3, -- yellow
+    base0B = C.color2, -- green
+    base0C = C.color6, -- cyan
+    base0D = C.color4, -- blue
+    base0E = U.blacken(U.blend(C.color5, C.color4, 0.5), 0.15), -- purple
+    base0F = C.color8, -- color8
+}
 lexers.STYLE_DEFAULT = bg(C.background):fg(C.foreground)
 lexers.STYLE_NOTHING = bg(C.background)
 lexers.STYLE_ATTRIBUTE = fg(C.type)
