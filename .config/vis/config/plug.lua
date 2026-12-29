@@ -35,6 +35,7 @@ plug.init({
     { "https://codefloe.com/mcepl/vis-yank-highlight", alias = "yank" },
     { "https://repo.or.cz/vis-surround.git", alias = "surround" },
     { "https://repo.or.cz/vis-goto-file.git" },
+    { "roguh/vis-backup", file = "backup", alias = "backup" },
     -- { "https://codeberg.org/muhq/vis-spellcheck" },
 }, true)
 
