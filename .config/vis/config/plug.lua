@@ -30,7 +30,6 @@ plug.init({
     { "w0x7y/vis-peek", alias = "peek" },
     { "w0x7y/vis-statusbar", alias = "statusbar" },
     { "RedsXDD/vis-cursorshape" },
-    { "erf/vis-sneak" },
     { "https://repo.or.cz/vis-toggler.git" },
     { "https://codefloe.com/mcepl/vis-yank-highlight", alias = "yank" },
     { "https://repo.or.cz/vis-surround.git", alias = "surround" },
@@ -54,4 +53,5 @@ require("config/exchange")
 require("config/diredit")
 require("config/treesitter")
 require("plugins/vis-colorizer")
+require("plugins/vis-sneak")
 require("plugins/vis-commentary")()
