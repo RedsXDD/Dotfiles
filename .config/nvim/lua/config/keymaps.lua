@@ -46,6 +46,10 @@ local deleted_keymaps = {
     "<leader>fT",
 }
 
+if vim.env.ZELLIJ ~= nil then
+    table.insert(deleted_keymaps, "<leader>gg")
+    table.insert(deleted_keymaps, "<leader>gG")
+end
 
 map({ mode = "i", "<C-u>", "<Nop>", desc = "Disable <C-u> on insert mode." })
 for _, k in pairs(deleted_keymaps) do
