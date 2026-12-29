@@ -2,7 +2,7 @@
 local M = {}
 
 local day_brightness = 0.3
-local hsluv = require("neopywal.utils.hsluv")
+local hsluv = require("wezconfig.utils.hsluv")
 
 ---@return number
 ---@param color number
