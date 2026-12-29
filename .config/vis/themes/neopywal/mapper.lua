@@ -10,7 +10,7 @@
     - 3. Translates 'bg', 'fg', and 'styles' tables into vis-compatible comma-separated
          strings (e.g., "back:#xxx,fore:#yyy,bold,italics"), automatically correcting
          "italic" to "italics" as required by vis.
-    - 4. Strips "@", "@lsp.", "@lsp.type." and "@lsp.typemod." prefixes and lowercases all output keys for compatibility with both plugins from above.
+    - 4. Strips "@", "@lsp.", "@lsp.mod.", "@lsp.type." and "@lsp.typemod." prefixes and lowercases all output keys for compatibility with both plugins from above.
     - 5. Caches the resolved tables to prevent redundant parsing on subsequent calls.
 ]]
 
@@ -22,6 +22,7 @@ local st_cache = nil
 
 --- Resolves a style definition to a vis-compatible string.
 --- Follows 'link' chains and returns nil for unresolved links.
+---@return string | nil
 local function resolve_style(key, ref_map, C, visited)
     visited = visited or {}
 
@@ -54,8 +55,7 @@ local function resolve_style(key, ref_map, C, visited)
         end
     end
 
-    -- If no parts were generated, return empty string (valid in vis for "no style")
-    if #parts == 0 then return "" end
+    if #parts == 0 then return nil end
     return table.concat(parts, ",")
 end
 
@@ -132,9 +132,11 @@ function M.get.st(C, U, O)
         local vis_str = resolve_style(k, combined_map, C)
         if vis_str then
             local vis_key = k:lower()
-            vis_key = vis_key:gsub("^@lsp%.typemod%.", "")
-            vis_key = vis_key:gsub("^@lsp%.type%.", "")
-            vis_key = vis_key:gsub("^@lsp%.", "")
+                :gsub("^@lsp%.typemod%.", "")
+                :gsub("^@lsp%.type%.", "")
+                :gsub("^@lsp%.mod%.", "")
+                :gsub("^@lsp%.", "")
+
             resolved[vis_key] = vis_str
         else
             -- Delete the associated key-value pair where the link was originally present
