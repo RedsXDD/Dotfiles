@@ -1,6 +1,6 @@
 require("vis")
 vis.events.subscribe(vis.events.INIT, function()
-    vis.ui.layout = vis.ui.layouts.VERTICAL
+    vis.ui.layout = vis.ui.layouts.HORIZONTAL
     vis:command("set theme neopywal")
     vis:command("set ignorecase true")
     vis:command("set shell /bin/sh")
