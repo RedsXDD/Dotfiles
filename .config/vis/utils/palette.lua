@@ -2,22 +2,33 @@ local M = {}
 local U = require("utils.color")
 
 --[[
-    NOTE:
-    base01 = dt(0) returns = 0.9297
-    base02 = dt(1) returns = 0.78646666666667
-    base03 = dt(2) returns = 0.64323333333334
-    base04 = dt(3) returns = 0.50000000000001
-             dt(5) returns = 0.21353333333335
-             dt(6) returns = 0.07030000000002
-             dt(< 0 or 7 -> inf) returns = 0
-]]
+        NOTE:
+            base00 = blend_f(< 0 | 0) = 1
+            base01 = blend_f(1)       = 0.9286
+            base02 = blend_f(2)       = 0.78575714285714
+            base03 = blend_f(3)       = 0.64291428571428
+            base04 = blend_f(5)       = 0.50007142857142
+            base05 = blend_f(6)       = 0.35722857142856
+            base06 = blend_f(7)       = 0.2143857142857
+            base07 = blend_f(7)       = 0.07154285714284
+                     blend_f(> 7)     = 0
+    ]]
 ---@return number
 ---@param factor number
-local function dt(factor)
-    if factor < 0 or factor >= 7 then return 0 end
-    local x0 = 0.0703
-    local delta = 0.14323333333333
-    return (1 - (x0 + factor * delta))
+local function blend_f(factor)
+    if factor <= 0 then return 1 end
+    if factor >= 7 then return 0 end
+    factor = factor - 1
+
+    -- Original fg target mixture from grey-650 on colloid.scss wallust template.
+    local x0 = 0.0714
+
+    -- Roughly the average blend step needed to go from one color
+    -- from base16 to the next, considering the start is base00 and the end is base07
+    -- and considering each "next" color is precisely the same 'blend delta diff' away
+    -- from the previous color.
+    local avg_delta = 0.14284285714286
+    return (1 - (x0 + factor * avg_delta))
 end
 
 ---@return VisConfig.palette
@@ -54,14 +65,14 @@ function M.get()
     end
 
     C.base16 = {
-        base00 = C.background, -- bg.
-        base01 = U.blend(C.background, C.foreground, dt(0)), -- statusline.
-        base02 = U.blend(C.background, C.foreground, dt(1)), -- selection bg.
-        base03 = U.blend(C.background, C.foreground, dt(2)), -- comment.
-        base04 = U.blend(C.background, C.foreground, dt(3)), -- dark fg.
-        base05 = C.foreground, -- fg.
-        base06 = U.blend(C.foreground, "#ffffff", dt(2)), -- cursor / color7 / light fg (generally unused in base16 spec).
-        base07 = U.blend(C.foreground, "#ffffff", dt(3)), -- color15 / light bg (generally unused in base16 spec).
+        base00 = U.blend(C.background, C.foreground, blend_f(0)), -- bg.
+        base01 = U.blend(C.background, C.foreground, blend_f(1)), -- statusline.
+        base02 = U.blend(C.background, C.foreground, blend_f(2)), -- selection bg.
+        base03 = U.blend(C.background, C.foreground, blend_f(3)), -- comment.
+        base04 = U.blend(C.background, C.foreground, blend_f(4)), -- dark fg.
+        base05 = U.blend(C.background, C.foreground, blend_f(5)), -- fg (as per base16 spec, not actually Neopywal's fg).
+        base06 = U.blend(C.background, C.foreground, blend_f(6)), -- cursor / color7 / light fg (generally unused in base16 spec).
+        base07 = C.foreground, -- color15 / light bg (generally unused in base16 spec).
         base08 = C.color1, -- red.
         base09 = U.blend(C.color1, C.color3, 0.5), -- orange.
         base0A = C.color3, -- yellow.
@@ -69,7 +80,7 @@ function M.get()
         base0C = C.color6, -- cyan.
         base0D = C.color4, -- blue.
         base0E = C.color5, -- pink.
-        base0F = C.color8, -- "deprecated" / grey.
+        base0F = U.blacken(U.blend(C.color5, C.color4, 0.5), 0.15), -- ("deprecated" / grey as per base16 spec, used `purple`, could've tried `brown`).
     }
 
     C.selection = U.blend(C.color5, C.background, 0.2)
