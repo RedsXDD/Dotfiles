@@ -283,6 +283,7 @@ local M = {
     },
 
     misc = not is_tty and {
+        file = " ",
         computer = "  ",
         gh = " ",
         branch = "",
@@ -293,6 +294,7 @@ local M = {
         directory_icon = "󰉋 ",
         float_border = "single",
     } or {
+        file = " ",
         computer = "",
         gh = "[GH] ",
         branch = "[BR]",
