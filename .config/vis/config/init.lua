@@ -55,6 +55,12 @@ vis.events.subscribe(vis.events.WIN_OPEN, function()
     vis:command("set showtabs false")
     vis:command("set expandtab on")
 
+    local movement_keys = { "h", "j", "k", "l" }
+    for _, key in pairs(movement_keys) do
+        vis:unmap(vis.modes.NORMAL, key)
+        vis:map(vis.modes.NORMAL, key, "g" .. key)
+    end
+
     vis:map(vis.modes.VISUAL, " y", '"+y"')
     vis:map(vis.modes.VISUAL, " p", '"+p"')
     vis:map(vis.modes.NORMAL, " P", '"+P"')
