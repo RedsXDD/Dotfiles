@@ -1,3 +1,4 @@
+local g = vim.g
 local o = vim.o
 local opt = vim.opt
 
@@ -32,15 +33,22 @@ o.fillchars = I.fillchars -- Characters to fill the statuslines, vertical separa
 -- o.winborder = I.misc.float_border
 
 -- Editor.
+o.syntax = "off"
+o.spell = false -- Enable/disable spell checking.
 o.incsearch = true -- While typing a search command, show where the pattern, as it was typed so far, matches.
 o.fileencoding = "utf-8" -- The encoding written to a file.
 o.hidden = true -- Does not close file when opening a new one.
 opt.iskeyword:remove("-") -- Add or remove characters as part of keywords.
 opt.runtimepath:remove("/usr/share/vim/vimfiles") -- Separate vim plugins from Neovim in case vim still in use.
 o.showmatch = true -- When a bracket is inserted, briefly jump to the matching one.
+o.matchtime = 2 -- Tenths of a second to show the matching paren, when 'showmatch' is set.
+g.matchparen_timeout = 2
+g.matchparen_insert_timeout = 2
+opt.matchpairs:append("<:>") -- Treat "<,>" as valid bracket pairs.
 -- opt.spell = true -- Enable spell checking by default.
 o.textwidth = 300 -- Maximum width of text that is being inserted. A longer line will be broken after white space to get this width.
 o.whichwrap = "bs<>[]hl" -- Which "horizontal" keys are allowed to travel to prev/next line.
+o.nrformats = "bin,hex,alpha"
 
 -- File history.
 o.backup = true -- Creates a backup file.
@@ -70,6 +78,7 @@ o.tabstop = 4 -- Number of columns occupied by a tab.
 o.smarttab = true -- When on, a <Tab> in front of a line inserts blanks according to 'shiftwidth'.
 
 -- Folds.
+o.foldenable = false
 o.foldcolumn = "0" -- When and how to draw the foldcolumn.
 o.foldlevelstart = 99 -- Sets `foldlevel` when starting to edit another buffer in a window.
 -- o.foldminlines = 1 -- Sets the number of screen lines above which a fold can be displayed closed.
