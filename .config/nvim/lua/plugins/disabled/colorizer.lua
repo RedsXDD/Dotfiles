@@ -1,6 +1,5 @@
 return {
     "catgoose/nvim-colorizer.lua",
-    enabled = false,
     event = "LazyFile",
     opts = {
         options = {
