@@ -64,7 +64,7 @@ function M.get()
         C.visual = "bright_magenta"
     end
 
-    C.base16 = {
+    local base16 = {
         base00 = U.blend(C.background, C.foreground, blend_f(0)), -- bg.
         base01 = U.blend(C.background, C.foreground, blend_f(1)), -- statusline.
         base02 = U.blend(C.background, C.foreground, blend_f(2)), -- selection bg.
@@ -83,79 +83,84 @@ function M.get()
         base0F = U.blacken(U.blend(C.color5, C.color4, 0.5), 0.15), -- ("deprecated" / grey as per base16 spec, used `purple`, could've tried `brown`).
     }
 
+    local extra_palette = {
+        -- Misc:
+        dim_bg = U.darken(C.background, 5),
+        comment = base16.base03,
+        lualine_b = U.blend(C.color8, C.background, 0.5),
+        lualine_c = U.blend(C.color8, C.background, 0.3),
+        statusline = U.blend(C.color8, C.background, 0.3),
+        cursorline = base16.base01,
+        directory = C.color4,
+
+        -- Diffs:
+        diff_added = C.color2,
+        diff_changed = C.color6,
+        diff_removed = C.color1,
+        diff_untracked = C.color5,
+
+        -- LSP/Diagnostics:
+        error = C.color1,
+        hint = C.color6,
+        info = C.foreground,
+        unnecessary = C.color8,
+        warn = base16.base09,
+        ok = C.color2,
+        inlay_hints = C.color8,
+
+        -- Variable types:
+        variable = C.color4, -- (preferred) any variable.
+        constant = C.color3, -- (preferred) any constant.
+        string = C.foreground, -- a string constant: "this is a string".
+        character = C.color3, -- a character constant: 'c', '\n'.
+        number = C.color5, -- a number constant: 234, 0xff.
+        boolean = C.color5, -- a boolean constant: TRUE, FALSE.
+        float = C.color5, -- a floating point constant: 2.3e10.
+        identifier = base16.base09, -- (preferred) any variable name.
+        func = C.color2, -- function name (also: methods for classes).
+
+        -- Statements:
+        statement = C.color1, -- (preferred) any statement.
+        conditional = C.color1, -- if, then, else, endif, switch, etc.
+        loop = C.color1, -- for, do, while, etc.
+        label = C.color1, -- case, default, etc.
+        exception = C.color1, -- try, catch, throw.
+        operator = C.color1, -- "sizeof", "+", "*", etc.
+        keyword = C.color1, -- any other keyword.
+        debug = C.color3, -- debugging statements.
+
+        -- Preprocessors:
+        preproc = C.color5, -- (preferred) generic Preprocessor.
+        include = C.color5, -- preprocessor #include.
+        define = C.color5, -- preprocessor #define.
+        macro = C.color5, -- same as Define.
+        precondit = C.color5, -- preprocessor #if, #else, #endif, etc.
+
+        -- Type definitions:
+        type = C.color6, -- (preferred) int, long, char, etc.
+        structure = C.color6, -- struct, union, enum, etc.
+        storageclass = C.color6, -- static, register, volatile, etc.
+        typedef = C.color6, -- A typedef.
+
+        -- Special:
+        special = C.color5, -- (preferred) any special symbol.
+        specialchar = C.color5, -- special character in a constant.
+        tag = base16.base09, -- you can use CTRL-] on this.
+        delimiter = C.foreground, -- character that needs attention.
+        specialcomment = C.color8, -- special things inside a comment.
+    }
+
     C.selection = U.blend(C.color5, C.background, 0.2)
-    C.statusline = U.blend(C.color8, C.background, 0.3)
-    C.cursorline = U.blend(C.color8, C.background, 0.5)
-
-    -- Misc:
-    C.dim_bg = U.darken(C.background, 5)
-    C.comment = U.is_tty and C.color8
-        or U.blend(C.foreground, C.background, 0.5)
-    C.cursorline = U.blend(C.background, C.foreground, 0.9)
-    C.directory = C.color4
-
-    -- Diffs:
-    C.diff_added = C.color2
-    C.diff_changed = C.color6
-    C.diff_removed = C.color1
-    C.diff_untracked = C.color5
-
-    -- LSP/Diagnostics:
-    C.error = C.color1
-    C.hint = C.color6
-    C.info = C.foreground
-    C.unnecessary = C.color8
-    C.warn = U.blend(C.color1, C.color3, 0.5)
-    C.ok = C.color2
-    C.inlay_hints = C.color8
-
-    -- Variable types:
-    C.variable = C.color4 -- (preferred) any variable.
-    C.constant = C.color3 -- (preferred) any constant.
-    C.string = C.foreground -- a string constant: "this is a string".
-    C.character = C.color3 -- a character constant: 'c', '\n'.
-    C.number = C.color5 -- a number constant: 234, 0xff.
-    C.boolean = C.color5 -- a boolean constant: TRUE, FALSE.
-    C.float = C.color5 -- a floating point constant: 2.3e10.
-    C.identifier = U.blend(C.color1, C.color3, 0.5) -- (preferred) any variable name.
-    C.func = C.color2 -- function name (also: methods for classes).
-
-    -- Statements:
-    C.statement = C.color1 -- (preferred) any statement.
-    C.conditional = C.color1 -- if, then, else, endif, switch, etc.
-    C.loop = C.color1 -- for, do, while, etc.
-    C.label = C.color1 -- case, default, etc.
-    C.exception = C.color1 -- try, catch, throw.
-    C.operator = C.color1 -- "sizeof", "+", "*", etc.
-    C.keyword = C.color1 -- any other keyword.
-    C.debug = C.color3 -- debugging statements.
-
-    -- Preprocessors:
-    C.preproc = C.color5 -- (preferred) generic Preprocessor.
-    C.include = C.color5 -- preprocessor #include.
-    C.define = C.color5 -- preprocessor #define.
-    C.macro = C.color5 -- same as Define.
-    C.precondit = C.color5 -- preprocessor #if, #else, #endif, etc.
-
-    -- Type definitions:
-    C.type = C.color14 -- (preferred) int, long, char, etc.
-    C.structure = C.color6 -- struct, union, enum, etc.
-    C.storageclass = C.color6 -- static, register, volatile, etc.
-    C.typedef = C.color6 -- A typedef.
-
-    -- Special:
-    C.special = C.color5 -- (preferred) any special symbol.
-    C.specialchar = C.color5 -- special character in a constant.
-    C.tag = U.blend(C.color1, C.color3, 0.5) -- you can use CTRL-] on this.
-    C.delimiter = C.foreground -- character that needs attention.
-    C.specialcomment = C.color8 -- special things inside a comment.
-
     C.rainbow1 = C.color1
-    C.rainbow2 = U.blend(C.color1, C.color3, 0.5)
+    C.rainbow2 = base16.base09
     C.rainbow3 = C.color3
     C.rainbow4 = C.color2
     C.rainbow5 = C.color6
     C.rainbow6 = C.color4
+    C.base16 = base16
+    for k, v in pairs(extra_palette) do
+        C[k] = v
+    end
 
     return C --[[@as VisConfig.palette]]
 end
