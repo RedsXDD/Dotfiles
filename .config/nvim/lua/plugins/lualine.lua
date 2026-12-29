@@ -80,7 +80,7 @@ function M.lualine_cx(opts)
     ]]
     for i, comp in ipairs(lualine_c) do
         if comp[1] == "filetype" then
-            lualine_c[i - 1] = LazyVim.lualine.root_dir(U.is_tty and {
+            lualine_c[i - 1] = LazyVim.lualine.root_dir(O.is_tty and {
                 icon = I.misc.directory_icon:gsub(" ", ""),
             } or nil)
 
@@ -88,11 +88,11 @@ function M.lualine_cx(opts)
             comp = {
                 "filetype",
                 icon_only = true,
-                icons_enabled = not U.is_tty,
-                separator = not U.is_tty and "" or "|",
+                icons_enabled = not O.is_tty,
+                separator = not O.is_tty and "" or "|",
                 padding = {
                     left = 1,
-                    right = U.is_tty and 1 or 0,
+                    right = O.is_tty and 1 or 0,
                 },
             }
 
@@ -102,7 +102,7 @@ function M.lualine_cx(opts)
                     filename_hl = "Normal",
                 }),
                 padding = {
-                    left = U.is_tty and 1 or 0,
+                    left = O.is_tty and 1 or 0,
                     right = 1,
                 },
             }
@@ -135,7 +135,7 @@ function M.lualine_cx(opts)
 
     -- HACK: Fix improper bg color for trouble.nvim statusline integration.
     if
-        not U.is_tty
+        not O.is_tty
         and vim.g.trouble_lualine
         and LazyVim.has("trouble.nvim")
     then
@@ -192,8 +192,8 @@ function M.lualine_y(opts)
     table.insert(lualine_y, {
         "lsp_status",
         padding = 1,
-        icon = U.is_tty and "" or nil,
-        symbols = U.is_tty and {
+        icon = O.is_tty and "" or nil,
+        symbols = O.is_tty and {
             spinner = "",
             done = "",
         } or nil,
@@ -250,7 +250,7 @@ return {
         M.section_separators = I.lualine.section_separators
 
         options.always_divide_middle = true
-        options.icons_enabled = not U.is_tty
+        options.icons_enabled = not O.is_tty
         options.component_separators = M.comp_separators
         options.refresh = {
             tabline = math.huge,

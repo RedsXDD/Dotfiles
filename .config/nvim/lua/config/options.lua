@@ -15,7 +15,7 @@ vim.g.lazyvim_lua_lsp = "emmylua_ls"
 
 -- UI.
 o.guifont = "JetBrainsMono Nerd Font,Noto_Color_Emoji:h14" -- The font used in graphical Neovim applications.
-o.termguicolors = not U.is_tty -- True color support.
+o.termguicolors = not O.is_tty -- True color support.
 o.statusline = "%<" -- Empty statusline (Useful for cleaning starter pages from plugins).
 -- o.winbar = "%=%m %f" -- Similar to statusline but displayed right below tabline.
 o.showtabline = 0 -- When to display tabpages (0: never, 1: only if there are at least two tab pages, 2: always).

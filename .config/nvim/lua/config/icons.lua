@@ -1,6 +1,6 @@
-local is_tty = vim.env.DISPLAY == nil
+---@class Neovim.config.icons
 local M = {
-    dap = not is_tty and {
+    dap = not O.is_tty and {
         Debug = " ",
         LogPoint = "",
         Stopped = { "󰁕 ", "DiagnosticWarn", "DapStoppedLine" },
@@ -16,7 +16,7 @@ local M = {
         BreakpointRejected = { "!", "DiagnosticError" },
     },
 
-    diagnostics = not is_tty and {
+    diagnostics = not O.is_tty and {
         Error = " ",
         Warn = " ",
         Hint = " ",
@@ -28,7 +28,7 @@ local M = {
         Info = "I",
     },
 
-    fillchars = not is_tty and {
+    fillchars = not O.is_tty and {
         foldopen = "",
         foldclose = "",
         fold = "·",
@@ -51,7 +51,7 @@ local M = {
         verthoriz = "+",
     },
 
-    git = not is_tty and {
+    git = not O.is_tty and {
         added = " ",
         modified = " ",
         removed = " ",
@@ -73,7 +73,7 @@ local M = {
         untracked = "?",
     },
 
-    kinds = not is_tty and {
+    kinds = not O.is_tty and {
         Array = " ",
         Boolean = "󰨙 ",
         Class = " ",
@@ -157,7 +157,7 @@ local M = {
         Ripgrep = "rg ",
     },
 
-    lazy = not is_tty and {
+    lazy = not O.is_tty and {
         cmd = " ",
         config = "",
         event = " ",
@@ -209,7 +209,7 @@ local M = {
         },
     },
 
-    listchars = not is_tty and {
+    listchars = not O.is_tty and {
         tab = "» ",
         trail = "·",
         nbsp = "␣",
@@ -223,7 +223,7 @@ local M = {
         precedes = "<",
     },
 
-    lualine = is_tty and {
+    lualine = O.is_tty and {
         comp_separators = { left = "|", right = "|" },
         section_separators = {
             abc = { left = "", right = "" },
@@ -272,7 +272,7 @@ local M = {
         },
     },
 
-    mason = not is_tty and {
+    mason = not O.is_tty and {
         installed = "✓",
         pending = "➜",
         uninstalled = "✗",
@@ -282,7 +282,7 @@ local M = {
         uninstalled = "X",
     },
 
-    misc = not is_tty and {
+    misc = not O.is_tty and {
         file = " ",
         computer = "  ",
         gh = " ",
@@ -306,7 +306,7 @@ local M = {
         float_border = { "+", "-", "+", "|", "+", "-", "+", "|" },
     },
 
-    pick = not is_tty and {
+    pick = not O.is_tty and {
         prompt_cursor = "▏",
         prompt_prefix = " ",
     } or {
@@ -314,7 +314,7 @@ local M = {
         prompt_prefix = "-> ",
     },
 
-    snacks = not is_tty and {
+    snacks = not O.is_tty and {
         config_files = " ",
         corner_bottom = "└",
         corner_top = "┌",
@@ -352,7 +352,7 @@ local M = {
         sessions = "S ",
     },
 
-    telescope = not is_tty and {
+    telescope = not O.is_tty and {
         prompt_prefix = "  ",
         selection_caret = " ◆ ",
     } or {
@@ -360,7 +360,7 @@ local M = {
         selection_caret = " * ",
     },
 
-    which_key = not is_tty and {
+    which_key = not O.is_tty and {
         breadcrumb = "»",
         separator = "➜",
         ellipsis = "…",
@@ -372,7 +372,7 @@ local M = {
 }
 
 M.kinds.Folder = M.misc.directory_icon
-if M.is_tty then M.kinds.Folder = M.kinds.Folder:gsub(" ", "ir") end
+if O.is_tty then M.kinds.Folder = M.kinds.Folder:gsub(" ", "ir") end
 M.kinds.Folder = " " .. M.kinds.Folder:gsub(" ", "") .. " "
 
 return M

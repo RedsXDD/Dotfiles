@@ -4,7 +4,7 @@ return {
     {
         "mawkler/modicator.nvim",
         event = "LazyFile",
-        cond = not U.is_tty,
+        cond = not O.is_tty,
         dependencies = { dir = neopywal_path },
         init = function()
             vim.o.cursorline = true

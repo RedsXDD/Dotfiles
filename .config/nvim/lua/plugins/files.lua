@@ -3,12 +3,12 @@ return {
     keys = {
         {
             "<leader>fm",
-            function() U.toggle_mini_files(true) end,
+            function() O.toggle_mini_files(true) end,
             desc = "Toggle mini.files (Directory of Current File)",
         },
         {
             "<leader>fM",
-            function() U.toggle_mini_files() end,
+            function() O.toggle_mini_files() end,
             desc = "Toggle mini.files (cwd)",
         },
     },

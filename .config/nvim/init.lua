@@ -51,16 +51,6 @@ ok, err = pcall(ui2.enable, opts)
 if not ok then die("Failed to enable Neovim UI2 module", err, true) end
 ::ui2_fail::
 
--- stylua: ignore start
-local has_utils, utils_or_err = pcall(require, "config.utils")
-local has_icons, icons_or_err = pcall(require, "config.icons")
-if not has_utils then die("Failed to load 'utils' configuration module:", utils_or_err) end
-if not has_icons then die("Failed to load 'icons' configuration module:", icons_or_err) end
--- stylua: ignore end
-
-_G.U = utils_or_err
-_G.I = icons_or_err
-
 -- Setup lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -79,7 +69,14 @@ vim.opt.rtp:prepend(lazypath)
 
 local has_lazy, lazy = pcall(require, "lazy")
 local has_config, config = pcall(require, "config")
-if not has_lazy or not has_config then die("Unable to query config.") end
+if not has_lazy or not has_config then
+    die("Unable to query config module:", config)
+end
+_G.O = config --[[@as Neovim.config]]
+
+local has_icons, icons = pcall(require, "config.icons")
+if not has_icons then die("Failed to load icons module:", icons) end
+_G.I = icons --[[@as Neovim.config.icons]]
 
 lazy.setup({
     {

@@ -6,13 +6,13 @@ return {
         preset = preset,
         icons = {
             rules = (function()
-                if U.is_tty then return false end
+                if O.is_tty then return false end
                 return {}
             end)(),
             breadcrumb = I.which_key.breadcrumb,
             separator = I.which_key.separator,
             ellipsis = I.which_key.ellipsis,
-            mappings = not U.is_tty,
+            mappings = not O.is_tty,
         },
         keys = {
             scroll_up = "<C-k>",

@@ -62,7 +62,7 @@ function M.get(choosen_header)
                     I.misc.file_explorer,
                     "e",
                     "Open File Explorer",
-                    U.toggle_mini_files
+                    O.toggle_mini_files
                 ),
                 Section(
                     I.snacks.recent_files,
