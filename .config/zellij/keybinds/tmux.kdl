@@ -498,7 +498,10 @@ keybinds clear-defaults=true {
                 x "13%"
                 y "10%"
             }
-            SwitchToMode "Normal"
+            SwitchToMode "Locked"
+            MessagePlugin "autolock" {
+                payload "enable"
+            }
         }
         bind "1" {
             GoToTab 1
