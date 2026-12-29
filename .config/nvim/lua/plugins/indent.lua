@@ -1,6 +1,6 @@
 -- NOTE: may require to enable ui.mini-indentscope on LazyExtras.
 local M = {
-    enabled = true,
+    enabled = false,
     rainbow_indents = true, -- snacks.nvim only.
     indent_hls = {
         "SnacksIndent1",
