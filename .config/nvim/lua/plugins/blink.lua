@@ -7,7 +7,7 @@ return {
     opts = {
         sources = {
             compat = {},
-            default = { "lsp", "path", "snippets", "buffer", "ripgrep" },
+            default = { "lsp", "path", "snippets", "ripgrep" },
             providers = {
                 ripgrep = {
                     module = "blink-ripgrep",
@@ -57,12 +57,18 @@ return {
             window = { border = "none" },
         },
         completion = {
+            documentation = {
+                auto_show = false,
+                auto_show_delay_ms = 200,
+                window = { border = "none", scrollbar = true },
+            },
             menu = {
                 border = "none",
                 scrolloff = 1,
-                auto_show = true,
-                auto_show_delay_ms = 1000,
+                auto_show = false,
+                auto_show_delay_ms = 200,
                 draw = {
+                    treesitter = {},
                     padding = { 0, 1 }, -- padding only on right side
                     components = {
                         kind_icon = {
@@ -76,11 +82,6 @@ return {
                         { "label", "label_description" },
                     },
                 },
-            },
-            documentation = {
-                auto_show = true,
-                auto_show_delay_ms = 0,
-                window = { border = "none", scrollbar = true },
             },
         },
     },
