@@ -1,5 +1,6 @@
 return {
     "nvim-mini/mini.indentscope",
+    enabled = false,
     opts = {
         symbol = I.misc.indent,
         draw = {

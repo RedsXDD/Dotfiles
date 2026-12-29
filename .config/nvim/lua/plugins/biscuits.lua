@@ -1,5 +1,6 @@
 return {
     "code-biscuits/nvim-biscuits",
+    enabled = false,
     event = "LazyFile",
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     opts = {
