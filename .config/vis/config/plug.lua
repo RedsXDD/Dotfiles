@@ -26,7 +26,7 @@ plug.init({
     { "w0x7y/vis-semantic-tokens", alias = "st" },
     { "w0x7y/vis-diredit", alias = "diredit" },
     { "w0x7y/vis-gitsigns", alias = "gitsigns" },
-    { "w0x7y/vis-indent-guides", alias = "guides" },
+    -- { "w0x7y/vis-indent-guides", alias = "guides" },
     { "w0x7y/vis-peek", alias = "peek" },
     { "w0x7y/vis-statusbar", alias = "statusbar" },
     { "RedsXDD/vis-cursorshape" },
@@ -42,7 +42,7 @@ require("config/lspc")
 require("config/diagnostics")
 require("config/gitsigns")
 require("config/surround")
-require("config/guides")
+-- require("config/guides")
 require("config/smartindent")
 require("config/statusbar")
 require("config/cmp")
