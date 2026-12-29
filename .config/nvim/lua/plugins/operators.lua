@@ -1,4 +1,4 @@
-local prefix = "<leader>o"
+local prefix = "go"
 ---@param key string
 local function setkey(key) return prefix .. tostring(key) end
 return {
