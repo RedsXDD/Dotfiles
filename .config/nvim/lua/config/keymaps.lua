@@ -31,21 +31,26 @@
 
 local mappings = {}
 
----@param mapping wk.Spec
+---@param mapping table<any, any>
 local function map(mapping) table.insert(mappings, mapping) end
 local delmap = vim.api.nvim_del_keymap
+local deleted_keymaps = {
+    "<leader><leader>",
+    "<leader>:",
+    "<leader>`",
+    "<leader>K",
+    "<leader>l",
+    "<leader>cm",
+    "<leader>|",
+    "<leader>ft",
+    "<leader>fT",
+}
 
--- Remove some LazyVim default keymaps:
+
 map({ mode = "i", "<C-u>", "<Nop>", desc = "Disable <C-u> on insert mode." })
-delmap("n", "<leader><leader>")
-delmap("n", "<leader>:")
-delmap("n", "<leader>`")
-delmap("n", "<leader>K")
-delmap("n", "<leader>l")
-delmap("n", "<leader>cm")
-delmap("n", "<leader>|")
-delmap("n", "<leader>ft")
-delmap("n", "<leader>fT")
+for _, k in pairs(deleted_keymaps) do
+    delmap("n", k)
+end
 
 -- Window splitting.
 map({
