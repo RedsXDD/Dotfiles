@@ -336,7 +336,7 @@ if yank ~= nil then yank.style = fg(C.warn, "reverse,bold,keep_attribute") end
 ---@param color string
 local function paw_setmode_color(color)
     local back = not is_tty and color or C.color8
-    local fore = not is_tty and "000000" or color
+    local fore = not is_tty and "#000001" or color
     return bg(back):fg(fore, "bold")
 end
 
