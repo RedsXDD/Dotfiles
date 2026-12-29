@@ -55,11 +55,6 @@ for _, v in ipairs(M.terminals) do
 end
 
 hl.window_rule({
-    fullscreen = true,
-    match = { class = "^([Zz]ellij|dev.[Zz]ellij.[Zz]ellij)$" },
-})
-
-hl.window_rule({
     opacity = M.opacity.level,
     match = {
         class = M.tbl_to_winclass(M.opacity.windows),
