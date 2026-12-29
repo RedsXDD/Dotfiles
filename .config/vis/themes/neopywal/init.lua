@@ -327,7 +327,7 @@ if peek ~= nil then
 end
 
 local statusbar = package.loaded["plugins/vis-statusbar"]
-if statusbar ~= nil then statusbar.inactive = bg(C.comment) end
+if statusbar ~= nil then statusbar.inactive = bg(C.statusline) end
 
 local yank = package.loaded["plugins/vis-yank-highlight"]
 if yank ~= nil then yank.style = fg(C.warn, "reverse,bold,keep_attribute") end
