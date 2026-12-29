@@ -1,5 +1,17 @@
 return {
     "neovim/nvim-lspconfig",
+    init = function()
+        if not vim.lsp then return end
+
+        ---@diagnostic disable-next-line: unnecessary-if
+        if vim.lsp.log and vim.lsp.log.set_level then
+            vim.lsp.log.set_level("off")
+            return
+        end
+
+        ---@diagnostic disable-next-line: unnecessary-if, deprecated
+        if vim.lsp.set_log_level then vim.lsp.set_log_level("off") end
+    end,
     opts = {
         inlay_hints = (function()
             vim.diagnostic.config({
