@@ -1,5 +1,27 @@
+local neopywal_path = os.getenv("HOME") .. "/Projects/neopywal.nvim"
 vim.g.neopywal_debug = false
 return {
+    {
+        "mawkler/modicator.nvim",
+        event = "LazyFile",
+        cond = not U.is_tty,
+        dependencies = { dir = neopywal_path },
+        init = function()
+            vim.o.cursorline = true
+            vim.o.number = true
+            vim.o.termguicolors = true
+        end,
+        opts = {
+            show_warnings = true,
+            integration = {
+                lualine = {
+                    enabled = true,
+                    mode_section = "a",
+                    highlight = "bg",
+                },
+            },
+        },
+    },
     {
         "nvim-lualine/lualine.nvim",
         opts = function(_, opts)
@@ -29,7 +51,7 @@ return {
         end,
     },
     {
-        dir = os.getenv("HOME") .. "/Projects/neopywal.nvim",
+        dir = neopywal_path,
         name = "neopywal",
         lazy = false,
         priority = 1000,
