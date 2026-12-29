@@ -349,10 +349,8 @@ if paw ~= nil then
     paw.config.style_replace = paw_setmode_color(C.color3)
 end
 
+local mapper = require("themes/neopywal.mapper")
 local ts = package.loaded["plugins/vis-ts-highlight"]
 local st = package.loaded["plugins/vis-semantic-tokens"]
-if not ts and not st then return end
-
-local mapper = require("themes/neopywal.mapper")
-ts.styles = mapper.get.ts(C, U, O) or {}
-st.styles = mapper.get.st(C, U, O) or {}
+if ts ~= nil then ts.styles = mapper.get.ts(C, U, O) or {} end
+if st ~= nil then st.styles = mapper.get.st(C, U, O) or {} end
