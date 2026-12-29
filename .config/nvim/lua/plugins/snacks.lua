@@ -1,17 +1,4 @@
 local dashboard = require("config.dashboard").get("anime_girl")
-
--- local indent_hl = nil
-local indent_hl = {
-    "SnacksIndent1",
-    "SnacksIndent2",
-    "SnacksIndent3",
-    "SnacksIndent4",
-    "SnacksIndent5",
-    "SnacksIndent6",
-    "SnacksIndent7",
-    "SnacksIndent8",
-}
-
 return {
     "folke/snacks.nvim",
     opts = {
@@ -23,26 +10,6 @@ return {
                 },
                 explorer = {
                     hidden = true,
-                },
-            },
-        },
-        indent = {
-            hl = indent_hl,
-            char = I.misc.indent,
-            scope = {
-                enabled = true,
-                hl = indent_hl,
-                char = I.misc.indent,
-            },
-            chunk = {
-                enabled = false,
-                hl = indent_hl,
-                char = {
-                    corner_top = I.snacks.corner_top,
-                    corner_bottom = I.snacks.corner_bottom,
-                    horizontal = I.snacks.indent_horizontal,
-                    vertical = I.misc.indent,
-                    arrow = ">",
                 },
             },
         },
