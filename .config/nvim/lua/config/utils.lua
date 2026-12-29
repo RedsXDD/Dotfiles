@@ -1,10 +1,5 @@
 local M = {}
 M.is_tty = vim.env.DISPLAY == nil
-M.colorscheme = {
-    main = "neopywal-dark",
-    normal = "habamax",
-    tty = "desert",
-}
 
 ---@param chdir boolean?
 function M.toggle_mini_files(chdir)

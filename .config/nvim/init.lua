@@ -78,17 +78,14 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 local has_lazy, lazy = pcall(require, "lazy")
-local has_lazy_opts, lazy_opts = pcall(require, "config.lazy")
-local has_lazyvim, lazyvim_opts = pcall(require, "config.lazyvim")
-if not has_lazy or not has_lazy_opts or not has_lazyvim then
-    die("Unable to query Lazy.nvim's config.")
-end
+local has_config, config = pcall(require, "config")
+if not has_lazy or not has_config then die("Unable to query config.") end
 
 lazy.setup({
     {
         "LazyVim/LazyVim",
         import = "lazyvim.plugins",
-        opts = lazyvim_opts,
+        opts = config.get.lazyvim(),
     },
     { import = "plugins" },
-}, lazy_opts)
+}, config.get.lazy())
