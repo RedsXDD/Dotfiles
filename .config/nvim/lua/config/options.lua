@@ -17,7 +17,7 @@ o.guifont = "JetBrainsMono Nerd Font,Noto_Color_Emoji:h14" -- The font used in g
 o.termguicolors = not U.is_tty -- True color support.
 o.statusline = "%<" -- Empty statusline (Useful for cleaning starter pages from plugins).
 -- o.winbar = "%=%m %f" -- Similar to statusline but displayed right below tabline.
-o.showtabline = 2 -- When to display tabpages (0: never, 1: only if there are at least two tab pages, 2: always).
+o.showtabline = 0 -- When to display tabpages (0: never, 1: only if there are at least two tab pages, 2: always).
 o.cursorcolumn = false -- Highlight current column.
 o.colorcolumn = "80" -- Highlight column at `x` characters.
 o.cmdheight = 2 -- More space in the Neovim command line for displaying messages.
