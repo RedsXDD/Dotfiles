@@ -1,16 +1,55 @@
+---@diagnostic disable-next-line: unnecessary-if
 if vim.loader then vim.loader.enable() end
 
 ---@param msg string
 ---@param err? any
-local function die(msg, err)
+---@param stay_alive? boolean
+local function die(msg, err, stay_alive)
     vim.api.nvim_echo({
         { string.format("%s\n", tostring(msg)), "ErrorMsg" },
         err and { string.format("%s\n", tostring(err)), "WarningMsg" },
-        { "\nPress any key to exit...", "ErrorMsg" },
+        {
+            string.format(
+                "\nPress any key to %s...",
+                stay_alive and "continue" or "exit"
+            ),
+            "ErrorMsg",
+        },
     }, true, {})
     vim.fn.getchar()
-    os.exit(1)
+    if not stay_alive then os.exit(1) end
 end
+
+local has_ui2, ui2 = pcall(require, "vim._core.ui2")
+local ok, err, opts =
+    nil, nil, {
+        enable = true,
+        msg = {
+            ---@type 'cmd'|'msg' Default message target, either in the
+            ---cmdline or in a separate ephemeral message window.
+            ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target
+            ---or table mapping |ui-messages| kinds and triggers to a target.
+            targets = "cmd",
+            timeout = 4000,
+            cmd = {
+                maxheight = 0.5,
+            },
+            dialog = {
+                height = 0.5,
+            },
+            msg = {
+                height = 0.5,
+            },
+            pager = {
+                height = 1,
+            },
+        },
+    }
+
+if not has_ui2 then goto ui2_fail end
+ok, err = pcall(ui2.enable, opts)
+if not ok then die("Failed to enable Neovim UI2 module", err, true) end
+::ui2_fail::
 
 -- stylua: ignore start
 local has_utils, utils_or_err = pcall(require, "config.utils")
