@@ -1,21 +1,79 @@
-#!/usr/bin/env sh
+#!/bin/sh
+# conventional-revert-hook
+set -eu
 
-COMMIT_MSG_FILE="${1}"
-COMMIT_HEADER="$(head -n1 "${COMMIT_MSG_FILE}")"
-COMMIT_BODY="$(tail -n+2 "${COMMIT_MSG_FILE}" | sed '/^#/d')"
+[ "$#" -ge 1 ] || exit 0
+message_file=$1
+[ -f "$message_file" ] || exit 0
 
-# Only act on revert commits.
-if ! echo "${COMMIT_HEADER}" | grep -q '^Revert' || [ ! -f .git/REVERT_HEAD ]; then
-    exit 0
+first_line=$(sed -n '1p' "$message_file") || exit 0
+case "$first_line" in
+    Revert\ \"*\") original=$(printf '%s\n' "$first_line" | sed -n 's/^Revert "\(.*\)"$/\1/p') ;;
+    *) exit 0 ;;
+esac
+[ -n "$original" ] || exit 0
+
+new_line="revert: $original"
+prefix=${original%%: *}
+case "$original" in
+    *": "*) subject=${original#*: } ;;
+    *) subject= ;;
+esac
+
+if [ -n "$subject" ] && [ "$prefix" != "$original" ]; then
+    prefix_without_bang=$prefix
+    case "$prefix_without_bang" in
+        *!) prefix_without_bang=${prefix_without_bang%?} ;;
+    esac
+
+    type=$prefix_without_bang
+    scope=
+    case "$prefix_without_bang" in
+        *\(*\))
+            type=${prefix_without_bang%%(*}
+            scope=${prefix_without_bang#*(}
+            scope=${scope%)}
+            ;;
+    esac
+
+    valid=1
+    case "$type" in
+        ''|[!a-z]*|*[!a-z0-9-]*) valid=0 ;;
+    esac
+    case "$scope" in
+        *[!A-Za-z0-9._/-]*) valid=0 ;;
+    esac
+
+    if [ "$valid" -eq 1 ]; then
+        style=$(git config --get revert-hook.style 2>/dev/null || printf '%s' scope)
+        case "$style" in
+            nested)
+                if [ -n "$scope" ]; then
+                    new_line="revert($type($scope)): $subject"
+                else
+                    new_line="revert($type): $subject"
+                fi
+                ;;
+            plain)
+                new_line="revert: $subject"
+                ;;
+            scope|*)
+                if [ -n "$scope" ]; then
+                    new_line="revert($scope): $subject"
+                else
+                    new_line="revert: $subject"
+                fi
+                ;;
+        esac
+    fi
 fi
 
-SHA=$(cat .git/REVERT_HEAD)
-SHORT=$(git rev-parse --short=8 "${SHA}")
-SUBJECT=$(git log -1 --format=%s "${SHA}" | sed 's/"/\\"/g')
-
-# Rewrite the message file
-cat >"${COMMIT_MSG_FILE}" <<EOF
-revert(${SHORT}): "${SUBJECT}"
-
-${COMMIT_BODY}
-EOF
+tmp_file=$message_file.conventional-revert-hook.$$
+trap 'rm -f "$tmp_file"' 0 1 2 3 15
+{
+    printf '%s\n' "$new_line"
+    sed '1d' "$message_file"
+} > "$tmp_file"
+mv "$tmp_file" "$message_file"
+trap - 0 1 2 3 15
+exit 0
