@@ -9,3 +9,23 @@ diagnostics.styles.letters = is_tty and diagnostics.styles.letters
         "",
         "",
     }
+
+diagnostics.cap = {
+    left = "█",
+    right = "█",
+
+    -- left = "",
+    -- right = "",
+
+    -- left = "",
+    -- right = "",
+
+    -- left = "",
+    -- right = "",
+
+    -- left = "",
+    -- right = "",
+
+    -- left = "",
+    -- right = "",
+}

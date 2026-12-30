@@ -9,23 +9,8 @@ local M = {
 
     -- Draws with win:text_pos, from w0x7y's vis-gitsigns' patches/text_pos.patch
     cap = {
-        left = "\u{e0b6}",
-        right = "\u{e0b4}",
-
-        -- left = "",
-        -- right = "",
-
-        -- left = "",
-        -- right = "",
-
-        -- left = "",
-        -- right = "",
-
-        -- left = "",
-        -- right = "",
-
-        -- left = "",
-        -- right = "",
+        left = "\u{e0b6}", -- ""
+        right = "\u{e0b4}", -- ""
     },
 
     -- Indexed by LSP severity.
