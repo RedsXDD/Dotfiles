@@ -1,5 +1,3 @@
-if os.getenv("DEBUG") ~= nil then return end
-
 require("vis")
 local progname = ...
 local has_zellij = (os.execute("type zellij >/dev/null 2>/dev/null") == true)
