@@ -28,8 +28,10 @@ plugins/$(notdir $(1)).wasm: REPO = $(1)
 endef
 
 PLUGIN_FILES := $(patsubst %,plugins/%.wasm,$(notdir $(PLUGIN_REPOS)))
-PHONY += plugins $(PLUGIN_FILES)
-plugins: $(PLUGIN_FILES)
+PHONY += plugins _plugins $(PLUGIN_FILES)
+_plugins:
+	@rm -rf ./plugins
+plugins: _plugins $(PLUGIN_FILES)
 
 $(foreach repo,$(PLUGIN_REPOS),$(eval $(call make-plugin-rule,$(repo))))
 plugins/zjframes.wasm: REPO = dj95/zjstatus
