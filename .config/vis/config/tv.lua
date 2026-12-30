@@ -3,6 +3,9 @@ require("vis")
 ---@type any
 _G.vis = _G.vis
 
+local config_home = os.getenv("XDG_CONFIG_HOME")
+    or os.getenv("HOME") .. "/.config"
+
 require("plugins/vis-tv-open")
 require("plugins/vis-tv-mru")
 vis.events.subscribe(vis.events.INIT, function()
@@ -11,6 +14,13 @@ vis.events.subscribe(vis.events.INIT, function()
         " fr",
         function() vis:command("tvmru") end,
         "Open most recent files."
+    )
+
+    vis:map(
+        vis.modes.NORMAL,
+        " fc",
+        function() vis:command("tv --search-path " .. config_home .. "/vis") end,
+        "Open vis configuration files."
     )
 
     vis:map(vis.modes.NORMAL, " ff", function()
