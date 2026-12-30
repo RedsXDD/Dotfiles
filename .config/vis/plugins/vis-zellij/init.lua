@@ -2,18 +2,31 @@ require("vis")
 local progname = ...
 local has_zellij = (os.execute("type zellij >/dev/null 2>/dev/null") == true)
 
-local key_to_zellij_direction = {
-    h = "left",
-    j = "down",
-    k = "up",
-    l = "right",
-}
-
-local key_to_vis_direction = {
-    h = "prev",
-    j = "next",
-    k = "prev",
-    l = "next",
+local key_to_direction = {
+    vis = {
+        h = "prev",
+        j = "next",
+        k = "prev",
+        l = "next",
+    },
+    zellij = {
+        h = "left",
+        j = "down",
+        k = "up",
+        l = "right",
+    },
+    vis_help = {
+        h = "previous",
+        j = "next",
+        k = "previous",
+        l = "next",
+    },
+    zellij_help = {
+        h = "left",
+        j = "bottom",
+        k = "top",
+        l = "right",
+    },
 }
 
 ---@return integer
@@ -62,8 +75,8 @@ end
 ---@noreturn
 ---@param key "h" | "j" | "k" | "l"
 local function nav(key)
-    local vis_direction = key_to_vis_direction[key]
-    local zellij_direction = key_to_zellij_direction[key]
+    local vis_direction = key_to_direction.vis[key]
+    local zellij_direction = key_to_direction.zellij[key]
     local win_count = count_vis_windows()
     local at_edge = (vis_direction == "next" and is_last_win())
         or (vis_direction == "prev" and is_first_win())
@@ -92,10 +105,10 @@ end
 ---@return string
 ---@param key "h" | "j" | "k" | "l"
 local function h(key)
-    local vis_direction = key_to_vis_direction[key]
-    local zellij_direction = key_to_zellij_direction[key]
+    local vis_direction = key_to_direction.vis_help[key]
+    local zellij_direction = key_to_direction.zellij_help[key]
     return string.format(
-        "|@%s| Navigate to the `%s` vis window, or move to the `%s` zellij pane.",
+        "|@%s| Navigate to the %s vis window, or move to the %s zellij pane.",
         progname,
         vis_direction,
         zellij_direction
@@ -103,7 +116,7 @@ local function h(key)
 end
 
 vis.events.subscribe(vis.events.WIN_OPEN, function()
-    for key in pairs(key_to_vis_direction) do
+    for key in pairs(key_to_direction.vis) do
         vis:map(vis.modes.NORMAL, string.format("<C-%s>", key), n(key), h(key))
     end
 end)
