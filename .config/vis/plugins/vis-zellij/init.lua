@@ -105,12 +105,7 @@ local function nav(key)
     end
 
     local focused = get_focused_pane_info()
-    if not focused then
-        visnav(vis_direction)
-        return
-    end
-
-    zelnav(zellij_direction)
+    if focused then zelnav(zellij_direction) end
 end
 
 vis.events.subscribe(vis.events.WIN_OPEN, function()
