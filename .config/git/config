@@ -6,7 +6,7 @@
 
 [core]
 	pager = delta
-	hooksPath = ~/.config/git/hooks
+	hooksPath = /home/Reds/.config/git/hooks
 
 [interactive]
 	diffFilter = delta --color-only
