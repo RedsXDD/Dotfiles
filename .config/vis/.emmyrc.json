@@ -1,0 +1,8 @@
+{
+  "workspace": {
+    "library": ["/usr/share/vis"]
+  },
+  "diagnostics": {
+    "globals": ["vis"]
+  }
+}   
