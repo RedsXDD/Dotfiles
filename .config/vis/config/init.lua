@@ -44,7 +44,7 @@ end, "Evaluate a piece of Lua code")
 
 vis.events.subscribe(vis.events.WIN_OPEN, function()
     vis:command("set tabwidth 4")
-    vis:command("set showeof true")
+    vis:command("set showeof false")
     vis:command("set cursorline true")
     vis:command("set colorcolumn 80")
     vis:command("set numbers true")
