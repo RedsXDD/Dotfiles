@@ -61,9 +61,8 @@ vis.events.subscribe(vis.events.WIN_OPEN, function()
         vis:map(vis.modes.NORMAL, key, "g" .. key)
     end
 
-    vis:map(vis.modes.VISUAL, " y", '"+y"')
-    vis:map(vis.modes.VISUAL, " p", '"+p"')
-    vis:map(vis.modes.NORMAL, " P", '"+P"')
+    vis:map(vis.modes.NORMAL, " y", '"+y"')
+    vis:map(vis.modes.NORMAL, " p", '"+p"')
     vis:map(vis.modes.NORMAL, " -", ":vsplit ")
     vis:map(vis.modes.NORMAL, " _", ":split ")
     vis:map(vis.modes.NORMAL, " n", function()
@@ -72,7 +71,6 @@ vis.events.subscribe(vis.events.WIN_OPEN, function()
         local cwd = handle and handle:read("*l") or os.getenv("PWD")
 
         if handle then handle:close() end
-
         if fpath then
             fpath = fpath:match("(.*/)")
         elseif cwd then
