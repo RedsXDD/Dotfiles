@@ -34,7 +34,6 @@ plug.init({
     { "https://codefloe.com/mcepl/vis-yank-highlight", alias = "yank" },
     { "https://repo.or.cz/vis-surround.git", alias = "surround" },
     { "https://repo.or.cz/vis-goto-file.git" },
-    { "roguh/vis-backup", file = "backup", alias = "backup" },
     -- { "https://codeberg.org/muhq/vis-spellcheck" },
 }, true)
 
@@ -55,4 +54,5 @@ require("config/treesitter")
 require("plugins/vis-colorizer")
 require("plugins/vis-sneak")
 require("plugins/vis-zellij")
+require("plugins/vis-backup")()
 require("plugins/vis-commentary")()
