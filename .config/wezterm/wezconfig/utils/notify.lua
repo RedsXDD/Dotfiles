@@ -1,6 +1,6 @@
 local cmd = {}
 local wezterm = require("wezterm")
-local tbl = require("wezconfig.utils.tbl")
+local vim = require("wezconfig.utils.vim")
 
 ---@class Wezconfig.utils.notify.config
 local default_config = {
@@ -42,7 +42,7 @@ end
 
 ---@param config? Wezconfig.utils.notify.config
 local function notify(config)
-    local options = tbl.deep_extend("force", default_config, config or {})
+    local options = vim.tbl_deep_extend("force", default_config, config or {})
     if not options.msg then return end
     assert(options.app_name, "Expected to have notification app name defined.")
 

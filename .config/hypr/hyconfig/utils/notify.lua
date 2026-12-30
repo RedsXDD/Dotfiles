@@ -1,6 +1,6 @@
 ---@diagnostic disable: unused-local, unused-function
 local M = {}
-local Tbl = require("hyconfig.utils.tbl")
+local vim = require("hyconfig.utils.vim")
 
 ---@class Hyconfig.utils.notify.config
 local default_config = {
@@ -73,7 +73,7 @@ function M.send(config)
     -- successfully passed into hl.dispatch() directly without problems.
     local ret = hl.dsp.no_op()
 
-    local options = Tbl.deep_extend("force", default_config, config or {})
+    local options = vim.tbl_deep_extend("force", default_config, config or {})
     if not options.msg then return ret end
     assert(
         options.title and options.app_name,

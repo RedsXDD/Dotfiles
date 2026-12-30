@@ -1,6 +1,6 @@
 local C = nil --[[@class WallustPalette]]
 local U = require("hyconfig.utils.color")
-local Tbl = require("hyconfig.utils.tbl")
+local vim = require("hyconfig.utils.vim")
 
 local M = {
     did_setup = false,
@@ -13,7 +13,7 @@ local M = {
 ---@param config? Hyconfig.utils.palette.options
 function M.setup(config)
     config = config or {}
-    M.options = Tbl.deep_extend("keep", config, M.default_options)
+    M.options = vim.tbl_deep_extend("keep", config, M.default_options)
     M.did_setup = true
 end
 
