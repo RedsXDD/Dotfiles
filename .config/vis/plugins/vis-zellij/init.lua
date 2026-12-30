@@ -1,15 +1,6 @@
 require("vis")
 local progname = ...
 local has_zellij = (os.execute("type zellij >/dev/null 2>/dev/null") == true)
-local has_json, json = pcall(require, progname .. "/dkjson")
-assert(
-    has_json,
-    string.format(
-        "Failed to load dkjson.lua module, make sure you have downloaded it from `%s` and that placed it's placed together with `%s/init.lua` on the same directory.",
-        "https://dkolf.de/dkjson-lua/",
-        progname
-    )
-)
 
 local key_to_zellij_direction = {
     h = "left",
@@ -52,29 +43,6 @@ local function is_last_win()
     return vis.win == wins[#wins]
 end
 
----@return nil | table
-local function get_panes()
-    -- NOTE: unnecessary if but oh well.
-    if not has_json or not json.decode then return nil end
-    local handle = io.popen("zellij action list-panes --json 2>/dev/null")
-    if not handle then return nil end
-    local json_str = handle:read("*a")
-    handle:close()
-    local ok, panes = pcall(json.decode, json_str)
-    if not ok or type(panes) ~= "table" then return nil end
-    return panes
-end
-
----@return nil | table
-local function get_focused_pane()
-    local panes = get_panes()
-    if not panes then return nil end
-    for _, pane in ipairs(panes) do
-        if pane.is_focused and not pane.is_plugin then return pane end
-    end
-    return nil
-end
-
 ---@noreturn
 ---@param direction "next" | "prev"
 local function visnav(direction)
@@ -97,7 +65,6 @@ local function nav(key)
     local vis_direction = key_to_vis_direction[key]
     local zellij_direction = key_to_zellij_direction[key]
     local win_count = count_vis_windows()
-    local focused = get_focused_pane()
     local at_edge = (vis_direction == "next" and is_last_win())
         or (vis_direction == "prev" and is_first_win())
 
@@ -108,7 +75,7 @@ local function nav(key)
     local navigate_zellij = (layout == vertical and not is_horizontal_movement)
         or (layout == horizontal and is_horizontal_movement)
 
-    if win_count == 1 or (at_edge and focused) or navigate_zellij then
+    if win_count == 1 or at_edge or navigate_zellij then
         zelnav(zellij_direction)
         return
     end
