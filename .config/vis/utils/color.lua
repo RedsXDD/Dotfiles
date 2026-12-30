@@ -1,12 +1,33 @@
----@class Visconfig.utils.color
-local M = {}
-local day_brightness = 0.3
-local hsluv = require("utils.hsluv")
-M.is_tty = os.getenv("DISPLAY") == nil
+---@class Utils.color
+local M = {
+    -- Used, for example, to get a dimmer bg for
+    -- LSP diagnostic bubbles, in order for fg to be visible
+    -- despite bg and fg using the same base color.
+    -- E.g.:
+    --  bg = U.blend(C.color2, C.background, U.dim_strength),
+    --  fg = C.color2,
+    dim_strength = 0.2,
+    is_tty = os.getenv("DISPLAY") == nil,
+}
+
+local modpath = ... --[[@as string]]
+local has_hsluv, _hsluv =
+    pcall(require, modpath:gsub("[./]init$", ""):match("(.+)%.") .. ".hsluv")
+assert(
+    has_hsluv,
+    string.format(
+        "`%s` requires the library module `hsluv.lua` to be located at the same path as itself, make sure to download it from were you originally got `%s`. Recieved error: %s",
+        modpath,
+        modpath,
+        _hsluv
+    )
+)
+local hsluv = _hsluv --[[@as Hsluv]]
 
 ---@return number
 ---@param color number
 local function ensureColor(color)
+    if M.is_tty then return color end
     local result = color
 
     -- Ensure the blended value is not less than 0.
@@ -90,10 +111,7 @@ end
 ---@param color2? string
 ---@param percentage? number
 function M.blend(color1, color2, percentage)
-    if M.is_tty then
-        return color1 --[[@as string]]
-    end
-
+    if M.is_tty then return color1 or "" end
     -- Convert factor to a number if it's a hex string. Making sure it's betwheen 0 and 1.
     if not percentage then percentage = 0 end
     if type(percentage) == "string" then
@@ -127,9 +145,7 @@ end
 ---@param color? string
 ---@param factor? number
 function M.darken(color, factor)
-    if M.is_tty then
-        return color --[[@as string]]
-    end
+    if M.is_tty then return color or "" end
     if not factor then factor = 0 end
     factor = math.abs(factor)
     local rgb_color = M.hexToRgb(color)
@@ -153,9 +169,7 @@ end
 ---@param color? string
 ---@param factor? number
 function M.lighten(color, factor)
-    if M.is_tty then
-        return color --[[@as string]]
-    end
+    if M.is_tty then return color or "" end
     if not factor then factor = 0 end
     factor = math.abs(factor)
     local rgb_color = M.hexToRgb(color)
@@ -179,9 +193,7 @@ end
 ---@param color? string
 ---@param percentage? number
 function M.blacken(color, percentage)
-    if M.is_tty then
-        return color --[[@as string]]
-    end
+    if M.is_tty then return color or "" end
     if not color or color == "" then color = "#000000" end
     local hsl = hsluv.hex_to_hsluv(color)
     local larpSpace = hsl[3]
@@ -195,9 +207,7 @@ end
 ---@param color? string
 ---@param percentage? number
 function M.brighten(color, percentage)
-    if M.is_tty then
-        return color --[[@as string]]
-    end
+    if M.is_tty then return color or "" end
     if not color or color == "" then color = "#000000" end
     local hsl = hsluv.hex_to_hsluv(color)
     local larpSpace = 100 - hsl[3]
@@ -210,10 +220,9 @@ end
 ---@return string
 ---@param color? string
 function M.invert(color)
-    if M.is_tty then
-        return color --[[@as string]]
-    end
+    if M.is_tty then return color or "" end
     if not color or color == "" then color = "#000000" end
+    local day_brightness = 0.3
     local hsl = hsluv.hex_to_hsluv(color)
     hsl[3] = 100 - hsl[3]
     if hsl[3] < 40 then hsl[3] = hsl[3] + (100 - hsl[3]) * day_brightness end
@@ -224,9 +233,7 @@ end
 ---@param color? string
 ---@param percentage? number
 local function saturate(color, percentage)
-    if M.is_tty then
-        return color --[[@as string]]
-    end
+    if M.is_tty then return color or "" end
     local rgb = M.hexToRgb(color)
     if not percentage then percentage = 0 end
 
@@ -277,9 +284,7 @@ end
 ---@param color? string
 ---@param percentage? number
 local function desaturate(color, percentage)
-    if M.is_tty then
-        return color --[[@as string]]
-    end
+    if M.is_tty then return color or "" end
     local rgb = M.hexToRgb(color)
     local r, g, b = rgb[1] or 0, rgb[2] or 0, rgb[3] or 0
     if not percentage then percentage = 0 end
@@ -299,13 +304,71 @@ end
 ---@return string
 ---@param color? string
 ---@param percentage? number
-function M.saturate(color, percentage)
-    if M.is_tty then
-        return color --[[@as string]]
-    end
+function M.rgb_saturate(color, percentage)
+    if M.is_tty then return color or "" end
+    if not color then return "" end
     if not percentage then percentage = 0 end
     return percentage > 0 and saturate(color, percentage)
         or desaturate(color, math.abs(percentage))
 end
+
+---@return string
+---@param color? string
+---@param percentage? number
+function M.hsluv_saturate(color, percentage)
+    if M.is_tty then return color or "" end
+    if not color then return "" end
+    if not percentage then percentage = 0 end
+    local hsl = hsluv.hex_to_hsluv(color)
+    hsl[2] = hsl[2] --[[@as number]] * (1 + percentage) % 100
+    return hsluv.hsluv_to_hex(hsl)
+end
+
+---@return boolean
+---@param color string
+function M.is_white(color)
+    if M.is_tty then return false end
+    local hsl = hsluv.hex_to_hsluv(M.invert(color))
+    local bg_lightness = hsl[3]
+    return bg_lightness < 50
+end
+
+setmetatable(M, {
+    __index = function(_, k)
+        -- NOTE: for backwards compatability.
+        if k == "saturate" then return M.rgb_saturate end
+        if k == "validate" then
+            ---@return string
+            ---@param hex_color? string The color you want to validate as a valid hexadecimal color.
+            ---@param fallback_color? string A fallback color in case the first parameter color turns out to be invalid.
+            return function(hex_color, fallback_color)
+                if M.is_tty then return hex_color or "" end
+                local C = {}
+                local has_C, _C =
+                    pcall(require, modpath:match("^([^%.]+)") .. ".lib.palette")
+                if has_C then C = _C.get() or {} end
+
+                hex_color = hex_color or ""
+                fallback_color = fallback_color or ""
+
+                local hex_chars = "[abcdef0-9][abcdef0-9]"
+                local pattern = "^#("
+                    .. hex_chars
+                    .. ")("
+                    .. hex_chars
+                    .. ")("
+                    .. hex_chars
+                    .. ")$"
+
+                hex_color = hex_color ~= "" and hex_color or fallback_color
+                hex_color = string.lower(hex_color)
+
+                return (string.find(hex_color, pattern) ~= nil and hex_color)
+                    or (C[hex_color] ~= nil and C[hex_color])
+                    or fallback_color
+            end
+        end
+    end,
+})
 
 return M
