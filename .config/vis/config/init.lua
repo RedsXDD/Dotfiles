@@ -1,4 +1,8 @@
+-- HACK: Inform LuaLS that `vis` is injected at runtime
 require("vis")
+---@type any
+_G.vis = _G.vis
+
 vis.events.subscribe(vis.events.INIT, function()
     vis.ui.layout = vis.ui.layouts.HORIZONTAL
     vis:command("set theme neopywal")

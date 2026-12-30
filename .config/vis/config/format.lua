@@ -1,6 +1,10 @@
+-- HACK: Inform LuaLS that `vis` is injected at runtime
 require("vis")
+---@type any
+_G.vis = _G.vis
+
 local plug = require("plugins/vis-plug")
-local format = plug.plugins.format
+local format = plug.plugins.format or { options = {} }
 format.options.on_save = true
 
 local function find_gitroot_config(filename, fallback)

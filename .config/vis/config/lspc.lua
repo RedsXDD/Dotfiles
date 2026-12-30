@@ -1,4 +1,8 @@
+-- HACK: Inform LuaLS that `vis` is injected at runtime
 require("vis")
+---@type any
+_G.vis = _G.vis
+
 local plug = require("plugins/vis-plug")
 local lspc = plug.plugins.lspc or {}
 lspc.ls_map = lspc.ls_map or {}

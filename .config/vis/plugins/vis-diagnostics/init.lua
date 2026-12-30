@@ -1,3 +1,8 @@
+-- HACK: Inform LuaLS that `vis` is injected at runtime
+require("vis")
+---@type any
+_G.vis = _G.vis
+
 -- Diagnostics on the status line: the cursor line's problem and the file's totals.
 -- REF: https://github.com/w0x7y/w0x7y.dots/blob/main/vis/config/diagnostics.lua
 local M = {

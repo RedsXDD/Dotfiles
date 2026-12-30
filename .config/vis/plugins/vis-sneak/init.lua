@@ -1,5 +1,7 @@
+-- HACK: Inform LuaLS that `vis` is injected at runtime
 require("vis")
-local vis = _G.vis
+---@type any
+_G.vis = _G.vis
 local pattern = nil
 local matches = {}
 local style_compat = require("plugins/style-compat")

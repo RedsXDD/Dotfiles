@@ -1,4 +1,7 @@
+-- HACK: Inform LuaLS that `vis` is injected at runtime
 require("vis")
+---@type any
+_G.vis = _G.vis
 local progname = ...
 local has_zellij = (os.execute("type zellij >/dev/null 2>/dev/null") == true)
 
