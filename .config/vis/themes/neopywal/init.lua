@@ -44,40 +44,10 @@ if not getmetatable(lexers) then
     })
 end
 
-local string_mt = getmetatable("")
-string_mt.__index = string_mt.__index or {}
-
-function string_mt.__index.bg(self, color, attrs)
-    local s = "back:" .. color
-    if attrs then s = s .. "," .. attrs end
-    return self == "" and s or self .. "," .. s
-end
-
-function string_mt.__index.fg(self, color, attrs)
-    local s = "fore:" .. color
-    if attrs then s = s .. "," .. attrs end
-    return self == "" and s or self .. "," .. s
-end
-
----@return function
-local function make_style(prefix)
-    ---@return string
-    ---@param color string
-    ---@param attrs? string
-    return function(color, attrs)
-        local s = prefix .. color
-        if attrs then s = s .. "," .. attrs end
-        return s
-    end
-end
-
-local bg = make_style("back:")
-local fg = make_style("fore:")
-
 local cached_styles
 ---@return string
 ---@param st string
-local function retrieve_style(st)
+local function get_style(st)
     if not cached_styles then
         cached_styles = {}
         for key, style_list in pairs(O.styles) do
@@ -98,44 +68,69 @@ local function retrieve_style(st)
     return cached_styles[st] or ""
 end
 
-lexers.colors = C.base16
-lexers.STYLE_DEFAULT = bg(C.background):fg(C.foreground)
-lexers.STYLE_NOTHING = bg(C.background)
-lexers.STYLE_ATTRIBUTE = fg(C.type)
-lexers.STYLE_CLASS = fg(C.storageclass, retrieve_style("types"))
-lexers.STYLE_COMMENT = fg(C.comment, retrieve_style("comments"))
-lexers.STYLE_CONSTANT = fg(C.constant, "italic")
-lexers.STYLE_DEFINITION = fg(C.define, retrieve_style("includes"))
-lexers.STYLE_ERROR = fg(C.error)
-lexers.STYLE_FUNCTION = fg(C.func, retrieve_style("functions"))
-lexers.FUNCTION_BUILTIN = fg(C.special)
-lexers.STYLE_KEYWORD = fg(C.keyword)
-lexers.STYLE_LABEL = fg(C.statement)
-lexers.STYLE_NUMBER = fg(C.number)
-lexers.STYLE_OPERATOR = fg(C.operator)
-lexers.STYLE_REGEX = fg(C.type)
-lexers.STYLE_STRING = fg(C.string)
-lexers.STYLE_PREPROCESSOR = fg(C.preproc)
-lexers.STYLE_TAG = fg(C.tag)
-lexers.STYLE_TYPE = fg(C.type, retrieve_style("types"))
-lexers.STYLE_VARIABLE = fg(C.variable, retrieve_style("variables"))
-lexers.STYLE_WHITESPACE = ""
-lexers.STYLE_EMBEDDED = fg(C.identifier)
-lexers.STYLE_IDENTIFIER = fg(C.identifier, retrieve_style("variables"))
+local Style = {}
+Style.__index = Style
+Style.__tostring = function(s) return table.concat(s, ",") end
 
-lexers.STYLE_HEADING = fg(C.color5)
-lexers.STYLE_LINENUMBER = fg(C.comment)
+local function new(part) return setmetatable({ part }, Style) end
+local function part(prefix, color, attrs)
+    local s = prefix .. color
+    if attrs then s = s .. "," .. attrs end
+    return s
+end
+
+function Style:bg(color, attrs)
+    self[#self + 1] = part("back:", color, attrs)
+    return self
+end
+
+function Style:fg(color, attrs)
+    self[#self + 1] = part("fore:", color, attrs)
+    return self
+end
+
+local function s(_s) return tostring(_s) end
+local function bg(color, attrs) return new(part("back:", color, attrs)) end
+local function fg(color, attrs) return new(part("fore:", color, attrs)) end
+
+lexers.colors = C.base16
+lexers.STYLE_DEFAULT = s(bg(C.background):fg(C.foreground))
+lexers.STYLE_NOTHING = s(bg(C.background))
+lexers.STYLE_ATTRIBUTE = s(fg(C.type))
+lexers.STYLE_CLASS = s(fg(C.storageclass, get_style("types")))
+lexers.STYLE_COMMENT = s(fg(C.comment, get_style("comments")))
+lexers.STYLE_CONSTANT = s(fg(C.constant, "italic"))
+lexers.STYLE_DEFINITION = s(fg(C.define, get_style("includes")))
+lexers.STYLE_ERROR = s(fg(C.error))
+lexers.STYLE_FUNCTION = s(fg(C.func, get_style("functions")))
+lexers.FUNCTION_BUILTIN = s(fg(C.special))
+lexers.STYLE_KEYWORD = s(fg(C.keyword))
+lexers.STYLE_LABEL = s(fg(C.statement))
+lexers.STYLE_NUMBER = s(fg(C.number))
+lexers.STYLE_OPERATOR = s(fg(C.operator))
+lexers.STYLE_REGEX = s(fg(C.type))
+lexers.STYLE_STRING = s(fg(C.string))
+lexers.STYLE_PREPROCESSOR = s(fg(C.preproc))
+lexers.STYLE_TAG = s(fg(C.tag))
+lexers.STYLE_TYPE = s(fg(C.type, get_style("types")))
+lexers.STYLE_VARIABLE = s(fg(C.variable, get_style("variables")))
+lexers.STYLE_WHITESPACE = ""
+lexers.STYLE_EMBEDDED = s(fg(C.identifier))
+lexers.STYLE_IDENTIFIER = s(fg(C.identifier, get_style("variables")))
+
+lexers.STYLE_HEADING = s(fg(C.color5))
+lexers.STYLE_LINENUMBER = s(fg(C.comment))
 lexers.STYLE_LINENUMBER_CURSOR = lexers.STYLE_LINENUMBER
 
-lexers.STYLE_CURSOR = bg(C.foreground):fg(C.background, "keep_attribute")
+lexers.STYLE_CURSOR = s(bg(C.foreground):fg(C.background, "keep_attribute"))
 lexers.STYLE_CURSOR_PRIMARY = lexers.STYLE_CURSOR
-lexers.STYLE_CURSOR_LINE = bg(C.cursorline, "keep_attribute")
+lexers.STYLE_CURSOR_LINE = s(bg(C.cursorline, "keep_attribute"))
 lexers.STYLE_COLOR_COLUMN = lexers.STYLE_CURSOR_LINE
 lexers.STYLE_SELECTION =
-    bg(C.selection):fg(is_tty and "black" or C.color5, "bold,keep_attribute")
-lexers.STYLE_STATUS = bg(C.statusline):fg(C.foreground, "bold")
+    s(bg(C.selection):fg(is_tty and "black" or C.color5, "bold,keep_attribute"))
+lexers.STYLE_STATUS = s(bg(C.statusline):fg(C.foreground, "bold"))
 lexers.STYLE_STATUS_FOCUSED = lexers.STYLE_STATUS
-lexers.STYLE_SEPARATOR = bg(C.background):fg(C.comment)
+lexers.STYLE_SEPARATOR = s(bg(C.background):fg(C.comment))
 lexers.STYLE_INFO = lexers.STYLE_STATUS
 lexers.STYLE_EOF = lexers.STYLE_LINENUMBER
 
@@ -146,9 +141,9 @@ lexers.STYLE_COLUMN = ""
 lexers.STYLE_MESSAGE = ""
 
 -- Diff
-lexers.STYLE_ADDITION = fg(C.diff_added)
-lexers.STYLE_DELETION = fg(C.diff_removed)
-lexers.STYLE_CHANGE = fg(C.diff_changed)
+lexers.STYLE_ADDITION = s(fg(C.diff_added))
+lexers.STYLE_DELETION = s(fg(C.diff_removed))
+lexers.STYLE_CHANGE = s(fg(C.diff_changed))
 
 -- CSS
 lexers.STYLE_PROPERTY = lexers.STYLE_ATTRIBUTE
@@ -179,7 +174,7 @@ lexers.STYLE_REFERENCE = lexers.STYLE_KEYWORD
 lexers.STYLE_CODE = lexers.STYLE_EMBEDDED
 lexers.STYLE_HR = ""
 for i = 1, 6 do
-    lexers["STYLE_HEADING_H" .. i] = fg(C["rainbow" .. i])
+    lexers["STYLE_HEADING_H" .. i] = s(fg(C["rainbow" .. i]))
 end
 
 -- Python
@@ -188,15 +183,15 @@ lexers.STYLE_KEYWORD_SOFT = ""
 -- Taskpaper
 lexers.STYLE_NOTE = ""
 lexers.STYLE_TAG_EXTENDED = ""
-lexers.STYLE_TAG_DAY = fg(C.identifier)
-lexers.STYLE_TAG_OVERDUE = fg(C.error)
+lexers.STYLE_TAG_DAY = s(fg(C.identifier))
+lexers.STYLE_TAG_OVERDUE = s(fg(C.error))
 lexers.STYLE_TAG_PLAIN = ""
 
 -- XML
 lexers.STYLE_CDATA = ""
 
 -- YAML
-lexers.STYLE_ERROR_INDENT = bg(C.error)
+lexers.STYLE_ERROR_INDENT = s(bg(C.error))
 
 -- Antlr
 lexers.STYLE_ACTION = ""
@@ -251,7 +246,7 @@ lexers.STYLE_TAGGED_AREA = lexers.STYLE_EMBEDDED
 lexers.STYLE_TABLE_SEP = "fore:green"
 lexers.STYLE_HEADER_CELL_CONTENT = "fore:green"
 for i = 1, 5 do
-    lexers["STYLE_H" .. i] = fg(C["rainbow" .. i])
+    lexers["STYLE_H" .. i] = s(fg(C["rainbow" .. i]))
 end
 
 local lspc = package.loaded["plugins/vis-lspc"]
@@ -263,7 +258,8 @@ if lspc ~= nil then
         hint = C.hint,
     }) do
         lspc.diagnostic_styles = lspc.diagnostic_styles or {}
-        lspc.diagnostic_styles[severity] = bg(keep_bg):fg(color, "underlcurl")
+        lspc.diagnostic_styles[severity] =
+            s(bg(keep_bg):fg(color, "underlcurl"))
     end
 end
 
@@ -275,10 +271,12 @@ if diagnostics ~= nil then
     local msg = {}
     local diagnostics_severities = { "error", "warn", "info", "hint" }
     for i, severity in ipairs(diagnostics_severities) do
-        msg[i] = is_tty and fg(C[severity], "bold,italics")
-            or bg(U.blend(C[severity], C.background, darkening_percentage)):fg(
-                C[severity],
-                "bold,italics"
+        msg[i] = is_tty and s(fg(C[severity], "bold,italics"))
+            or s(
+                bg(U.blend(C[severity], C.background, darkening_percentage)):fg(
+                    C[severity],
+                    "bold,italics"
+                )
             )
     end
     diagnostics.styles.messages = msg
@@ -287,7 +285,7 @@ end
 local gitsigns = package.loaded["plugins/vis-gitsigns"]
 if gitsigns ~= nil then
     gitsigns.base = C.background
-    gitsigns.blame_style = fg(C.comment, "bold,italics")
+    gitsigns.blame_style = s(fg(C.comment, "bold,italics"))
     gitsigns.colors = gitsigns.colors or {}
     gitsigns.colors.add = C.diff_added
     gitsigns.colors.change = C.diff_changed
@@ -297,47 +295,50 @@ end
 local guides = package.loaded["plugins/vis-indent-guides"]
 if guides ~= nil then
     guides.base = C.background
-    guides.style = fg(C.comment)
+    guides.style = s(fg(C.comment))
 end
 
 local cmp = package.loaded["plugins/vis-cmp"]
 if cmp ~= nil then
     cmp.styles = cmp.styles or {}
-    cmp.styles.menu = bg(C.dim_bg)
-    cmp.styles.match = fg(C.color5, "bold,italics")
-    cmp.styles.selected = bg(U.blend(C.background, C.foreground, 0.75), "bold")
+    cmp.styles.menu = s(bg(C.dim_bg))
+    cmp.styles.match = s(fg(C.color5, "bold,italics"))
+    cmp.styles.selected =
+        s(bg(U.blend(C.background, C.foreground, 0.75), "bold"))
 end
 
 local diredit = package.loaded["plugins/vis-diredit"]
 if diredit ~= nil then
     diredit.styles = diredit.styles or {}
-    diredit.styles.dir = fg(C.directory)
+    diredit.styles.dir = s(fg(C.directory))
 end
 
 local exchange = package.loaded["plugins/vis-exchange"]
 if exchange ~= nil then
     exchange.options = exchange.options or {}
-    exchange.options.style = fg(C.warn, "bold,reverse")
+    exchange.options.style = s(fg(C.warn, "bold,reverse"))
 end
 
 local peek = package.loaded["plugins/vis-peek"]
 if peek ~= nil then
     peek.styles = peek.styles or {}
-    peek.styles.popup = bg(C.dim_bg)
+    peek.styles.popup = s(bg(C.dim_bg))
 end
 
 local statusbar = package.loaded["plugins/vis-statusbar"]
-if statusbar ~= nil then statusbar.inactive = bg(C.statusline) end
+if statusbar ~= nil then statusbar.inactive = s(bg(C.statusline)) end
 
 local yank = package.loaded["plugins/vis-yank-highlight"]
-if yank ~= nil then yank.style = fg(C.warn, "reverse,bold,keep_attribute") end
+if yank ~= nil then
+    yank.style = s(fg(C.warn, "reverse,bold,keep_attribute"))
+end
 
 ---@return string
 ---@param color string
 local function paw_setmode_color(color)
     local back = not is_tty and color or C.color8
     local fore = not is_tty and "#000001" or color
-    return bg(back):fg(fore, "bold")
+    return s(bg(back):fg(fore, "bold"))
 end
 
 local paw = package.loaded["plugins/vis-paw"]
