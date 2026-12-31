@@ -25,7 +25,7 @@ local type = type
 --- @type fun(list: T, i?: Start, j?: End): std.Unpack<T, Start, End>
 local unpack = _tl_compat and _tl_compat.unpack or unpack
 
--- REF(stripped down): https://github.com/davidm/lua-bit-numberlua/blob/master/lmod/bit/numberlua.lua
+--- REF(stripped down): https://github.com/davidm/lua-bit-numberlua/blob/master/lmod/bit/numberlua.lua
 --- @class _vim.bit
 --- @field bxor fun(a: number, b?: number, c?: number, ...: number): integer
 --- @field lshift fun(x: number, n: number): integer
@@ -135,8 +135,8 @@ end
 B.lshift = function(x, n) return bit_tobit(lshift(x % MOD, n % 32)) end
 B.bxor = bit_bxor
 
+--- REF: https://github.com/neovim/neovim/blob/master/runtime/lua/vim/_core/shared.lua
 --- @class _vim
--- REF: https://github.com/neovim/neovim/blob/master/runtime/lua/vim/_core/shared.lua
 local vim = {}
 
 --- Sentinel value representing a null/nil value from Neovim API.
