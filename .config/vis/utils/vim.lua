@@ -23,7 +23,7 @@ local type = type
 
 --- @generic const T, const Start: integer, const End: integer
 --- @type fun(list: T, i?: Start, j?: End): std.Unpack<T, Start, End>
-local unpack = _tl_compat and _tl_compat.unpack or unpack
+local unpack = table.unpack or unpack
 
 --- REF(stripped down): https://github.com/davidm/lua-bit-numberlua/blob/master/lmod/bit/numberlua.lua
 --- @class _vim.bit
