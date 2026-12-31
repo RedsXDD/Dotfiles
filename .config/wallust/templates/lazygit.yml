@@ -77,8 +77,8 @@ keybinding:
     togglePanel: <tab>
     prevItem: k
     nextItem: j
-    prevPage: <ctrl+f>
-    nextPage: <ctrl+b>
+    prevPage: [<ctrl+u>, <ctrl+b>]
+    nextPage: [<ctrl+d>, <ctrl+f>]
     scrollLeft: H
     scrollRight: L
     gotoTop: g
