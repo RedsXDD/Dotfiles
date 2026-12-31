@@ -58,3 +58,6 @@ require("plugins/vis-sneak")
 require("plugins/vis-zellij")
 require("plugins/vis-backup")()
 require("plugins/vis-commentary")()
+require("plugins/vis-prevfiles").ignore = {
+    "/tmp",
+}
