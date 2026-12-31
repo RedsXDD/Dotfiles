@@ -105,21 +105,41 @@ local function n(key)
     return function() nav(key) end
 end
 
+--- Prefix msg with the plugin tag "|@<progname>| ".
+--- Guarantees that the very first character after "|@<progname>| " is lowercase.
+--- Guarantees "|@<progname>| " only appears once per call.
+--- @return string tagged message
+--- @param msg string message text (embedded tags are stripped first)
+local function h(msg)
+    local tag = string.format("|@%s| ", progname)
+    --- Escape every Lua magic character so the tag matches literally.
+    local tag_pattern = tag:gsub("[%^%$%(%)%.%[%]%*%+%-%?]", "%%%1")
+    --- Strip embedded tags from msg BEFORE prepending our own.
+    msg = (msg:gsub(tag_pattern, "")) -- parens: drop gsub's match count
+    return string.format("%s%s%s", tag, msg:sub(1, 1):lower(), msg:sub(2))
+end
+
 ---@return string
 ---@param key "h" | "j" | "k" | "l"
-local function h(key)
+local function key_h(key)
     local vis_direction = key_to_direction.vis_help[key]
     local zellij_direction = key_to_direction.zellij_help[key]
-    return string.format(
-        "|@%s| Navigate to the %s vis window, or move to the %s zellij pane.",
-        progname,
-        vis_direction,
-        zellij_direction
+    return h(
+        string.format(
+            "Navigate to the %s vis window, or move to the %s zellij pane.",
+            vis_direction,
+            zellij_direction
+        )
     )
 end
 
 vis.events.subscribe(vis.events.WIN_OPEN, function()
     for key in pairs(key_to_direction.vis) do
-        vis:map(vis.modes.NORMAL, string.format("<C-%s>", key), n(key), h(key))
+        vis:map(
+            vis.modes.NORMAL,
+            string.format("<C-%s>", key),
+            n(key),
+            key_h(key)
+        )
     end
 end)

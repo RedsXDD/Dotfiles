@@ -5,9 +5,19 @@ local M = {
     tv_args = "",
 }
 
----@return string
----@param msg string
-local function h(msg) return string.format("|@%s| %s", progname, msg) end
+--- Prefix msg with the plugin tag "|@<progname>| ".
+--- Guarantees that the very first character after "|@<progname>| " is lowercase.
+--- Guarantees "|@<progname>| " only appears once per call.
+--- @return string tagged message
+--- @param msg string message text (embedded tags are stripped first)
+local function h(msg)
+    local tag = string.format("|@%s| ", progname)
+    --- Escape every Lua magic character so the tag matches literally.
+    local tag_pattern = tag:gsub("[%^%$%(%)%.%[%]%*%+%-%?]", "%%%1")
+    --- Strip embedded tags from msg BEFORE prepending our own.
+    msg = (msg:gsub(tag_pattern, "")) -- parens: drop gsub's match count
+    return string.format("%s%s%s", tag, msg:sub(1, 1):lower(), msg:sub(2))
+end
 
 ---@noreturn
 ---@param msg string
