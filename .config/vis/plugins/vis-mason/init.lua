@@ -413,7 +413,7 @@ local function h(msg)
     local tag_pattern = tag:gsub("[%^%$%(%)%.%[%]%*%+%-%?]", "%%%1")
     --- Strip embedded tags from msg BEFORE prepending our own.
     msg = (msg:gsub(tag_pattern, "")) -- parens: drop gsub's match count
-    return string.format("%s%s%s", tag, msg:sub(1, 1):lower(), msg:sub(2))
+    return string.format("%s%s%s", tag, msg:sub(1, 1):upper(), msg:sub(2))
 end
 
 --- Show a short tagged status message and append it to the debug log.
