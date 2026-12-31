@@ -1294,7 +1294,7 @@ do
     --- @nodoc
     --- @class _vim.validate.Spec
     --- @field [1] any Argument value
-    --- @field [2] vim.validate.Validator Argument validator
+    --- @field [2] _vim.validate.Validator Argument validator
     --- @field [3]? boolean|string Optional flag or error message
 
     --- @param val any
@@ -1305,7 +1305,7 @@ do
 
     --- @param param_name string
     --- @param val any
-    --- @param validator vim.validate.Validator
+    --- @param validator _vim.validate.Validator
     --- @param message? string "Expected" message
     --- @param allow_alias? boolean Allow short type names: 'n', 's', 't', 'b', 'f', 'c'
     --- @return string?
@@ -1459,7 +1459,7 @@ do
     ---
     --- @param name string Argument name
     --- @param value any Argument value
-    --- @param validator vim.validate.Validator :
+    --- @param validator _vim.validate.Validator :
     ---   - (`string|string[]`): Any value that can be returned from |lua-type()| in addition to
     ---     `'callable'`: `'boolean'`, `'callable'`, `'function'`, `'nil'`, `'number'`, `'string'`, `'table'`,
     ---     `'thread'`, `'userdata'`.
@@ -1467,8 +1467,8 @@ do
     ---     string message.
     --- @param optional? boolean (default: false) Parameter is optional (may be omitted or nil)
     --- @param message? string message when validation fails
-    --- @overload fun(name: string, val: any, validator: vim.validate.Validator, message: string)
-    --- @overload fun(spec: table<string,[any, vim.validate.Validator, boolean|string]>)
+    --- @overload fun(name: string, val: any, validator: _vim.validate.Validator, message: string)
+    --- @overload fun(spec: table<string,[any, _vim.validate.Validator, boolean|string]>)
     function vim.validate(name, value, validator, optional, message)
         local err_msg --- @type string?
         if validator then -- Form 1
