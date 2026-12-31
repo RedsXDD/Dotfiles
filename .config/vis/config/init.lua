@@ -29,21 +29,15 @@ vis:command_register("wqa", function()
 end, "Save all files with and quit afterwards")
 
 vis:command_register("lua", function(arg)
-    local has_inspect, inspect = pcall(require, "utils/inspect")
-    if has_inspect then
-        _G.inspect = function(elem)
-            if not elem then return end
-            vis:message(inspect.inspect(elem))
-        end
-    end
-
+    local has_vim, vim = pcall(require, "utils.vim")
+    if has_vim then _G.vim = vim end
     local fn, err = load(table.concat(arg))
     if not fn then
         vis:message("Could not evaluate string: " .. err)
         return
     end
     fn()
-    _G.inspect = nil
+    _G.vim = nil
 end, "Evaluate a piece of Lua code")
 
 vis.events.subscribe(vis.events.WIN_OPEN, function()
