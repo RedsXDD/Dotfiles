@@ -2294,6 +2294,7 @@ function Inspector.putValue(self, v)
         or tv == "nil"
         or tv == "cdata"
         or tv == "ctype"
+        or (vim and v == vim.NIL)
     then
         puts(buf, tostring(v))
     elseif tv == "table" and not self.ids[v] then
@@ -2307,6 +2308,17 @@ function Inspector.putValue(self, v)
             if self.cycles[t] > 1 then puts(buf, fmt("<%d>", self:getId(t))) end
 
             local keys, keysLen, seqLen = getKeys(t)
+            local mt = getmetatable(t)
+
+            if
+                vim
+                and seqLen == 0
+                and keysLen == 0
+                and mt == vim._empty_dict_mt
+            then
+                puts(buf, tostring(t))
+                return
+            end
 
             puts(buf, "{")
             self.level = self.level + 1
@@ -2333,7 +2345,6 @@ function Inspector.putValue(self, v)
                 end
             end
 
-            local mt = getmetatable(t)
             if type(mt) == "table" then
                 if seqLen + keysLen > 0 then puts(buf, ",") end
                 tabify(self)
