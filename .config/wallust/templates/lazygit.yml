@@ -59,7 +59,7 @@ git:
   disableForcePushing: true
   parseEmoji: true
   truncateCopiedCommitHashesTo: 40
-  skipHookPrefix: "chore(WIP): "
+  skipHookPrefixes: ["chore(WIP): "]
 
 os:
   openLink: "brave {{ '{{' }}link{{ '}}' }}"
