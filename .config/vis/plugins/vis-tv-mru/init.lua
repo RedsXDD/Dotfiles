@@ -25,7 +25,7 @@ local function create_mru_directory()
     end
 end
 
---@return string
+---@return string
 ---@param msg string
 local function h(msg) return string.format("|@%s| %s", progname, msg) end
 
