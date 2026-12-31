@@ -38,6 +38,11 @@ plug.init({
     -- { "https://codeberg.org/muhq/vis-spellcheck" },
 }, true)
 
+require("plugins/vis-mason").ensure_installed = {
+    "bash-language-server",
+    "emmylua_ls",
+}
+
 require("config/lspc")
 require("config/diagnostics")
 require("config/gitsigns")
