@@ -44,32 +44,17 @@ local servers = {
     },
 }
 
----@return string
----@param prog string
-local function bin(prog)
-    if os.execute("type " .. prog .. " >/dev/null 2>/dev/null") then
-        return prog
-    end
-
-    local data_home = os.getenv("XDG_DATA_HOME")
-        or os.getenv("HOME") .. "/.local/share"
-    local mason_bin = data_home .. "/nvim/mason/bin"
-    local mason_path = mason_bin .. "/" .. prog
-    if os.execute("type " .. mason_path .. " >/dev/null 2>/dev/null") then
-        return mason_path
-    end
-
-    return ""
-end
-
+local has_mason, mason = pcall(require, "plugins/vis-mason")
+if not has_mason then goto nomason end
 for _, server in ipairs(servers) do
-    if server.cmd ~= nil then server.cmd = bin(server.cmd) end
-    if server.cmd == "" then goto continue end
+    if server.cmd ~= nil then server.cmd = mason.get_bin(server.cmd) end
+    if server.cmd == nil or server.cmd == "" then goto nocmd end
     for _, syntax in ipairs(server.syntaxes) do
         lspc.ls_map[syntax] = server
     end
-    ::continue::
+    ::nocmd::
 end
+::nomason::
 
 local normal = vis.modes.NORMAL
 for _, key in ipairs({ " D", "<M-C-k>", " n", " N" }) do
