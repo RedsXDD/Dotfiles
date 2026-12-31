@@ -2,6 +2,7 @@
 require("vis")
 ---@type any
 _G.vis = _G.vis
+require("config/plug")
 
 vis.events.subscribe(vis.events.INIT, function()
     vis.ui.layout = vis.ui.layouts.HORIZONTAL
@@ -82,5 +83,3 @@ vis.events.subscribe(vis.events.WIN_OPEN, function()
         vis:feedkeys(":e " .. fpath .. "/")
     end)
 end)
-
-require("config/plug")
