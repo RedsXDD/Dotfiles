@@ -25,7 +25,7 @@ local type = type
 --- @type fun(list: T, i?: Start, j?: End): std.Unpack<T, Start, End>
 local unpack = table.unpack or unpack
 
---- REF(stripped down): https://github.com/davidm/lua-bit-numberlua/blob/master/lmod/bit/numberlua.lua
+--- @see https://github.com/davidm/lua-bit-numberlua/blob/master/lmod/bit/numberlua.lua
 --- @class _vim.bit
 --- @field bxor fun(a: number, b?: number, c?: number, ...: number): integer
 --- @field lshift fun(x: number, n: number): integer
@@ -135,7 +135,7 @@ end
 B.lshift = function(x, n) return bit_tobit(lshift(x % MOD, n % 32)) end
 B.bxor = bit_bxor
 
---- REF: https://github.com/neovim/neovim/blob/master/runtime/lua/vim/_core/shared.lua
+--- @see https://github.com/neovim/neovim/blob/master/runtime/lua/vim/_core/shared.lua
 --- @class _vim
 local vim = {}
 
@@ -1944,49 +1944,37 @@ function vim.npcall(fn, ...)
     end)(pcall(fn, ...))
 end
 
---- @class inspect.Options
---- @field depth? integer
---- @field newline? string
---- @field indent? string
---- @field process? fun(item: any, path: any[]): any
+--- @class (private) _vim.InspectModule
+--- @overload fun(root: any, options?: _vim.inspect.Opts): string
+local inspect = {
+    _VERSION = "inspect.lua 3.1.0",
+    _URL = "http://github.com/kikito/inspect.lua",
+    _DESCRIPTION = "human-readable representations of tables",
+    _LICENSE = [[
+        MIT LICENSE
 
---- @class Inspect
---- @field _VERSION string
---- @field _URL string
---- @field _DESCRIPTION string
---- @field _LICENSE string
---- @field KEY table
---- @field METATABLE table
---- @field inspect fun(root: any, options?: inspect.Options): string
-local inspect = { Options = {} }
+        Copyright (c) 2013 Enrique García Cota
 
-inspect._VERSION = "inspect.lua 3.1.0"
-inspect._URL = "http://github.com/kikito/inspect.lua"
-inspect._DESCRIPTION = "human-readable representations of tables"
-inspect._LICENSE = [[
-  MIT LICENSE
+        Permission is hereby granted, free of charge, to any person obtaining a
+        copy of this software and associated documentation files (the
+        "Software"), to deal in the Software without restriction, including
+        without limitation the rights to use, copy, modify, merge, publish,
+        distribute, sublicense, and/or sell copies of the Software, and to
+        permit persons to whom the Software is furnished to do so, subject to
+        the following conditions:
 
-  Copyright (c) 2022 Enrique García Cota
+        The above copyright notice and this permission notice shall be included
+        in all copies or substantial portions of the Software.
 
-  Permission is hereby granted, free of charge, to any person obtaining a
-  copy of this software and associated documentation files (the
-  "Software"), to deal in the Software without restriction, including
-  without limitation the rights to use, copy, modify, merge, publish,
-  distribute, sublicense, and/or sell copies of the Software, and to
-  permit persons to whom the Software is furnished to do so, subject to
-  the following conditions:
-
-  The above copyright notice and this permission notice shall be included
-  in all copies or substantial portions of the Software.
-
-  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-  OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-  CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-  TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-  SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-]]
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+        OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+        MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+        IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+        CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+        TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+        SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+    ]],
+}
 
 inspect.KEY = setmetatable(
     {},
@@ -2255,11 +2243,11 @@ local function processRecursive(process, item, path, visited)
     return processed
 end
 
---- @class Inspector
---- @field buf any
---- @field ids table<any, integer>
---- @field cycles table<any, integer>
---- @field depth integer
+--- @class (private) _vim.inspect.Inspector
+--- @field buf string.buffer | { [integer]: string, n: integer }
+--- @field ids table<any,integer>
+--- @field cycles table<table,integer>
+--- @field depth number
 --- @field level integer
 --- @field newline string
 --- @field indent string
@@ -2269,7 +2257,7 @@ local Inspector = {}
 local Inspector_mt = { __index = Inspector }
 
 --- Adds indentation and newline to the buffer.
---- @param inspector Inspector
+--- @param inspector _vim.inspect.Inspector
 local function tabify(inspector)
     puts(
         inspector.buf,
@@ -2279,7 +2267,7 @@ end
 
 --- Gets a unique ID for a value to track cycles.
 --- @return string
---- @param self Inspector
+--- @param self _vim.inspect.Inspector
 --- @param v any
 function Inspector.getId(self, v)
     local id = self.ids[v]
@@ -2293,7 +2281,7 @@ function Inspector.getId(self, v)
 end
 
 --- Writes the string representation of a value to the buffer.
---- @param self Inspector
+--- @param self _vim.inspect.Inspector
 --- @param v any
 function Inspector.putValue(self, v)
     local buf = self.buf
@@ -2368,13 +2356,34 @@ function Inspector.putValue(self, v)
     end
 end
 
---- Gets a human-readable string representation of a given object.
+--- @inlinedoc
+--- @class _vim.inspect.Opts
+---
+--- Maximum table nesting depth. Deeper tables are shown as `{...}`.
+--- (default: unlimited)
+--- @field depth? integer
+---
+--- String used for line breaks.
+--- (default: `"\n"`)
+--- @field newline? string
+---
+--- String repeated for each level of indentation.
+--- (default: `"  "`)
+--- @field indent? string
+---
+--- Transforms values, keys, and metatables before formatting. Return a replacement value,
+--- or `nil` to omit a table entry. {path} lists the keys leading to {item}, with
+--- `vim.inspect.KEY` appended for keys or `vim.inspect.METATABLE` for metatables.
+--- The root has an empty path.
+--- @field process? fun(item: any, path: any[]): any
+
+--- Gets a human-readable representation of the given object.
 ---
 --- @see https://github.com/kikito/inspect.lua
 --- @see https://github.com/mpeterv/vinspect
---- @return string
 --- @param root any
---- @param options? inspect.Options
+--- @param options? _vim.inspect.Opts
+--- @return string
 function vim.inspect(root, options)
     options = options or {}
 
