@@ -2396,8 +2396,13 @@ end
 --- @param options? _vim.inspect.Opts
 --- @return string
 function vim.inspect(root, options)
-    options = options or {}
+    vim.validate("options", options, "table")
+    vim.validate("options.depth", (options or {}).depth, "number", true)
+    vim.validate("options.newline", (options or {}).newline, "string", true)
+    vim.validate("options.indent", (options or {}).indent, "string", true)
+    vim.validate("options.process", (options or {}).process, "function", true)
 
+    options = options or {}
     local depth = options.depth or math.huge --[[@as integer]]
     local newline = options.newline or "\n"
     local indent = options.indent or "  "
