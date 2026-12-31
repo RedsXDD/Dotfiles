@@ -1,8 +1,5 @@
 {
-  "diagnostics.globals": ["vis"]
-  "workspace.library": ["/usr/share/vis"]
-  "runtime.path": [
-    "/usr/share/vis/?.lua",
-    "/usr/share/vis/?/init.lua"
-  ],
+  "diagnostics.globals": [
+    "vis"
+  ]
 }
